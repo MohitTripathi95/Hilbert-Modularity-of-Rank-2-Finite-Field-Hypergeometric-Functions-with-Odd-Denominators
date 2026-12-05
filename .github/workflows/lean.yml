@@ -5,9 +5,21 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - name: Install pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies
+        run: |
+          lean --version
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+      - name: Fetch Mathlib build cache
+        run: lake exe cache get
+      - name: Build
+        run: lake build
       - name: Audit proof dependencies
         run: |
           set -o pipefail
@@ -17,9 +29,18 @@ jobs:
           s=open('audit.txt').read()
           allowed={'propext','Classical.choice','Quot.sound'}
           entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
-          if len(entries)+s.count('does not depend on any axioms') != 5:
+          expected=sum(line.startswith('#print axioms ') for line in open('PaperIII/Audit.lean'))
+          if len(entries)+s.count('does not depend on any axioms') != expected:
               raise SystemExit('Incomplete audit')
           for entry in entries:
               bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
               if bad: raise SystemExit(f'Unapproved axioms: {bad}')
           PY
+      - name: Preserve build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-evidence
+          path: |
+            lake-manifest.json
+            audit.txt

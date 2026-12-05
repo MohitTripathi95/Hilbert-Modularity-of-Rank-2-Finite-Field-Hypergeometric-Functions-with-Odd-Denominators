@@ -1,2 +1,3 @@
 import PaperIII.Arithmetic
 import PaperIII.EulerCongruence
+import PaperIII.CharacterReduction
