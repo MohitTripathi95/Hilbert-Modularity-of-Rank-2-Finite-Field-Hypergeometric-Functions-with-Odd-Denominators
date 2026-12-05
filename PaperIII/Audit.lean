@@ -12,3 +12,6 @@ import PaperIII
 #print axioms PaperIII.zeroExtendedPower_reduction
 #print axioms PaperIII.blockEulerSum
 #print axioms PaperIII.blockEulerSum_reduction
+#print axioms PaperIII.edge_coprime
+#print axioms PaperIII.edge_parameter_transport
+#print axioms PaperIII.primitive_parameters_interval

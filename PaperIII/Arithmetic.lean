@@ -10,13 +10,15 @@ set_option autoImplicit false
 theorem block_parameter_difference (L d m b c : ℚ)
     (hL : L ≠ 0) (hd : d ≠ 0) (h : m - L * b = c * d) :
     m / (L * d) - b / d = c / L := by
-  field_simp
-  linear_combination h
+  have hm : m = L * b + c * d := by linarith
+  rw [hm]
+  field_simp [hL, hd] <;> ring
 
 /-- The field-theoretic obstruction used in `lem:genericresidual`. -/
 theorem trace_obstruction {F : Type*} [Field F] (u : F)
     (hu : u ≠ 0) (h : u + u⁻¹ = 2) : u = 1 := by
   have hmul := congrArg (fun x : F => x * u) h
+  change (u + u⁻¹) * u = 2 * u at hmul
   have hs : (u - 1) ^ 2 = 0 := by
     rw [add_mul, inv_mul_cancel₀ hu] at hmul
     linear_combination hmul
