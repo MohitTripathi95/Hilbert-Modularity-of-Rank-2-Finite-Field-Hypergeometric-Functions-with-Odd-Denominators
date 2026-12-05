@@ -11,17 +11,18 @@ Install Git, VS Code and the Lean 4 extension (with elan). Clone this repository
 ```sh
 git clone https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators.git
 cd Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators
-lake update
 lake exe cache get
 lake build
 lake env lean PaperIII/Audit.lean
 ```
 
-Open `PaperIII/Arithmetic.lean` to inspect the declarations and Lean Infoview. Lean and Mathlib are initially pinned to matching v4.19.0 releases; the generated dependency manifest should be committed after successful resolution.
+Open `PaperIII/Arithmetic.lean` to inspect the declarations and Lean Infoview. Lean and Mathlib are pinned to matching v4.34.0 releases, with Mathlib at commit `5ed2965256430c3649e86755f9576b54eca72435` and all transitive dependencies locked in `lake-manifest.json`. The dependency baseline matches the author's supplied prime-denominator Lean archive. The migrated build is pending CI validation.
 
 ## Mathematical correspondence
 
 The [statement register](docs/statement-register.csv) lists 82 source environments, including introductory restatements and examples. It records the source labels and line numbers in the supplied November 1, 2026 manuscript. These are inventory entries, not 82 independent theorems. The [verification policy](docs/verification.md) distinguishes elementary proof components, conditional results and full manuscript certification.
+
+The [active statement](docs/active-statement.md) records the single manuscript obligation currently being formalized.
 
 The first arithmetic components concern complete-block parameter transport, the residual trace obstruction, the rank-two Frobenius trace identity and the level-three discriminant simplification. The Euler module records the finite-sum step of termwise integral congruence; it does not yet establish character reduction, GPRV normalization or the Galois comparison.
 

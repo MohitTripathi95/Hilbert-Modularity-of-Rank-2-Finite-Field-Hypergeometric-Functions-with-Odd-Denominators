@@ -26,8 +26,9 @@ provides a useful reference for symmetric datum, genericity and exact
 parameter order. It explicitly contains admitted literature inputs elsewhere,
 so no imported theorem is automatically certified. Only targeted, attributed
 adaptation is planned; the entire archive and unpublished manuscript are not
-published. Current repository baseline remains v4.19.0 pending compatibility
-tests.
+published. The repository now targets Lean/Mathlib v4.34.0 and the exact dependency
+revisions from the supplied archive. The migration is pending CI validation.
+The previous build remains historical evidence only.
 
 ## Build evidence
 
