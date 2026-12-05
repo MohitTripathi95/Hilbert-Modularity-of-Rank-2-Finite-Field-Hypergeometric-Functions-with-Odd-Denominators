@@ -37,3 +37,7 @@ but failed in two arithmetic proofs. This commit repairs these build blockers
 and adds three active-lemma proof candidates in BlockParameters.lean.
 The new declarations still require CI and audit. No full statement has yet
 been certified.
+
+## v4.34.0 repair and path candidate
+
+Run 47583835023 installed the pinned toolchain and reached project compilation, failing on two references to pow_eq_zero. Replaced these with nonzero-power contradiction arguments. Also corrected the coercion-sensitive parameter transport proof from run 47583633779. GeneralBlock.lean adds candidate exact rational denominator proofs through AddCircle, genericity and a finite-path theorem for supplied reduced representatives. The existence/uniqueness of transported labels and exact correspondence with GPRV's equivalence and (Irr) remain to be reviewed. No full certification is claimed until CI, audit and independent replay succeed.

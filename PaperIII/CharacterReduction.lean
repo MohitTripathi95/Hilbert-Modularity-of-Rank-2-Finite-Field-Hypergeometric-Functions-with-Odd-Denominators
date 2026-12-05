@@ -13,7 +13,8 @@ theorem primePowerRoot_eq_one {k : Type*} [Field k] (p a : ℕ)
     (hu : u ^ (p ^ a) = 1) : u = 1 := by
   have h : (u - 1) ^ (p ^ a) = 0 := by
     rw [sub_pow_char_pow, hu, one_pow, sub_self]
-  exact sub_eq_zero.mp (pow_eq_zero h)
+  by_contra hne
+  exact (pow_ne_zero _ (sub_ne_zero.mpr hne)) h
 
 /-- Reduction kills the entire characteristic-primary factor of a root. -/
 theorem reduce_root_order {R k : Type*} [CommRing R] [Field k]

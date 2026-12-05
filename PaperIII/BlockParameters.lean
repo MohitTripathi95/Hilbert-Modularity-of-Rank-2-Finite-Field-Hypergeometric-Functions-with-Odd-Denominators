@@ -42,8 +42,7 @@ theorem edge_parameter_transport (L d m b : ℕ) (hL : L ≠ 0)
     exact_mod_cast Nat.mod_add_div (L * b) d
   have hdiff : (m : ℚ) - (L : ℚ) * b = (c : ℚ) * d := by
     rw [hm] at h₁
-    dsimp [c]
-    push_cast
+    simp only [c, Int.cast_sub, Int.cast_natCast]
     linear_combination h₁.symm - h₂.symm
   exact ⟨c, block_parameter_difference L d m b c
     (by exact_mod_cast hL) (by exact_mod_cast hd) hdiff⟩

@@ -22,7 +22,8 @@ theorem trace_obstruction {F : Type*} [Field F] (u : F)
   have hs : (u - 1) ^ 2 = 0 := by
     rw [add_mul, inv_mul_cancel₀ hu] at hmul
     linear_combination hmul
-  exact sub_eq_zero.mp (pow_eq_zero hs)
+  by_contra hne
+  exact (pow_ne_zero _ (sub_ne_zero.mpr hne)) hs
 
 /-- Entrywise trace-square identity; independent of automorphy. -/
 theorem frobenius_square_trace {R : Type*} [CommRing R]

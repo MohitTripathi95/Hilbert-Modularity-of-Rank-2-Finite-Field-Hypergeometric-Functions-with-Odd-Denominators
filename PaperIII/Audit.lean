@@ -15,3 +15,13 @@ import PaperIII
 #print axioms PaperIII.edge_coprime
 #print axioms PaperIII.edge_parameter_transport
 #print axioms PaperIII.primitive_parameters_interval
+#print axioms PaperIII.upperParameter
+#print axioms PaperIII.SymmetricGeneric
+#print axioms PaperIII.EulerExactDenominators
+#print axioms PaperIII.BlockEquivalent
+#print axioms PaperIII.openUnit_mod_one_ne_zero
+#print axioms PaperIII.symmetricGeneric_of_range
+#print axioms PaperIII.upperParameter_den
+#print axioms PaperIII.eulerExactDenominators_of_coprime
+#print axioms PaperIII.blockEquivalent_of_transport
+#print axioms PaperIII.generalblock_path

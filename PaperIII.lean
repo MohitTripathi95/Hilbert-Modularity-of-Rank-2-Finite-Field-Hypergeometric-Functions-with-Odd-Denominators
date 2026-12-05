@@ -2,3 +2,4 @@ import PaperIII.Arithmetic
 import PaperIII.EulerCongruence
 import PaperIII.CharacterReduction
 import PaperIII.BlockParameters
+import PaperIII.GeneralBlock
