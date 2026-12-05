@@ -1,0 +1,25 @@
+name: Lean verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Audit proof dependencies
+        run: |
+          set -o pipefail
+          lake env lean PaperIII/Audit.lean | tee audit.txt
+          python3 - <<'PY'
+          import re
+          s=open('audit.txt').read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          if len(entries)+s.count('does not depend on any axioms') != 5:
+              raise SystemExit('Incomplete audit')
+          for entry in entries:
+              bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
+              if bad: raise SystemExit(f'Unapproved axioms: {bad}')
+          PY

@@ -1,2 +1,32 @@
-# Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators
-Lean 4 formalization and reproducible mathematical verification of Hilbert modularity for rank-2 finite-field hypergeometric functions with odd denominators.
+# Hilbert Modularity of Rank-2 Finite-Field Hypergeometric Functions with Odd Denominators
+
+Lean 4 formalization of the research manuscript by Mohit Tripathi, Department of Mathematics and Statistics, Texas Tech University.
+
+**Development status:** Initial proof candidates; full manuscript certification is not yet achieved. No manuscript statement is currently certified. The original LaTeX is retained separately; the public repository contains formalization materials, not the unpublished manuscript.
+
+## Reproduce the build
+
+Install Git, VS Code and the Lean 4 extension (with elan). Clone this repository and open its root folder in VS Code:
+
+```sh
+git clone https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators.git
+cd Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators
+lake update
+lake exe cache get
+lake build
+lake env lean PaperIII/Audit.lean
+```
+
+Open `PaperIII/Arithmetic.lean` to inspect the declarations and Lean Infoview. Lean and Mathlib are initially pinned to matching v4.19.0 releases; the generated dependency manifest should be committed after successful resolution.
+
+## Mathematical correspondence
+
+The [statement register](docs/statement-register.csv) lists 82 source environments, including introductory restatements and examples. It records the source labels and line numbers in the supplied November 1, 2026 manuscript. These are inventory entries, not 82 independent theorems. The [verification policy](docs/verification.md) distinguishes elementary proof components, conditional results and full manuscript certification.
+
+The first arithmetic components concern complete-block parameter transport, the residual trace obstruction, the rank-two Frobenius trace identity and the level-three discriminant simplification. The Euler module records the finite-sum step of termwise integral congruence; it does not yet establish character reduction, GPRV normalization or the Galois comparison.
+
+## Verification
+
+GitHub Actions builds the library and audits each listed proof for transitive axioms. Only `propext`, `Classical.choice`, and `Quot.sound` are accepted. A green build verifies the included declarations, not the whole manuscript.
+
+The manuscript's original source is not included in this public repository. No license or publication status is inferred from this development repository.
