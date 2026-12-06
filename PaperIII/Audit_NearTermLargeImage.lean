@@ -1,0 +1,5 @@
+import PaperIII.NearTermLargeImage
+#print axioms PaperIII.NearTermLargeImage.perfect_subgroup_survives
+#print axioms PaperIII.NearTermLargeImage.sl2_perfect_of_card
+#print axioms PaperIII.NearTermLargeImage.sl2_image_perfect
+#print axioms PaperIII.NearTermLargeImage.sl2_survives_abelian_restriction

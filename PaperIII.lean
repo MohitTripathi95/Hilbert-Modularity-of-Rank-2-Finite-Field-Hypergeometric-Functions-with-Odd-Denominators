@@ -24,3 +24,12 @@ import PaperIII.PriorityAdmissible
 import PaperIII.PriorityOddness
 import PaperIII.PriorityUnipotent
 import PaperIII.PriorityBetti
+import PaperIII.NearTermUnipotent
+import PaperIII.NearTermBetti
+import PaperIII.NearTermBCM
+import PaperIII.NearTermDuality
+import PaperIII.NearTermFields
+import PaperIII.NearTermSchur
+import PaperIII.NearTermDescent
+import PaperIII.NearTermLargeImage
+import PaperIII.NearTermOddness

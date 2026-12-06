@@ -30,8 +30,11 @@
       "dependencies": "none",
       "obligations": "canonical exterior square and determinant twist",
       "module": "LemmaDuality",
-      "status": "priority-component-repair-submitted",
-      "priority_module": "PriorityDuality"
+      "status": "certification-directed-candidates-submitted",
+      "priority_module": "PriorityDuality",
+      "certification_modules": [
+        "NearTermDuality"
+      ]
     },
     {
       "id": 12,
@@ -152,7 +155,11 @@
       "dependencies": "none",
       "obligations": "Schur and quadratic quotient",
       "module": "LemmaTwists",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "certification-directed-candidates-submitted",
+      "certification_modules": [
+        "NearTermSchur",
+        "NearTermDescent"
+      ]
     },
     {
       "id": 34,
@@ -162,7 +169,12 @@
       "dependencies": "33 shared Schur argument",
       "obligations": "cyclotomic field; residual Schur; semisimplification",
       "module": "LemmaTwists",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "certification-directed-candidates-submitted",
+      "certification_modules": [
+        "NearTermFields",
+        "NearTermSchur",
+        "NearTermDescent"
+      ]
     },
     {
       "id": 35,
@@ -172,7 +184,10 @@
       "dependencies": "none",
       "obligations": "cyclotomic inclusions and abelian cyclic towers",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "certification-directed-candidates-submitted",
+      "certification_modules": [
+        "NearTermFields"
+      ]
     },
     {
       "id": 36,
@@ -202,8 +217,11 @@
       "dependencies": "37 application only",
       "obligations": "determinants under reduction and semisimplification",
       "module": "LemmaOddness",
-      "status": "priority-component-repair-submitted",
-      "priority_module": "PriorityOddness"
+      "status": "certification-directed-candidates-submitted",
+      "priority_module": "PriorityOddness",
+      "certification_modules": [
+        "NearTermOddness"
+      ]
     },
     {
       "id": 41,
@@ -223,7 +241,10 @@
       "dependencies": "none",
       "obligations": "periodic Gauss indices and exact comparison of definitions",
       "module": "LemmaParameters",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "certification-directed-candidates-submitted",
+      "certification_modules": [
+        "NearTermBCM"
+      ]
     },
     {
       "id": 46,
@@ -253,7 +274,10 @@
       "dependencies": "none",
       "obligations": "perfectness SL2; abelian restriction; irreducibility",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "certification-directed-candidates-submitted",
+      "certification_modules": [
+        "NearTermLargeImage"
+      ]
     },
     {
       "id": 67,
@@ -263,8 +287,11 @@
       "dependencies": "none",
       "obligations": "unique rational unipotent eigenline; irreducible charpoly",
       "module": "LemmaMonodromy",
-      "status": "priority-component-repair-submitted",
-      "priority_module": "PriorityUnipotent"
+      "status": "certification-directed-candidates-submitted",
+      "priority_module": "PriorityUnipotent",
+      "certification_modules": [
+        "NearTermUnipotent"
+      ]
     },
     {
       "id": 71,
@@ -274,8 +301,11 @@
       "dependencies": "none",
       "obligations": "real Hodge pieces; comparison and determinant",
       "module": "LemmaOddness",
-      "status": "priority-component-repair-submitted",
-      "priority_module": "PriorityBetti"
+      "status": "certification-directed-candidates-submitted",
+      "priority_module": "PriorityBetti",
+      "certification_modules": [
+        "NearTermBetti"
+      ]
     },
     {
       "id": 72,

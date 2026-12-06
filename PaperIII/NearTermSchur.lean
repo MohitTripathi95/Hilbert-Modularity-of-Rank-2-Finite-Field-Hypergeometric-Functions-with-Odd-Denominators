@@ -1,0 +1,39 @@
+import Mathlib
+/-! Lemmas 33 and 34: Schur's lemma for the restricted action in any
+algebraically closed coefficient field, and the quotient character
+construction. No characteristic-zero-only Schur input is used. -/
+namespace PaperIII.NearTermSchur
+noncomputable section
+variable {K G V : Type*} [Field K] [IsAlgClosed K] [Group G]
+  [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+theorem schur_scalar (rho : Representation K G V) [rho.IsIrreducible]
+    (T : Representation.IntertwiningMap rho rho) :
+    ∃ a : K, T.toLinearMap = a • (1 : Module.End K V) := by
+  obtain ⟨a,ha⟩ := (Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed
+    (ρ := rho)).surjective T
+  exact ⟨a,(congrArg (fun f : Representation.IntertwiningMap rho rho => f.toLinearMap) ha).symm⟩
+
+theorem conjugate_intertwiner_scalar (rho sigma : Representation K G V)
+    (H : Subgroup G) [H.Normal] [(rho.comp H.subtype).IsIrreducible]
+    (hres : ∀ h : H, rho h = sigma h) (g : G) :
+    ∃ a : K, rho g = a • sigma g := by
+  let T : Module.End K V := rho g * sigma g⁻¹
+  have hcomm (h : H) : T * rho h = rho h * T := by
+    let x : H := ⟨g⁻¹ * (h:G) * g, H.normal_conj_mem h.property g⁻¹⟩
+    have hx : g⁻¹ * (h:G) = (x:G) * g⁻¹ := by dsimp [x]; group
+    have hy : g * (x:G) = (h:G)*g := by dsimp [x]; group
+    calc
+      _ = rho g * (sigma g⁻¹ * sigma h) := by rw [hres h,mul_assoc]
+      _ = rho g * (sigma x * sigma g⁻¹) := by rw [← map_mul,hx,map_mul]
+      _ = (rho g * rho x) * sigma g⁻¹ := by rw [← hres x,← mul_assoc]
+      _ = _ := by rw [← map_mul,hy,map_mul]; simp [T,mul_assoc]
+  let TI : Representation.IntertwiningMap (rho.comp H.subtype) (rho.comp H.subtype) :=
+    ⟨T,fun h => hcomm h⟩
+  obtain ⟨a,ha⟩ := schur_scalar (rho.comp H.subtype) TI
+  refine ⟨a,?_⟩
+  change T = a • (1 : Module.End K V) at ha
+  calc
+    rho g = T * sigma g := by simp [T,mul_assoc,← map_mul]
+    _ = _ := by rw [ha,smul_mul_assoc,one_mul]
+end
+end PaperIII.NearTermSchur
