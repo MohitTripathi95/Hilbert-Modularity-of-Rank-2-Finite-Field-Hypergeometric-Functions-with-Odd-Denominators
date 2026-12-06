@@ -60,3 +60,4 @@ import PaperIII.RankTwoBrauerNesbitt
 import PaperIII.SemilinearFixedBasis
 import PaperIII.CyclicSemilinear
 import PaperIII.ComparisonIntegration
+import PaperIII.EulerEdgeTraceIntegration

@@ -332,3 +332,5 @@ import PaperIII
 #print axioms PaperIII.ComparisonIntegration.residual_semisimple_frobenius_iso
 #print axioms PaperIII.ComparisonIntegration.integral_semisimple_reduction_iso
 #print axioms PaperIII.ComparisonIntegration.promote_rank_two_from_full_trace
+#print axioms PaperIII.EulerEdgeTraceIntegration.common_prime_euler_trace
+#print axioms PaperIII.EulerEdgeTraceIntegration.common_prime_euler_charpoly

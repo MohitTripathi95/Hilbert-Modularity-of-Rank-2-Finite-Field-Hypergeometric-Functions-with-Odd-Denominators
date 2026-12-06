@@ -1,0 +1,3 @@
+import PaperIII.EulerEdgeTraceIntegration
+#print axioms PaperIII.EulerEdgeTraceIntegration.common_prime_euler_trace
+#print axioms PaperIII.EulerEdgeTraceIntegration.common_prime_euler_charpoly

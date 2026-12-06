@@ -269,6 +269,8 @@
         "ResidualTraceCampaign"
       ],
       "next_modules": [
+        "EulerEdgeTraceIntegration",
+        "EdgeBookkeeping",
         "RankTwoBrauerNesbitt",
         "ComparisonIntegration"
       ]
