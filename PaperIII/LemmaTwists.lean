@@ -9,9 +9,16 @@ theorem finite_character_product (chi psi : G →* Kˣ)
     (hc : chi^n = 1) (hp : psi^m = 1) :
     ∃ d : ℕ, 0 < d ∧ (chi*psi)^d = 1 := by
   refine ⟨n*m,Nat.mul_pos hn hm,?_⟩
-  rw [mul_pow, pow_mul, hc, one_pow, one_mul, Nat.mul_comm n m, pow_mul, hp, one_pow]
+  ext g
+  have hcg : chi g ^ n = 1 := by simpa using congrArg (fun f : G →* Kˣ => f g) hc
+  have hpg : psi g ^ m = 1 := by simpa using congrArg (fun f : G →* Kˣ => f g) hp
+  change (chi g * psi g) ^ (n*m) = 1
+  rw [mul_pow, pow_mul, hcg, one_pow, one_mul, Nat.mul_comm n m, pow_mul, hpg, one_pow]
 
-theorem common_twist_ratio (a b c : Kˣ) : (c*a)/(c*b) = a/b := by group
+theorem common_twist_ratio (a b c : Kˣ) : (c*a)/(c*b) = a/b := by
+  apply Units.ext
+  change (↑c : K) * ↑a / (↑c * ↑b) = ↑a / ↑b
+  field_simp [Units.ne_zero c, Units.ne_zero b]
 
 theorem character_involution (chi : G →* Kˣ) (g : G) (hg : g*g = 1) :
     chi g = 1 ∨ chi g = -1 := by

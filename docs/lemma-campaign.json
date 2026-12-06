@@ -10,7 +10,7 @@
       "dependencies": "none; proposition 19 is application",
       "obligations": "Chebotarev and positive-characteristic Brauer–Nesbitt",
       "module": "FrobeniusComparison",
-      "status": "component-candidate-or-existing"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 10,
@@ -30,7 +30,7 @@
       "dependencies": "none",
       "obligations": "canonical exterior square and determinant twist",
       "module": "LemmaDuality",
-      "status": "component-candidate-or-existing"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 12,
@@ -40,7 +40,7 @@
       "dependencies": "10; contextual 19,37",
       "obligations": "finite characters; de Rham; ramification; residual automorphy",
       "module": "LemmaTwists",
-      "status": "component-candidate-or-existing"
+      "status": "component-repair-submitted"
     },
     {
       "id": 13,
@@ -60,7 +60,7 @@
       "dependencies": "none",
       "obligations": "integral triple; exact order; rigidity and labelled embeddings",
       "module": "LemmaMonodromy",
-      "status": "component-candidate-or-existing"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 16,
@@ -70,7 +70,7 @@
       "dependencies": "17 shared arithmetic",
       "obligations": "stabilizer; Euler exponents; Jacobi correction; kappa; motivic descent",
       "module": "LemmaParameters",
-      "status": "component-candidate-or-existing"
+      "status": "component-repair-submitted"
     },
     {
       "id": 20,
@@ -80,7 +80,7 @@
       "dependencies": "none",
       "obligations": "stable lattices and Brauer–Nesbitt",
       "module": "FrobeniusComparison",
-      "status": "component-candidate-or-existing"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 21,
@@ -110,7 +110,7 @@
       "dependencies": "20; 15,16 shared infrastructure",
       "obligations": "GPRV Levelt comparison; root reduction; lattice independence",
       "module": "LemmaMonodromy",
-      "status": "component-candidate-or-existing"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 24,
@@ -150,7 +150,7 @@
       "dependencies": "none",
       "obligations": "Schur and quadratic quotient",
       "module": "LemmaTwists",
-      "status": "component-candidate-or-existing"
+      "status": "component-repair-submitted"
     },
     {
       "id": 34,
@@ -160,7 +160,7 @@
       "dependencies": "33 shared Schur argument",
       "obligations": "cyclotomic field; residual Schur; semisimplification",
       "module": "LemmaTwists",
-      "status": "component-candidate-or-existing"
+      "status": "component-repair-submitted"
     },
     {
       "id": 35,
@@ -200,7 +200,7 @@
       "dependencies": "37 application only",
       "obligations": "determinants under reduction and semisimplification",
       "module": "LemmaOddness",
-      "status": "component-candidate-or-existing"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 41,
@@ -220,7 +220,7 @@
       "dependencies": "none",
       "obligations": "periodic Gauss indices and exact comparison of definitions",
       "module": "LemmaParameters",
-      "status": "component-candidate-or-existing"
+      "status": "component-repair-submitted"
     },
     {
       "id": 46,
@@ -240,7 +240,7 @@
       "dependencies": "46; 16 shared stabilizer",
       "obligations": "GPRV descent; level-five field; inertness of 3",
       "module": "LemmaParameters",
-      "status": "component-candidate-or-existing"
+      "status": "component-repair-submitted"
     },
     {
       "id": 59,
@@ -260,7 +260,7 @@
       "dependencies": "none",
       "obligations": "unique rational unipotent eigenline; irreducible charpoly",
       "module": "LemmaMonodromy",
-      "status": "component-candidate-or-existing"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 71,
@@ -270,7 +270,7 @@
       "dependencies": "none",
       "obligations": "real Hodge pieces; comparison and determinant",
       "module": "LemmaOddness",
-      "status": "component-candidate-or-existing"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 72,
@@ -280,7 +280,7 @@
       "dependencies": "71 shared determinant; contextual theorem 31",
       "obligations": "labelled coefficient-equivariant Betti comparison",
       "module": "LemmaOddness",
-      "status": "component-candidate-or-existing"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 75,
@@ -290,7 +290,7 @@
       "dependencies": "13",
       "obligations": "Schur intertwiner; descent; finite-order algebraization",
       "module": "LemmaTwists",
-      "status": "component-candidate-or-existing"
+      "status": "component-repair-submitted"
     },
     {
       "id": 76,
@@ -300,7 +300,7 @@
       "dependencies": "15; definition 7",
       "obligations": "Darmon RM; rigidity; GPRV geometric realization",
       "module": "LemmaMonodromy",
-      "status": "component-candidate-or-existing"
+      "status": "component-audit-passed-full-lemma-pending"
     }
   ]
 }

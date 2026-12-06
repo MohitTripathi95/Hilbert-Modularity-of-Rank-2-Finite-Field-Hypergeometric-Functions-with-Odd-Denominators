@@ -32,7 +32,7 @@ theorem symmetric_euler_exponents (N m : ℕ) (hN : 0 < N) :
       (1+a-1)*(N:ℚ) = m ∧ (1-1:ℚ)*(N:ℚ) = 0 := by
   dsimp
   have hn : (N : ℚ) ≠ 0 := by exact_mod_cast hN.ne'
-  field_simp <;> ring
+  field_simp <;> ring <;> simp
 
 variable {F K : Type*} [Field F] [Fintype F] [Field K]
 def indexedGauss (omega : MulChar F K) (psi : AddChar F K) (j : ℤ) : K :=
@@ -42,7 +42,7 @@ theorem indexedGauss_period (omega : MulChar F K) (psi : AddChar F K) (n : ℕ)
     (h : omega^n = 1) (j : ℤ) :
     indexedGauss omega psi (j-(n:ℤ)) = indexedGauss omega psi j := by
   unfold indexedGauss
-  rw [zpow_sub, zpow_natCast, h, div_one]
+  rw [zpow_sub, zpow_natCast, h, inv_one, mul_one]
 
 theorem level_three_lower_factors (omega : MulChar F K) (psi : AddChar F K)
     (n : ℕ) (h : omega^n = 1) (j : ℤ) :

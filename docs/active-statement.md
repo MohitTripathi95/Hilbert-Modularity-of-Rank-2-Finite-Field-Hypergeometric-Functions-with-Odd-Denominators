@@ -56,3 +56,7 @@ Direct source inspection of the original November 1 LaTeX (SHA-256 ecee689962554
 ## User-authorized parallel lemma campaign
 
 The user explicitly requests parallel development of all remaining 30 lemmas; the single-statement policy is superseded for this campaign. See [dependency analysis](lemma-dependencies.md) and [machine-readable queue](lemma-campaign.json). Proposition 19 remains open; run 47593734585 passed A, B, C, D and AB-integration (77 distinct audited declarations across checkpoints) but failed two coercion elaborations in PowerResidueConstruction. Both have candidate repairs. Five new proof modules with 28 declarations are submitted for parallel compilation and audit. Other lemma entries have explicit prerequisites, not fake proofs. No register entry changed.
+
+## Run 47595268059
+
+Eight of eleven isolated jobs passed, including new duality (4), monodromy (11) and oddness (5) declarations. Total 97 distinct audited declarations across checkpoints; integrated replay remains at 54. Repair candidates submitted for the two parameter errors, two twist errors and one power-residue coercion error. No certification changes. The exact manuscript was not reopened in this run; work is restricted to compiler repairs of previously grounded components. Full geometric and arithmetic correspondence remains outstanding.
