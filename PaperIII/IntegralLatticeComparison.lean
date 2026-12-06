@@ -26,6 +26,7 @@ theorem integral_charpoly_eq (inc : R →+* L) (hi : Function.Injective inc)
     have he := congrArg Matrix.det h
     rw [PriorityOddness.determinant_conjugate_eq _ _ hP] at he
     simpa only [Matrix.det_fin_two,Matrix.map_apply,map_sub,map_mul] using he
+  letI : Nontrivial R := ⟨⟨0,1,fun e => zero_ne_one (by simpa only [map_zero,map_one] using congrArg inc e)⟩⟩
   rw [Matrix.charpoly_fin_two,Matrix.charpoly_fin_two,hi htr,hi hdet]
 
 theorem common_lattice_reduction_charpoly

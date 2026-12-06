@@ -10,7 +10,7 @@
       "dependencies": "none; proposition 19 is application",
       "obligations": "Chebotarev and positive-characteristic Brauer–Nesbitt",
       "module": "FrobeniusComparison",
-      "status": "parallel_dependency_candidates_submitted",
+      "status": "parallel_component_repair_submitted",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "ResidualTraceCampaign"
@@ -95,7 +95,7 @@
       "dependencies": "none",
       "obligations": "stable lattices and Brauer–Nesbitt",
       "module": "FrobeniusComparison",
-      "status": "parallel_dependency_candidates_submitted",
+      "status": "parallel_component_repair_submitted",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "IntegralLatticeComparison"
@@ -159,7 +159,7 @@
       "dependencies": "9 shared method",
       "obligations": "compatible systems; Chebotarev and characteristic-zero Brauer–Nesbitt",
       "module": null,
-      "status": "parallel_dependency_candidates_submitted",
+      "status": "component_audit_passed_substantive_gates_pending",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "CompatiblePromotion"
@@ -251,7 +251,7 @@
       "dependencies": "19,34",
       "obligations": "common coefficient prime; congruence and quadratic descent",
       "module": null,
-      "status": "parallel_dependency_candidates_submitted",
+      "status": "component_audit_passed_substantive_gates_pending",
       "campaign_modules": [
         "EdgeBookkeeping",
         "ResidualTraceCampaign"
@@ -314,7 +314,7 @@
       "dependencies": "9 shared Brauer–Nesbitt",
       "obligations": "finite-field descent; Hilbert 90; norm",
       "module": null,
-      "status": "parallel_dependency_candidates_submitted",
+      "status": "parallel_component_repair_submitted",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "FiniteTraceDescent"

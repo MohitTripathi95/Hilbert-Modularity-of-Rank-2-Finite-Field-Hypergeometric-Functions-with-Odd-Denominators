@@ -168,3 +168,7 @@ Original source reopened and SHA confirmed. Run 47632365465 at fa83288: 44/44 CI
 ## Parallel campaign toward 15/31
 
 Original source hash checked; deploy 25 new candidate declarations in six lanes: SharedBrauerNesbitt, IntegralLatticeComparison, ResidualTraceCampaign, CompatiblePromotion, FiniteTraceDescent, EdgeBookkeeping. All five selected lemmas have active code; dependencies and remaining gaps are explicit in [campaign-15.md](campaign-15.md). 299 declarations submitted, 48 component lanes. Certified: 11,17,33,34,35,38,42,59,67,71. Current 10/31 unchanged. Next targets 9,20,32,46,37. No declaration is certified by deployment alone.
+
+## Five-lemma campaign repair — run 47636850968
+
+44/48 components passed; CompatiblePromotion and EdgeBookkeeping each passed four declarations. SharedBrauerNesbitt needs the semisimple product instance: prove the two inclusion ranges are semisimple, their sum is top, and transport semisimplicity along topEquiv. IntegralLatticeComparison derives Nontrivial R from the unital coefficient embedding into a field. FiniteTraceDescent explicitly rewrites mapped numerals and changes the two injectivity goals to matrix-map form before rewriting. Three files repaired; four affected lanes including ResidualTraceCampaign. Prior 274-declaration clean full replay preserved; 282/299 audited across successful checkpoints. Register unchanged 10/31. These compiler repairs do not prove the remaining general semisimple comparison, arithmetic Chebotarev, semilinear fixed basis or Proposition 19 gates.

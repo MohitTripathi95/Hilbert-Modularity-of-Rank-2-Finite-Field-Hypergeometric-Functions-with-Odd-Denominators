@@ -23,7 +23,9 @@ theorem trace_field_determinant
     intro h
     apply h2
     apply (algebraMap k L).injective
-    simpa using h
+    change algebraMap k L (2 : k) = algebraMap k L 0
+    rw [map_ofNat,map_zero]
+    exact h
   refine ⟨(t^2-u)/2,?_⟩
   rw [map_div₀,map_sub,map_pow,htg,hug,map_ofNat,map_mul]
   apply (div_eq_iff h2').2
@@ -67,9 +69,11 @@ theorem representation_from_fixed_entries
             map_one' := ?_
             map_mul' := ?_ },hm⟩
   · apply CoefficientDescent.map_matrix_injective (algebraMap k L)
+    change (m 1).map (algebraMap k L) = (1 : Matrix (Fin 2) (Fin 2) k).map (algebraMap k L)
     rw [hm,map_one,Matrix.map_one] <;> first | rfl | exact map_zero _ | exact map_one _
   · intro g h'
     apply CoefficientDescent.map_matrix_injective (algebraMap k L)
+    change (m (g*h')).map (algebraMap k L) = (m g * m h').map (algebraMap k L)
     rw [hm,Matrix.map_mul,hm,hm,map_mul]
 
 end

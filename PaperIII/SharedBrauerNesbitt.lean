@@ -59,6 +59,23 @@ theorem density_projection {R M N : Type*} [Ring R]
           change (f (x.1,0)).1 + (f (0,x.2)).1 = (f (x.1,0)).1
           rw [h₂',add_zero]
         · exact h₁'.symm }
+  let U : Submodule R (M × N) := LinearMap.range (LinearMap.inl R M N)
+  let T : Submodule R (M × N) := LinearMap.range (LinearMap.inr R M N)
+  have hU : IsSemisimpleModule R U := IsSemisimpleModule.range _
+  have hT : IsSemisimpleModule R T := IsSemisimpleModule.range _
+  have htop : U ⊔ T = ⊤ := by
+    apply top_unique
+    intro x _
+    apply Submodule.mem_sup.mpr
+    refine ⟨(x.1,0), ?_, (0,x.2), ?_, ?_⟩
+    · exact ⟨x.1,rfl⟩
+    · exact ⟨x.2,rfl⟩
+    · exact Prod.ext (by simp) (by simp)
+  have hsum := IsSemisimpleModule.sup hU hT
+  rw [htop] at hsum
+  letI : IsSemisimpleModule R (↥(⊤ : Submodule R (M × N))) := hsum
+  letI : IsSemisimpleModule R (M × N) :=
+    IsSemisimpleModule.congr (Submodule.topEquiv (R := R) (M := M × N)).symm
   obtain ⟨a,ha⟩ := jacobson_density p S
   exact ⟨a,fun x hx => (ha x hx).symm⟩
 
