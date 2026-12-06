@@ -200,5 +200,61 @@ theorem arithmetic_edge_quadratic_descent {G Q : Type*} [Group G] [Group Q] [IsA
     have hh := congrArg (fun p : Polynomial k => p.coeff 0) (hpoly (f g))
     simpa [Matrix.charpoly_fin_two] using hh
 
+/-- Manuscript Lemma 9 comparison from actual finite arithmetic
+quotients and a density-one prime set. The quotient topology and
+Frobenius realization still have to be instantiated for G_F. -/
+theorem arithmetic_residual_comparison {G J : Type*}
+    [Group G] [TopologicalSpace G] [TopologicalSpace k] [T2Space k] [ContinuousAdd k]
+    (M : J → Type*) [∀ j, Field (M j)] [∀ j, NumberField (M j)]
+    [∀ j, Algebra K (M j)] [∀ j, IsGalois K (M j)]
+    (q : ∀ j, G →* (M j ≃ₐ[K] M j))
+    (hq : ∀ j, Function.Surjective (q j))
+    (S : Set G) (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (hbase : ∀ x U, IsOpen U → x ∈ U → ∃ j, ∀ y, q j y = q j x → y ∈ U)
+    (hfrob : ∀ j p, p ∈ D → p.IsPrime → UnramifiedIn K (M j) p →
+      ∃ f ∈ S, frobeniusClass K (M j) p = ConjClasses.mk (q j f))
+    (r s : G →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (h2 : (2:k) ≠ 0) (hr : Continuous r) (hs : Continuous s)
+    (ht : ∀ g ∈ S, (r g).trace = (s g).trace) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep r) (FinalOddness.matrixRep s)) :=
+  ArithmeticContinuityAndTwists.dense_frobenius_comparison r s S
+    (dense_from_arithmetic_quotients M q hq S D hD hbase hfrob) h2 hr hs ht
+
+/-- Manuscript Lemma 32's infinite-image comparison, using
+actual arithmetic density on all finite quotients rather than
+assuming density of the Frobenius set. -/
+theorem arithmetic_compatible_promotion {G J E I : Type*}
+    [Group G] [TopologicalSpace G] [Field E]
+    {C : I → Type*} [∀ i, Field (C i)] [∀ i, TopologicalSpace (C i)]
+    [∀ i, T2Space (C i)] [∀ i, ContinuousAdd (C i)]
+    (M : J → Type*) [∀ j, Field (M j)] [∀ j, NumberField (M j)]
+    [∀ j, Algebra K (M j)] [∀ j, IsGalois K (M j)]
+    (q : ∀ j, G →* (M j ≃ₐ[K] M j))
+    (hq : ∀ j, Function.Surjective (q j))
+    (S : Set G) (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (hbase : ∀ x U, IsOpen U → x ∈ U → ∃ j, ∀ y, q j y = q j x → y ∈ U)
+    (hfrob : ∀ j p, p ∈ D → p.IsPrime → UnramifiedIn K (M j) p →
+      ∃ f ∈ S, frobeniusClass K (M j) p = ConjClasses.mk (q j f))
+    (iota : ∀ i, E →+* C i)
+    (r s : ∀ i, G →* Matrix (Fin 2) (Fin 2) (C i))
+    (P Q : G → Polynomial E) (i₀ : I)
+    (hr : CompatiblePromotion.CompatiblePolynomials iota r S P)
+    (hs : CompatiblePromotion.CompatiblePolynomials iota s S Q)
+    (h₀ : ∀ g ∈ S, (r i₀ g).charpoly = (s i₀ g).charpoly)
+    (h2 : ∀ i, (2:C i) ≠ 0)
+    (hrt : ∀ i, Continuous (r i)) (hst : ∀ i, Continuous (s i))
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (r i))]
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (s i))] :
+    ∀ i, Nonempty (Representation.Equiv
+      (FinalOddness.matrixRep (r i)) (FinalOddness.matrixRep (s i))) :=
+  DenseFrobeniusPromotion.dense_compatible_promotion iota r s S
+    (dense_from_arithmetic_quotients M q hq S D hD hbase hfrob) P Q i₀ hr hs h₀ h2
+    (fun i => ArithmeticContinuityAndTwists.continuous_matrix_trace (r i) (hrt i))
+    (fun i => ArithmeticContinuityAndTwists.continuous_matrix_trace (s i) (hst i))
+    (fun i x h => matrix_rep_trace_conj (r i) x h)
+    (fun i x h => matrix_rep_trace_conj (s i) x h)
+
 end
 end PaperIII.ExternalChebotarevBridge
