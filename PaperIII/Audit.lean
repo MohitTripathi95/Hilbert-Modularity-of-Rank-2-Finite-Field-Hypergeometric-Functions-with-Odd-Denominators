@@ -29,3 +29,12 @@ import PaperIII
 #print axioms PaperIII.EulerIrr
 #print axioms PaperIII.eulerIrr_of_exactDenominators
 #print axioms PaperIII.generalblock_complete_path
+#print axioms PaperIII.actualEulerS
+#print axioms PaperIII.actualEulerT
+#print axioms PaperIII.actualEuler_integrand
+#print axioms PaperIII.actualEulerT_eq_neg_S
+#print axioms PaperIII.actualChar_pow_apply
+#print axioms PaperIII.actualEulerT_pow_eq
+#print axioms PaperIII.actualChar_root_value
+#print axioms PaperIII.actualEulerT_mod_prime
+#print axioms PaperIII.actualEulerT_ringOfIntegers_congruence
