@@ -1,0 +1,4 @@
+import PaperIII.StableLatticeAssembly
+
+#print axioms PaperIII.StableLatticeAssembly.stable_lattice_semisimplifications
+#print axioms PaperIII.StableLatticeAssembly.comparison_after_coefficient_enlargement

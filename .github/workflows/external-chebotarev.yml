@@ -1,0 +1,54 @@
+name: External Chebotarev strict replay
+on:
+  push:
+    paths:
+      - '.github/workflows/external-chebotarev.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chebotarev-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: CBirkbeck/chebotarev-density
+          ref: fe287162bb1c69b67df7b17c6aaba5ebc745d3af
+          persist-credentials: false
+      - name: Install pinned external Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Obtain pinned Mathlib cache
+        run: |
+          lean --version
+          git rev-parse HEAD
+          lake exe cache get
+      - name: Compile actual external Chebotarev proof
+        run: lake build +CebotarevDensity.Main
+      - name: Strict audit of external headline theorem
+        run: |
+          set -o pipefail
+          printf 'import CebotarevDensity.Main\n#print axioms Chebotarev.chebotarev_density\n' > ExternalAudit.lean
+          lake env lean ExternalAudit.lean | tee external-audit.txt
+          python3 - <<'PY'
+          import re
+          s=open('external-audit.txt').read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          if len(entries)+s.count('does not depend on any axioms') != 1:
+              raise SystemExit('Incomplete external audit')
+          for entry in entries:
+              bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
+              if bad: raise SystemExit(f'Unapproved axioms: {bad}')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-chebotarev-evidence
+          path: |
+            lean-toolchain
+            lake-manifest.json
+            ExternalAudit.lean
+            external-audit.txt

@@ -1,0 +1,5 @@
+import PaperIII.ArithmeticContinuityAndTwists
+
+#print axioms PaperIII.ArithmeticContinuityAndTwists.continuous_matrix_trace
+#print axioms PaperIII.ArithmeticContinuityAndTwists.dense_frobenius_comparison
+#print axioms PaperIII.ArithmeticContinuityAndTwists.scalar_twist_charpoly

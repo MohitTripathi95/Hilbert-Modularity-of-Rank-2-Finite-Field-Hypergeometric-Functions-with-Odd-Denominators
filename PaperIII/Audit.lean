@@ -1,3 +1,9 @@
+import PaperIII.EulerQuadraticEdge
+import PaperIII.ArithmeticContinuityAndTwists
+import PaperIII.ActualCyclotomicLabels
+import PaperIII.LabelledBettiInvolution
+import PaperIII.StableLatticeAssembly
+import PaperIII.FrobeniusIntertwinerDescent
 import PaperIII.EdgeDescentAssembly
 import PaperIII.ActualAdmissibleNormalization
 import PaperIII.LabelledProjectorComparison
@@ -407,3 +413,31 @@ import PaperIII
 #print axioms PaperIII.ActualAdmissibleNormalization.primitive_triple_trace_integral
 
 #print axioms PaperIII.EdgeDescentAssembly.edge_from_restriction_coefficients
+
+#print axioms PaperIII.FrobeniusIntertwinerDescent.frobeniusTwist
+#print axioms PaperIII.FrobeniusIntertwinerDescent.trace_field_intertwiner
+#print axioms PaperIII.FrobeniusIntertwinerDescent.coordinateFrobenius
+#print axioms PaperIII.FrobeniusIntertwinerDescent.coordinate_frobenius_commutes
+#print axioms PaperIII.FrobeniusIntertwinerDescent.semilinearIntertwiner
+#print axioms PaperIII.FrobeniusIntertwinerDescent.semilinear_intertwiner_properties
+#print axioms PaperIII.FrobeniusIntertwinerDescent.normalized_model
+
+#print axioms PaperIII.StableLatticeAssembly.stable_lattice_semisimplifications
+#print axioms PaperIII.StableLatticeAssembly.comparison_after_coefficient_enlargement
+
+#print axioms PaperIII.LabelledBettiInvolution.labelledInvolution
+#print axioms PaperIII.LabelledBettiInvolution.labelled_involution_square
+#print axioms PaperIII.LabelledBettiInvolution.labelled_comparison_functorial
+
+#print axioms PaperIII.ActualCyclotomicLabels.rootEquiv_apply_root
+#print axioms PaperIII.ActualCyclotomicLabels.labelledEmbedding
+#print axioms PaperIII.ActualCyclotomicLabels.tau
+#print axioms PaperIII.ActualCyclotomicLabels.labelled_tau
+#print axioms PaperIII.ActualCyclotomicLabels.labelled_actual_triple
+#print axioms PaperIII.ActualCyclotomicLabels.odd_full_field_eq
+
+#print axioms PaperIII.ArithmeticContinuityAndTwists.continuous_matrix_trace
+#print axioms PaperIII.ArithmeticContinuityAndTwists.dense_frobenius_comparison
+#print axioms PaperIII.ArithmeticContinuityAndTwists.scalar_twist_charpoly
+
+#print axioms PaperIII.EulerQuadraticEdge.edge_euler_to_quadratic

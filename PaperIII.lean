@@ -75,3 +75,9 @@ import PaperIII.DenseFrobeniusPromotion
 import PaperIII.LabelledProjectorComparison
 import PaperIII.ActualAdmissibleNormalization
 import PaperIII.EdgeDescentAssembly
+import PaperIII.FrobeniusIntertwinerDescent
+import PaperIII.StableLatticeAssembly
+import PaperIII.LabelledBettiInvolution
+import PaperIII.ActualCyclotomicLabels
+import PaperIII.ArithmeticContinuityAndTwists
+import PaperIII.EulerQuadraticEdge

@@ -1,0 +1,8 @@
+import PaperIII.ActualCyclotomicLabels
+
+#print axioms PaperIII.ActualCyclotomicLabels.rootEquiv_apply_root
+#print axioms PaperIII.ActualCyclotomicLabels.labelledEmbedding
+#print axioms PaperIII.ActualCyclotomicLabels.tau
+#print axioms PaperIII.ActualCyclotomicLabels.labelled_tau
+#print axioms PaperIII.ActualCyclotomicLabels.labelled_actual_triple
+#print axioms PaperIII.ActualCyclotomicLabels.odd_full_field_eq

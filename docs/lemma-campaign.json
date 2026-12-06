@@ -10,7 +10,7 @@
       "dependencies": "none; proposition 19 is application",
       "obligations": "Chebotarev and positive-characteristic Brauer–Nesbitt",
       "module": "FrobeniusComparison",
-      "status": "completion_component_submitted",
+      "status": "integration_candidate_submitted",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "ResidualTraceCampaign"
@@ -20,7 +20,9 @@
         "ComparisonIntegration"
       ],
       "completion_module": "DenseFrobeniusPromotion",
-      "completion_scope": "candidate partial mathematical bridge; not source-level certification"
+      "completion_scope": "candidate partial mathematical bridge; not source-level certification",
+      "integration_module": "ArithmeticContinuityAndTwists",
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
     },
     {
       "id": 10,
@@ -86,12 +88,14 @@
       "dependencies": "none",
       "obligations": "integral triple; exact order; rigidity and labelled embeddings",
       "module": "LemmaMonodromy",
-      "status": "completion_component_submitted",
+      "status": "integration_candidate_submitted",
       "priority_module": "PriorityAdmissible",
       "additional_track": "TrackAMonodromy",
       "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain",
       "completion_module": "ActualAdmissibleNormalization",
-      "completion_scope": "candidate partial mathematical bridge; not source-level certification"
+      "completion_scope": "candidate partial mathematical bridge; not source-level certification",
+      "integration_module": "ActualCyclotomicLabels",
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
     },
     {
       "id": 16,
@@ -101,11 +105,13 @@
       "dependencies": "17 shared arithmetic",
       "obligations": "stabilizer; Euler exponents; Jacobi correction; kappa; motivic descent",
       "module": "LemmaParameters",
-      "status": "completion_component_submitted",
+      "status": "integration_candidate_submitted",
       "additional_track": "TrackBNormalization",
       "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain",
       "completion_module": "ActualAdmissibleNormalization",
-      "completion_scope": "candidate partial mathematical bridge; not source-level certification"
+      "completion_scope": "candidate partial mathematical bridge; not source-level certification",
+      "integration_module": "ActualCyclotomicLabels",
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
     },
     {
       "id": 20,
@@ -115,7 +121,7 @@
       "dependencies": "none",
       "obligations": "stable lattices and Brauer–Nesbitt",
       "module": "FrobeniusComparison",
-      "status": "completion_component_submitted",
+      "status": "integration_candidate_submitted",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "IntegralLatticeComparison"
@@ -125,7 +131,9 @@
         "ComparisonIntegration"
       ],
       "completion_module": "AssociatedGradedComparison",
-      "completion_scope": "candidate partial mathematical bridge; not source-level certification"
+      "completion_scope": "candidate partial mathematical bridge; not source-level certification",
+      "integration_module": "StableLatticeAssembly",
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
     },
     {
       "id": 21,
@@ -195,7 +203,7 @@
       "dependencies": "9 shared method",
       "obligations": "compatible systems; Chebotarev and characteristic-zero Brauer–Nesbitt",
       "module": null,
-      "status": "completion_component_submitted",
+      "status": "integration_candidate_submitted",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "CompatiblePromotion"
@@ -205,7 +213,9 @@
         "ComparisonIntegration"
       ],
       "completion_module": "DenseFrobeniusPromotion",
-      "completion_scope": "candidate partial mathematical bridge; not source-level certification"
+      "completion_scope": "candidate partial mathematical bridge; not source-level certification",
+      "integration_module": "ArithmeticContinuityAndTwists",
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
     },
     {
       "id": 33,
@@ -295,7 +305,7 @@
       "dependencies": "19,34",
       "obligations": "common coefficient prime; congruence and quadratic descent",
       "module": null,
-      "status": "completion_component_submitted",
+      "status": "integration_candidate_submitted",
       "campaign_modules": [
         "EdgeBookkeeping",
         "ResidualTraceCampaign"
@@ -307,7 +317,9 @@
         "ComparisonIntegration"
       ],
       "completion_module": "EdgeDescentAssembly",
-      "completion_scope": "candidate partial mathematical bridge; not source-level certification"
+      "completion_scope": "candidate partial mathematical bridge; not source-level certification",
+      "integration_module": "EulerQuadraticEdge",
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
     },
     {
       "id": 38,
@@ -368,7 +380,7 @@
       "dependencies": "9 shared Brauer–Nesbitt",
       "obligations": "finite-field descent; Hilbert 90; norm",
       "module": null,
-      "status": "completion_component_submitted",
+      "status": "integration_candidate_submitted",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "FiniteTraceDescent"
@@ -379,7 +391,9 @@
         "RankTwoBrauerNesbitt"
       ],
       "completion_module": "CyclicActionDescent",
-      "completion_scope": "candidate partial mathematical bridge; not source-level certification"
+      "completion_scope": "candidate partial mathematical bridge; not source-level certification",
+      "integration_module": "FrobeniusIntertwinerDescent",
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
     },
     {
       "id": 48,
@@ -451,11 +465,13 @@
       "dependencies": "71 shared determinant; contextual theorem 31",
       "obligations": "labelled coefficient-equivariant Betti comparison",
       "module": "LemmaOddness",
-      "status": "completion_component_submitted",
+      "status": "integration_candidate_submitted",
       "additional_track": "TrackHLabelledBetti",
       "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain",
       "completion_module": "LabelledProjectorComparison",
-      "completion_scope": "candidate partial mathematical bridge; not source-level certification"
+      "completion_scope": "candidate partial mathematical bridge; not source-level certification",
+      "integration_module": "LabelledBettiInvolution",
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
     },
     {
       "id": 75,

@@ -1,0 +1,3 @@
+import PaperIII.EulerQuadraticEdge
+
+#print axioms PaperIII.EulerQuadraticEdge.edge_euler_to_quadratic
