@@ -1,0 +1,10 @@
+import PaperIII.RankTwoSemisimplification
+#print axioms PaperIII.RankTwoSemisimplification.quotientRep
+#print axioms PaperIII.RankTwoSemisimplification.gradedRep
+#print axioms PaperIII.RankTwoSemisimplification.Intertwines
+#print axioms PaperIII.RankTwoSemisimplification.intertwines_det
+#print axioms PaperIII.RankTwoSemisimplification.proper_subrep_dims
+#print axioms PaperIII.RankTwoSemisimplification.IsSemisimplification
+#print axioms PaperIII.RankTwoSemisimplification.graded_det
+#print axioms PaperIII.RankTwoSemisimplification.semisimplification_det
+#print axioms PaperIII.RankTwoSemisimplification.irreducible_semisimplification_lifts

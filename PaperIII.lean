@@ -47,3 +47,6 @@ import PaperIII.FinalDuality
 import PaperIII.FinalDescent
 import PaperIII.FinalFields
 import PaperIII.CoefficientDescent
+import PaperIII.RankTwoSemisimplification
+import PaperIII.FinalOddness
+import PaperIII.FinalResidualDescent

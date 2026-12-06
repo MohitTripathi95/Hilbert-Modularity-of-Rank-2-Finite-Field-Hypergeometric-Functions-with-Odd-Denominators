@@ -144,3 +144,7 @@ After certifying 11 and 35 at 0677253, deploy actual scalar extension of rank-tw
 ## Lemma 33 certified
 
 Exact original lines 1814–1827 and source hash checked. Run 47627602613 at 477249d: 41/41 jobs passed, full builds 8974 jobs and 255 unique audited declarations each. General characteristic-zero coefficient descent now verified; final correspondence report explains transported bases, actual quadratic cyclotomic extension, restriction kernel and finite quotient character. Register now 8/31 lemmas, 8/82 entries. No Lean code changed in this certification commit. Next: 34 and 38.
+
+## Final 34/38 parallel campaign
+
+8/31 certified following lemma 33. Deploy shared actual quotient/product semisimplification, final residual descent with chosen cyclotomic prime root, and final stable-lattice oddness comparison. 19 new declarations (274 total submitted), 42 parallel component jobs. Source directly inspected; detailed gates in [final-34-38.md](final-34-38.md). No additional certificates until strict audit, independent replay and correspondence. Existing proof code preserved.
