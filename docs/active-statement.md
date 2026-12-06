@@ -148,3 +148,7 @@ Exact original lines 1814–1827 and source hash checked. Run 47627602613 at 477
 ## Final 34/38 parallel campaign
 
 8/31 certified following lemma 33. Deploy shared actual quotient/product semisimplification, final residual descent with chosen cyclotomic prime root, and final stable-lattice oddness comparison. 19 new declarations (274 total submitted), 42 parallel component jobs. Source directly inspected; detailed gates in [final-34-38.md](final-34-38.md). No additional certificates until strict audit, independent replay and correspondence. Existing proof code preserved.
+
+## Shared semisimplification repair — run 47629759509
+
+39/42 components passed. The three failed lanes report the same error in RankTwoSemisimplification.lean:39, where rewriting with the reverse composition-associativity theorem changed an already matching right-associated expression into a left-associated one. Remove the unnecessary reassociation and apply the symmetric form of Mathlib LinearMap.det_conj directly after rewriting by he. No theorem statements or assumptions changed. Prior 255-declaration integrated build and independent replay remain valid. Register stays 8/31 pending further verification. Roadmaps should always report certified lemma IDs and names, nearest certification candidates and their remaining gates, distinguishing verified components from certified manuscript statements.

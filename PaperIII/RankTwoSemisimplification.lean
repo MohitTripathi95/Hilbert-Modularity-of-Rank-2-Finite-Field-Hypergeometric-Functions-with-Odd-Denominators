@@ -36,7 +36,8 @@ theorem intertwines_det (r : Representation k G V) (s : Representation k G W)
     ext v
     change s g v = e (r g (e.symm v))
     rw [h,e.apply_symm_apply]
-  rw [he,← LinearMap.comp_assoc,LinearMap.det_conj]
+  rw [he]
+  exact (LinearMap.det_conj (r g) e).symm
 
 theorem proper_subrep_dims [FiniteDimensional k V] (r : Representation k G V)
     (hdim : Module.finrank k V = 2) (U : Subrepresentation r)
