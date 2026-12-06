@@ -69,3 +69,9 @@ import PaperIII.TrackEProjectors
 import PaperIII.TrackFFiniteCover
 import PaperIII.TrackGBaseChange
 import PaperIII.TrackHLabelledBetti
+import PaperIII.CyclicActionDescent
+import PaperIII.AssociatedGradedComparison
+import PaperIII.DenseFrobeniusPromotion
+import PaperIII.LabelledProjectorComparison
+import PaperIII.ActualAdmissibleNormalization
+import PaperIII.EdgeDescentAssembly

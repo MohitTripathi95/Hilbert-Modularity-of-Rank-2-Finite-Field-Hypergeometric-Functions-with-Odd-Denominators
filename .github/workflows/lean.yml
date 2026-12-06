@@ -131,6 +131,18 @@ jobs:
             module: TrackGBaseChange
           - component: additional-TrackHLabelledBetti
             module: TrackHLabelledBetti
+          - component: completion-CyclicActionDescent
+            module: CyclicActionDescent
+          - component: completion-AssociatedGradedComparison
+            module: AssociatedGradedComparison
+          - component: completion-DenseFrobeniusPromotion
+            module: DenseFrobeniusPromotion
+          - component: completion-LabelledProjectorComparison
+            module: LabelledProjectorComparison
+          - component: completion-ActualAdmissibleNormalization
+            module: ActualAdmissibleNormalization
+          - component: completion-EdgeDescentAssembly
+            module: EdgeDescentAssembly
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

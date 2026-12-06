@@ -1,0 +1,5 @@
+import PaperIII.ActualAdmissibleNormalization
+
+#print axioms PaperIII.ActualAdmissibleNormalization.nonintegral_upper_parameters
+#print axioms PaperIII.ActualAdmissibleNormalization.odd_root_double_field_identity
+#print axioms PaperIII.ActualAdmissibleNormalization.primitive_triple_trace_integral

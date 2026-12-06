@@ -1,3 +1,9 @@
+import PaperIII.EdgeDescentAssembly
+import PaperIII.ActualAdmissibleNormalization
+import PaperIII.LabelledProjectorComparison
+import PaperIII.DenseFrobeniusPromotion
+import PaperIII.AssociatedGradedComparison
+import PaperIII.CyclicActionDescent
 import PaperIII.TrackHLabelledBetti
 import PaperIII.TrackGBaseChange
 import PaperIII.TrackFFiniteCover
@@ -373,3 +379,31 @@ import PaperIII
 
 #print axioms PaperIII.TrackHLabelledBetti.labelled_sign_transport
 #print axioms PaperIII.TrackHLabelledBetti.labelled_hodge_comparison
+
+#print axioms PaperIII.CyclicActionDescent.iterAdd
+#print axioms PaperIII.CyclicActionDescent.iterAdd_apply
+#print axioms PaperIII.CyclicActionDescent.iterate_mod_period
+#print axioms PaperIII.CyclicActionDescent.power_mod_period
+#print axioms PaperIII.CyclicActionDescent.actionOfCyclic
+#print axioms PaperIII.CyclicActionDescent.fixed_basis_model
+
+#print axioms PaperIII.AssociatedGradedComparison.det_add_one
+#print axioms PaperIII.AssociatedGradedComparison.graded_shifted_det
+#print axioms PaperIII.AssociatedGradedComparison.graded_trace
+#print axioms PaperIII.AssociatedGradedComparison.semisimplification_trace
+#print axioms PaperIII.AssociatedGradedComparison.arbitrary_semisimplification_comparison
+
+#print axioms PaperIII.DenseFrobeniusPromotion.conjugates
+#print axioms PaperIII.DenseFrobeniusPromotion.dense_class_functions
+#print axioms PaperIII.DenseFrobeniusPromotion.dense_residual_iso
+#print axioms PaperIII.DenseFrobeniusPromotion.dense_compatible_promotion
+
+#print axioms PaperIII.LabelledProjectorComparison.labelled
+#print axioms PaperIII.LabelledProjectorComparison.labelled_stable
+#print axioms PaperIII.LabelledProjectorComparison.projector_commutes_restriction
+
+#print axioms PaperIII.ActualAdmissibleNormalization.nonintegral_upper_parameters
+#print axioms PaperIII.ActualAdmissibleNormalization.odd_root_double_field_identity
+#print axioms PaperIII.ActualAdmissibleNormalization.primitive_triple_trace_integral
+
+#print axioms PaperIII.EdgeDescentAssembly.edge_from_restriction_coefficients

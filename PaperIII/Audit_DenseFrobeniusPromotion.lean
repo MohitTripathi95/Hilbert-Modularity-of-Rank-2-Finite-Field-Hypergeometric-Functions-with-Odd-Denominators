@@ -1,0 +1,6 @@
+import PaperIII.DenseFrobeniusPromotion
+
+#print axioms PaperIII.DenseFrobeniusPromotion.conjugates
+#print axioms PaperIII.DenseFrobeniusPromotion.dense_class_functions
+#print axioms PaperIII.DenseFrobeniusPromotion.dense_residual_iso
+#print axioms PaperIII.DenseFrobeniusPromotion.dense_compatible_promotion
