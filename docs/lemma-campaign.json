@@ -182,7 +182,7 @@
       "dependencies": "33 shared Schur argument",
       "obligations": "cyclotomic field; residual Schur; semisimplification",
       "module": "LemmaTwists",
-      "status": "final_residual_intertwiner_repair_submitted",
+      "status": "certified",
       "certification_modules": [
         "NearTermFields",
         "NearTermSchur",
@@ -197,7 +197,9 @@
         "RankTwoSemisimplification",
         "FinalResidualDescent",
         "FinalOddness"
-      ]
+      ],
+      "certified_proof_commit": "fa832881e1c93d16b8ed5df25024dedfe5fb2ade",
+      "certified_run": 47632365465
     },
     {
       "id": 35,
@@ -247,7 +249,7 @@
       "dependencies": "37 application only",
       "obligations": "determinants under reduction and semisimplification",
       "module": "LemmaOddness",
-      "status": "final_module_audit_passed_replay_correspondence_pending",
+      "status": "certified",
       "priority_module": "PriorityOddness",
       "certification_modules": [
         "NearTermOddness"
@@ -258,7 +260,9 @@
       "final_modules": [
         "RankTwoSemisimplification",
         "FinalOddness"
-      ]
+      ],
+      "certified_proof_commit": "fa832881e1c93d16b8ed5df25024dedfe5fb2ade",
+      "certified_run": 47632365465
     },
     {
       "id": 41,

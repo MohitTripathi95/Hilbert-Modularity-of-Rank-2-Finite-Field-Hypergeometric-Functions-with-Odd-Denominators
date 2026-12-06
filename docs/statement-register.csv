@@ -32,11 +32,11 @@ id,environment,source_line,label,status
 31,theorem,1779,thm:uniformodd,not certified
 32,lemma,1796,lem:promotion,not certified
 33,lemma,1814,lem:quadratic-descent,certified
-34,lemma,1830,lem:residual-quadratic-descent,not certified
+34,lemma,1830,lem:residual-quadratic-descent,certified
 35,lemma,1886,lem:generalfields,certified
 36,lemma,1899,lem:cuspidalbasechange,not certified
 37,lemma,1938,lem:edgebookkeeping,not certified
-38,lemma,1982,lem:oddness-edge,not certified
+38,lemma,1982,lem:oddness-edge,certified
 39,proposition,2056,prop:generalstep,not certified
 40,theorem,2146,thm:generalden,not certified
 41,lemma,2173,lem:three-trace-comparison,not certified

@@ -15,3 +15,7 @@ FinalResidualDescent uses the actual chosen primitive ell-root in F_N, proves K_
 FinalOddness uses actual reductions of stable integral matrix representations and their actual associated graded representations. The isomorphism of graded representations is represented in a common residual basis by an invertible conjugating matrix; determinant scaling is rank-two. Apply the verified integral sign lifting theorem and conjugation invariance to all complex conjugations. Edge-specific application uses the conditional G_L residual comparison from lemma 37; lemma 37 itself is not proved or certified by this campaign.
 
 19 candidate declarations, three additional matrix lanes, total 274 submitted declarations and 42 components. Preserve the previous clean checkpoint; CI, strict audit, independent replay and correspondence before any certification. No change to previously certified proofs.
+
+## Completed certification review
+
+The exact source was reopened and the SHA-256 matched. At fa83288, run 47632365465, all 44 jobs succeeded, both full builds completed 8977 jobs and audited 274 declarations with only permitted axioms. Final correspondence reports: [34](certificates/lem-residual-quadratic-descent.md), [38](certificates/lem-oddness-edge.md). Both conditional algebraic implications certified; the standard Galois and lattice-basis specializations are documented explicitly, not represented as a single fully native number-field theorem. Register 10/31; 37 and Proposition 19 remain separate unresolved arithmetic obligations.
