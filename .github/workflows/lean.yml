@@ -9,12 +9,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - component: fourier
-            module: EulerFourier
-          - component: gauss-jacobi
-            module: GaussNormalization
-          - component: residual
-            module: ResidualComparison
+          - component: A-orthogonality
+            module: FullOrthogonality
+          - component: B-normalization
+            module: UniformGPRV
+          - component: C-cyclotomic
+            module: CyclotomicCharacters
+          - component: D-residual
+            module: FrobeniusComparison
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

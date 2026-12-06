@@ -1,0 +1,6 @@
+import PaperIII.FullOrthogonality
+#print axioms PaperIII.full_character_card
+#print axioms PaperIII.character_sum_at_unit_ne_one
+#print axioms PaperIII.full_character_orthogonality
+#print axioms PaperIII.actualEulerFourier_full_inversion
+#print axioms PaperIII.generator_character_image

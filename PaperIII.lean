@@ -8,3 +8,7 @@ import PaperIII.ActualEuler
 import PaperIII.EulerFourier
 import PaperIII.GaussNormalization
 import PaperIII.ResidualComparison
+import PaperIII.FullOrthogonality
+import PaperIII.UniformGPRV
+import PaperIII.CyclotomicCharacters
+import PaperIII.FrobeniusComparison
