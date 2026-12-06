@@ -116,3 +116,7 @@ User requested all remaining five targets. At eb34f60 the register is 5/31. Subm
 ## Final statement campaign for 11, 33, 35
 
 Run 47622004495 completed 34/35 components, only Manuscript35 failed (rational algebra instance). Explicit repair and three new final modules deployed: FinalDuality, FinalDescent, FinalFields. 15 new declarations, 250 submitted total, 38 component jobs. Source exact lines 379–403, 1814–1829, 1886–1898 reopened and hash verified. See [correspondence and pending gates](final-11-33-35.md). No new certification before strict build, replay and correspondence.
+
+## Run 47622926298 — parallel repair
+
+35/38 components passed, including FinalDuality (six declarations). FinalDescent failed on implicit power-card arguments, kernel membership rewrite and subgroup coercion; repair explicitly. Manuscript35 still has rational-algebra definitional equality mismatch; explicitly type both intermediate fields and increase heartbeat limit. FinalFields was blocked by Manuscript35; remove unused import so its actual tower can be checked independently. Integrated build and replay skipped. No new certification; register remains 5/31 and 5/82. Source not reopened during this compiler-only repair.

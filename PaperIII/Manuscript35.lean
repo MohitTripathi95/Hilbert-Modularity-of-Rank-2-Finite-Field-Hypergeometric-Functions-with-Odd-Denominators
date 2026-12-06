@@ -14,6 +14,7 @@ theorem real_subfields_inclusion {F : Type*} [Field F] [Algebra ℚ F]
     NearTermFields.realField w ≤ NearTermFields.realField z :=
   NearTermFields.real_field_of_divisor hz hw hd
 
+set_option maxHeartbeats 1000000 in
 theorem finite_abelian_real_edge {F : Type*} [Field F] [Algebra ℚ F]
     [FiniteDimensional ℚ F] [IsAbelianGalois ℚ F]
     {M N : ℕ} [NeZero N] {z w : F}
@@ -22,7 +23,10 @@ theorem finite_abelian_real_edge {F : Type*} [Field F] [Algebra ℚ F]
     let B := NearTermFields.realField z
     letI : Algebra A B := (IntermediateField.inclusion (real_subfields_inclusion hz hw hd)).toRingHom.toAlgebra
     IsAbelianGalois A B := by
-  exact @NearTermFields.relative_abelian ℚ F _ _ ‹Algebra ℚ F› _ _ (real_subfields_inclusion hz hw hd) ‹IsAbelianGalois ℚ F›
+  let A : IntermediateField ℚ F := NearTermFields.realField w
+  let B : IntermediateField ℚ F := NearTermFields.realField z
+  have h : A ≤ B := real_subfields_inclusion hz hw hd
+  exact NearTermFields.relative_abelian A B h
 
 theorem cyclic_factors {A B : Type} [Field A] [Field B] [Algebra A B]
     [FiniteDimensional A B] [IsAbelianGalois A B] :

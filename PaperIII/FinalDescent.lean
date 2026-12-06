@@ -19,7 +19,7 @@ def signCharacter (h : Nat.card Q = 2) : Q →* Kˣ := by
   intro x y
   obtain ⟨s,hs,hu⟩ := two_elements h
   have hss : s*s=1 := by
-    have hh := pow_card_eq_one' s
+    have hh : s ^ Nat.card Q = 1 := pow_card_eq_one'
     rw [h,pow_two] at hh
     exact hh
   rcases hu x with rfl | rfl <;> rcases hu y with rfl | rfl <;> simp [hs,hss]
@@ -29,7 +29,7 @@ theorem quadratic_quotient_descent [IsAlgClosed K] [CharZero K]
     (q : G →* Q) (hq : Function.Surjective q) (hQ : Nat.card Q = 2)
     (rho sigma : Representation K G V)
     [Representation.IsIrreducible (show Representation K q.ker V from rho.comp q.ker.subtype)]
-    (e : V ≃ₗ[K] V) (he : ∀ h : q.ker, ∀ v, e (sigma h v) = rho h (e v)) :
+    (e : V ≃ₗ[K] V) (he : ∀ h : q.ker, ∀ v, e (sigma h.val v) = rho h.val (e v)) :
     ∃ chi : G →* Kˣ, (chi = 1 ∨ chi = (signCharacter (K := K) hQ).comp q) ∧
       ∀ g v, rho g (e v) = (chi g : K) • e (sigma g v) := by
   classical
@@ -38,11 +38,12 @@ theorem quadratic_quotient_descent [IsAlgClosed K] [CharZero K]
   let delta : G →* Kˣ := (signCharacter hQ).comp q
   have hd (h : q.ker) : delta h = 1 := by
     change (if q h = 1 then 1 else -1) = 1
-    rw [if_pos h.property]
+    have hh : q (h : G) = 1 := h.property
+    rw [if_pos hh]
   have hsq (g : G) : g*g ∈ q.ker := by
     change q (g*g) = 1
     rw [map_mul]
-    have hh := pow_card_eq_one' (q g)
+    have hh : (q g) ^ Nat.card Q = 1 := pow_card_eq_one'
     rwa [hQ,pow_two] at hh
   have hdelta : delta g₀ = -1 := by
     change (if q g₀ = 1 then 1 else -1) = -1

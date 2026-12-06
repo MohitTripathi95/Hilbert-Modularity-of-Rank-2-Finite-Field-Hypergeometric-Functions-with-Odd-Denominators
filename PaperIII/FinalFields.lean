@@ -1,4 +1,4 @@
-import PaperIII.Manuscript35
+import PaperIII.ManuscriptFields
 /-! Lemma 35: an actual finite tower of intermediate fields, constructed
 by induction on degree. At each step take the fixed field of a nontrivial
 cyclic subgroup of the Galois group. -/
