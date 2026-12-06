@@ -112,3 +112,7 @@ User requested all remaining five targets. At eb34f60 the register is 5/31. Subm
 ## Round 2 repair — run 47621475124
 
 32/35 component jobs passed. Manuscript11 (13 declarations), Manuscript33 (5), Manuscript38 (4) passed their strict axiom audits. 203 distinct declarations audited across successful checkpoints (181 + 22). Shared ManuscriptFields failed at line 210 only: IntermediateField.pow_mem uses integer exponents, while the primitive-root power witness m is natural. Explicitly cast m to ℤ and use zpow_natCast to identify the powers. This changes no statement, adds no mathematical assumption, and preserves all other Lean files. Manuscript34 and 35 were blocked by the same dependency, not independently audited. Integrated build and independent replay await successful repair; register unchanged at 5/31.
+
+## Final statement campaign for 11, 33, 35
+
+Run 47622004495 completed 34/35 components, only Manuscript35 failed (rational algebra instance). Explicit repair and three new final modules deployed: FinalDuality, FinalDescent, FinalFields. 15 new declarations, 250 submitted total, 38 component jobs. Source exact lines 379–403, 1814–1829, 1886–1898 reopened and hash verified. See [correspondence and pending gates](final-11-33-35.md). No new certification before strict build, replay and correspondence.

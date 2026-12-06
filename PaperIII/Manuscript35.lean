@@ -22,7 +22,7 @@ theorem finite_abelian_real_edge {F : Type*} [Field F] [Algebra ℚ F]
     let B := NearTermFields.realField z
     letI : Algebra A B := (IntermediateField.inclusion (real_subfields_inclusion hz hw hd)).toRingHom.toAlgebra
     IsAbelianGalois A B := by
-  exact NearTermFields.relative_abelian _ _ (real_subfields_inclusion hz hw hd)
+  exact @NearTermFields.relative_abelian ℚ F _ _ ‹Algebra ℚ F› _ _ (real_subfields_inclusion hz hw hd) ‹IsAbelianGalois ℚ F›
 
 theorem cyclic_factors {A B : Type} [Field A] [Field B] [Algebra A B]
     [FiniteDimensional A B] [IsAbelianGalois A B] :

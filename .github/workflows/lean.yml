@@ -79,6 +79,12 @@ jobs:
             module: Manuscript34
           - component: round2-Manuscript38
             module: Manuscript38
+          - component: final-lemma-11
+            module: FinalDuality
+          - component: final-lemma-33
+            module: FinalDescent
+          - component: final-lemma-35
+            module: FinalFields
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

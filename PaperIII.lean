@@ -43,3 +43,6 @@ import PaperIII.ManuscriptFields
 import PaperIII.Manuscript35
 import PaperIII.Manuscript34
 import PaperIII.Manuscript38
+import PaperIII.FinalDuality
+import PaperIII.FinalDescent
+import PaperIII.FinalFields
