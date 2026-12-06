@@ -64,3 +64,7 @@ Eight of eleven isolated jobs passed, including new duality (4), monodromy (11) 
 ## Run 47598845521
 
 Nine of eleven isolated jobs passed; LemmaParameters now passes its five audits, bringing the distinct audited checkpoint count to 102 of 115. The two remaining failed modules are LemmaTwists (two nondefinitional change tactics) and PowerResidueConstruction (one ambiguous coercion). Replaced pointwise twist proof with group power identities, cancellation with multiplicative division identity, and explicitly typed the root-to-unit-to-ring coercion. Candidates pending CI. Integrated build/replay skipped. No new manuscript certification; source correspondence remains pending. No new source-dependent statements introduced in this repair.
+
+## Run 47603995067 — targeted repair
+
+Nine of eleven component jobs passed, including all four of LemmaDuality (4), LemmaMonodromy (11), LemmaParameters (5) and LemmaOddness (5), yielding 102 distinct audited declarations across successful checkpoints. The integrated build/replay were skipped because LemmaTwists and PowerResidueConstruction failed. Repair finite_character_product by evaluating the monoid homomorphisms pointwise in K-units before using group power identities; explicitly rewrite MulChar.ofUnitHom_coe before changing the power-residue evaluation goal. These are proof candidates until CI passes. No new manuscript lemma is certified. The register remains 1/31 lemmas and 1/82 total entries.

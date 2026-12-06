@@ -9,11 +9,19 @@ theorem finite_character_product (chi psi : G →* Kˣ)
     (hc : chi^n = 1) (hp : psi^m = 1) :
     ∃ d : ℕ, 0 < d ∧ (chi*psi)^d = 1 := by
   refine ⟨n*m,Nat.mul_pos hn hm,?_⟩
+  ext g
+  have hc' : chi g ^ n = 1 := by
+    simpa only [MonoidHom.pow_apply, MonoidHom.one_apply] using
+      congrArg (fun f : G →* Kˣ => f g) hc
+  have hp' : psi g ^ m = 1 := by
+    simpa only [MonoidHom.pow_apply, MonoidHom.one_apply] using
+      congrArg (fun f : G →* Kˣ => f g) hp
+  simp only [MonoidHom.pow_apply, MonoidHom.mul_apply, MonoidHom.one_apply]
   calc
-    (chi * psi) ^ (n*m) = chi ^ (n*m) * psi ^ (n*m) := mul_pow _ _ _
+    (chi g * psi g) ^ (n*m) = chi g ^ (n*m) * psi g ^ (n*m) := mul_pow _ _ _
     _ = 1 := by
-      have h₁ : chi ^ (n*m) = 1 := by rw [pow_mul, hc, one_pow]
-      have h₂ : psi ^ (n*m) = 1 := by rw [Nat.mul_comm n m, pow_mul, hp, one_pow]
+      have h₁ : chi g ^ (n*m) = 1 := by rw [pow_mul, hc', one_pow]
+      have h₂ : psi g ^ (n*m) = 1 := by rw [Nat.mul_comm n m, pow_mul, hp', one_pow]
       rw [h₁, h₂, one_mul]
 
 theorem common_twist_ratio (a b c : Kˣ) : (c*a)/(c*b) = a/b := by
