@@ -45,7 +45,7 @@ theorem gprv_uniform_jacobi (A B : MulChar F K) (psi : AddChar F K)
     calc
       _ = gaussSum A psi * (gaussSum B psi * gaussSum B⁻¹ psi) := by ring
       _ = gaussSum A psi * (B (-1) * (Fintype.card F : K)) := by rw [hrB]
-      _ = gaussSum A psi * (A (-1) * ((A*B) (-1) * (Fintype.card F : K))) := by rw [← mul_assoc (A (-1)) ((A*B) (-1)), hsign]; ring
+      _ = gaussSum A psi * (A (-1) * ((A*B) (-1) * (Fintype.card F : K))) := by rw [← mul_assoc (A (-1)) ((A*B) (-1)), hsign]
       _ = _ := by rw [← hrAB]; ring
 
 theorem gprv_all_fourier_factors (A phi : MulChar F K) (psi : AddChar F K)

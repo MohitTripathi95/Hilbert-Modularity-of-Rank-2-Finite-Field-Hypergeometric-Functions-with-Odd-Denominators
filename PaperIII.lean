@@ -12,3 +12,5 @@ import PaperIII.FullOrthogonality
 import PaperIII.UniformGPRV
 import PaperIII.CyclotomicCharacters
 import PaperIII.FrobeniusComparison
+import PaperIII.NormalizationIntegration
+import PaperIII.PowerResidueConstruction

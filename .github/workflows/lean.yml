@@ -17,6 +17,10 @@ jobs:
             module: CyclotomicCharacters
           - component: D-residual
             module: FrobeniusComparison
+          - component: AB-integration
+            module: NormalizationIntegration
+          - component: C-power-residue
+            module: PowerResidueConstruction
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

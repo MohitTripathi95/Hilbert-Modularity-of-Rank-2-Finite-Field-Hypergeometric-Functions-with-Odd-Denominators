@@ -74,3 +74,15 @@ import PaperIII
 #print axioms PaperIII.residual_joint_image_trace
 #print axioms PaperIII.residual_charpoly_of_joint_image_trace
 #print axioms PaperIII.residual_charpoly_of_frobenius_coverage
+#print axioms PaperIII.actualEulerT_eq_gprvGaussRankTwo_full
+#print axioms PaperIII.primitiveEulerT_eq_gprvGaussRankTwo
+#print axioms PaperIII.rootReductionHom
+#print axioms PaperIII.rootReductionHom_val
+#print axioms PaperIII.rootReductionHom_bijective
+#print axioms PaperIII.actualRootReductionEquiv
+#print axioms PaperIII.actualResiduePower
+#print axioms PaperIII.actualPowerResidue
+#print axioms PaperIII.actualPowerResidue_spec
+#print axioms PaperIII.actualPowerResidueMulChar
+#print axioms PaperIII.actualPowerResidueMulChar_reduction
+#print axioms PaperIII.actualPowerResidueMulChar_pow
