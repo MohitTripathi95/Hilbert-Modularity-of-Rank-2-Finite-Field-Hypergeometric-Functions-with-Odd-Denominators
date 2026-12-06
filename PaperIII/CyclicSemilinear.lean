@@ -45,19 +45,18 @@ theorem normalized_iterate (sigma : L ≃ₐ[K] L) (T : V →+ V)
   intro v
   rw [scaled_iterate sigma T hT,hpower,smul_smul,hnorm,one_smul]
 
-theorem frobenius_twistedProduct_norm [Finite L] [Finite K]
+theorem frobenius_twistedProduct_norm [Fintype L] [Fintype K]
     (b : L) :
     twistedProduct (FiniteField.frobeniusAlgEquivOfAlgebraic K L) b
       (Module.finrank K L) = algebraMap K L (Algebra.norm K b) := by
   classical
-  letI := Fintype.ofFinite K
-  letI := Fintype.ofFinite L
   rw [Algebra.norm_eq_prod_automorphisms]
   symm
   rw [← (FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow K L).prod_comp]
-  simp [twistedProduct,Fin.prod_univ_eq_prod_range]
+  unfold twistedProduct
+  exact Fin.prod_univ_eq_prod_range (fun i => (FiniteField.frobeniusAlgEquivOfAlgebraic K L ^ i) b) (Module.finrank K L)
 
-theorem finite_norm_normalization [Finite L] [Finite K]
+theorem finite_norm_normalization [Fintype L] [Fintype K]
     (T : V →+ V)
     (hT : ∀ c v, T (c • v) = FiniteField.frobeniusAlgEquivOfAlgebraic K L c • T v)
     (a : Kˣ)
