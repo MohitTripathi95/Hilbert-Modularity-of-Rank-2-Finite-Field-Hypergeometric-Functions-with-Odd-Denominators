@@ -78,7 +78,11 @@ theorem residual_descent_from_semisimplified_restrictions
     apply er.injective
     change er (er.symm (es (sigma h.val v))) = er (rho h.val (er.symm (es v)))
     rw [er.apply_symm_apply]
-    exact (hes h v).trans (by rw [her h,er.apply_symm_apply])
+    have hr' := her h (er.symm (es v))
+    change er (rho h.val (er.symm (es v))) =
+      tau h (er (er.symm (es v))) at hr'
+    rw [er.apply_symm_apply] at hr'
+    exact (hes h v).trans hr'.symm
   obtain ⟨chi,hchi,ha⟩ := residual_quotient_descent q hq hQ rho sigma e he
   exact ⟨chi,e,hchi,ha⟩
 

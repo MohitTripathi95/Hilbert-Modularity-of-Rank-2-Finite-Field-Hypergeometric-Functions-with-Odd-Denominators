@@ -182,7 +182,7 @@
       "dependencies": "33 shared Schur argument",
       "obligations": "cyclotomic field; residual Schur; semisimplification",
       "module": "LemmaTwists",
-      "status": "shared_semisimplification_passed_final_oddness_repair_submitted",
+      "status": "final_residual_intertwiner_repair_submitted",
       "certification_modules": [
         "NearTermFields",
         "NearTermSchur",
@@ -247,7 +247,7 @@
       "dependencies": "37 application only",
       "obligations": "determinants under reduction and semisimplification",
       "module": "LemmaOddness",
-      "status": "shared_semisimplification_passed_final_oddness_repair_submitted",
+      "status": "final_module_audit_passed_replay_correspondence_pending",
       "priority_module": "PriorityOddness",
       "certification_modules": [
         "NearTermOddness"
