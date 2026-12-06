@@ -48,12 +48,12 @@ theorem odd_full_field_eq (N : ℕ) [NeZero N] [NeZero (2*N)] (ho : Odd N) :
     obtain ⟨m,_,hm⟩ := (zeta_primitive N).eq_pow_of_pow_eq_one he
     rw [← hm]
     have hz : zeta N ∈ full N := IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)
-    exact (full N).pow_mem hz m
+    exact pow_mem hz m
   apply le_antisymm
   · apply IntermediateField.adjoin_le_iff.mpr
     rintro x rfl
     rw [ActualAdmissibleNormalization.odd_root_double_field_identity hN ho hw]
-    exact (full N).neg_mem ((full N).pow_mem hsq ((N+1)/2))
+    exact (full N).neg_mem (pow_mem hsq ((N+1)/2))
   · apply IntermediateField.adjoin_le_iff.mpr
     rintro x rfl
     exact primitive_divisor_mem N (2*N) (dvd_mul_left N 2)
