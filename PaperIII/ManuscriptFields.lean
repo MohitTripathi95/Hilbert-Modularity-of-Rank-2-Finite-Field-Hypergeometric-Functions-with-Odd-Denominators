@@ -48,7 +48,17 @@ def rootEquiv (N : ℕ) [NeZero N] (w : full N) (hw : IsPrimitiveRoot w N) :
 def conjugation (N : ℕ) [NeZero N] : full N ≃ₐ[ℚ] full N :=
   rootEquiv N (root N)⁻¹ (root_primitive N).inv
 @[simp] theorem conjugation_root (N : ℕ) [NeZero N] :
-    conjugation N (root N) = (root N)⁻¹ := PowerBasis.equivOfMinpoly_gen _ _ _
+    conjugation N (root N) = (root N)⁻¹ := by
+  have h : minpoly ℚ ((root_primitive N).powerBasis ℚ).gen =
+      minpoly ℚ (((root_primitive N).inv).powerBasis ℚ).gen := by
+    simp only [IsPrimitiveRoot.powerBasis_gen]
+    exact ((root_primitive N).minpoly_eq_cyclotomic_of_irreducible
+      (Polynomial.cyclotomic.irreducible_rat (NeZero.pos N))).symm.trans
+      ((root_primitive N).inv.minpoly_eq_cyclotomic_of_irreducible
+        (Polynomial.cyclotomic.irreducible_rat (NeZero.pos N)))
+  simpa only [conjugation,rootEquiv,IsPrimitiveRoot.powerBasis_gen] using
+    PowerBasis.equivOfMinpoly_gen ((root_primitive N).powerBasis ℚ)
+      (((root_primitive N).inv).powerBasis ℚ) h
 
 theorem conjugation_inclusion (N : ℕ) [NeZero N] (x : real N) :
     conjugation N (IntermediateField.inclusion (real_le_full N) x) =
@@ -196,7 +206,8 @@ theorem primitive_divisor_mem (M N : ℕ) [NeZero M] [NeZero N] (hd : M ∣ N) :
     rw [pow_mul,(zeta_primitive M).pow_eq_one,one_pow]
   obtain ⟨m,_,hm⟩ := (zeta_primitive N).eq_pow_of_pow_eq_one hp
   rw [← hm]
-  exact (full N).pow_mem (root N).property m
+  have hz : zeta N ∈ full N := IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)
+  exact (full N).pow_mem hz m
 
 theorem cyclotomic_abelian (N : ℕ) [NeZero N] : IsAbelianGalois ℚ (full N) := by
   let e := IsCyclotomicExtension.autEquivPow (full N)

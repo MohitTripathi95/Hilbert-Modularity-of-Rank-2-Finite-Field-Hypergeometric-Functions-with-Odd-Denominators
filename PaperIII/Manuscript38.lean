@@ -28,10 +28,10 @@ def reductionRepresentation {R : Type*} [CommRing R] (red : R →+* k)
   map_one' := by simp [map_one]
   map_mul' g h := by
     rw [map_mul]
-    exact Matrix.map_mul _ _ _
+    exact Matrix.map_mul
 
 theorem oddness_edge {R L : Type*} [CommRing R] [IsDomain R] [Field L]
-    (inc : R →+* L) (red : R →+* k)
+    (inc : R →+* L) (hinc : Function.Injective inc) (red : R →+* k)
     (rs rt : G →* Matrix (Fin 2) (Fin 2) R)
     (rho sigma : G →* Matrix (Fin 2) (Fin 2) L)
     (Ps Pt : Matrix (Fin 2) (Fin 2) L) (hPs : IsUnit Ps.det) (hPt : IsUnit Pt.det)
@@ -52,7 +52,7 @@ theorem oddness_edge {R L : Type*} [CommRing R] [IsDomain R] [Field L]
     intro c hC
     have hh := ht c hC
     rw [hrt,PriorityOddness.determinant_conjugate_eq _ _ hPt,hmap] at hh
-    exact inc.injective (by simpa only [map_neg,map_one] using hh)
+    exact hinc (by simpa only [map_neg,map_one] using hh)
   have hcomp : ∀ c ∈ C, ∃ As Bs P' : Matrix (Fin 2) (Fin 2) k,
       NearTermOddness.SameDetViaGraded ((rs c).map red) As ∧
       NearTermOddness.SameDetViaGraded ((rt c).map red) Bs ∧

@@ -20,7 +20,7 @@ theorem detCoordinate_wedge (b : Module.Basis (Fin 2) K V) (v w : V) :
   rw [detCoordinate,PriorityDuality.wedgePair,
     exteriorPower.alternatingMapLinearEquiv_apply_ιMulti,
     Module.Basis.det_apply,Matrix.det_fin_two]
-  simp [Module.Basis.toMatrix_apply,LemmaDuality.alternatingEquiv_apply]
+  simp [Module.Basis.toMatrix_apply,LemmaDuality.alternatingEquiv_apply,mul_comm]
 
 theorem detCoordinate_bijective (b : Module.Basis (Fin 2) K V) :
     Function.Bijective (detCoordinate b) := by
@@ -29,7 +29,10 @@ theorem detCoordinate_bijective (b : Module.Basis (Fin 2) K V) :
   letI : FiniteDimensional K (⋀[K]^2 V) := Module.Finite.of_basis B
   have hd : Module.finrank K (⋀[K]^2 V) = 1 := by
     rw [Module.finrank_eq_card_basis B]
-    have hcard : Fintype.card (Set.powersetCard (Fin 2) 2) = 1 := by decide
+    have hcard : Fintype.card (Set.powersetCard (Fin 2) 2) = 1 := by
+      rw [← Nat.card_eq_fintype_card, Set.powersetCard.card,
+        Nat.card_eq_fintype_card, Fintype.card_fin]
+      decide
     exact hcard
   have hs : Function.Surjective (detCoordinate b) := by
     intro a
