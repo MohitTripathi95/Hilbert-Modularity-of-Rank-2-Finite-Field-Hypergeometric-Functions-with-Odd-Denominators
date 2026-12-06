@@ -70,7 +70,7 @@
       "dependencies": "17 shared arithmetic",
       "obligations": "stabilizer; Euler exponents; Jacobi correction; kappa; motivic descent",
       "module": "LemmaParameters",
-      "status": "component-repair-submitted"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 20,
@@ -220,7 +220,7 @@
       "dependencies": "none",
       "obligations": "periodic Gauss indices and exact comparison of definitions",
       "module": "LemmaParameters",
-      "status": "component-repair-submitted"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 46,
@@ -240,7 +240,7 @@
       "dependencies": "46; 16 shared stabilizer",
       "obligations": "GPRV descent; level-five field; inertness of 3",
       "module": "LemmaParameters",
-      "status": "component-repair-submitted"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 59,
