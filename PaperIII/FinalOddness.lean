@@ -15,8 +15,8 @@ def matrixRep (r : G →* Matrix (Fin 2) (Fin 2) k) :
 
 theorem matrixRep_det (r : G →* Matrix (Fin 2) (Fin 2) k) (g : G) :
     (matrixRep r g).det = (r g).det := by
-  rw [LinearMap.det_toMatrix']
-  exact congrArg Matrix.det (LinearMap.toMatrix'_toLin' (r g))
+  change ((r g).toLin').det = (r g).det
+  rw [← LinearMap.det_toMatrix', LinearMap.toMatrix'_toLin']
 
 theorem actual_semisimplification_det
     (r s : G →* Matrix (Fin 2) (Fin 2) k)
