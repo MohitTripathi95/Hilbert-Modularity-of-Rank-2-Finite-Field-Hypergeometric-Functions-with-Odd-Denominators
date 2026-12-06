@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   proof-components:
-    name: "Active proposition / ${{ matrix.component }}"
+    name: "Proof component / ${{ matrix.component }}"
     strategy:
       fail-fast: false
       matrix:
@@ -21,6 +21,16 @@ jobs:
             module: NormalizationIntegration
           - component: C-power-residue
             module: PowerResidueConstruction
+          - component: LemmaDuality
+            module: LemmaDuality
+          - component: LemmaMonodromy
+            module: LemmaMonodromy
+          - component: LemmaParameters
+            module: LemmaParameters
+          - component: LemmaOddness
+            module: LemmaOddness
+          - component: LemmaTwists
+            module: LemmaTwists
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

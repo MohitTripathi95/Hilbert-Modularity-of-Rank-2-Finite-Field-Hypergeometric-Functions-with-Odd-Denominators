@@ -1,0 +1,6 @@
+import PaperIII.LemmaParameters
+#print axioms PaperIII.LemmaParameters.symmetric_stabilizer
+#print axioms PaperIII.LemmaParameters.symmetric_euler_exponents
+#print axioms PaperIII.LemmaParameters.indexedGauss
+#print axioms PaperIII.LemmaParameters.indexedGauss_period
+#print axioms PaperIII.LemmaParameters.level_three_lower_factors

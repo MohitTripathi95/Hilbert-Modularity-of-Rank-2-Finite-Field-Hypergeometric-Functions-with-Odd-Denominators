@@ -14,3 +14,8 @@ import PaperIII.CyclotomicCharacters
 import PaperIII.FrobeniusComparison
 import PaperIII.NormalizationIntegration
 import PaperIII.PowerResidueConstruction
+import PaperIII.LemmaDuality
+import PaperIII.LemmaMonodromy
+import PaperIII.LemmaParameters
+import PaperIII.LemmaOddness
+import PaperIII.LemmaTwists

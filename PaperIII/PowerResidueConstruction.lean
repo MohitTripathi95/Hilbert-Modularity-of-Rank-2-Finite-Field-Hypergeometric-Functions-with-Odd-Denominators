@@ -82,7 +82,7 @@ theorem actualPowerResidueMulChar_reduction (N : ℕ) [NeZero N]
   have h := congrArg (fun v : rootsOfUnity N F => ((v : Fˣ) : F))
     (actualPowerResidue_spec N hN f hz hfz x)
   simpa only [rootReductionHom_val, actualPowerResidueMulChar, MulChar.ofUnitHom_coe,
-    MonoidHom.comp_apply, Subgroup.subtype_apply] using h
+    MonoidHom.comp_apply, Subgroup.subtype_apply, actualResiduePower, Units.val_pow_eq_pow_val] using h
 
 theorem actualPowerResidueMulChar_pow (N : ℕ) [NeZero N]
     (hN : N ∣ Fintype.card F - 1) (f : R →+* F)
@@ -91,7 +91,7 @@ theorem actualPowerResidueMulChar_pow (N : ℕ) [NeZero N]
   ext x
   rw [MulChar.pow_apply_coe, MulChar.one_apply_coe, actualPowerResidueMulChar,
     MulChar.ofUnitHom_coe]
-  exact (mem_rootsOfUnity' N ((actualPowerResidue N hN f hz hfz x : Rˣ) : R)).mp
+  exact (mem_rootsOfUnity' N (actualPowerResidue N hN f hz hfz x : Rˣ)).mp
     (actualPowerResidue N hN f hz hfz x).property
 
 end
