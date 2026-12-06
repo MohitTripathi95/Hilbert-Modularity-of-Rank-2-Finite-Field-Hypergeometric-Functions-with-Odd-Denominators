@@ -30,7 +30,7 @@
       "dependencies": "none",
       "obligations": "canonical exterior square and determinant twist",
       "module": "LemmaDuality",
-      "status": "manuscript_round2_repair_submitted",
+      "status": "manuscript_round2_component_audit_passed_correspondence_pending",
       "priority_module": "PriorityDuality",
       "certification_modules": [
         "NearTermDuality"
@@ -175,7 +175,7 @@
       "dependencies": "33 shared Schur argument",
       "obligations": "cyclotomic field; residual Schur; semisimplification",
       "module": "LemmaTwists",
-      "status": "manuscript_round2_repair_submitted",
+      "status": "manuscript_round2_shared_dependency_repair_submitted",
       "certification_modules": [
         "NearTermFields",
         "NearTermSchur",
@@ -195,7 +195,7 @@
       "dependencies": "none",
       "obligations": "cyclotomic inclusions and abelian cyclic towers",
       "module": null,
-      "status": "manuscript_round2_repair_submitted",
+      "status": "manuscript_round2_shared_dependency_repair_submitted",
       "certification_modules": [
         "NearTermFields"
       ],
@@ -232,7 +232,7 @@
       "dependencies": "37 application only",
       "obligations": "determinants under reduction and semisimplification",
       "module": "LemmaOddness",
-      "status": "manuscript_round2_repair_submitted",
+      "status": "manuscript_round2_component_audit_passed_correspondence_pending",
       "priority_module": "PriorityOddness",
       "certification_modules": [
         "NearTermOddness"

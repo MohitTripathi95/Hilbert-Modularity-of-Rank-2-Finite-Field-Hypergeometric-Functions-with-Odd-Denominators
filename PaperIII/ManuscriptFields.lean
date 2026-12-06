@@ -207,7 +207,7 @@ theorem primitive_divisor_mem (M N : ℕ) [NeZero M] [NeZero N] (hd : M ∣ N) :
   obtain ⟨m,_,hm⟩ := (zeta_primitive N).eq_pow_of_pow_eq_one hp
   rw [← hm]
   have hz : zeta N ∈ full N := IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)
-  exact (full N).pow_mem hz m
+  simpa only [zpow_natCast] using (full N).pow_mem hz (m : ℤ)
 
 theorem cyclotomic_abelian (N : ℕ) [NeZero N] : IsAbelianGalois ℚ (full N) := by
   let e := IsCyclotomicExtension.autEquivPow (full N)
