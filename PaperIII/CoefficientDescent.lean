@@ -16,8 +16,7 @@ def extendMatrices (i : K →+* L)
     Representation L G (Fin 2 → L) where
   toFun g := ((r g).map i).toLin'
   map_one' := by
-    rw [map_one,Matrix.map_one,Matrix.toLin'_one]
-    rfl
+    rw [map_one,Matrix.map_one,Matrix.toLin'_one] <;> simp
   map_mul' g h := by
     rw [map_mul,Matrix.map_mul,Matrix.toLin'_mul]
     rfl

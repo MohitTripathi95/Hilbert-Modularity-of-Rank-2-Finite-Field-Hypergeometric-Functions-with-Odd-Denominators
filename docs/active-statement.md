@@ -132,3 +132,7 @@ Run 47623712829 at 89dceef: all 38 component jobs plus integrated build and inde
 ## Lemma 33 final coefficient-field candidate
 
 After certifying 11 and 35 at 0677253, deploy actual scalar extension of rank-two matrices to AlgebraicClosure K and descent of the trivial/quadratic sign character to K. 5 new declarations, 255 total submitted, 39 component lanes. No additional assumptions on the original coefficient field beyond characteristic zero and absolute irreducibility of the restricted representation; the equality of restricted matrices is expressed in compatible bases supplied by the source isomorphism. Full verification and final cyclotomic correspondence pending. Register stays 7/31. No certified proof changed.
+
+## Coefficient descent repair — run 47625463785
+
+38/39 component jobs passed. CoefficientDescent.lean failed only at line 18: Matrix.map_one generated side goals i 0 = 0 and i 1 = 1, left by rfl. Discharge all rewrite goals with simp (the ring homomorphism identities map_zero and map_one). No change to the definition, theorem statement or other proofs. Integrated build and independent replay were skipped; the previous 250-declaration clean checkpoint and 7/31 certifications remain intact. Repair verification pending.

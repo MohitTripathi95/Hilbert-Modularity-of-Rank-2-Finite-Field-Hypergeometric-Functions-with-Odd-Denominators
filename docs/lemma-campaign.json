@@ -161,7 +161,7 @@
       "dependencies": "none",
       "obligations": "Schur and quadratic quotient",
       "module": "LemmaTwists",
-      "status": "coefficient_descent_candidate_submitted",
+      "status": "coefficient_descent_repair_submitted",
       "certification_modules": [
         "NearTermSchur",
         "NearTermDescent"
