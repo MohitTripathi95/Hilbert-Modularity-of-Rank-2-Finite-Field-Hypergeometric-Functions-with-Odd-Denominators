@@ -128,3 +128,7 @@ Preserve the controller's repair commit (run 47623569098). Explicitly specify F 
 ## Final 11/33/35 correspondence audit
 
 Run 47623712829 at 89dceef: all 38 component jobs plus integrated build and independent replay successful (8973 jobs and 250 unique strictly audited declarations in each complete build). Original manuscript directly reopened, exact SHA confirmed. IDs 11 and 35 are certified after full correspondence review; register 7/31 lemmas, 7/82 inventory. ID 33 has a verified algebraically closed coefficient formulation but the general characteristic-zero coefficient descent is still open; pending review recorded separately. No proof code changed in this certification commit.
+
+## Lemma 33 final coefficient-field candidate
+
+After certifying 11 and 35 at 0677253, deploy actual scalar extension of rank-two matrices to AlgebraicClosure K and descent of the trivial/quadratic sign character to K. 5 new declarations, 255 total submitted, 39 component lanes. No additional assumptions on the original coefficient field beyond characteristic zero and absolute irreducibility of the restricted representation; the equality of restricted matrices is expressed in compatible bases supplied by the source isomorphism. Full verification and final cyclotomic correspondence pending. Register stays 7/31. No certified proof changed.

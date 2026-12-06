@@ -46,3 +46,4 @@ import PaperIII.Manuscript38
 import PaperIII.FinalDuality
 import PaperIII.FinalDescent
 import PaperIII.FinalFields
+import PaperIII.CoefficientDescent

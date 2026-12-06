@@ -161,7 +161,7 @@
       "dependencies": "none",
       "obligations": "Schur and quadratic quotient",
       "module": "LemmaTwists",
-      "status": "final_replay_passed_coefficient_descent_pending",
+      "status": "coefficient_descent_candidate_submitted",
       "certification_modules": [
         "NearTermSchur",
         "NearTermDescent"
@@ -169,7 +169,8 @@
       "manuscript_modules": [
         "Manuscript33"
       ],
-      "final_module": "FinalDescent"
+      "final_module": "FinalDescent",
+      "coefficient_module": "CoefficientDescent"
     },
     {
       "id": 34,

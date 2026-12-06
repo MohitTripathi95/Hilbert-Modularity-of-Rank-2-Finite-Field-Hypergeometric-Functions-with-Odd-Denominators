@@ -249,3 +249,8 @@ import PaperIII
 #print axioms PaperIII.FinalFields.finite_abelian_cyclic_tower
 #print axioms PaperIII.FinalFields.actual_real_abelian
 #print axioms PaperIII.FinalFields.actual_real_edge
+#print axioms PaperIII.CoefficientDescent.extendMatrices
+#print axioms PaperIII.CoefficientDescent.map_matrix_injective
+#print axioms PaperIII.CoefficientDescent.sign_map
+#print axioms PaperIII.CoefficientDescent.quadratic_descent_over_field
+#print axioms PaperIII.CoefficientDescent.quadratic_galois_over_field
