@@ -1,0 +1,6 @@
+import PaperIII.ExternalChebotarevBridge
+#print axioms Chebotarev.chebotarev_density
+#print axioms Chebotarev.infinite_setOf_frobenius_class
+#print axioms PaperIII.ExternalChebotarevBridge.frobenius_outside_finite
+#print axioms PaperIII.ExternalChebotarevBridge.finite_galois_trace_comparison
+#print axioms PaperIII.ExternalChebotarevBridge.finite_galois_residual_iso

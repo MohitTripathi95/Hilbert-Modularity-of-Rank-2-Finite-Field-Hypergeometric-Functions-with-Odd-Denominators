@@ -1,3 +1,5 @@
+import PaperIII.FiniteFieldDescentAssembly
+import PaperIII.AbsoluteRankTwoSchur
 import PaperIII.EulerQuadraticEdge
 import PaperIII.ArithmeticContinuityAndTwists
 import PaperIII.ActualCyclotomicLabels
@@ -441,3 +443,16 @@ import PaperIII
 #print axioms PaperIII.ArithmeticContinuityAndTwists.scalar_twist_charpoly
 
 #print axioms PaperIII.EulerQuadraticEdge.edge_euler_to_quadratic
+
+#print axioms PaperIII.AbsoluteRankTwoSchur.NoEigenline
+#print axioms PaperIII.AbsoluteRankTwoSchur.irreducible_no_eigenline
+#print axioms PaperIII.AbsoluteRankTwoSchur.no_eigenline_irreducible
+#print axioms PaperIII.AbsoluteRankTwoSchur.map_mulVec
+#print axioms PaperIII.AbsoluteRankTwoSchur.map_no_eigenline_descends
+#print axioms PaperIII.AbsoluteRankTwoSchur.frobenius_no_eigenline
+#print axioms PaperIII.AbsoluteRankTwoSchur.AbsolutelyIrreducible
+#print axioms PaperIII.AbsoluteRankTwoSchur.base_irreducible
+#print axioms PaperIII.AbsoluteRankTwoSchur.scalar_commutant
+
+#print axioms PaperIII.FiniteFieldDescentAssembly.schur_power_in_base
+#print axioms PaperIII.FiniteFieldDescentAssembly.finite_trace_field_descent

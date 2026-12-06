@@ -1,0 +1,75 @@
+name: Chebotarev Paper III integration
+on:
+  push:
+    paths:
+      - '.github/workflows/chebotarev-port.yml'
+      - 'PaperIII/ExternalChebotarevBridge.lean'
+      - 'PaperIII/Audit_ExternalChebotarevBridge.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  port-and-integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: CBirkbeck/chebotarev-density
+          ref: fe287162bb1c69b67df7b17c6aaba5ebc745d3af
+          path: upstream-chebotarev
+          persist-credentials: false
+      - name: Install Paper III pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Stage exact mathematical sources without upstream toolchain
+        run: |
+          test "$(git -C upstream-chebotarev rev-parse HEAD)" = fe287162bb1c69b67df7b17c6aaba5ebc745d3af
+          cp -r upstream-chebotarev/CebotarevDensity .
+          cp upstream-chebotarev/CebotarevDensity.lean .
+          cp upstream-chebotarev/LICENSE upstream-chebotarev-LICENSE
+          printf '\n[[lean_lib]]\nname = "CebotarevDensity"\nglobs = ["CebotarevDensity"]\n' >> lakefile.toml
+          sha256sum lake-manifest.json lean-toolchain
+          lean --version
+      - name: Fetch Paper III Mathlib cache
+        run: |
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+      - name: Port and compile actual Chebotarev proof
+        run: |
+          set -o pipefail
+          lake build +CebotarevDensity.Main 2>&1 | tee port-build.txt
+      - name: Compile arithmetic bridge in Paper III
+        run: |
+          set -o pipefail
+          lake build +PaperIII.ExternalChebotarevBridge 2>&1 | tee bridge-build.txt
+      - name: Strict audit of theorem and arithmetic bridge
+        run: |
+          set -o pipefail
+          lake env lean PaperIII/Audit_ExternalChebotarevBridge.lean | tee port-audit.txt
+          python3 - <<'PY'
+          import re
+          s=open('port-audit.txt').read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          expected=sum(l.startswith('#print axioms ') for l in open('PaperIII/Audit_ExternalChebotarevBridge.lean'))
+          assert len(entries)+s.count('does not depend on any axioms')==expected,'Incomplete audit'
+          for entry in entries:
+              bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
+              if bad: raise SystemExit(f'Unapproved axioms: {bad}')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chebotarev-port-evidence
+          path: |
+            port-build.txt
+            bridge-build.txt
+            port-audit.txt
+            upstream-chebotarev-LICENSE
+            lake-manifest.json
+            lean-toolchain

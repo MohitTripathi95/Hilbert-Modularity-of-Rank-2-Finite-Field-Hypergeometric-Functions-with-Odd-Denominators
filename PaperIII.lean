@@ -81,3 +81,5 @@ import PaperIII.LabelledBettiInvolution
 import PaperIII.ActualCyclotomicLabels
 import PaperIII.ArithmeticContinuityAndTwists
 import PaperIII.EulerQuadraticEdge
+import PaperIII.AbsoluteRankTwoSchur
+import PaperIII.FiniteFieldDescentAssembly

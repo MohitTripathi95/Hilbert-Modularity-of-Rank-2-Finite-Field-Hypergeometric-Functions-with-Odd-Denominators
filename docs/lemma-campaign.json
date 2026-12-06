@@ -22,7 +22,8 @@
       "completion_module": "DenseFrobeniusPromotion",
       "completion_scope": "candidate partial mathematical bridge; not source-level certification",
       "integration_module": "ArithmeticContinuityAndTwists",
-      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending",
+      "external_chebotarev": "Native replay passed 47700934624; version port and finite Galois arithmetic bridge submitted separately; absolute Galois and density-one application pending."
     },
     {
       "id": 10,
@@ -215,7 +216,8 @@
       "completion_module": "DenseFrobeniusPromotion",
       "completion_scope": "candidate partial mathematical bridge; not source-level certification",
       "integration_module": "ArithmeticContinuityAndTwists",
-      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending",
+      "external_chebotarev": "Native replay passed 47700934624; version port and finite Galois arithmetic bridge submitted separately; absolute Galois and density-one application pending."
     },
     {
       "id": 33,
@@ -319,7 +321,8 @@
       "completion_module": "EdgeDescentAssembly",
       "completion_scope": "candidate partial mathematical bridge; not source-level certification",
       "integration_module": "EulerQuadraticEdge",
-      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending",
+      "external_chebotarev": "Native replay passed 47700934624; version port and finite Galois arithmetic bridge submitted separately; absolute Galois and density-one application pending."
     },
     {
       "id": 38,
@@ -392,8 +395,8 @@
       ],
       "completion_module": "CyclicActionDescent",
       "completion_scope": "candidate partial mathematical bridge; not source-level certification",
-      "integration_module": "FrobeniusIntertwinerDescent",
-      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
+      "integration_module": "FiniteFieldDescentAssembly",
+      "integration_scope": "Full finite-field descent candidate with actual algebraic closure irreducibility, scalar Schur normalization and norm descent; compile and source audit pending."
     },
     {
       "id": 48,

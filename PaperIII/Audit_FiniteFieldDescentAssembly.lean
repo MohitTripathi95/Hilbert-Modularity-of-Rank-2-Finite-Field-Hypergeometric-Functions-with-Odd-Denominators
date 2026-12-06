@@ -1,0 +1,4 @@
+import PaperIII.FiniteFieldDescentAssembly
+
+#print axioms PaperIII.FiniteFieldDescentAssembly.schur_power_in_base
+#print axioms PaperIII.FiniteFieldDescentAssembly.finite_trace_field_descent
