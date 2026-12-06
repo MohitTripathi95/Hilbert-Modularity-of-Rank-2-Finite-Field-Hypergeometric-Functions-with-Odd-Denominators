@@ -26,11 +26,13 @@ theorem irreducible_no_eigenline (r : G →* Matrix (Fin 2) (Fin 2) L)
         change c • (r g *ᵥ v) ∈ P
         rw [hb]
         exact P.smul_mem _ (P.smul_mem _ (Submodule.mem_span_singleton_self v)) }
-  have hd : Module.finrank L U.toSubmodule = 1 := Submodule.finrank_span_singleton hv
+  have hd : Module.finrank L U.toSubmodule = 1 := finrank_span_singleton hv
   rcases eq_bot_or_eq_top U with hu | hu
   · rw [hu] at hd
+    change Module.finrank L (⊥ : Submodule L (V L)) = 1 at hd
     simp at hd
   · rw [hu] at hd
+    change Module.finrank L (⊤ : Submodule L (V L)) = 1 at hd
     simp at hd
 
 theorem no_eigenline_irreducible (r : G →* Matrix (Fin 2) (Fin 2) L)
@@ -45,8 +47,8 @@ theorem no_eigenline_irreducible (r : G →* Matrix (Fin 2) (Fin 2) L)
     obtain ⟨hd,_⟩ := RankTwoSemisimplification.proper_subrep_dims
       (FinalOddness.matrixRep r) (by simp) U hn.1 hn.2
     have hbot : U.toSubmodule ≠ ⊥ := fun h => hn.1 (Subrepresentation.toSubmodule_injective h)
-    obtain ⟨v,hv,hne⟩ := Submodule.ne_bot_iff.mp hbot
-    have hspan := Submodule.eq_span_singleton_of_mem_of_finrank_eq_one hd hv hne
+    obtain ⟨v,hv,hne⟩ := U.toSubmodule.ne_bot_iff.mp hbot
+    have hspan := eq_span_singleton_of_mem_of_finrank_eq_one hd hv hne
     apply he v hne
     intro g
     have hm := U.apply_mem_toSubmodule g hv
@@ -102,7 +104,8 @@ theorem base_irreducible (r : G →* Matrix (Fin 2) (Fin 2) L)
   letI : Representation.IsIrreducible (FinalOddness.matrixRep
     (Manuscript38.reductionRepresentation (algebraMap L (AlgebraicClosure L)) r)) := ha
   exact no_eigenline_irreducible r
-    (map_no_eigenline_descends _ r (irreducible_no_eigenline _))
+    (map_no_eigenline_descends (algebraMap L (AlgebraicClosure L)) r
+      (irreducible_no_eigenline (Manuscript38.reductionRepresentation (algebraMap L (AlgebraicClosure L)) r)))
 
 theorem scalar_commutant (r : G →* Matrix (Fin 2) (Fin 2) L)
     (ha : AbsolutelyIrreducible r) (T : Module.End L (V L))
@@ -118,12 +121,15 @@ theorem scalar_commutant (r : G →* Matrix (Fin 2) (Fin 2) L)
     have he : T * FinalOddness.matrixRep r g = FinalOddness.matrixRep r g * T := by
       apply LinearMap.ext
       exact hT g
+    change T * (r g).toLin' = (r g).toLin' * T at he
     have hh := congrArg LinearMap.toMatrix' he
-    simpa only [LinearMap.toMatrix'_mul,FinalOddness.matrixRep,LinearMap.toMatrix'_toLin'] using hh
+    simpa only [LinearMap.toMatrix'_mul,LinearMap.toMatrix'_toLin',M] using hh
   let U : Module.End C (V C) := (M.map f).toLin'
   have hu (g : G) : U * FinalOddness.matrixRep s g = FinalOddness.matrixRep s g * U := by
     change (M.map f).toLin' * ((r g).map f).toLin' =
       ((r g).map f).toLin' * (M.map f).toLin'
+    change (M.map f).toLin' ∘ₗ ((r g).map f).toLin' =
+      ((r g).map f).toLin' ∘ₗ (M.map f).toLin'
     rw [← Matrix.toLin'_mul,← Matrix.toLin'_mul]
     rw [← Matrix.map_mul,← Matrix.map_mul,hcomm]
   let I : Representation.IntertwiningMap (FinalOddness.matrixRep s) (FinalOddness.matrixRep s) :=

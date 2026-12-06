@@ -35,6 +35,26 @@ jobs:
           printf '\n[[lean_lib]]\nname = "CebotarevDensity"\nglobs = ["CebotarevDensity"]\n' >> lakefile.toml
           sha256sum lake-manifest.json lean-toolchain
           lean --version
+      - name: Apply audited Mathlib API compatibility edits
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          edits=[
+              ('CebotarevDensity/ForMathlib/NormLeOneLipschitz.lean',
+               'Φ.lipschitz.comp ((hφ j).comp hrelab)',
+               'Φ.toContinuousLinearMap.lipschitz.comp ((hφ j).comp hrelab)'),
+              ('CebotarevDensity/NumberFieldEulerProduct.lean',
+               'sup_le Ideal.mul_le_right ?_', 'sup_le Ideal.mul_le_left ?_'),
+              ('CebotarevDensity/NumberFieldEulerProduct.lean',
+               'sup_le_sup_right Ideal.mul_le_left _', 'sup_le_sup_right Ideal.mul_le_right _'),
+          ]
+          for name,old,new in edits:
+              p=Path(name)
+              s=p.read_text()
+              assert s.count(old)==1, f'Unexpected upstream source: {name}'
+              p.write_text(s.replace(old,new))
+          PY
+          diff -ru upstream-chebotarev/CebotarevDensity CebotarevDensity > port-source.diff || test "$?" = 1
       - name: Fetch Paper III Mathlib cache
         run: |
           lake exe cache get
@@ -68,6 +88,7 @@ jobs:
           name: chebotarev-port-evidence
           path: |
             port-build.txt
+            port-source.diff
             bridge-build.txt
             port-audit.txt
             upstream-chebotarev-LICENSE
