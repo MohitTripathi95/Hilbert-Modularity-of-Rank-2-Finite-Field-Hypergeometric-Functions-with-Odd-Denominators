@@ -56,3 +56,7 @@ import PaperIII.ResidualTraceCampaign
 import PaperIII.CompatiblePromotion
 import PaperIII.FiniteTraceDescent
 import PaperIII.EdgeBookkeeping
+import PaperIII.RankTwoBrauerNesbitt
+import PaperIII.SemilinearFixedBasis
+import PaperIII.CyclicSemilinear
+import PaperIII.ComparisonIntegration

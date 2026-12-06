@@ -10,10 +10,14 @@
       "dependencies": "none; proposition 19 is application",
       "obligations": "Chebotarev and positive-characteristic Brauer–Nesbitt",
       "module": "FrobeniusComparison",
-      "status": "parallel_component_repair_submitted",
+      "status": "second_parallel_campaign_submitted",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "ResidualTraceCampaign"
+      ],
+      "next_modules": [
+        "RankTwoBrauerNesbitt",
+        "ComparisonIntegration"
       ]
     },
     {
@@ -95,10 +99,14 @@
       "dependencies": "none",
       "obligations": "stable lattices and Brauer–Nesbitt",
       "module": "FrobeniusComparison",
-      "status": "parallel_component_repair_submitted",
+      "status": "second_parallel_campaign_submitted",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "IntegralLatticeComparison"
+      ],
+      "next_modules": [
+        "RankTwoBrauerNesbitt",
+        "ComparisonIntegration"
       ]
     },
     {
@@ -159,10 +167,14 @@
       "dependencies": "9 shared method",
       "obligations": "compatible systems; Chebotarev and characteristic-zero Brauer–Nesbitt",
       "module": null,
-      "status": "component_audit_passed_substantive_gates_pending",
+      "status": "second_parallel_campaign_submitted",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "CompatiblePromotion"
+      ],
+      "next_modules": [
+        "RankTwoBrauerNesbitt",
+        "ComparisonIntegration"
       ]
     },
     {
@@ -251,10 +263,14 @@
       "dependencies": "19,34",
       "obligations": "common coefficient prime; congruence and quadratic descent",
       "module": null,
-      "status": "component_audit_passed_substantive_gates_pending",
+      "status": "second_parallel_campaign_submitted",
       "campaign_modules": [
         "EdgeBookkeeping",
         "ResidualTraceCampaign"
+      ],
+      "next_modules": [
+        "RankTwoBrauerNesbitt",
+        "ComparisonIntegration"
       ]
     },
     {
@@ -314,10 +330,15 @@
       "dependencies": "9 shared Brauer–Nesbitt",
       "obligations": "finite-field descent; Hilbert 90; norm",
       "module": null,
-      "status": "parallel_component_repair_submitted",
+      "status": "second_parallel_campaign_submitted",
       "campaign_modules": [
         "SharedBrauerNesbitt",
         "FiniteTraceDescent"
+      ],
+      "next_modules": [
+        "SemilinearFixedBasis",
+        "CyclicSemilinear",
+        "RankTwoBrauerNesbitt"
       ]
     },
     {

@@ -1,0 +1,16 @@
+import PaperIII.RankTwoBrauerNesbitt
+#print axioms PaperIII.RankTwoBrauerNesbitt.det_add_rank_two
+#print axioms PaperIII.RankTwoBrauerNesbitt.group_algebra_det
+#print axioms PaperIII.RankTwoBrauerNesbitt.orthogonal_det_impossible
+#print axioms PaperIII.RankTwoBrauerNesbitt.iso_if_source_irreducible
+#print axioms PaperIII.RankTwoBrauerNesbitt.line_action
+#print axioms PaperIII.RankTwoBrauerNesbitt.lineCharacter
+#print axioms PaperIII.RankTwoBrauerNesbitt.pairRep
+#print axioms PaperIII.RankTwoBrauerNesbitt.pairRep_trace
+#print axioms PaperIII.RankTwoBrauerNesbitt.pairRep_det
+#print axioms PaperIII.RankTwoBrauerNesbitt.split_from_complement
+#print axioms PaperIII.RankTwoBrauerNesbitt.split_of_semisimple_reducible
+#print axioms PaperIII.RankTwoBrauerNesbitt.monoid_field_value_ne_zero
+#print axioms PaperIII.RankTwoBrauerNesbitt.match_scalar_characters
+#print axioms PaperIII.RankTwoBrauerNesbitt.pair_iso
+#print axioms PaperIII.RankTwoBrauerNesbitt.rank_two_semisimple_iso

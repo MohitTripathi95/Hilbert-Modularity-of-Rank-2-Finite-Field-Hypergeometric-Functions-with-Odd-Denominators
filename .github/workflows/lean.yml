@@ -105,6 +105,14 @@ jobs:
             module: FiniteTraceDescent
           - component: campaign-EdgeBookkeeping
             module: EdgeBookkeeping
+          - component: campaign-RankTwoBrauerNesbitt
+            module: RankTwoBrauerNesbitt
+          - component: campaign-SemilinearFixedBasis
+            module: SemilinearFixedBasis
+          - component: campaign-CyclicSemilinear
+            module: CyclicSemilinear
+          - component: campaign-ComparisonIntegration
+            module: ComparisonIntegration
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

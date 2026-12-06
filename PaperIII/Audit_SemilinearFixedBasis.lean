@@ -1,0 +1,8 @@
+import PaperIII.SemilinearFixedBasis
+#print axioms PaperIII.SemilinearFixedBasis.Action
+#print axioms PaperIII.SemilinearFixedBasis.fixed
+#print axioms PaperIII.SemilinearFixedBasis.automorphisms_independent
+#print axioms PaperIII.SemilinearFixedBasis.sum_fixed
+#print axioms PaperIII.SemilinearFixedBasis.fixed_span_top
+#print axioms PaperIII.SemilinearFixedBasis.exists_fixed_basis
+#print axioms PaperIII.SemilinearFixedBasis.fixed_basis_coordinates
