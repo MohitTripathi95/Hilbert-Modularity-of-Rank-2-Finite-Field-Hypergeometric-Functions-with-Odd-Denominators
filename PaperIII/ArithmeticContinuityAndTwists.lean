@@ -26,8 +26,8 @@ theorem dense_frobenius_comparison (r s : G →* Matrix (Fin 2) (Fin 2) k)
     Nonempty (Representation.Equiv (FinalOddness.matrixRep r) (FinalOddness.matrixRep s)) :=
   DenseFrobeniusPromotion.dense_residual_iso r s S hS h2
     (continuous_matrix_trace r hr) (continuous_matrix_trace s hs)
-    (fun x h => matrix_rep_trace_conj r h x)
-    (fun x h => matrix_rep_trace_conj s h x) ht
+    (fun x h => matrix_rep_trace_conj r x h)
+    (fun x h => matrix_rep_trace_conj s x h) ht
 
 theorem scalar_twist_charpoly (r : G →* Matrix (Fin 2) (Fin 2) k)
     (chi : G →* kˣ) (g : G) :
