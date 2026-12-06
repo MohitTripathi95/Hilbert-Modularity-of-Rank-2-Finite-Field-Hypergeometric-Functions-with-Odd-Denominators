@@ -9,7 +9,7 @@ id,environment,source_line,label,status
 8,proposition,297,prop:GPRVinputs,not certified
 9,lemma,353,lem:residualtraces,not certified
 10,lemma,371,lem:finitetwists,not certified
-11,lemma,379,lem:automorphic-duality,not certified
+11,lemma,379,lem:automorphic-duality,certified
 12,lemma,404,lem:twistbookkeeping,not certified
 13,lemma,418,lem:rankonezero,not certified
 14,proposition,467,prop:McCarthy-normalization,not certified
@@ -33,7 +33,7 @@ id,environment,source_line,label,status
 32,lemma,1796,lem:promotion,not certified
 33,lemma,1814,lem:quadratic-descent,not certified
 34,lemma,1830,lem:residual-quadratic-descent,not certified
-35,lemma,1886,lem:generalfields,not certified
+35,lemma,1886,lem:generalfields,certified
 36,lemma,1899,lem:cuspidalbasechange,not certified
 37,lemma,1938,lem:edgebookkeeping,not certified
 38,lemma,1982,lem:oddness-edge,not certified

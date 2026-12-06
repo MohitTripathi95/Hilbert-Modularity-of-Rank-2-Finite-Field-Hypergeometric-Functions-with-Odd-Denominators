@@ -30,7 +30,7 @@
       "dependencies": "none",
       "obligations": "canonical exterior square and determinant twist",
       "module": "LemmaDuality",
-      "status": "final_statement_candidate_submitted",
+      "status": "certified",
       "priority_module": "PriorityDuality",
       "certification_modules": [
         "NearTermDuality"
@@ -38,7 +38,9 @@
       "manuscript_modules": [
         "Manuscript11"
       ],
-      "final_module": "FinalDuality"
+      "final_module": "FinalDuality",
+      "certified_proof_commit": "89dceef0ce2e0d945cd13481b35e037d13b83db5",
+      "certified_run": 47623712829
     },
     {
       "id": 12,
@@ -159,7 +161,7 @@
       "dependencies": "none",
       "obligations": "Schur and quadratic quotient",
       "module": "LemmaTwists",
-      "status": "final_statement_candidate_submitted",
+      "status": "final_replay_passed_coefficient_descent_pending",
       "certification_modules": [
         "NearTermSchur",
         "NearTermDescent"
@@ -197,7 +199,7 @@
       "dependencies": "none",
       "obligations": "cyclotomic inclusions and abelian cyclic towers",
       "module": null,
-      "status": "final_statement_candidate_submitted",
+      "status": "certified",
       "certification_modules": [
         "NearTermFields"
       ],
@@ -205,7 +207,9 @@
         "ManuscriptFields",
         "Manuscript35"
       ],
-      "final_module": "FinalFields"
+      "final_module": "FinalFields",
+      "certified_proof_commit": "89dceef0ce2e0d945cd13481b35e037d13b83db5",
+      "certified_run": 47623712829
     },
     {
       "id": 36,

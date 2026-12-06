@@ -124,3 +124,7 @@ Run 47622004495 completed 34/35 components, only Manuscript35 failed (rational a
 ## Follow-up repair to concurrent checkpoint fea56f3
 
 Preserve the controller's repair commit (run 47623569098). Explicitly specify F := A on every Galois restriction homomorphism in FinalDescent, use explicit kernel subtype values and specify the arguments of restriction surjectivity (subfield B, ambient Omega). In Manuscript35 replace the specialized duplicate relative-abelianity wrapper with the general intermediate-field implication over a variable base, which avoids the repeated rational-algebra instance conflict. This generalization is not itself a certificate of the actual real cyclotomic field tower: FinalFields.actual_real_edge still must pass. FinalFields already independently imports ManuscriptFields in fea56f3. No change to previously verified FinalDuality or the five certified statements. Full integrated build, replay and correspondence remain pending.
+
+## Final 11/33/35 correspondence audit
+
+Run 47623712829 at 89dceef: all 38 component jobs plus integrated build and independent replay successful (8973 jobs and 250 unique strictly audited declarations in each complete build). Original manuscript directly reopened, exact SHA confirmed. IDs 11 and 35 are certified after full correspondence review; register 7/31 lemmas, 7/82 inventory. ID 33 has a verified algebraically closed coefficient formulation but the general characteristic-zero coefficient descent is still open; pending review recorded separately. No proof code changed in this certification commit.
