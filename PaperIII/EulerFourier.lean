@@ -27,7 +27,9 @@ theorem eulerFourier_inner (A phi : MulChar F K) (x : F) (hx : x ≠ 0) :
   apply Finset.sum_congr rfl
   intro z _
   change A (1-z/x*x) * phi⁻¹ (z/x) = phi x * (phi⁻¹ z * A (1-z))
-  rw [div_mul_cancel₀ _ hx, div_eq_mul_inv, map_mul, MulChar.inv_apply', inv_inv]
+  have hinv : phi⁻¹ x⁻¹ = phi x := by
+    rw [MulChar.inv_apply', inv_inv]
+  rw [div_mul_cancel₀ _ hx, div_eq_mul_inv, map_mul, hinv]
   ring
 
 /-- All Fourier coefficients, including the trivial index and the two
@@ -63,7 +65,7 @@ theorem actualEulerFourier_jacobi (A phi : MulChar F K) :
 /-- Fourier inversion with the explicitly displayed full orthogonality
 identity. The identification of the full character group of F_q with
 the q-1 powers of its generator remains a separate prerequisite. -/
-theorem actualEulerFourier_inversion [Fintype (MulChar F K)] [CharZero K]
+theorem actualEulerFourier_inversion [DecidableEq F] [Fintype (MulChar F K)] [CharZero K]
     (A : MulChar F K) (t : F) (ht : t ≠ 0)
     (hortho : ∀ u : F,
       (∑ phi : MulChar F K, phi⁻¹ u * phi t) =
@@ -82,7 +84,7 @@ theorem actualEulerFourier_inversion [Fintype (MulChar F K)] [CharZero K]
   simp_rw [← actualEulerFourier_jacobi, actualEulerFourier, Finset.sum_mul]
   rw [Finset.sum_comm]
   simp_rw [mul_assoc, ← Finset.mul_sum, hortho]
-  simp [ht]
+  simp [mul_ite]
 
 end
 end PaperIII
