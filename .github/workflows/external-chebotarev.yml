@@ -41,7 +41,10 @@ jobs:
           before={x['name']:x['rev'] for x in m['packages']}
           m['packages']=[x for x in m['packages'] if x['name'] not in remove]
           assert all(x['rev']==before[x['name']] for x in m['packages'])
-          assert next(x for x in m['packages'] if x['name']=='mathlib')['rev']=='66748b489336a59ed4b4a612615c38de823e9a'
+          mathlib_rev=next(x['rev'] for x in m['packages'] if x['name']=='mathlib')
+          assert mathlib_rev == before['mathlib'], 'Mathlib revision changed'
+          print('Original pinned Mathlib revision:', mathlib_rev)
+          assert len(mathlib_rev)==40 and all(c in '0123456789abcdef' for c in mathlib_rev), 'Mathlib is not pinned to a commit'
           p.write_text(json.dumps(m,indent=2)+'\n')
           print('Removed documentation-only dependencies:', sorted(remove))
           PY
@@ -49,8 +52,18 @@ jobs:
       - name: Obtain pinned Mathlib cache
         run: |
           lean --version
-          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = fe287162bb1c69b67df7b17c6aaba5ebc745d3af
           lake exe cache get
+          python3 - <<'PY'
+          import json, subprocess
+          original=json.load(open('original-lake-manifest.json'))
+          actual=json.load(open('lake-manifest.json'))
+          expected={p['name']:p['rev'] for p in original['packages']}
+          for p in actual['packages']:
+              assert p['rev']==expected[p['name']], f"Unpinned dependency: {p['name']}"
+              checkout=subprocess.check_output(['git','-C','.lake/packages/'+p['name'],'rev-parse','HEAD'], text=True).strip()
+              assert checkout==p['rev'], f"Unexpected checkout: {p['name']}"
+          PY
       - name: Compile actual external Chebotarev proof
         run: lake build +CebotarevDensity.Main
       - name: Strict audit of external headline theorem

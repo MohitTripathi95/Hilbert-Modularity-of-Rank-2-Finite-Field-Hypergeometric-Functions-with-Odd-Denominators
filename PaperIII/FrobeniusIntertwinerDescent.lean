@@ -34,7 +34,10 @@ theorem trace_field_intertwiner (sigma : L ≃ₐ[K] L)
     rw [ComparisonIntegration.matrix_character,ComparisonIntegration.matrix_character]
     change ((r g).map sigma.toRingHom).trace = (r g).trace
     have h := (FiniteTraceDescent.galois_fixed_trace_det r h2 ht sigma g).1
-    simpa only [Matrix.trace_fin_two,Matrix.map_apply,map_add] using h
+    rw [Matrix.trace_fin_two,Matrix.map_apply,Matrix.map_apply]
+    change sigma (r g 0 0) + sigma (r g 1 1) = (r g).trace
+    rw [← map_add sigma, ← Matrix.trace_fin_two]
+    exact h
 
 def coordinateFrobenius (sigma : L ≃ₐ[K] L) : (Fin 2 → L) →+ (Fin 2 → L) where
   toFun v i := sigma (v i)
