@@ -28,7 +28,9 @@
       "dependencies": "none",
       "obligations": "class field theory and automorphic twisting",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackCTwists",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 11,
@@ -58,7 +60,9 @@
       "dependencies": "10; contextual 19,37",
       "obligations": "finite characters; de Rham; ramification; residual automorphy",
       "module": "LemmaTwists",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackCTwists",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 13,
@@ -68,7 +72,9 @@
       "dependencies": "none",
       "obligations": "local algebraicity; global class field theory; ray class finiteness",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackDRankOne",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 15,
@@ -78,8 +84,10 @@
       "dependencies": "none",
       "obligations": "integral triple; exact order; rigidity and labelled embeddings",
       "module": "LemmaMonodromy",
-      "status": "priority-component-audit-passed-full-lemma-pending",
-      "priority_module": "PriorityAdmissible"
+      "status": "additional_parallel_component_submitted",
+      "priority_module": "PriorityAdmissible",
+      "additional_track": "TrackAMonodromy",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 16,
@@ -89,7 +97,9 @@
       "dependencies": "17 shared arithmetic",
       "obligations": "stabilizer; Euler exponents; Jacobi correction; kappa; motivic descent",
       "module": "LemmaParameters",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackBNormalization",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 20,
@@ -117,7 +127,9 @@
       "dependencies": "none",
       "obligations": "tame cyclic family; smooth proper base change; integral lattice",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackEProjectors",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 22,
@@ -127,7 +139,9 @@
       "dependencies": "20 shared lattice argument",
       "obligations": "lisse pullback and fibre comparison",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackEProjectors",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 23,
@@ -137,7 +151,9 @@
       "dependencies": "20; 15,16 shared infrastructure",
       "obligations": "GPRV Levelt comparison; root reduction; lattice independence",
       "module": "LemmaMonodromy",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackAMonodromy",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 24,
@@ -147,7 +163,9 @@
       "dependencies": "none",
       "obligations": "finite cover with constants; Hilbert irreducibility",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackFFiniteCover",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 27,
@@ -157,7 +175,9 @@
       "dependencies": "21,22 shared; contextual theorem 25",
       "obligations": "prime-to-ell projector; proper smooth base change; motivic identification",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackEProjectors",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 32,
@@ -253,7 +273,9 @@
       "dependencies": "20 shared lattice argument",
       "obligations": "base change; self twist; induction; compatibility",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackGBaseChange",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 37,
@@ -306,7 +328,9 @@
       "dependencies": "42; proposition 14",
       "obligations": "GPRV traces; BCM point count; elliptic cohomology; density",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackBNormalization",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 42,
@@ -351,7 +375,9 @@
       "dependencies": "46; 16 shared stabilizer",
       "obligations": "GPRV descent; level-five field; inertness of 3",
       "module": "LemmaParameters",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackBNormalization",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 59,
@@ -411,7 +437,9 @@
       "dependencies": "71 shared determinant; contextual theorem 31",
       "obligations": "labelled coefficient-equivariant Betti comparison",
       "module": "LemmaOddness",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackHLabelledBetti",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 75,
@@ -421,7 +449,9 @@
       "dependencies": "13",
       "obligations": "Schur intertwiner; descent; finite-order algebraization",
       "module": "LemmaTwists",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackDRankOne",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     },
     {
       "id": 76,
@@ -431,7 +461,9 @@
       "dependencies": "15; definition 7",
       "obligations": "Darmon RM; rigidity; GPRV geometric realization",
       "module": "LemmaMonodromy",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "additional_parallel_component_submitted",
+      "additional_track": "TrackAMonodromy",
+      "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain"
     }
   ]
 }

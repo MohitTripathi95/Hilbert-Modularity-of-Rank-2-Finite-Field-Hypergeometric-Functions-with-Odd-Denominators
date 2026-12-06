@@ -115,6 +115,22 @@ jobs:
             module: ComparisonIntegration
           - component: campaign-EulerEdgeTraceIntegration
             module: EulerEdgeTraceIntegration
+          - component: additional-TrackAMonodromy
+            module: TrackAMonodromy
+          - component: additional-TrackBNormalization
+            module: TrackBNormalization
+          - component: additional-TrackCTwists
+            module: TrackCTwists
+          - component: additional-TrackDRankOne
+            module: TrackDRankOne
+          - component: additional-TrackEProjectors
+            module: TrackEProjectors
+          - component: additional-TrackFFiniteCover
+            module: TrackFFiniteCover
+          - component: additional-TrackGBaseChange
+            module: TrackGBaseChange
+          - component: additional-TrackHLabelledBetti
+            module: TrackHLabelledBetti
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

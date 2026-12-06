@@ -1,0 +1,4 @@
+import PaperIII.TrackFFiniteCover
+
+#print axioms PaperIII.TrackFFiniteCover.subgroup_full_image_cosets
+#print axioms PaperIII.TrackFFiniteCover.finite_galois_cover_restriction

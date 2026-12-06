@@ -1,3 +1,11 @@
+import PaperIII.TrackHLabelledBetti
+import PaperIII.TrackGBaseChange
+import PaperIII.TrackFFiniteCover
+import PaperIII.TrackEProjectors
+import PaperIII.TrackDRankOne
+import PaperIII.TrackCTwists
+import PaperIII.TrackBNormalization
+import PaperIII.TrackAMonodromy
 import PaperIII
 #print axioms PaperIII.block_parameter_difference
 #print axioms PaperIII.trace_obstruction
@@ -334,3 +342,34 @@ import PaperIII
 #print axioms PaperIII.ComparisonIntegration.promote_rank_two_from_full_trace
 #print axioms PaperIII.EulerEdgeTraceIntegration.common_prime_euler_trace
 #print axioms PaperIII.EulerEdgeTraceIntegration.common_prime_euler_charpoly
+
+#print axioms PaperIII.TrackAMonodromy.primitive_triple_no_eigenline
+#print axioms PaperIII.TrackAMonodromy.primitive_triple_after_embedding
+#print axioms PaperIII.TrackAMonodromy.labelled_trace_product
+
+#print axioms PaperIII.TrackBNormalization.symmetric_character_normalization
+#print axioms PaperIII.TrackBNormalization.three_normalized_sums_agree
+#print axioms PaperIII.TrackBNormalization.fifth_root_trace_quadratic
+
+#print axioms PaperIII.TrackCTwists.twist
+#print axioms PaperIII.TrackCTwists.twist_det
+#print axioms PaperIII.TrackCTwists.twist_trace
+#print axioms PaperIII.TrackCTwists.twist_trivial_on_subgroup
+
+#print axioms PaperIII.TrackDRankOne.bounded_exponent_finite_values
+#print axioms PaperIII.TrackDRankOne.product_finite_values
+
+#print axioms PaperIII.TrackEProjectors.average
+#print axioms PaperIII.TrackEProjectors.orbit_sum_fixed
+#print axioms PaperIII.TrackEProjectors.average_fixed
+#print axioms PaperIII.TrackEProjectors.average_of_fixed
+#print axioms PaperIII.TrackEProjectors.average_idempotent
+#print axioms PaperIII.TrackEProjectors.equivariant_average
+
+#print axioms PaperIII.TrackFFiniteCover.subgroup_full_image_cosets
+#print axioms PaperIII.TrackFFiniteCover.finite_galois_cover_restriction
+
+#print axioms PaperIII.TrackGBaseChange.restriction_self_twist_trivial
+
+#print axioms PaperIII.TrackHLabelledBetti.labelled_sign_transport
+#print axioms PaperIII.TrackHLabelledBetti.labelled_hodge_comparison
