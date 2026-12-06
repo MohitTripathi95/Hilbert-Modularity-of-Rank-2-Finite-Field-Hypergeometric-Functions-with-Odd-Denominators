@@ -72,3 +72,7 @@ Nine of eleven component jobs passed, including all four of LemmaDuality (4), Le
 ## Run 47606578437 — final reported component failure
 
 Ten of eleven component jobs passed. PowerResidueConstruction passed all ten strict axiom audits, raising the distinct audited declaration count across checkpoints to 112. LemmaTwists failed only at line 20: recursive `ext g` descended through the unit equality to an equality in K, whereas the calculation proves equality in Kˣ. Use `apply MonoidHom.ext; intro g` to stop at pointwise unit equality. No changes to theorem statement or successful components. Candidate repair awaits CI; integrated build/replay were skipped in the failed run. No manuscript register change.
+
+## Five priority lemma lanes
+
+At the user's explicit request, add independent certification-directed jobs for lemma register IDs 11, 15, 38, 67, 71. Original source inspected at exact ranges; see [source correspondence and open obligations](priority-five-correspondence.md). Twenty-four new declarations are proof candidates, not certified manuscript lemmas. Preserve all eleven existing component jobs; integrated build and replay require all sixteen to pass. The previous finite-character repair run remains separate and is not cancelled by this commit. No change to certification register.

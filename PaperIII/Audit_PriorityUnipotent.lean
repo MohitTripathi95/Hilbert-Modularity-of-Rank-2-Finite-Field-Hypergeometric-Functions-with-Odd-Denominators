@@ -1,0 +1,6 @@
+import PaperIII.PriorityUnipotent
+#print axioms PaperIII.PriorityUnipotent.nilpotent_basis
+#print axioms PaperIII.PriorityUnipotent.rational_unipotent_normal_basis
+#print axioms PaperIII.PriorityUnipotent.irreducible_charpoly_lower_left
+#print axioms PaperIII.PriorityUnipotent.no_common_line_normal_basis
+#print axioms PaperIII.PriorityUnipotent.unipotent_frobenius_arbitrary_extension

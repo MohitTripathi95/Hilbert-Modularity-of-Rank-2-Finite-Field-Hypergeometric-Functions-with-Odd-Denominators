@@ -19,3 +19,8 @@ import PaperIII.LemmaMonodromy
 import PaperIII.LemmaParameters
 import PaperIII.LemmaOddness
 import PaperIII.LemmaTwists
+import PaperIII.PriorityDuality
+import PaperIII.PriorityAdmissible
+import PaperIII.PriorityOddness
+import PaperIII.PriorityUnipotent
+import PaperIII.PriorityBetti

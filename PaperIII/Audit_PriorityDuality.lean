@@ -1,0 +1,6 @@
+import PaperIII.PriorityDuality
+#print axioms PaperIII.PriorityDuality.wedgePair
+#print axioms PaperIII.PriorityDuality.wedgePair_natural
+#print axioms PaperIII.PriorityDuality.wedgePair_self
+#print axioms PaperIII.PriorityDuality.alternating_dual_inverse_det
+#print axioms PaperIII.PriorityDuality.dual_cohomological_convention

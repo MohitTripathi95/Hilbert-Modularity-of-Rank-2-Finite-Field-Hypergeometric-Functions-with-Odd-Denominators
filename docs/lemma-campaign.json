@@ -30,7 +30,8 @@
       "dependencies": "none",
       "obligations": "canonical exterior square and determinant twist",
       "module": "LemmaDuality",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "priority-proof-candidate-submitted",
+      "priority_module": "PriorityDuality"
     },
     {
       "id": 12,
@@ -60,7 +61,8 @@
       "dependencies": "none",
       "obligations": "integral triple; exact order; rigidity and labelled embeddings",
       "module": "LemmaMonodromy",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "priority-proof-candidate-submitted",
+      "priority_module": "PriorityAdmissible"
     },
     {
       "id": 16,
@@ -200,7 +202,8 @@
       "dependencies": "37 application only",
       "obligations": "determinants under reduction and semisimplification",
       "module": "LemmaOddness",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "priority-proof-candidate-submitted",
+      "priority_module": "PriorityOddness"
     },
     {
       "id": 41,
@@ -260,7 +263,8 @@
       "dependencies": "none",
       "obligations": "unique rational unipotent eigenline; irreducible charpoly",
       "module": "LemmaMonodromy",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "priority-proof-candidate-submitted",
+      "priority_module": "PriorityUnipotent"
     },
     {
       "id": 71,
@@ -270,7 +274,8 @@
       "dependencies": "none",
       "obligations": "real Hodge pieces; comparison and determinant",
       "module": "LemmaOddness",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "priority-proof-candidate-submitted",
+      "priority_module": "PriorityBetti"
     },
     {
       "id": 72,

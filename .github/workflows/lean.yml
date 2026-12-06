@@ -31,6 +31,16 @@ jobs:
             module: LemmaOddness
           - component: LemmaTwists
             module: LemmaTwists
+          - component: lemma-11-PriorityDuality
+            module: PriorityDuality
+          - component: lemma-15-PriorityAdmissible
+            module: PriorityAdmissible
+          - component: lemma-38-PriorityOddness
+            module: PriorityOddness
+          - component: lemma-67-PriorityUnipotent
+            module: PriorityUnipotent
+          - component: lemma-71-PriorityBetti
+            module: PriorityBetti
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
