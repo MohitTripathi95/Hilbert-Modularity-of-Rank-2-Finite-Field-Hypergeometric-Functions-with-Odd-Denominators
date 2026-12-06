@@ -241,7 +241,7 @@
       "dependencies": "none",
       "obligations": "periodic Gauss indices and exact comparison of definitions",
       "module": "LemmaParameters",
-      "status": "manuscript_statement_candidate_submitted",
+      "status": "manuscript_candidate_repair_submitted",
       "certification_modules": [
         "NearTermBCM"
       ],
@@ -275,7 +275,7 @@
       "dependencies": "none",
       "obligations": "perfectness SL2; abelian restriction; irreducibility",
       "module": null,
-      "status": "manuscript_statement_candidate_submitted",
+      "status": "manuscript_candidate_repair_submitted",
       "certification_modules": [
         "NearTermLargeImage"
       ],
@@ -289,7 +289,7 @@
       "dependencies": "none",
       "obligations": "unique rational unipotent eigenline; irreducible charpoly",
       "module": "LemmaMonodromy",
-      "status": "manuscript_statement_candidate_submitted",
+      "status": "manuscript_candidate_audit_passed_replay_and_correspondence_pending",
       "priority_module": "PriorityUnipotent",
       "certification_modules": [
         "NearTermUnipotent"
@@ -304,7 +304,7 @@
       "dependencies": "none",
       "obligations": "real Hodge pieces; comparison and determinant",
       "module": "LemmaOddness",
-      "status": "manuscript_statement_candidate_submitted",
+      "status": "manuscript_candidate_audit_passed_replay_and_correspondence_pending",
       "priority_module": "PriorityBetti",
       "certification_modules": [
         "NearTermBetti"

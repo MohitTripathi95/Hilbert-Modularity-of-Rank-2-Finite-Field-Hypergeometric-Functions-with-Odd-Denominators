@@ -92,3 +92,7 @@ Run 47610898660: all sixteen components, integrated build and clean replay passe
 ## Statement-level certification round 1
 
 Run 47612904971 passed all 25 component jobs, integrated build and independent replay (8960 jobs each, 171 strict audits). User requested manuscript-level certification. Source reopened at exact lines; four integrated statement candidates (42,67,71,59) deployed in independent lanes with ten audited declarations requested. See [round-one correspondence](manuscript-certification-round1.md). All prior code preserved. No register change pending CI and exact correspondence review.
+
+## Run 47617772613 — manuscript-round repair
+
+27/29 component jobs passed, including the manuscript-level modules 67 and 71 (two declarations each). The distinct audited count is 175, with the previous 171-declaration integrated checkpoint intact. Manuscript42 failed on DecidablePred for the nonzero-element filter and inconsistent normal forms of the product of two Gauss-sum fractions. Supply DecidableEq F (available classically, not an additional mathematical restriction) and explicitly normalize both products using div_mul_div_comm with the precise integer h. Manuscript59 failed on Bracket G G; open the Mathlib commutatorElement scope. Repair only these two Lean files. No changes to successful modules or theorem conclusions. New integrated build and replay pending; no new certified rows until final source correspondence and replay.

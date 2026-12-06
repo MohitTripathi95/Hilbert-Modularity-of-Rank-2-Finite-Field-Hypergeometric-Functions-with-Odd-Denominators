@@ -6,7 +6,7 @@ is used as the subgroup, not an assumed commutator inclusion.
 The actual standard SL2 -> GL2 embedding is used. -/
 namespace PaperIII.Manuscript59
 open Matrix
-open scoped MatrixGroups
+open scoped MatrixGroups commutatorElement
 noncomputable section
 variable {k : Type*} [Field k]
 

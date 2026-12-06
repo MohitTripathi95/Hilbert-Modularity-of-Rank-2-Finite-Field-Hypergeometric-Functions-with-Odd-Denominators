@@ -22,7 +22,7 @@ def bcmTerm (omega : MulChar F K) (psi : AddChar F K)
     (a b c d j : ℤ) (t : F) : K :=
   publishedRankTwoTerm omega psi a b c d j t
 
-theorem gauss_zero_extended (omega : MulChar F K) (psi : AddChar F K) (j : ℤ) :
+theorem gauss_zero_extended [DecidableEq F] (omega : MulChar F K) (psi : AddChar F K) (j : ℤ) :
     indexedGauss omega psi j =
       ∑ x ∈ Finset.univ.filter (fun x : F => x ≠ 0), (omega^j) x * psi x := by
   classical
@@ -62,8 +62,9 @@ theorem bcm_gprv_normalization
       gprvTerm omega psi ((↑(Fintype.card F-1):ℤ)/3) (2*((↑(Fintype.card F-1):ℤ)/3))
         (↑(Fintype.card F-1):ℤ) (↑(Fintype.card F-1):ℤ) j t =
       levelThreeDisplayedTerm omega psi ((↑(Fintype.card F-1):ℤ)/3) j t := by
-    simpa [gprvTerm,Fin.prod_univ_two,publishedRankTwoTerm] using
-      level_three_term_equality omega psi (Fintype.card F-1) hp _ j t
+    simpa [gprvTerm,Fin.prod_univ_two,publishedRankTwoTerm,div_mul_div_comm] using
+      level_three_term_equality omega psi (Fintype.card F-1) hp
+        ((↑(Fintype.card F-1):ℤ)/3) j t
   refine ⟨fun j => ⟨ht j,level_three_term_equality omega psi _ hp _ j t⟩,?_,?_⟩
   · congr 1
     exact Finset.sum_congr rfl (fun j _ => ht j)
