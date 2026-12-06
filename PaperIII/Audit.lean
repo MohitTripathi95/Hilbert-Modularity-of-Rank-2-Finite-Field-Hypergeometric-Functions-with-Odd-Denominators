@@ -25,3 +25,7 @@ import PaperIII
 #print axioms PaperIII.eulerExactDenominators_of_coprime
 #print axioms PaperIII.blockEquivalent_of_transport
 #print axioms PaperIII.generalblock_path
+#print axioms PaperIII.existsUnique_transported_numerator
+#print axioms PaperIII.EulerIrr
+#print axioms PaperIII.eulerIrr_of_exactDenominators
+#print axioms PaperIII.generalblock_complete_path
