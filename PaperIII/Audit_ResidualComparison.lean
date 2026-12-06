@@ -1,0 +1,6 @@
+import PaperIII.ResidualComparison
+#print axioms PaperIII.matrix_two_trace_det
+#print axioms PaperIII.matrix_two_det_eq_of_traces
+#print axioms PaperIII.matrix_rep_trace_conj
+#print axioms PaperIII.residual_trace_of_class_coverage
+#print axioms PaperIII.residual_rank_two_coefficients

@@ -5,3 +5,6 @@ import PaperIII.BlockParameters
 import PaperIII.GeneralBlock
 import PaperIII.BlockCertificate
 import PaperIII.ActualEuler
+import PaperIII.EulerFourier
+import PaperIII.GaussNormalization
+import PaperIII.ResidualComparison
