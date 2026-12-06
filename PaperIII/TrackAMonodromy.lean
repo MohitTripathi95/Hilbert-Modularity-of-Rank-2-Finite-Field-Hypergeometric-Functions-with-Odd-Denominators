@@ -25,7 +25,9 @@ theorem primitive_triple_after_embedding (f : K →+* L) {N m : ℕ}
     intro h
     apply PriorityAdmissible.tau_ne_two hN hz hm
     apply f.injective
-    simpa using h
+    calc
+      f (z^m + z⁻¹^m) = (2 : L) := h
+      _ = f (2 : K) := (map_ofNat f 2).symm
   exact no_common_eigenvector _ ht v hv a b ha hb
 
 theorem labelled_trace_product (f : K →+* L) (t : K) :

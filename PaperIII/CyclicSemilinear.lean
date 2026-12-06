@@ -62,7 +62,7 @@ theorem finite_norm_normalization [Fintype L] [Fintype K]
     (a : Kˣ)
     (hpower : ∀ v, (T^[Module.finrank K L]) v = algebraMap K L (a : K) • v) :
     ∃ b : Lˣ, ∀ v, ((fun w => (b : L) • T w)^[Module.finrank K L]) v = v := by
-  obtain ⟨b,hb⟩ := FiniteTraceDescent.finite_norm_correction a
+  obtain ⟨b,hb⟩ := FiniteTraceDescent.finite_norm_correction (k := K) (L := L) a
   refine ⟨b,normalized_iterate _ T hT _ _ _ hpower ?_⟩
   rw [frobenius_twistedProduct_norm]
   have h := congrArg Units.val hb

@@ -19,7 +19,8 @@ theorem bounded_exponent_finite_values (chi : G →* Kˣ)
     simpa only [MonoidHom.pow_apply, MonoidHom.one_apply] using
       congrArg (fun f : G →* Kˣ => f g) h
   have hv : (chi g : K)^n = 1 := by
-    exact_mod_cast hg
+    simpa only [Units.val_pow_eq_pow_val, Units.val_one] using
+      congrArg (fun u : Kˣ => (u : K)) hg
   change (X^n - C (1:K) : K[X]).eval (chi g : K) = 0
   simp [hv]
 
