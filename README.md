@@ -2,7 +2,7 @@
 
 Lean 4 formalization of the research manuscript by Mohit Tripathi, Department of Mathematics and Statistics, Texas Tech University.
 
-**Development status:** Initial proof candidates; full manuscript certification is not yet achieved. No manuscript statement is currently certified. The original LaTeX is retained separately; the public repository contains formalization materials, not the unpublished manuscript.
+**Development status:** Initial proof candidates; full manuscript certification is not yet achieved. One manuscript lemma (lem:generalblock) is certified; see [its correspondence audit](docs/certificates/lem-generalblock.md). The original LaTeX is retained separately; the public repository contains formalization materials, not the unpublished manuscript.
 
 ## Reproduce the build
 
@@ -16,7 +16,7 @@ lake build
 lake env lean PaperIII/Audit.lean
 ```
 
-Open `PaperIII/Arithmetic.lean` to inspect the declarations and Lean Infoview. Lean and Mathlib are pinned to matching v4.34.0 releases, with Mathlib at commit `5ed2965256430c3649e86755f9576b54eca72435` and all transitive dependencies locked in `lake-manifest.json`. The dependency baseline matches the author's supplied prime-denominator Lean archive. The migrated build is pending CI validation.
+Open `PaperIII/Arithmetic.lean` to inspect the declarations and Lean Infoview. Lean and Mathlib are pinned to matching v4.34.0 releases, with Mathlib at commit `5ed2965256430c3649e86755f9576b54eca72435` and all transitive dependencies locked in `lake-manifest.json`. The dependency baseline matches the author's supplied prime-denominator Lean archive. The migrated build and independent replay passed at proof commit 83f71cc (run 47586093937).
 
 ## Mathematical correspondence
 

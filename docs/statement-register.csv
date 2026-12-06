@@ -15,7 +15,7 @@ id,environment,source_line,label,status
 14,proposition,467,prop:McCarthy-normalization,not certified
 15,lemma,505,lem:admissibletriple,not certified
 16,lemma,521,lem:symmetric-gprv-direct,not certified
-17,lemma,603,lem:generalblock,not certified
+17,lemma,603,lem:generalblock,certified
 18,proposition,633,prop:source-gprv113,not certified
 19,proposition,664,prop:Euler-direct-congruence,not certified
 20,lemma,960,lem:integralcomparison,not certified
