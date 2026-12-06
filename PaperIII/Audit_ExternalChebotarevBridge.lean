@@ -4,3 +4,8 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.frobenius_outside_finite
 #print axioms PaperIII.ExternalChebotarevBridge.finite_galois_trace_comparison
 #print axioms PaperIII.ExternalChebotarevBridge.finite_galois_residual_iso
+#print axioms PaperIII.ExternalChebotarevBridge.frobenius_in_density_one
+#print axioms PaperIII.ExternalChebotarevBridge.density_one_finite_trace_comparison
+#print axioms PaperIII.ExternalChebotarevBridge.density_one_finite_residual_iso
+#print axioms PaperIII.ExternalChebotarevBridge.finite_galois_compatible_promotion
+#print axioms PaperIII.ExternalChebotarevBridge.finite_edge_restriction_iso

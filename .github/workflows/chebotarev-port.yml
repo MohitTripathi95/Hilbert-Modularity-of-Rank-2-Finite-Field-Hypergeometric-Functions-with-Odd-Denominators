@@ -48,6 +48,12 @@ jobs:
               ('CebotarevDensity/NumberFieldEulerProduct.lean',
                'sup_le_sup_right Ideal.mul_le_left _', 'sup_le_sup_right Ideal.mul_le_right _'),
           ]
+          extra_edits=[["CebotarevDensity/Frobenius.lean","Ideal.ramificationIdx (𝔓.under (𝓞 K)) 𝔓","Ideal.ramificationIdx' (𝔓.under (𝓞 K)) 𝔓",4],["CebotarevDensity/Frobenius.lean","Ideal.ramificationIdx (𝔓₀.under (𝓞 K)) 𝔓₀","Ideal.ramificationIdx' (𝔓₀.under (𝓞 K)) 𝔓₀",1],["CebotarevDensity/Frobenius.lean","  exact (Algebra.isUnramifiedAt_iff_of_isDedekindDomain h𝔓).mp\n    (hunr.2 𝔓 (‹𝔓.IsPrime›.isMaximal h𝔓) hP)","  have hp : 𝔓.under (𝓞 K) ≠ ⊥ := Ideal.IsIntegral.comap_ne_bot (𝓞 K) h𝔓\n  rw [Ideal.ramificationIdx'_eq_ramificationIdx (𝔓.under (𝓞 K)) 𝔓 hp]\n  exact (Algebra.isUnramifiedAt_iff_of_isDedekindDomain (𝓞 K)).mp\n    (hunr.2 𝔓 (‹𝔓.IsPrime›.isMaximal h𝔓) hP)",1],["CebotarevDensity/Frobenius.lean","  rwa [Subgroup.eq_bot_iff_card,\n      Ideal.card_inertia_eq_ramificationIdxIn (𝔓.under (𝓞 K)) hpbot 𝔓,\n      Ideal.ramificationIdxIn_eq_ramificationIdx (𝔓.under (𝓞 K)) 𝔓 Gal(L/K)]","  have he : 𝔓.ramificationIdx (𝓞 K) = 1 := by\n    rw [← Ideal.ramificationIdx'_eq_ramificationIdx (𝔓.under (𝓞 K)) 𝔓 hpbot]\n    exact hunr\n  rw [Subgroup.eq_bot_iff_card,\n      Ideal.card_inertia_eq_ramificationIdxIn (G := Gal(L/K)) (𝔓.under (𝓞 K)) 𝔓,\n      Ideal.ramificationIdxIn_eq_ramificationIdx (𝔓.under (𝓞 K)) 𝔓 Gal(L/K)]\n  exact he",1],["CebotarevDensity/ForMathlib/IdealCongruenceCount.lean","Fintype.prod_equiv RingHom.equivRatAlgHom","Fintype.prod_equiv (RingHom.equivRatAlgHom K ℂ)",1],["CebotarevDensity/ForMathlib/IdealCongruenceCount.lean","rw [torsionOrder, ← Nat.card_eq_fintype_card, ← Nat.card_prod]","rw [torsionOrder, ← Nat.card_prod]",1],["CebotarevDensity/ForMathlib/IdealCongruenceCount.lean","Φ.lipschitz.isBounded_image","Φ.toContinuousLinearMap.lipschitz.isBounded_image",2],["CebotarevDensity/ForMathlib/IdealCongruenceCount.lean","rw [Submodule.toAddSubgroup_le]; push_cast; exact Ideal.mul_le_left","rw [Submodule.toAddSubgroup_le]; push_cast; exact Ideal.mul_le_right",1],["CebotarevDensity/ForMathlib/IdealCongruenceCount.lean","rw [FractionalIdeal.coeIdeal_le_coeIdeal]\n    exact Ideal.mul_le_left","rw [FractionalIdeal.coeIdeal_le_coeIdeal]\n    exact Ideal.mul_le_right",1],["CebotarevDensity/ForMathlib/IdealCongruenceCount.lean","𝔫 * (J₀ : Ideal (𝓞 K)) ≤ (J₀ : Ideal (𝓞 K)) := Ideal.mul_le_left","𝔫 * (J₀ : Ideal (𝓞 K)) ≤ (J₀ : Ideal (𝓞 K)) := Ideal.mul_le_right",1]]
+          for name,old,new,count in extra_edits:
+              p=Path(name)
+              s=p.read_text()
+              assert s.count(old)==count, f'Unexpected source: {name}'
+              p.write_text(s.replace(old,new))
           for name,old,new in edits:
               p=Path(name)
               s=p.read_text()
@@ -59,6 +65,10 @@ jobs:
         run: |
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+      - name: Replay repaired external components independently
+        run: |
+          set -o pipefail
+          lake build +CebotarevDensity.Frobenius +CebotarevDensity.ForMathlib.IdealCongruenceCount 2>&1 | tee component-port.txt
       - name: Port and compile actual Chebotarev proof
         run: |
           set -o pipefail
@@ -89,6 +99,7 @@ jobs:
           path: |
             port-build.txt
             port-source.diff
+            component-port.txt
             bridge-build.txt
             port-audit.txt
             upstream-chebotarev-LICENSE

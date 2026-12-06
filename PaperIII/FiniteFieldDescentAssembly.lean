@@ -49,10 +49,11 @@ theorem schur_power_in_base (r : G →* Matrix (Fin 2) (Fin 2) L)
     let w : V L := fun _ => 1
     obtain ⟨v,hv⟩ := hb.2 w
     have he : T ((T^[d]) v) = (T^[d]) (T v) := by
-      rw [← Function.iterate_succ_apply',← Function.iterate_succ_apply]
+      exact (Function.Commute.self_iterate (⇑T) d) v
     rw [hs,hT,hs,hv] at he
     have hh := congrFun he 0
-    simpa [w,smul_eq_mul] using hh
+    change sigma a * 1 = a * 1 at hh
+    simpa only [mul_one] using hh
   have hall (s : L ≃ₐ[K] L) : s a = a := by
     obtain ⟨n,rfl⟩ := (FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow K L).surjective s
     change (sigma^n.val) a = a

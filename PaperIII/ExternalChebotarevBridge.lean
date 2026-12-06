@@ -43,5 +43,99 @@ theorem finite_galois_residual_iso
   exact residual_charpoly_of_joint_image_trace r s h2
     (finite_galois_trace_comparison r s B hB ht) g
 
+/-- Every Frobenius class meets any set of Dirichlet density one. This
+does not replace density one by the stronger cofinite hypothesis. -/
+theorem frobenius_in_density_one (S : Set (Ideal (𝓞 K)))
+    (hS : HasDirichletDensity S 1) (g : L ≃ₐ[K] L) :
+    ∃ p ∈ S, p.IsPrime ∧ UnramifiedIn K L p ∧
+      frobeniusClass K L p = ConjClasses.mk g := by
+  let A : Set (Ideal (𝓞 K)) :=
+    {p | p.IsPrime ∧ UnramifiedIn K L p ∧ frobeniusClass K L p = ConjClasses.mk g}
+  have hA : HasDirichletDensity A
+      ((Nat.card (ConjClasses.mk g).carrier : ℝ) / Nat.card (L ≃ₐ[K] L)) :=
+    chebotarev_density (ConjClasses.mk g)
+  by_contra hn
+  have hd : Disjoint S A := by
+    refine Set.disjoint_left.mpr ?_
+    intro p hp hpa
+    exact hn ⟨p,hp,hpa⟩
+  have hu := HasDirichletDensity.union_of_disjoint hd hS hA
+  have hle := HasLowerDirichletDensity.mono
+    (Set.subset_univ (S ∪ A)) hu.hasLower (hasDirichletDensity_univ K).hasLower
+  have hpos : 0 < (Nat.card (ConjClasses.mk g).carrier : ℝ) / Nat.card (L ≃ₐ[K] L) := by
+    apply div_pos
+    · exact_mod_cast ConjClasses_carrier_card_pos (ConjClasses.mk g)
+    · exact_mod_cast Nat.card_pos (α := L ≃ₐ[K] L)
+  linarith
+
+theorem density_one_finite_trace_comparison
+    (r s : (L ≃ₐ[K] L) →* Matrix (Fin 2) (Fin 2) k)
+    (S : Set (Ideal (𝓞 K))) (hS : HasDirichletDensity S 1)
+    (ht : ∀ p ∈ S, p.IsPrime → UnramifiedIn K L p →
+      ∀ g : L ≃ₐ[K] L, frobeniusClass K L p = ConjClasses.mk g →
+        (r g).trace = (s g).trace) :
+    ∀ g, (r g).trace = (s g).trace := by
+  intro g
+  obtain ⟨p,hp,hpr,hu,hf⟩ := frobenius_in_density_one S hS g
+  exact ht p hp hpr hu g hf
+
+/-- Finite Galois form of manuscript Lemma 9, using density one. -/
+theorem density_one_finite_residual_iso
+    (r s : (L ≃ₐ[K] L) →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (S : Set (Ideal (𝓞 K))) (hS : HasDirichletDensity S 1) (h2 : (2:k) ≠ 0)
+    (ht : ∀ p ∈ S, p.IsPrime → UnramifiedIn K L p →
+      ∀ g : L ≃ₐ[K] L, frobeniusClass K L p = ConjClasses.mk g →
+        (r g).trace = (s g).trace) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep r) (FinalOddness.matrixRep s)) := by
+  apply ComparisonIntegration.rank_two_matrix_charpoly_iso
+  intro g
+  exact residual_charpoly_of_joint_image_trace r s h2
+    (density_one_finite_trace_comparison r s S hS ht) g
+
+/-- The same common Frobenius-polynomial promotion applies when the
+realizations factor through one finite Galois quotient. Infinite-image
+automorphic compatible systems require the profinite comparison below. -/
+theorem finite_galois_compatible_promotion {E I : Type*} [Field E]
+    {C : I → Type*} [∀ i, Field (C i)] (iota : ∀ i, E →+* C i)
+    (r s : ∀ i, (L ≃ₐ[K] L) →* Matrix (Fin 2) (Fin 2) (C i))
+    (B : Set (Ideal (𝓞 K))) (hB : B.Finite)
+    (P Q : Ideal (𝓞 K) → Polynomial E) (i₀ : I)
+    (hr : ∀ i p, p ∉ B → p.IsPrime → UnramifiedIn K L p →
+      ∀ g : L ≃ₐ[K] L, frobeniusClass K L p = ConjClasses.mk g →
+        (r i g).charpoly = (P p).map (iota i))
+    (hs : ∀ i p, p ∉ B → p.IsPrime → UnramifiedIn K L p →
+      ∀ g : L ≃ₐ[K] L, frobeniusClass K L p = ConjClasses.mk g →
+        (s i g).charpoly = (Q p).map (iota i))
+    (h₀ : ∀ g, (r i₀ g).charpoly = (s i₀ g).charpoly)
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (r i))]
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (s i))] :
+    ∀ i, Nonempty (Representation.Equiv
+      (FinalOddness.matrixRep (r i)) (FinalOddness.matrixRep (s i))) := by
+  intro i
+  apply ComparisonIntegration.rank_two_matrix_charpoly_iso
+  intro g
+  obtain ⟨p,hp,hpr,hu,hf⟩ := frobenius_outside_finite B hB g
+  have he : (P p).map (iota i₀) = (Q p).map (iota i₀) := by
+    rw [← hr i₀ p hp hpr hu g hf, ← hs i₀ p hp hpr hu g hf]
+    exact h₀ g
+  have he' : P p = Q p := Polynomial.map_injective (iota i₀) (iota i₀).injective he
+  rw [hr i p hp hpr hu g hf, hs i p hp hpr hu g hf,he']
+
+/-- Arithmetic comparison of the edge restrictions, followed by
+the verified quadratic descent. The actual Euler/motivic trace
+identifications and the Hecke-character lift remain explicit inputs. -/
+theorem finite_edge_restriction_iso
+    (r s : (L ≃ₐ[K] L) →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (B : Set (Ideal (𝓞 K))) (hB : B.Finite) (h2 : (2:k) ≠ 0)
+    (ht : ∀ p, p ∉ B → p.IsPrime → UnramifiedIn K L p →
+      ∀ g : L ≃ₐ[K] L, frobeniusClass K L p = ConjClasses.mk g →
+        (r g).trace = (s g).trace) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep r) (FinalOddness.matrixRep s)) :=
+  finite_galois_residual_iso r s B hB h2 ht
+
 end
 end PaperIII.ExternalChebotarevBridge
