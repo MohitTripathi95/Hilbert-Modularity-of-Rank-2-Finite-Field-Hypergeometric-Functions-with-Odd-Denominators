@@ -9,7 +9,8 @@ theorem finite_character_product (chi psi : G →* Kˣ)
     (hc : chi^n = 1) (hp : psi^m = 1) :
     ∃ d : ℕ, 0 < d ∧ (chi*psi)^d = 1 := by
   refine ⟨n*m,Nat.mul_pos hn hm,?_⟩
-  ext g
+  apply MonoidHom.ext
+  intro g
   have hc' : chi g ^ n = 1 := by
     simpa only [MonoidHom.pow_apply, MonoidHom.one_apply] using
       congrArg (fun f : G →* Kˣ => f g) hc

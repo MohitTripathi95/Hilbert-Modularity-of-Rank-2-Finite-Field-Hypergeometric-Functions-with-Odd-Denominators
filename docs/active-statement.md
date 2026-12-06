@@ -68,3 +68,7 @@ Nine of eleven isolated jobs passed; LemmaParameters now passes its five audits,
 ## Run 47603995067 — targeted repair
 
 Nine of eleven component jobs passed, including all four of LemmaDuality (4), LemmaMonodromy (11), LemmaParameters (5) and LemmaOddness (5), yielding 102 distinct audited declarations across successful checkpoints. The integrated build/replay were skipped because LemmaTwists and PowerResidueConstruction failed. Repair finite_character_product by evaluating the monoid homomorphisms pointwise in K-units before using group power identities; explicitly rewrite MulChar.ofUnitHom_coe before changing the power-residue evaluation goal. These are proof candidates until CI passes. No new manuscript lemma is certified. The register remains 1/31 lemmas and 1/82 total entries.
+
+## Run 47606578437 — final reported component failure
+
+Ten of eleven component jobs passed. PowerResidueConstruction passed all ten strict axiom audits, raising the distinct audited declaration count across checkpoints to 112. LemmaTwists failed only at line 20: recursive `ext g` descended through the unit equality to an equality in K, whereas the calculation proves equality in Kˣ. Use `apply MonoidHom.ext; intro g` to stop at pointwise unit equality. No changes to theorem statement or successful components. Candidate repair awaits CI; integrated build/replay were skipped in the failed run. No manuscript register change.
