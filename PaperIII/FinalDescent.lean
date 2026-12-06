@@ -64,19 +64,19 @@ theorem quadratic_galois_descent
     [FiniteDimensional K V] [Nontrivial V] (hdeg : Module.finrank A B = 2)
     (rho sigma : Representation K (Omega ≃ₐ[A] Omega) V)
     [Representation.IsIrreducible (show Representation K
-      (AlgEquiv.restrictNormalHom B (K₁ := Omega)).ker V from
-        rho.comp (AlgEquiv.restrictNormalHom B (K₁ := Omega)).ker.subtype)]
+      (AlgEquiv.restrictNormalHom (F := A) B (K₁ := Omega)).ker V from
+        rho.comp (AlgEquiv.restrictNormalHom (F := A) B (K₁ := Omega)).ker.subtype)]
     (e : V ≃ₗ[K] V)
-    (he : ∀ h : (AlgEquiv.restrictNormalHom B (K₁ := Omega)).ker,
-      ∀ v, e (sigma h v) = rho h (e v)) :
+    (he : ∀ h : (AlgEquiv.restrictNormalHom (F := A) B (K₁ := Omega)).ker,
+      ∀ v, e (sigma h.val v) = rho h.val (e v)) :
     ∃ chi : (Omega ≃ₐ[A] Omega) →* Kˣ,
       (chi = 1 ∨ chi = (signCharacter (K := K)
         (show Nat.card (B ≃ₐ[A] B) = 2 from
           (IsGalois.card_aut_eq_finrank A B).trans hdeg)).comp
-            (AlgEquiv.restrictNormalHom B (K₁ := Omega))) ∧
+            (AlgEquiv.restrictNormalHom (F := A) B (K₁ := Omega))) ∧
       ∀ g v, rho g (e v) = (chi g : K) • e (sigma g v) := by
-  exact quadratic_quotient_descent (AlgEquiv.restrictNormalHom B (K₁ := Omega))
-    (AlgEquiv.restrictNormalHom_surjective Omega)
+  exact quadratic_quotient_descent (AlgEquiv.restrictNormalHom (F := A) B (K₁ := Omega))
+    (AlgEquiv.restrictNormalHom_surjective (F := A) (K₁ := B) Omega)
     ((IsGalois.card_aut_eq_finrank A B).trans hdeg) rho sigma e he
 
 end

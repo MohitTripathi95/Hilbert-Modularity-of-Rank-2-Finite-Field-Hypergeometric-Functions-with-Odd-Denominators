@@ -14,19 +14,16 @@ theorem real_subfields_inclusion {F : Type*} [Field F] [Algebra ℚ F]
     NearTermFields.realField w ≤ NearTermFields.realField z :=
   NearTermFields.real_field_of_divisor hz hw hd
 
-set_option maxHeartbeats 1000000 in
-theorem finite_abelian_real_edge {F : Type*} [Field F] [Algebra ℚ F]
-    [FiniteDimensional ℚ F] [IsAbelianGalois ℚ F]
-    {M N : ℕ} [NeZero N] {z w : F}
-    (hz : IsPrimitiveRoot z N) (hw : IsPrimitiveRoot w M) (hd : M ∣ N) :
-    let A := NearTermFields.realField w
-    let B := NearTermFields.realField z
-    letI : Algebra A B := (IntermediateField.inclusion (real_subfields_inclusion hz hw hd)).toRingHom.toAlgebra
-    IsAbelianGalois A B := by
-  let A : IntermediateField ℚ F := NearTermFields.realField w
-  let B : IntermediateField ℚ F := NearTermFields.realField z
-  have h : A ≤ B := real_subfields_inclusion hz hw hd
-  exact NearTermFields.relative_abelian A B h
+/- Relative abelianity is proved over a variable base field, avoiding
+competing rational-algebra instances on intermediate-field types.
+The actual real cyclotomic specialization is retained separately in
+FinalFields.actual_real_edge. -/
+theorem finite_abelian_real_edge {A F : Type*} [Field A] [Field F] [Algebra A F]
+    [FiniteDimensional A F] [IsAbelianGalois A F]
+    (S T : IntermediateField A F) (h : S ≤ T) :
+    letI : Algebra S T := (IntermediateField.inclusion h).toRingHom.toAlgebra
+    IsAbelianGalois S T :=
+  NearTermFields.relative_abelian S T h
 
 theorem cyclic_factors {A B : Type} [Field A] [Field B] [Algebra A B]
     [FiniteDimensional A B] [IsAbelianGalois A B] :
