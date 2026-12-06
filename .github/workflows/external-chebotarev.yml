@@ -20,6 +20,32 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Isolate mathematical library from obsolete documentation dependencies
+        run: |
+          cp lakefile.toml original-lakefile.toml
+          cp lake-manifest.json original-lake-manifest.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('lakefile.toml')
+          s=p.read_text()
+          marker='[[require]]\nname = "VersoBlueprint"'
+          assert marker in s, 'Unexpected upstream configuration'
+          p.write_text(s.split(marker,1)[0].rstrip()+'\n')
+          p=Path('lake-manifest.json')
+          m=json.loads(p.read_text())
+          # Remove only the documentation-only dependency closure. Keep
+          # all mathematical package revisions and the upstream toolchain.
+          remove={'VersoBlueprint','verso','illuminate','MD4Lean','subverso'}
+          assert remove <= {x['name'] for x in m['packages']}
+          before={x['name']:x['rev'] for x in m['packages']}
+          m['packages']=[x for x in m['packages'] if x['name'] not in remove]
+          assert all(x['rev']==before[x['name']] for x in m['packages'])
+          assert next(x for x in m['packages'] if x['name']=='mathlib')['rev']=='66748b489336a59ed4b4a612615c38de823e9a'
+          p.write_text(json.dumps(m,indent=2)+'\n')
+          print('Removed documentation-only dependencies:', sorted(remove))
+          PY
+          git diff --exit-code -- CebotarevDensity CebotarevDensity.lean lean-toolchain
       - name: Obtain pinned Mathlib cache
         run: |
           lean --version
@@ -50,5 +76,8 @@ jobs:
           path: |
             lean-toolchain
             lake-manifest.json
+            lakefile.toml
+            original-lakefile.toml
+            original-lake-manifest.json
             ExternalAudit.lean
             external-audit.txt
