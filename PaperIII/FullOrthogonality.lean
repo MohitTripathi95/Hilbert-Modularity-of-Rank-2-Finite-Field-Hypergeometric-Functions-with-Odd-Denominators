@@ -70,7 +70,7 @@ theorem actualEulerFourier_full_inversion [DecidableEq F] [CharZero K]
 
 /-- A character of maximal order enumerates every member of the character
 group by its first q-1 nonnegative powers, as in the manuscript. -/
-theorem generator_character_image (omega : MulChar F K)
+theorem generator_character_image [DecidableEq (MulChar F K)] (omega : MulChar F K)
     (hw : orderOf omega = Fintype.card F - 1) :
     (Finset.range (Fintype.card F - 1)).image (fun j => omega^j) = Finset.univ := by
   classical

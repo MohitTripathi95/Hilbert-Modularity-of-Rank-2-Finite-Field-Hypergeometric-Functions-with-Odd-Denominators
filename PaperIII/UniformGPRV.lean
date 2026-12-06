@@ -45,7 +45,7 @@ theorem gprv_uniform_jacobi (A B : MulChar F K) (psi : AddChar F K)
     calc
       _ = gaussSum A psi * (gaussSum B psi * gaussSum B⁻¹ psi) := by ring
       _ = gaussSum A psi * (B (-1) * (Fintype.card F : K)) := by rw [hrB]
-      _ = gaussSum A psi * (A (-1) * ((A*B) (-1) * (Fintype.card F : K))) := by rw [← mul_assoc,hsign]
+      _ = gaussSum A psi * (A (-1) * ((A*B) (-1) * (Fintype.card F : K))) := by rw [← mul_assoc (A (-1)) ((A*B) (-1)), hsign]; ring
       _ = _ := by rw [← hrAB]; ring
 
 theorem gprv_all_fourier_factors (A phi : MulChar F K) (psi : AddChar F K)
@@ -57,7 +57,7 @@ theorem gprv_all_fourier_factors (A phi : MulChar F K) (psi : AddChar F K)
   have hai : A⁻¹ ≠ 1 := by simpa using ha
   apply gprv_factor_assembly A phi psi hs
   · have h := gprv_uniform_jacobi (A*phi) A⁻¹ psi hq hp hpsi hai
-    have he : A*phi*A⁻¹ = phi := by group
+    have he : A*phi*A⁻¹ = phi := by rw [mul_comm A phi, mul_assoc, mul_inv_cancel, mul_one]
     simpa only [he, inv_inv] using h
   · have h := gprv_uniform_jacobi phi⁻¹ A psi hq hp hpsi ha
     have he : (phi⁻¹*A)⁻¹ = A⁻¹*phi := by group
@@ -83,7 +83,7 @@ theorem actualEulerT_eq_gprvGaussRankTwo [DecidableEq F]
     actualEulerT A t = gprvGaussRankTwo A psi t := by
   have hq : (Fintype.card F : K) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   rw [actualEulerT_eq_neg_S, actualEulerFourier_inversion A t ht hortho,
-    gprvGaussRankTwo, ← neg_sub (Fintype.card F : K) 1, div_neg, neg_div]
+    gprvGaussRankTwo, ← neg_sub (Fintype.card F : K) 1, div_neg]
   simp_rw [gprv_all_fourier_factors A _ psi hq hp hpsi ha hs]
 
 end
