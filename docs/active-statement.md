@@ -164,3 +164,7 @@ Exact original lines 1814–1827 and source hash checked. Run 47627602613 at 477
 ## Milestone 10/31 — final manuscript audits for 34 and 38
 
 Original source reopened and SHA confirmed. Run 47632365465 at fa83288: 44/44 CI jobs, both complete builds 8977 jobs and 274 unique strictly audited declarations each. Final individual correspondence reports added for 34 and 38; official register 10/31 lemmas, 10/82 entries. Certified IDs: 11,17,33,34,35,38,42,59,67,71. Both reports state the exact conditional source implications, actual semisimplification and the standard Galois/lattice specialization correspondence. Lemma 37 and Proposition 19 remain uncertified; no prior proof changed. Proposed next priorities: 20 (stable-lattice comparison), 9 (residual trace detection), 32 (characteristic-zero promotion), 37 (common coefficient prime and edge descent after arithmetic comparison), 46 (finite-field descent). These are priorities, not certifications.
+
+## Parallel campaign toward 15/31
+
+Original source hash checked; deploy 25 new candidate declarations in six lanes: SharedBrauerNesbitt, IntegralLatticeComparison, ResidualTraceCampaign, CompatiblePromotion, FiniteTraceDescent, EdgeBookkeeping. All five selected lemmas have active code; dependencies and remaining gaps are explicit in [campaign-15.md](campaign-15.md). 299 declarations submitted, 48 component lanes. Certified: 11,17,33,34,35,38,42,59,67,71. Current 10/31 unchanged. Next targets 9,20,32,46,37. No declaration is certified by deployment alone.

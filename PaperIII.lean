@@ -50,3 +50,9 @@ import PaperIII.CoefficientDescent
 import PaperIII.RankTwoSemisimplification
 import PaperIII.FinalOddness
 import PaperIII.FinalResidualDescent
+import PaperIII.SharedBrauerNesbitt
+import PaperIII.IntegralLatticeComparison
+import PaperIII.ResidualTraceCampaign
+import PaperIII.CompatiblePromotion
+import PaperIII.FiniteTraceDescent
+import PaperIII.EdgeBookkeeping

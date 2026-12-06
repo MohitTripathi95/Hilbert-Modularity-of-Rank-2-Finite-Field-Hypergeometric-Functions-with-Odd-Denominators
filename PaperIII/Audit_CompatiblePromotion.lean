@@ -1,0 +1,5 @@
+import PaperIII.CompatiblePromotion
+#print axioms PaperIII.CompatiblePromotion.CompatiblePolynomials
+#print axioms PaperIII.CompatiblePromotion.polynomial_embedding_injective
+#print axioms PaperIII.CompatiblePromotion.promote_frobenius_polynomials
+#print axioms PaperIII.CompatiblePromotion.promote_frobenius_traces

@@ -93,6 +93,18 @@ jobs:
             module: FinalOddness
           - component: final-FinalResidualDescent
             module: FinalResidualDescent
+          - component: campaign-SharedBrauerNesbitt
+            module: SharedBrauerNesbitt
+          - component: campaign-IntegralLatticeComparison
+            module: IntegralLatticeComparison
+          - component: campaign-ResidualTraceCampaign
+            module: ResidualTraceCampaign
+          - component: campaign-CompatiblePromotion
+            module: CompatiblePromotion
+          - component: campaign-FiniteTraceDescent
+            module: FiniteTraceDescent
+          - component: campaign-EdgeBookkeeping
+            module: EdgeBookkeeping
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

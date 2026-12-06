@@ -10,7 +10,11 @@
       "dependencies": "none; proposition 19 is application",
       "obligations": "Chebotarev and positive-characteristic Brauer–Nesbitt",
       "module": "FrobeniusComparison",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "parallel_dependency_candidates_submitted",
+      "campaign_modules": [
+        "SharedBrauerNesbitt",
+        "ResidualTraceCampaign"
+      ]
     },
     {
       "id": 10,
@@ -91,7 +95,11 @@
       "dependencies": "none",
       "obligations": "stable lattices and Brauer–Nesbitt",
       "module": "FrobeniusComparison",
-      "status": "component-audit-passed-full-lemma-pending"
+      "status": "parallel_dependency_candidates_submitted",
+      "campaign_modules": [
+        "SharedBrauerNesbitt",
+        "IntegralLatticeComparison"
+      ]
     },
     {
       "id": 21,
@@ -151,7 +159,11 @@
       "dependencies": "9 shared method",
       "obligations": "compatible systems; Chebotarev and characteristic-zero Brauer–Nesbitt",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "parallel_dependency_candidates_submitted",
+      "campaign_modules": [
+        "SharedBrauerNesbitt",
+        "CompatiblePromotion"
+      ]
     },
     {
       "id": 33,
@@ -239,7 +251,11 @@
       "dependencies": "19,34",
       "obligations": "common coefficient prime; congruence and quadratic descent",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "parallel_dependency_candidates_submitted",
+      "campaign_modules": [
+        "EdgeBookkeeping",
+        "ResidualTraceCampaign"
+      ]
     },
     {
       "id": 38,
@@ -298,7 +314,11 @@
       "dependencies": "9 shared Brauer–Nesbitt",
       "obligations": "finite-field descent; Hilbert 90; norm",
       "module": null,
-      "status": "queued-prerequisites"
+      "status": "parallel_dependency_candidates_submitted",
+      "campaign_modules": [
+        "SharedBrauerNesbitt",
+        "FiniteTraceDescent"
+      ]
     },
     {
       "id": 48,

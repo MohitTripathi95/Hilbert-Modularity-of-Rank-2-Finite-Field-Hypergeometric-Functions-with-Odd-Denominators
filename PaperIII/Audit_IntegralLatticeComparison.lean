@@ -1,0 +1,7 @@
+import PaperIII.IntegralLatticeComparison
+#print axioms PaperIII.IntegralLatticeComparison.trace_conjugation
+#print axioms PaperIII.IntegralLatticeComparison.integral_charpoly_eq
+#print axioms PaperIII.IntegralLatticeComparison.common_lattice_reduction_charpoly
+#print axioms PaperIII.IntegralLatticeComparison.enlarged_lattice_reduction_charpoly
+#print axioms PaperIII.IntegralLatticeComparison.jointRepresentation
+#print axioms PaperIII.IntegralLatticeComparison.joint_image_finite

@@ -1,0 +1,5 @@
+import PaperIII.SharedBrauerNesbitt
+#print axioms PaperIII.SharedBrauerNesbitt.group_algebra_trace
+#print axioms PaperIII.SharedBrauerNesbitt.density_projection
+#print axioms PaperIII.SharedBrauerNesbitt.orthogonal_trace_impossible
+#print axioms PaperIII.SharedBrauerNesbitt.irreducible_trace_iso
