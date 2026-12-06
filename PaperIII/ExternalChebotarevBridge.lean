@@ -1,5 +1,6 @@
 import CebotarevDensity.Main
 import PaperIII.ArithmeticContinuityAndTwists
+import PaperIII.EdgeDescentAssembly
 /-! Conditional port gate: actual external Chebotarev theorem, not a new
 axiom. The finite arithmetic extension is explicit. For global absolute
 Galois applications the quotient-to-extension and density-one specialization
@@ -120,7 +121,7 @@ theorem finite_galois_compatible_promotion {E I : Type*} [Field E]
   have he : (P p).map (iota i₀) = (Q p).map (iota i₀) := by
     rw [← hr i₀ p hp hpr hu g hf, ← hs i₀ p hp hpr hu g hf]
     exact h₀ g
-  have he' : P p = Q p := Polynomial.map_injective (iota i₀) (iota i₀).injective he
+  have he' : P p = Q p := CompatiblePromotion.polynomial_embedding_injective (iota i₀) he
   rw [hr i p hp hpr hu g hf, hs i p hp hpr hu g hf,he']
 
 /-- Arithmetic comparison of the edge restrictions, followed by
@@ -136,6 +137,68 @@ theorem finite_edge_restriction_iso
         (r g).trace = (s g).trace) :
     Nonempty (Representation.Equiv (FinalOddness.matrixRep r) (FinalOddness.matrixRep s)) :=
   finite_galois_residual_iso r s B hB h2 ht
+
+/-- Actual Chebotarev on every finite Galois quotient gives density
+of the union of global Frobenius conjugacy classes. The quotient
+maps, neighborhood-basis property and Frobenius compatibility are
+explicit so the absolute Galois specialization can be audited. -/
+theorem dense_from_arithmetic_quotients {G J : Type*} [Group G] [TopologicalSpace G]
+    (M : J → Type*) [∀ j, Field (M j)] [∀ j, NumberField (M j)]
+    [∀ j, Algebra K (M j)] [∀ j, IsGalois K (M j)]
+    (q : ∀ j, G →* (M j ≃ₐ[K] M j))
+    (hq : ∀ j, Function.Surjective (q j))
+    (S : Set G) (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (hbase : ∀ x U, IsOpen U → x ∈ U → ∃ j, ∀ y, q j y = q j x → y ∈ U)
+    (hfrob : ∀ j p, p ∈ D → p.IsPrime → UnramifiedIn K (M j) p →
+      ∃ f ∈ S, frobeniusClass K (M j) p = ConjClasses.mk (q j f)) :
+    Dense (DenseFrobeniusPromotion.conjugates S) := by
+  apply dense_iff_inter_open.mpr
+  intro U hU hne
+  obtain ⟨x,hx⟩ := hne
+  obtain ⟨j,hj⟩ := hbase x U hU hx
+  obtain ⟨p,hp,hpr,hu,hf⟩ := frobenius_in_density_one (L := M j) D hD (q j x)
+  obtain ⟨f,hs,hf'⟩ := hfrob j p hp hpr hu
+  have hc : IsConj (q j f) (q j x) :=
+    ConjClasses.mk_eq_mk_iff_isConj.mp (hf'.symm.trans hf)
+  obtain ⟨c,hc'⟩ := isConj_iff.mp hc
+  obtain ⟨z,hz⟩ := hq j c
+  refine ⟨z*f*z⁻¹, hj _ ?_, ⟨f,hs,z,rfl⟩⟩
+  rw [map_mul,map_mul,map_inv,hz,hc']
+
+/-- The arithmetic trace comparison on an actual finite Galois quotient
+of the quadratic restriction, combined with verified Schur descent. -/
+theorem arithmetic_edge_quadratic_descent {G Q : Type*} [Group G] [Group Q] [IsAlgClosed k]
+    (q : G →* Q) (hq : Function.Surjective q) (hQ : Nat.card Q = 2)
+    (r s : G →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsIrreducible (show Representation k q.ker (Fin 2 → k) from
+      (FinalOddness.matrixRep r).comp q.ker.subtype)]
+    [Representation.IsSemisimpleRepresentation (show Representation k q.ker (Fin 2 → k) from
+      (FinalOddness.matrixRep s).comp q.ker.subtype)]
+    (f : q.ker →* (L ≃ₐ[K] L))
+    (rr ss : (L ≃ₐ[K] L) →* Matrix (Fin 2) (Fin 2) k)
+    (hr : ∀ g : q.ker, r g.val = rr (f g))
+    (hs : ∀ g : q.ker, s g.val = ss (f g))
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1) (h2 : (2:k) ≠ 0)
+    (ht : ∀ p ∈ D, p.IsPrime → UnramifiedIn K L p →
+      ∀ g : L ≃ₐ[K] L, frobeniusClass K L p = ConjClasses.mk g →
+        (rr g).trace = (ss g).trace) :
+    ∃ (delta : G →* kˣ) (e : (Fin 2 → k) ≃ₗ[k] (Fin 2 → k)),
+      (delta = 1 ∨ delta = (FinalDescent.signCharacter (K := k) hQ).comp q) ∧
+      ∀ g v, FinalOddness.matrixRep r g (e v) =
+        (delta g:k) • e (FinalOddness.matrixRep s g v) := by
+  have htrace := density_one_finite_trace_comparison rr ss D hD ht
+  have hpoly := residual_charpoly_of_joint_image_trace rr ss h2 htrace
+  apply EdgeDescentAssembly.edge_from_restriction_coefficients q hq hQ
+    (FinalOddness.matrixRep r) (FinalOddness.matrixRep s) (by simp)
+  · intro g
+    change (FinalOddness.matrixRep r).character g.val =
+      (FinalOddness.matrixRep s).character g.val
+    rw [ComparisonIntegration.matrix_character,ComparisonIntegration.matrix_character,hr,hs]
+    exact htrace (f g)
+  · intro g
+    rw [FinalOddness.matrixRep_det,FinalOddness.matrixRep_det,hr,hs]
+    have hh := congrArg (fun p : Polynomial k => p.coeff 0) (hpoly (f g))
+    simpa [Matrix.charpoly_fin_two] using hh
 
 end
 end PaperIII.ExternalChebotarevBridge

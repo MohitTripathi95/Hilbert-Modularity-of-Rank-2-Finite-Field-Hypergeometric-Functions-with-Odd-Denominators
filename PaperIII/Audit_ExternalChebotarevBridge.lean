@@ -9,3 +9,5 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.density_one_finite_residual_iso
 #print axioms PaperIII.ExternalChebotarevBridge.finite_galois_compatible_promotion
 #print axioms PaperIII.ExternalChebotarevBridge.finite_edge_restriction_iso
+#print axioms PaperIII.ExternalChebotarevBridge.dense_from_arithmetic_quotients
+#print axioms PaperIII.ExternalChebotarevBridge.arithmetic_edge_quadratic_descent
