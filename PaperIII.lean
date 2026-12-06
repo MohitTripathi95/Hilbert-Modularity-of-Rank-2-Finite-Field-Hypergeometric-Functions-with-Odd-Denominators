@@ -33,3 +33,7 @@ import PaperIII.NearTermSchur
 import PaperIII.NearTermDescent
 import PaperIII.NearTermLargeImage
 import PaperIII.NearTermOddness
+import PaperIII.Manuscript42
+import PaperIII.Manuscript67
+import PaperIII.Manuscript71
+import PaperIII.Manuscript59

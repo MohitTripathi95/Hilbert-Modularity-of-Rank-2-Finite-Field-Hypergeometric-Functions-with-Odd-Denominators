@@ -1,0 +1,3 @@
+import PaperIII.Manuscript59
+#print axioms PaperIII.Manuscript59.elementary_pair_irreducible
+#print axioms PaperIII.Manuscript59.large_image_abelian

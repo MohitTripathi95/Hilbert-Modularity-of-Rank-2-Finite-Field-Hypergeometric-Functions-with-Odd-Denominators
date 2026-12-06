@@ -30,7 +30,7 @@
       "dependencies": "none",
       "obligations": "canonical exterior square and determinant twist",
       "module": "LemmaDuality",
-      "status": "certification-component-repair-submitted",
+      "status": "certification-component-audit-passed-full-lemma-pending",
       "priority_module": "PriorityDuality",
       "certification_modules": [
         "NearTermDuality"
@@ -155,7 +155,7 @@
       "dependencies": "none",
       "obligations": "Schur and quadratic quotient",
       "module": "LemmaTwists",
-      "status": "certification-component-repair-submitted",
+      "status": "certification-component-audit-passed-full-lemma-pending",
       "certification_modules": [
         "NearTermSchur",
         "NearTermDescent"
@@ -169,7 +169,7 @@
       "dependencies": "33 shared Schur argument",
       "obligations": "cyclotomic field; residual Schur; semisimplification",
       "module": "LemmaTwists",
-      "status": "certification-component-repair-submitted",
+      "status": "certification-component-audit-passed-full-lemma-pending",
       "certification_modules": [
         "NearTermFields",
         "NearTermSchur",
@@ -184,7 +184,7 @@
       "dependencies": "none",
       "obligations": "cyclotomic inclusions and abelian cyclic towers",
       "module": null,
-      "status": "certification-component-repair-submitted",
+      "status": "certification-component-audit-passed-full-lemma-pending",
       "certification_modules": [
         "NearTermFields"
       ]
@@ -241,10 +241,11 @@
       "dependencies": "none",
       "obligations": "periodic Gauss indices and exact comparison of definitions",
       "module": "LemmaParameters",
-      "status": "certification-component-audit-passed-full-lemma-pending",
+      "status": "manuscript_statement_candidate_submitted",
       "certification_modules": [
         "NearTermBCM"
-      ]
+      ],
+      "manuscript_module": "Manuscript42"
     },
     {
       "id": 46,
@@ -274,10 +275,11 @@
       "dependencies": "none",
       "obligations": "perfectness SL2; abelian restriction; irreducibility",
       "module": null,
-      "status": "certification-component-repair-submitted",
+      "status": "manuscript_statement_candidate_submitted",
       "certification_modules": [
         "NearTermLargeImage"
-      ]
+      ],
+      "manuscript_module": "Manuscript59"
     },
     {
       "id": 67,
@@ -287,11 +289,12 @@
       "dependencies": "none",
       "obligations": "unique rational unipotent eigenline; irreducible charpoly",
       "module": "LemmaMonodromy",
-      "status": "certification-component-repair-submitted",
+      "status": "manuscript_statement_candidate_submitted",
       "priority_module": "PriorityUnipotent",
       "certification_modules": [
         "NearTermUnipotent"
-      ]
+      ],
+      "manuscript_module": "Manuscript67"
     },
     {
       "id": 71,
@@ -301,11 +304,12 @@
       "dependencies": "none",
       "obligations": "real Hodge pieces; comparison and determinant",
       "module": "LemmaOddness",
-      "status": "certification-component-repair-submitted",
+      "status": "manuscript_statement_candidate_submitted",
       "priority_module": "PriorityBetti",
       "certification_modules": [
         "NearTermBetti"
-      ]
+      ],
+      "manuscript_module": "Manuscript71"
     },
     {
       "id": 72,

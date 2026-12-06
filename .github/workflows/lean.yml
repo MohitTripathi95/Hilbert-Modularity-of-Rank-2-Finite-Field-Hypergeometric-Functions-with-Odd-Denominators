@@ -59,6 +59,14 @@ jobs:
             module: NearTermLargeImage
           - component: target-38-NearTermOddness
             module: NearTermOddness
+          - component: manuscript-42
+            module: Manuscript42
+          - component: manuscript-67
+            module: Manuscript67
+          - component: manuscript-71
+            module: Manuscript71
+          - component: manuscript-59
+            module: Manuscript59
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

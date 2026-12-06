@@ -170,3 +170,13 @@ import PaperIII
 #print axioms PaperIII.NearTermOddness.graded_preserves_det
 #print axioms PaperIII.NearTermOddness.semisimple_comparison_det
 #print axioms PaperIII.NearTermOddness.oddness_from_graded_comparison
+#print axioms PaperIII.Manuscript42.gprvTerm
+#print axioms PaperIII.Manuscript42.bcmTerm
+#print axioms PaperIII.Manuscript42.gauss_zero_extended
+#print axioms PaperIII.Manuscript42.bcm_gprv_normalization
+#print axioms PaperIII.Manuscript67.nilpotent_matrix_sq_zero
+#print axioms PaperIII.Manuscript67.unipotent_frobenius
+#print axioms PaperIII.Manuscript71.betti_oddness
+#print axioms PaperIII.Manuscript71.betti_oddness_dual_twist
+#print axioms PaperIII.Manuscript59.elementary_pair_irreducible
+#print axioms PaperIII.Manuscript59.large_image_abelian
