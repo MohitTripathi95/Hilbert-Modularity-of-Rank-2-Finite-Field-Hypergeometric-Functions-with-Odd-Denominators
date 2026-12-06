@@ -8,7 +8,8 @@ extension vector space. Dedekind independence replaces averaging by
 the group order, which might vanish in the coefficient field. -/
 namespace PaperIII.SemilinearFixedBasis
 noncomputable section
-variable {K L V : Type*} [Field K] [Field L] [Algebra K L]
+universe uV
+variable {K L : Type*} {V : Type uV} [Field K] [Field L] [Algebra K L]
   [FiniteDimensional K L] [IsGalois K L] [AddCommGroup V] [Module L V]
 
 structure Action where
@@ -56,11 +57,12 @@ theorem fixed_span_top (A : Action (K := K) (L := L) (V := V)) :
   exact hf hi
 
 theorem exists_fixed_basis (A : Action (K := K) (L := L) (V := V)) :
-    ∃ (ι : Type _) (b : Module.Basis ι L V), ∀ i g, A.act g (b i) = b i := by
+    ∃ (ι : Type uV) (b : Module.Basis ι L V), ∀ i g, A.act g (b i) = b i := by
   classical
   have h : ⊤ ≤ Submodule.span L (fixed A) := (fixed_span_top A).ge
-  let b := Module.Basis.ofSpan h
-  exact ⟨_,b,fun i g => (Module.Basis.ofSpan_subset h ⟨i,rfl⟩) g⟩
+  refine ⟨_, Module.Basis.ofSpan h, ?_⟩
+  intro i g
+  exact (Module.Basis.ofSpan_subset h ⟨i,rfl⟩) g
 
 theorem fixed_basis_coordinates (A : Action (K := K) (L := L) (V := V))
     {ι : Type*} [Fintype ι] (b : Module.Basis ι L V)
@@ -74,7 +76,18 @@ theorem fixed_basis_coordinates (A : Action (K := K) (L := L) (V := V))
     rw [map_sum,hv g] at hh
     simpa only [A.smul_act,hb] using hh
   have hi := congrArg (fun w => b.repr w i) he
-  simpa [map_sum,Finsupp.finset_sum_apply,b.repr_self] using hi
+  change (b.repr (∑ j : ι, g (b.repr v j) • b j)) i = b.repr v i at hi
+  rw [map_sum, Finsupp.finsetSum_apply] at hi
+  calc
+    g (b.repr v i) = (b.repr (g (b.repr v i) • b i)) i := by
+      simp [b.repr_self]
+    _ = ∑ j : ι, (b.repr (g (b.repr v j) • b j)) i := by
+      symm
+      apply Finset.sum_eq_single i
+      · intro j _ hj
+        simp [b.repr_self, Finsupp.single_apply, hj, Ne.symm hj]
+      · simp
+    _ = b.repr v i := hi
 
 end
 end PaperIII.SemilinearFixedBasis

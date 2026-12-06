@@ -17,8 +17,7 @@ theorem det_add_rank_two (hd : Module.finrank k V = 2)
     (A B : Module.End k V) :
     (A+B).det = A.det+B.det+LinearMap.trace k V A*LinearMap.trace k V B-
       LinearMap.trace k V (A*B) := by
-  let b := Module.finBasisOfFinrankEq hd
-  change _ = _
+  let b : Module.Basis (Fin 2) k V := Module.finBasisOfFinrankEq k V hd
   simp only [← LinearMap.det_toMatrix b, LinearMap.trace_eq_matrix_trace k b]
   change (LinearMap.toMatrix b b (A+B)).det = _
   simp only [map_add, LinearMap.toMatrix_mul, Matrix.det_fin_two,
@@ -34,8 +33,9 @@ theorem group_algebra_det (r : Representation k G V) (s : Representation k G W)
   induction a using MonoidAlgebra.induction_linear with
   | zero => simp [hdV,hdW]
   | add a b ha hb =>
-    rw [map_add,map_add,det_add_rank_two hdV,det_add_rank_two hdW,ha,hb,
-      htr a,htr b,← map_mul,← map_mul,htr (a*b)]
+    rw [map_add r.asAlgebraHom a b, map_add s.asAlgebraHom a b,
+      det_add_rank_two hdV, det_add_rank_two hdW, ha, hb, htr a, htr b,
+      ← map_mul r.asAlgebraHom a b, ← map_mul s.asAlgebraHom a b, htr (a*b)]
   | single g c =>
     simp only [Representation.asAlgebraHom_single,LinearMap.det_smul,hdV,hdW,hd g]
 
@@ -123,7 +123,10 @@ def lineCharacter (r : Representation k G V) (hd : Module.finrank k V = 1) : G �
   map_mul' g h := by
     change LinearMap.trace k V (r (g*h)) = r.character g * r.character h
     rw [map_mul,line_action r hd g,line_action r hd h]
-    simp [LinearMap.trace_id,hd,smul_mul_assoc,mul_smul_comm]
+    have hid : (LinearMap.id : Module.End k V) * LinearMap.id = LinearMap.id := by
+      change (1 : Module.End k V) * 1 = 1
+      exact one_mul 1
+    simp [hid,LinearMap.trace_id,hd,smul_mul_assoc,mul_smul_comm,mul_comm]
 
 def pairRep (a b : G →* k) : Representation k G (k × k) where
   toFun g := (a g • (LinearMap.id : k →ₗ[k] k)).prodMap (b g • LinearMap.id)
@@ -138,7 +141,8 @@ theorem pairRep_trace (a b : G →* k) (g : G) :
 
 theorem pairRep_det (a b : G →* k) (g : G) :
     (pairRep a b g).det = a g * b g := by
-  change ((a g • (LinearMap.id : k →ₗ[k] k)).prodMap (b g • LinearMap.id)).det = _
+  change ((a g • (LinearMap.id : k →ₗ[k] k)).prodMap
+    (b g • (LinearMap.id : k →ₗ[k] k))).det = _
   rw [LinearMap.det_prodMap]
   simp
 
@@ -161,7 +165,8 @@ theorem split_from_complement (r : Representation k G V) (hd : Module.finrank k 
   let b := lineCharacter T.toRepresentation ht
   refine ⟨a,b,⟨Representation.Equiv.mk e ?_⟩⟩
   intro g
-  ext x
+  apply LinearMap.ext
+  intro x
   change e ((pairRep a b g) x) = r g (e x)
   change (↑(eU (a g * x.1)) : V) + ↑(eT (b g * x.2)) =
       r g ((↑(eU x.1) : V) + ↑(eT x.2))
