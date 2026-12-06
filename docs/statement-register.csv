@@ -31,7 +31,7 @@ id,environment,source_line,label,status
 30,proposition,1770,prop:edgegeneric,not certified
 31,theorem,1779,thm:uniformodd,not certified
 32,lemma,1796,lem:promotion,not certified
-33,lemma,1814,lem:quadratic-descent,not certified
+33,lemma,1814,lem:quadratic-descent,certified
 34,lemma,1830,lem:residual-quadratic-descent,not certified
 35,lemma,1886,lem:generalfields,certified
 36,lemma,1899,lem:cuspidalbasechange,not certified

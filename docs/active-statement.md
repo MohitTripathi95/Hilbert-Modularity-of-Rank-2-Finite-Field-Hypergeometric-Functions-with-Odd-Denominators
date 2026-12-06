@@ -140,3 +140,7 @@ After certifying 11 and 35 at 0677253, deploy actual scalar extension of rank-tw
 ## Coefficient descent repair — run 47626947329
 
 38/39 component jobs passed. Only error was `simp made no progress` at line 19 after the previous rewrite; blanket simplification was inappropriate for the already definitionally equal main goal. Use explicit rfl, map_zero i, map_one i alternatives on the individual goals. No statement or assumption changed. Previous 250-declaration replay and seven certifications preserved. New component audit, integrated build and independent replay pending.
+
+## Lemma 33 certified
+
+Exact original lines 1814–1827 and source hash checked. Run 47627602613 at 477249d: 41/41 jobs passed, full builds 8974 jobs and 255 unique audited declarations each. General characteristic-zero coefficient descent now verified; final correspondence report explains transported bases, actual quadratic cyclotomic extension, restriction kernel and finite quotient character. Register now 8/31 lemmas, 8/82 entries. No Lean code changed in this certification commit. Next: 34 and 38.

@@ -5,3 +5,7 @@ Register ID 33; original LaTeX lines 1814–1827; SHA-256 ecee68996255484d7fb65b
 ## Candidate for remaining gate
 
 CoefficientDescent.lean defines actual matrix scalar extension to AlgebraicClosure K, applies verified quadratic_quotient_descent, proves compatibility of the two sign characters under the original coefficient embedding, and descends the two possible matrix equalities using injectivity. The Galois version uses the actual restriction map. The common restricted basis is obtained by transporting a basis through the given isomorphism in the manuscript; no equality of representations in arbitrary fixed bases is presumed. Candidate requires build, independent replay and final correspondence review. Cyclotomic specialization uses the already verified actual quadratic_degree and cyclotomic abelianity, with identification of absolute Galois subgroup via restriction kernel; this final correspondence still needs review. Register unchanged at 7/31.
+
+## Resolved
+
+The coefficient-field candidate passed all checks at 477249d, run 47627602613. The final correspondence review is recorded in [lem-quadratic-descent.md](lem-quadratic-descent.md). This earlier pending report is retained as history, not a current blocker.
