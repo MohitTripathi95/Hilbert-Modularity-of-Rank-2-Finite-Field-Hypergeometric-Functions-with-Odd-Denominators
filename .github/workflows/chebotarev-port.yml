@@ -60,6 +60,12 @@ jobs:
               s=p.read_text()
               assert s.count(old)==count, f'Unexpected source: {name}'
               p.write_text(s.replace(old,new))
+          round5=[["CebotarevDensity/CyclotomicNormResidue.lean","    rw [Ideal.absNorm_eq_pow_inertiaDeg_of_liesOver 𝔓 𝔭 ‹𝔭.IsPrime› h𝔭ne]","    rw [← Ideal.absNorm_pow_inertiaDeg 𝔭 𝔓]",1],["CebotarevDensity/CyclotomicNormResidue.lean","    rw [← ConjClasses.mk_eq_mk_iff_isConj, ← hclass, ConjClasses.mk, Quotient.out_eq]","    rw [← ConjClasses.mk_eq_mk_iff_isConj, ← hclass]\n    exact Quotient.out_eq (frobeniusClass K L 𝔭)",1],["CebotarevDensity/CyclotomicNormResidue.lean","    rw [← ConjClasses.mk_eq_mk_iff_isConj, hclass.symm, ConjClasses.mk, Quotient.out_eq]","    rw [← ConjClasses.mk_eq_mk_iff_isConj, hclass.symm]\n    exact (Quotient.out_eq (frobeniusClass K L 𝔭)).symm",1],["CebotarevDensity/CyclotomicNormResidue.lean","  have hinert : (𝔮.under (𝓞 K)).inertiaDeg 𝔮 = 1 := by\n    rw [Ideal.inertiaDeg_algebraMap]\n    exact hresdeg 𝔮 h𝔮p h𝔮lo\n  have hunder : 𝔮.under (𝓞 K) = 𝔭 := h𝔮lo.over.symm\n  rw [Ideal.absNorm_eq_pow_inertiaDeg_of_liesOver 𝔮 (𝔮.under (𝓞 K)) inferInstance\n    (hunder ▸ UnramifiedIn.ne_bot K L hunr), hinert, pow_one, hunder]","  have hunder : 𝔮.under (𝓞 K) = 𝔭 := h𝔮lo.over.symm\n  have hpne : 𝔭 ≠ ⊥ := UnramifiedIn.ne_bot K L hunr\n  have hqne : 𝔮 ≠ ⊥ := Ideal.ne_bot_of_liesOver_of_ne_bot hpne 𝔮\n  haveI : 𝔮.IsMaximal := h𝔮p.isMaximal hqne\n  haveI : (𝔮.under (𝓞 K)).IsMaximal := (inferInstance : (𝔮.under (𝓞 K)).IsPrime).isMaximal (hunder ▸ hpne)\n  have hinert : 𝔮.inertiaDeg (𝓞 K) = 1 := by\n    rw [Ideal.inertiaDeg_eq_of_isMaximal (𝔮.under (𝓞 K)) 𝔮]\n    exact hresdeg 𝔮 h𝔮p h𝔮lo\n  rw [← Ideal.absNorm_pow_inertiaDeg (𝔮.under (𝓞 K)) 𝔮, hinert, pow_one, hunder]",1]]
+          for name,old,new,count in round5:
+              p=Path(name)
+              s=p.read_text()
+              assert s.count(old)==count, f'Unexpected source: {name}'
+              p.write_text(s.replace(old,new))
           for name,old,new in edits:
               p=Path(name)
               s=p.read_text()

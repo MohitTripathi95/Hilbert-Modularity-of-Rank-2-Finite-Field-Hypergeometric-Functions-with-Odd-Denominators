@@ -36,7 +36,9 @@ theorem residue_card_three_or_nine {k : Type*} [Field k] [Finite k] [Algebra (ZM
   have hp : 0 < Module.finrank (ZMod 3) k := Module.finrank_pos
   have hle := Nat.le_of_dvd (by decide : 0 < 2) hd
   have h : Module.finrank (ZMod 3) k = 1 ∨ Module.finrank (ZMod 3) k = 2 := by omega
-  rw [Module.natCard_eq_pow_finrank]
+  have hpow : Nat.card k = Nat.card (ZMod 3) ^ Module.finrank (ZMod 3) k :=
+    Module.natCard_eq_pow_finrank
+  rw [hpow]
   have hcard : Nat.card (ZMod 3) = 3 := by simp
   rw [hcard]
   rcases h with h | h <;> simp [h]
