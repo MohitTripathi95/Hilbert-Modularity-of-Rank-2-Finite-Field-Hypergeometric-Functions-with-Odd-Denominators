@@ -36,8 +36,8 @@ theorem odd_root_double_field_identity [CharZero K] {N : ℕ} (hN : 0 < N)
 theorem primitive_triple_trace_integral [CharZero K] {N m : ℕ}
     (hN : 0 < N) {z : K} (hz : IsPrimitiveRoot z N) :
     IsIntegral ℤ (z^m + z⁻¹^m) := by
-  have h1 : IsIntegral ℤ z := hz.isIntegral
-  have h2 : IsIntegral ℤ z⁻¹ := hz.inv.isIntegral
+  have h1 : IsIntegral ℤ z := hz.isIntegral hN
+  have h2 : IsIntegral ℤ z⁻¹ := hz.inv.isIntegral hN
   exact (h1.pow m).add (h2.pow m)
 
 end

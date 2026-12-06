@@ -45,7 +45,8 @@ theorem graded_trace (r : Representation k G V) (hd : Module.finrank k V = 2)
     (U : Subrepresentation r) (g : G) :
     r.character g = (gradedRep r U).character g := by
   have hdim : Module.finrank k (U.toSubmodule × (V ⧸ U.toSubmodule)) = 2 := by
-    rw [Module.finrank_prod,U.toSubmodule.finrank_quotient_add_finrank] <;> first | exact hd | omega
+    rw [Module.finrank_prod,add_comm,U.toSubmodule.finrank_quotient_add_finrank]
+    exact hd
   have h := graded_shifted_det r U g
   rw [det_add_one _ hd,det_add_one _ hdim,graded_det r U g] at h
   change LinearMap.trace k V (r g) =

@@ -14,8 +14,8 @@ theorem edge_from_restriction_coefficients
     (r s : Representation k G V) (hd : Module.finrank k V = 2)
     [Representation.IsIrreducible (show Representation k q.ker V from r.comp q.ker.subtype)]
     [Representation.IsSemisimpleRepresentation (show Representation k q.ker V from s.comp q.ker.subtype)]
-    (ht : ∀ g : q.ker, (r.comp q.ker.subtype).character g =
-      (s.comp q.ker.subtype).character g)
+    (ht : ∀ g : q.ker, (show Representation k q.ker V from r.comp q.ker.subtype).character g =
+      (show Representation k q.ker V from s.comp q.ker.subtype).character g)
     (hdet : ∀ g : q.ker, (r g.val).det = (s g.val).det) :
     ∃ (chi : G →* kˣ) (e : V ≃ₗ[k] V),
       (chi = 1 ∨ chi = (FinalDescent.signCharacter (K := k) hQ).comp q) ∧
@@ -31,7 +31,7 @@ theorem edge_from_restriction_coefficients
   obtain ⟨j⟩ := RankTwoBrauerNesbitt.iso_if_source_irreducible rr ss hd hd ht hdet
   let e := j.symm.toLinearEquiv
   have he (h : q.ker) (v : V) : e (s h.val v) = r h.val (e v) := by
-    exact j.symm.toIntertwiningMap.isIntertwining h v
+    exact Representation.IntertwiningMap.isIntertwining ss rr j.symm.toIntertwiningMap h v
   obtain ⟨chi,hchi,h⟩ := FinalResidualDescent.residual_quotient_descent q hq hQ r s e he
   exact ⟨chi,e,hchi,h⟩
 
