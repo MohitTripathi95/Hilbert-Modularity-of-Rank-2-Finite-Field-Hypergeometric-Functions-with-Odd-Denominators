@@ -31,7 +31,7 @@ theorem dual_and_twist_preserve_odd
     (z : L) (hz : z*z = 1) :
     (A⁻¹).transpose.det = -1 ∧ (z • A).det = -1 := by
   constructor
-  · rw [Matrix.det_transpose,Matrix.det_nonsing_inv,ha,inv_neg,inv_one]
+  · rw [Matrix.det_transpose,Matrix.det_nonsing_inv,ha,Ring.inverse_eq_inv,inv_neg,inv_one]
   · rw [LemmaOddness.determinant_scalar_twist z A hz,ha]
 end
 end PaperIII.NearTermBetti

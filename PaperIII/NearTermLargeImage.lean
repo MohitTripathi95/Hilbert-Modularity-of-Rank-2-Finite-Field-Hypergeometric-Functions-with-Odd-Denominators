@@ -42,7 +42,7 @@ theorem sl2_image_perfect {K J : Type*} [Field K] [Fintype K] [Group J]
     (hk : 3 < Fintype.card K) (i : SL(2,K) →* J) :
     ⁅i.range,i.range⁆ = i.range := by
   have h := congrArg (Subgroup.map i) (sl2_perfect_of_card hk)
-  rw [commutator_def,Subgroup.map_commutator,Subgroup.map_top,Subgroup.map_top] at h
+  rw [commutator_def,Subgroup.map_commutator,Subgroup.map_top] at h
   exact h
 
 theorem sl2_survives_abelian_restriction {K G J : Type*}

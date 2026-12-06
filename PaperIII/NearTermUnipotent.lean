@@ -40,7 +40,7 @@ theorem rankTwo_invariant_submodule_trivial {E : Type*} [Field E]
     · have hh := W.smul_mem (v 1)⁻¹ (W.sub_mem (hU v hv) hv)
       convert hh using 1
       ext i
-      fin_cases i <;> simp [e₀,LemmaMonodromy.U0,Matrix.mulVec,dotProduct,Fin.sum_univ_two,hz,Pi.sub_apply]
+      fin_cases i <;> simp [e₀,LemmaMonodromy.U0,Matrix.mulVec,dotProduct,Fin.sum_univ_two,hz,Pi.sub_apply,vecHead,vecTail,add_comm]
   have h10 : f (A 1 0) ≠ 0 := (map_ne_zero f).mpr
     (PriorityUnipotent.irreducible_charpoly_lower_left A hi)
   have he₁ : e₁ ∈ W := by
@@ -48,7 +48,7 @@ theorem rankTwo_invariant_submodule_trivial {E : Type*} [Field E]
       (W.sub_mem (hA e₀ he₀) (W.smul_mem (f (A 0 0)) he₀))
     convert hh using 1
     ext i
-    fin_cases i <;> simp [e₀,e₁,Matrix.mulVec,dotProduct,Fin.sum_univ_two,h10,Pi.sub_apply]
+    fin_cases i <;> simp [e₀,e₁,Matrix.mulVec,dotProduct,Fin.sum_univ_two,h10,Pi.sub_apply,vecHead,vecTail]
   apply le_antisymm le_top
   intro x _
   have hh := W.add_mem (W.smul_mem (x 0) he₀) (W.smul_mem (x 1) he₁)

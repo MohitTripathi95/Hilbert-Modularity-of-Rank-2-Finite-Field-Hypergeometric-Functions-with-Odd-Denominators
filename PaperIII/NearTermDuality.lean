@@ -20,6 +20,7 @@ def scalarTwist (chi : G →* Kˣ) (rho : Representation K G V) : Representation
     apply LinearMap.ext
     intro v
     simp only [map_mul, Units.val_mul, LinearMap.smul_apply, Module.End.mul_apply, map_smul,smul_smul]
+    rw [mul_comm (chi g : K) (chi h : K)]
 
 theorem inverse_det_intertwiner (b : Module.Basis (Fin 2) K V)
     (rho : Representation K G V) :
@@ -28,7 +29,15 @@ theorem inverse_det_intertwiner (b : Module.Basis (Fin 2) K V)
   refine ⟨LemmaDuality.alternatingEquiv b,?_⟩
   intro g v
   rw [PriorityDuality.alternating_dual_inverse_det]
-  change _ = _
-  simp [scalarTwist,determinantCharacter,MonoidHom.inv_apply]
+  have hd : LinearMap.det (rho g⁻¹) = (LinearMap.det (rho g))⁻¹ := by
+    have h : LinearMap.det (rho g) * LinearMap.det (rho g⁻¹) = 1 := by
+      rw [← map_mul, ← map_mul, mul_inv_cancel, map_one, map_one]
+    have hn : LinearMap.det (rho g) ≠ 0 := by
+      intro hzero
+      rw [hzero,zero_mul] at h
+      exact zero_ne_one h
+    apply (mul_left_cancel₀ hn)
+    rw [h,mul_inv_cancel₀ hn]
+  simp [scalarTwist,determinantCharacter,MonoidHom.inv_apply,hd]
 end
 end PaperIII.NearTermDuality

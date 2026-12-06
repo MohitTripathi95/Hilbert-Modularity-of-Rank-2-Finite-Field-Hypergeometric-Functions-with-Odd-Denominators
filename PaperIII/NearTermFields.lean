@@ -22,7 +22,9 @@ theorem trace_power_mem (z : L) (hz : z ≠ 0) (n : ℕ) :
   have h : ∀ n : ℕ, z^n+z⁻¹^n ∈ realField z ∧ z^(n+1)+z⁻¹^(n+1) ∈ realField z := by
     intro n
     induction n with
-    | zero => simpa using And.intro ((realField z).natCast_mem 2) ht
+    | zero =>
+      simpa only [pow_zero, zero_add, pow_one] using
+        And.intro ((realField z).add_mem (realField z).one_mem (realField z).one_mem) ht
     | succ n ih =>
       refine ⟨ih.2,?_⟩
       have he : z^(n+1+1)+z⁻¹^(n+1+1) =
@@ -51,19 +53,25 @@ theorem real_field_of_divisor {M N : ℕ} [NeZero N] {z w : L}
   rw [← hn]
   exact real_power_inclusion z (hz.ne_zero (NeZero.ne N)) n
 
-theorem relative_abelian (A B : IntermediateField ℚ L) (h : A ≤ B)
-    [IsAbelianGalois ℚ L] :
+theorem relative_abelian {K E : Type*} [Field K] [Field E] [Algebra K E]
+    (A B : IntermediateField K E) (h : A ≤ B) [IsAbelianGalois K E] :
     letI : Algebra A B := (IntermediateField.inclusion h).toRingHom.toAlgebra
     IsAbelianGalois A B := by
   letI : Algebra A B := (IntermediateField.inclusion h).toRingHom.toAlgebra
-  letI : IsScalarTower ℚ A B := IsScalarTower.of_algebraMap_eq' (IntermediateField.inclusion h).comp_algebraMap.symm
-  exact IsAbelianGalois.tower_top ℚ A B
+  letI : IsScalarTower K A B := IsScalarTower.of_algebraMap_eq'
+    (IntermediateField.inclusion h).comp_algebraMap.symm
+  letI : IsAbelianGalois K B := inferInstance
+  exact IsAbelianGalois.tower_top K A B
 
 theorem primitive_not_fixed_by_inversion {N : ℕ} (hN : 2 < N) {z : L}
     (hz : IsPrimitiveRoot z N) : z ≠ z⁻¹ := by
   intro he
   have hn : z ≠ 0 := hz.ne_zero (by omega)
-  have hp : z^2 = 1 := by rw [pow_two, ← he]; simpa only [he] using inv_mul_cancel₀ hn
+  have hp : z^2 = 1 := by
+    calc
+      z^2 = z*z := pow_two z
+      _ = z⁻¹*z := congrArg (· * z) he
+      _ = 1 := inv_mul_cancel₀ hn
   have hd := Nat.le_of_dvd (by decide : 0 < 2) (hz.dvd_of_pow_eq_one 2 hp)
   omega
 end

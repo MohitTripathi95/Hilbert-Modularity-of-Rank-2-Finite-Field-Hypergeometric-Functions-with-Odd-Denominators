@@ -1,4 +1,3 @@
-import PaperIII.NearTermSchur
 import PaperIII.LemmaTwists
 /-! Lemmas 33/34: construct the scalar character from a pointwise
 comparison and prove that it has square one when the quotient has
