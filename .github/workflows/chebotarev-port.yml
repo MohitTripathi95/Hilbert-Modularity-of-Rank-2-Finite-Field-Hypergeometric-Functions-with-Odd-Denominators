@@ -54,6 +54,12 @@ jobs:
               s=p.read_text()
               assert s.count(old)==count, f'Unexpected source: {name}'
               p.write_text(s.replace(old,new))
+          round4=[["CebotarevDensity/Frobenius.lean","(Algebra.isUnramifiedAt_iff_of_isDedekindDomain (𝓞 K)).mp","(Ideal.ramificationIdx_eq_one_iff (q := 𝔓) (R := 𝓞 K)).mpr",1],["CebotarevDensity/Frobenius.lean","    (Algebra.isUnramifiedAt_iff_of_isDedekindDomain hPbot).mpr h","    (Ideal.ramificationIdx_eq_one_iff (q := 𝔓) (R := 𝓞 K)).mp (by\n      rw [← Ideal.ramificationIdx'_eq_ramificationIdx (𝔓.under (𝓞 K)) 𝔓 hpbot]\n      exact h)",1],["CebotarevDensity/Frobenius.lean","    rw [← MonoidHom.ker_eq_bot_iff, Ideal.Quotient.ker_stabilizerHom,\n      inertiaGroup_trivial_of_unramified K L 𝔓 h, Subgroup.bot_subgroupOf]","    rw [← MonoidHom.ker_eq_bot_iff, Ideal.Quotient.ker_stabilizerHom]\n    change (Ideal.inertia Gal(L/K) 𝔓).subgroupOf (MulAction.stabilizer Gal(L/K) 𝔓) = ⊥\n    rw [inertiaGroup_trivial_of_unramified K L 𝔓 h, Subgroup.bot_subgroupOf]",1],["CebotarevDensity/Frobenius.lean","  rwa [hset, ← Nat.card_coe_set_eq] at H","  rw [Ideal.inertiaDeg_eq_of_isMaximal (𝔓₀.under (𝓞 K)) 𝔓₀] at H\n  rwa [hset, ← Nat.card_coe_set_eq] at H",1]]
+          for name,old,new,count in round4:
+              p=Path(name)
+              s=p.read_text()
+              assert s.count(old)==count, f'Unexpected source: {name}'
+              p.write_text(s.replace(old,new))
           for name,old,new in edits:
               p=Path(name)
               s=p.read_text()

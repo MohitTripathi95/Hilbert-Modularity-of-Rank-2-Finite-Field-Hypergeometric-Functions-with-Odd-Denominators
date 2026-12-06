@@ -44,7 +44,7 @@ id,environment,source_line,label,status
 43,proposition,2301,prop:threeanchor,not certified
 44,theorem,2344,thm:threeprime,not certified
 45,definition,2362,,not certified
-46,lemma,2378,lem:finitefielddescent,not certified
+46,lemma,2378,lem:finitefielddescent,certified
 47,proposition,2411,prop:aux3template,not certified
 48,lemma,2461,lem:fivefield,not certified
 49,proposition,2492,prop:fivethin,not certified

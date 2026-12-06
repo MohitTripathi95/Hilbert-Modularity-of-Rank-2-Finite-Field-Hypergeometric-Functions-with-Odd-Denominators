@@ -1,3 +1,4 @@
+import PaperIII.LevelFiveDescent
 import PaperIII.FiniteFieldDescentAssembly
 import PaperIII.AbsoluteRankTwoSchur
 import PaperIII.EulerQuadraticEdge
@@ -456,3 +457,11 @@ import PaperIII
 
 #print axioms PaperIII.FiniteFieldDescentAssembly.schur_power_in_base
 #print axioms PaperIII.FiniteFieldDescentAssembly.finite_trace_field_descent
+
+#print axioms PaperIII.LevelFiveDescent.level_five_real_degree
+#print axioms PaperIII.LevelFiveDescent.level_five_trace_sqrt
+#print axioms PaperIII.LevelFiveDescent.quadratic_mod_three_no_root
+#print axioms PaperIII.LevelFiveDescent.trace_quadratic_mod_three_no_root
+#print axioms PaperIII.LevelFiveDescent.residue_card_three_or_nine
+#print axioms PaperIII.LevelFiveDescent.trace_field_from_dense_frobenius
+#print axioms PaperIII.LevelFiveDescent.level_five_residual_model
