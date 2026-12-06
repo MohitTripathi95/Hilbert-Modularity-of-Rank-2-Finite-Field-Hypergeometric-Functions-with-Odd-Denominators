@@ -32,7 +32,9 @@ theorem oddness_transfer_integral
   have hs : rs c * rs c = 1 := by rw [← map_mul,hc c hC,map_one]
   have hchi := involution_scalar_character chi c (hc c hC)
   have hcon := hss c hC
-  rw [← RingHom.map_det, ← RingHom.map_det, ht c hC, map_neg,map_one,pow_two,hchi,one_mul] at hcon
+  have hmap (A : Matrix (Fin 2) (Fin 2) R) : (A.map red).det = red A.det := by
+    simp only [Matrix.det_fin_two, Matrix.map_apply, map_sub, map_mul]
+  rw [hmap, hmap, ht c hC, map_neg,map_one,pow_two,hchi,one_mul] at hcon
   exact LemmaOddness.odd_sign_lifts red _ (determinant_involution _ hs) h2 hcon
 
 /-- A stable one-dimensional constituent gives upper triangular matrices;
@@ -49,6 +51,10 @@ theorem determinant_conjugate_eq (A P : Matrix (Fin 2) (Fin 2) k)
   rw [Matrix.det_mul, Matrix.det_mul]
   calc
     _ = A.det*(P⁻¹.det*P.det) := by ring
-    _ = _ := by rw [Matrix.det_nonsing_inv_mul_det hP,mul_one]
+    _ = _ := by
+      have h : P⁻¹.det * P.det = 1 := by
+        have he := congrArg Matrix.det (Matrix.nonsing_inv_mul P hP)
+        simpa only [Matrix.det_mul, Matrix.det_one] using he
+      rw [h,mul_one]
 
 end PaperIII.PriorityOddness

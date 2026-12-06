@@ -36,7 +36,7 @@ theorem hodge_swap_basis
       have hbot : u ∈ (⊥ : Submodule K (Fin 2 → K)) := by
         rw [← hPQ.eq_bot]
         exact ⟨hu,hQ⟩
-      exact hne (Submodule.mem_bot.mp hbot)
+      exact hne (by simpa using hbot)
   let b := basisOfPiSpaceOfLinearIndependent hLin
   have hb0 : b 0 = u := by simp [b,coe_basisOfPiSpaceOfLinearIndependent]
   have hb1 : b 1 = F u := by simp [b,coe_basisOfPiSpaceOfLinearIndependent]
@@ -60,7 +60,12 @@ The field embeddings model complexification and the l-adic comparison. -/
 theorem betti_etale_sign_transport {C L : Type*} [Field C] [Field L]
     (ic : ℚ →+* C) (il : ℚ →+* L) (B : Matrix (Fin 2) (Fin 2) ℚ)
     (h : (B.map ic).det = -1) : (B.map il).det = -1 := by
-  rw [← RingHom.map_det] at h ⊢
+  have hc : (B.map ic).det = ic B.det := by
+    simp only [Matrix.det_fin_two, Matrix.map_apply, map_sub, map_mul]
+  have hl : (B.map il).det = il B.det := by
+    simp only [Matrix.det_fin_two, Matrix.map_apply, map_sub, map_mul]
+  rw [hc] at h
+  rw [hl]
   have hB : B.det = -1 := ic.injective (by simpa only [map_neg,map_one] using h)
   rw [hB,map_neg,map_one]
 

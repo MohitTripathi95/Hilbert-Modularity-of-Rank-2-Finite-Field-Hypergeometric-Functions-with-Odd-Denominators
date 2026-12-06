@@ -1,4 +1,5 @@
 import PaperIII.LemmaDuality
+import Mathlib.LinearAlgebra.ExteriorPower.Basic
 
 /-! Source lemma 11, lem:automorphic-duality, lines 379–403.
 The canonical exterior-square pairing is independent of a basis. We
@@ -10,7 +11,7 @@ open scoped BigOperators
 noncomputable section
 variable {K V G : Type*} [Field K] [AddCommGroup V] [Module K V] [Group G]
 
-def wedgePair (v w : V) : exteriorPower K 2 V :=
+def wedgePair (v w : V) : ⋀[K]^2 V :=
   exteriorPower.ιMulti K 2 ![v,w]
 
 theorem wedgePair_natural (f : V →ₗ[K] V) (v w : V) :

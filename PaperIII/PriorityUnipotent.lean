@@ -42,7 +42,8 @@ theorem rational_unipotent_normal_basis
   have hv : ∃ v, N v ≠ 0 := by
     by_contra! h
     apply hn
-    ext v
+    apply LinearMap.ext
+    intro v
     exact h v
   obtain ⟨v,hv⟩ := hv
   obtain ⟨b,hb0,hb1⟩ := nilpotent_basis N hu v hv
@@ -57,6 +58,7 @@ theorem rational_unipotent_normal_basis
     rw [hb0,hb1]
     change U v = (U-1) v+v
     simp
+  refine ⟨b, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;> simp [LinearMap.toMatrix_apply,h0,h1,LemmaMonodromy.U0]
 
@@ -69,9 +71,9 @@ theorem irreducible_charpoly_lower_left (A : Matrix (Fin 2) (Fin 2) k)
     simp
     ring
   have hd := Polynomial.degree_eq_one_of_irreducible_of_root hi hr
-  have hd' := Polynomial.natDegree_eq_of_degree_eq_some hd
-  rw [Matrix.charpoly_natDegree_eq_dim,Fintype.card_fin] at hd'
-  omega
+  have hd' : A.charpoly.natDegree = 1 := Polynomial.natDegree_eq_of_degree_eq_some hd
+  have hd2 : A.charpoly.natDegree = 2 := by rw [Matrix.charpoly_natDegree_eq_dim,Fintype.card_fin]
+  exact (by decide : (2 : ℕ) ≠ 1) (hd2.symm.trans hd')
 
 theorem no_common_line_normal_basis {E : Type*} [Field E] (f : k →+* E)
     (A : Matrix (Fin 2) (Fin 2) k) (hi : Irreducible A.charpoly)
@@ -94,7 +96,7 @@ theorem no_common_line_normal_basis {E : Type*} [Field E] (f : k →+* E)
     ext i
     fin_cases i <;> simp [h,hv1]
   simp [Matrix.mulVec,dotProduct,Fin.sum_univ_two,hv1] at hA1
-  exact (mul_ne_zero ((map_ne_zero f).mpr (irreducible_charpoly_lower_left A hi)) hv0) hA1
+  exact (irreducible_charpoly_lower_left A hi) (hA1.resolve_right hv0)
 
 /-- In a rational basis the two operators have no common invariant line
 over any extension field. Applied to elements of H this excludes every

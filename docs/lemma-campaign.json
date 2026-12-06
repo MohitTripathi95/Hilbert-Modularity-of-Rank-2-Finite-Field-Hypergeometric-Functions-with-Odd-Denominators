@@ -30,7 +30,7 @@
       "dependencies": "none",
       "obligations": "canonical exterior square and determinant twist",
       "module": "LemmaDuality",
-      "status": "priority-proof-candidate-submitted",
+      "status": "priority-component-repair-submitted",
       "priority_module": "PriorityDuality"
     },
     {
@@ -41,7 +41,7 @@
       "dependencies": "10; contextual 19,37",
       "obligations": "finite characters; de Rham; ramification; residual automorphy",
       "module": "LemmaTwists",
-      "status": "component-repair-submitted"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 13,
@@ -61,7 +61,7 @@
       "dependencies": "none",
       "obligations": "integral triple; exact order; rigidity and labelled embeddings",
       "module": "LemmaMonodromy",
-      "status": "priority-proof-candidate-submitted",
+      "status": "priority-component-audit-passed-full-lemma-pending",
       "priority_module": "PriorityAdmissible"
     },
     {
@@ -152,7 +152,7 @@
       "dependencies": "none",
       "obligations": "Schur and quadratic quotient",
       "module": "LemmaTwists",
-      "status": "component-repair-submitted"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 34,
@@ -162,7 +162,7 @@
       "dependencies": "33 shared Schur argument",
       "obligations": "cyclotomic field; residual Schur; semisimplification",
       "module": "LemmaTwists",
-      "status": "component-repair-submitted"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 35,
@@ -202,7 +202,7 @@
       "dependencies": "37 application only",
       "obligations": "determinants under reduction and semisimplification",
       "module": "LemmaOddness",
-      "status": "priority-proof-candidate-submitted",
+      "status": "priority-component-repair-submitted",
       "priority_module": "PriorityOddness"
     },
     {
@@ -263,7 +263,7 @@
       "dependencies": "none",
       "obligations": "unique rational unipotent eigenline; irreducible charpoly",
       "module": "LemmaMonodromy",
-      "status": "priority-proof-candidate-submitted",
+      "status": "priority-component-repair-submitted",
       "priority_module": "PriorityUnipotent"
     },
     {
@@ -274,7 +274,7 @@
       "dependencies": "none",
       "obligations": "real Hodge pieces; comparison and determinant",
       "module": "LemmaOddness",
-      "status": "priority-proof-candidate-submitted",
+      "status": "priority-component-repair-submitted",
       "priority_module": "PriorityBetti"
     },
     {
@@ -295,7 +295,7 @@
       "dependencies": "13",
       "obligations": "Schur intertwiner; descent; finite-order algebraization",
       "module": "LemmaTwists",
-      "status": "component-repair-submitted"
+      "status": "component-audit-passed-full-lemma-pending"
     },
     {
       "id": 76,
