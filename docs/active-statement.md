@@ -100,3 +100,7 @@ Run 47612904971 passed all 25 component jobs, integrated build and independent r
 ## Manuscript correspondence round 1 — certified
 
 Run 47618482857 completed all 29 component jobs, integrated build and independent replay (8964 build jobs each, 181 distinct audited declarations). Original source SHA-256 confirmed and exact statements/proofs for IDs 42,59,67,71 directly audited against verified source at a857b85. Four individual certificate reports added, with explicit scope of algebraic/conditional realization formalizations. Register now 5/31 lemmas, 5/82 inventory entries. No proof changes in this certification commit. IDs 11,33,34,35,38 remain open; no certification by association.
+
+## Second manuscript certification round
+
+User requested all remaining five targets. At eb34f60 the register is 5/31. Submit actual determinant-line, Schur character, cyclotomic quadratic field, relative abelian field and stable-lattice oddness constructions in six component lanes (54 new declarations, 235 submitted total). See [round 2 correspondence](manuscript-certification-round2.md). Prior verification code preserved; certification-only run at eb34f60 is not cancelled. New candidates are not yet verified. No register changes in this commit.

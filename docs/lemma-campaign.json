@@ -30,10 +30,13 @@
       "dependencies": "none",
       "obligations": "canonical exterior square and determinant twist",
       "module": "LemmaDuality",
-      "status": "certification-component-audit-passed-full-lemma-pending",
+      "status": "manuscript_round2_candidate_submitted",
       "priority_module": "PriorityDuality",
       "certification_modules": [
         "NearTermDuality"
+      ],
+      "manuscript_modules": [
+        "Manuscript11"
       ]
     },
     {
@@ -155,10 +158,13 @@
       "dependencies": "none",
       "obligations": "Schur and quadratic quotient",
       "module": "LemmaTwists",
-      "status": "certification-component-audit-passed-full-lemma-pending",
+      "status": "manuscript_round2_candidate_submitted",
       "certification_modules": [
         "NearTermSchur",
         "NearTermDescent"
+      ],
+      "manuscript_modules": [
+        "Manuscript33"
       ]
     },
     {
@@ -169,11 +175,16 @@
       "dependencies": "33 shared Schur argument",
       "obligations": "cyclotomic field; residual Schur; semisimplification",
       "module": "LemmaTwists",
-      "status": "certification-component-audit-passed-full-lemma-pending",
+      "status": "manuscript_round2_candidate_submitted",
       "certification_modules": [
         "NearTermFields",
         "NearTermSchur",
         "NearTermDescent"
+      ],
+      "manuscript_modules": [
+        "Manuscript33",
+        "ManuscriptFields",
+        "Manuscript34"
       ]
     },
     {
@@ -184,9 +195,13 @@
       "dependencies": "none",
       "obligations": "cyclotomic inclusions and abelian cyclic towers",
       "module": null,
-      "status": "certification-component-audit-passed-full-lemma-pending",
+      "status": "manuscript_round2_candidate_submitted",
       "certification_modules": [
         "NearTermFields"
+      ],
+      "manuscript_modules": [
+        "ManuscriptFields",
+        "Manuscript35"
       ]
     },
     {
@@ -217,10 +232,13 @@
       "dependencies": "37 application only",
       "obligations": "determinants under reduction and semisimplification",
       "module": "LemmaOddness",
-      "status": "certification-component-audit-passed-full-lemma-pending",
+      "status": "manuscript_round2_candidate_submitted",
       "priority_module": "PriorityOddness",
       "certification_modules": [
         "NearTermOddness"
+      ],
+      "manuscript_modules": [
+        "Manuscript38"
       ]
     },
     {

@@ -37,3 +37,9 @@ import PaperIII.Manuscript42
 import PaperIII.Manuscript67
 import PaperIII.Manuscript71
 import PaperIII.Manuscript59
+import PaperIII.Manuscript11
+import PaperIII.Manuscript33
+import PaperIII.ManuscriptFields
+import PaperIII.Manuscript35
+import PaperIII.Manuscript34
+import PaperIII.Manuscript38

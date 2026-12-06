@@ -67,6 +67,18 @@ jobs:
             module: Manuscript71
           - component: manuscript-59
             module: Manuscript59
+          - component: round2-Manuscript11
+            module: Manuscript11
+          - component: round2-Manuscript33
+            module: Manuscript33
+          - component: round2-ManuscriptFields
+            module: ManuscriptFields
+          - component: round2-Manuscript35
+            module: Manuscript35
+          - component: round2-Manuscript34
+            module: Manuscript34
+          - component: round2-Manuscript38
+            module: Manuscript38
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
