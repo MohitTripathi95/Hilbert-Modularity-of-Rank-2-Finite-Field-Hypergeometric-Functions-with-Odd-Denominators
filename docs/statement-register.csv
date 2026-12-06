@@ -40,7 +40,7 @@ id,environment,source_line,label,status
 39,proposition,2056,prop:generalstep,not certified
 40,theorem,2146,thm:generalden,not certified
 41,lemma,2173,lem:three-trace-comparison,not certified
-42,lemma,2223,lem:BCM-GPRV-normalization,not certified
+42,lemma,2223,lem:BCM-GPRV-normalization,certified
 43,proposition,2301,prop:threeanchor,not certified
 44,theorem,2344,thm:threeprime,not certified
 45,definition,2362,,not certified
@@ -57,7 +57,7 @@ id,environment,source_line,label,status
 56,corollary,2798,cor:generalpath,not certified
 57,corollary,2804,cor:all-path-intersection,not certified
 58,corollary,2873,cor:3ell-elliptic,not certified
-59,lemma,2908,lem:large-image-abelian,not certified
+59,lemma,2908,lem:large-image-abelian,certified
 60,proposition,2930,prop:large-image-terminal,not certified
 61,corollary,2957,cor:large-image-3ell,not certified
 62,theorem,3004,thm:finitefield-hilbert-hecke,not certified
@@ -65,11 +65,11 @@ id,environment,source_line,label,status
 64,example,3226,ex:n15-certificate,not certified
 65,proposition,3256,prop:n15geom,not certified
 66,proposition,3293,prop:matrix-certificate,not certified
-67,lemma,3316,lem:unipotent-frobenius,not certified
+67,lemma,3316,lem:unipotent-frobenius,certified
 68,proposition,3331,prop:n15xi2,not certified
 69,corollary,3422,cor:n15xi2-automorphy,not certified
 70,example,3490,ex:general13475,not certified
-71,lemma,3559,lem:Betti-oddness,not certified
+71,lemma,3559,lem:Betti-oddness,certified
 72,lemma,3640,,not certified
 73,corollary,3711,cor:totalodd,not certified
 74,definition,3784,def:arithmetic-interface,not certified

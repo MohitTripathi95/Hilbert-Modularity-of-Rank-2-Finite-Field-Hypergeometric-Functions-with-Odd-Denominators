@@ -241,11 +241,13 @@
       "dependencies": "none",
       "obligations": "periodic Gauss indices and exact comparison of definitions",
       "module": "LemmaParameters",
-      "status": "manuscript_candidate_repair_submitted",
+      "status": "certified",
       "certification_modules": [
         "NearTermBCM"
       ],
-      "manuscript_module": "Manuscript42"
+      "manuscript_module": "Manuscript42",
+      "certified_proof_commit": "a857b8552eb6fc37087dc3265d4a2f26d8e093f3",
+      "certified_run": 47618482857
     },
     {
       "id": 46,
@@ -275,11 +277,13 @@
       "dependencies": "none",
       "obligations": "perfectness SL2; abelian restriction; irreducibility",
       "module": null,
-      "status": "manuscript_candidate_repair_submitted",
+      "status": "certified",
       "certification_modules": [
         "NearTermLargeImage"
       ],
-      "manuscript_module": "Manuscript59"
+      "manuscript_module": "Manuscript59",
+      "certified_proof_commit": "a857b8552eb6fc37087dc3265d4a2f26d8e093f3",
+      "certified_run": 47618482857
     },
     {
       "id": 67,
@@ -289,12 +293,14 @@
       "dependencies": "none",
       "obligations": "unique rational unipotent eigenline; irreducible charpoly",
       "module": "LemmaMonodromy",
-      "status": "manuscript_candidate_audit_passed_replay_and_correspondence_pending",
+      "status": "certified",
       "priority_module": "PriorityUnipotent",
       "certification_modules": [
         "NearTermUnipotent"
       ],
-      "manuscript_module": "Manuscript67"
+      "manuscript_module": "Manuscript67",
+      "certified_proof_commit": "a857b8552eb6fc37087dc3265d4a2f26d8e093f3",
+      "certified_run": 47618482857
     },
     {
       "id": 71,
@@ -304,12 +310,14 @@
       "dependencies": "none",
       "obligations": "real Hodge pieces; comparison and determinant",
       "module": "LemmaOddness",
-      "status": "manuscript_candidate_audit_passed_replay_and_correspondence_pending",
+      "status": "certified",
       "priority_module": "PriorityBetti",
       "certification_modules": [
         "NearTermBetti"
       ],
-      "manuscript_module": "Manuscript71"
+      "manuscript_module": "Manuscript71",
+      "certified_proof_commit": "a857b8552eb6fc37087dc3265d4a2f26d8e093f3",
+      "certified_run": 47618482857
     },
     {
       "id": 72,

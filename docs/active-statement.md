@@ -96,3 +96,7 @@ Run 47612904971 passed all 25 component jobs, integrated build and independent r
 ## Run 47617772613 — manuscript-round repair
 
 27/29 component jobs passed, including the manuscript-level modules 67 and 71 (two declarations each). The distinct audited count is 175, with the previous 171-declaration integrated checkpoint intact. Manuscript42 failed on DecidablePred for the nonzero-element filter and inconsistent normal forms of the product of two Gauss-sum fractions. Supply DecidableEq F (available classically, not an additional mathematical restriction) and explicitly normalize both products using div_mul_div_comm with the precise integer h. Manuscript59 failed on Bracket G G; open the Mathlib commutatorElement scope. Repair only these two Lean files. No changes to successful modules or theorem conclusions. New integrated build and replay pending; no new certified rows until final source correspondence and replay.
+
+## Manuscript correspondence round 1 — certified
+
+Run 47618482857 completed all 29 component jobs, integrated build and independent replay (8964 build jobs each, 181 distinct audited declarations). Original source SHA-256 confirmed and exact statements/proofs for IDs 42,59,67,71 directly audited against verified source at a857b85. Four individual certificate reports added, with explicit scope of algebraic/conditional realization formalizations. Register now 5/31 lemmas, 5/82 inventory entries. No proof changes in this certification commit. IDs 11,33,34,35,38 remain open; no certification by association.
