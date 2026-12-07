@@ -820,5 +820,55 @@ theorem manuscript32_twist_realizations {E I : Type*} [Field E]
   exact actual_twisted_pairwise_promotion iota r s chi i₀ D hD P A B U hr hs h₀ h2 hrt
     (fun i => ArithmeticContinuityAndTwists.continuous_twist (s i) (chi i) (hst i) (hc i))
 
+
+/-- An unramified residual trace, expressed through an actual finite normal
+unramified quotient. The quotient may depend on the prime. This definition
+does not assume a chosen representative of the Frobenius conjugacy class. -/
+def HasUnramifiedTrace (r : AbsoluteGaloisQuotients.AbsGal K →*
+    Matrix (Fin 2) (Fin 2) k) (p : Ideal (𝓞 K)) (a : k) : Prop :=
+  ∃ j : AbsoluteGaloisQuotients.FiniteNormal K,
+    ∃ s : (AbsoluteGaloisQuotients.extension K j ≃ₐ[K]
+      AbsoluteGaloisQuotients.extension K j) →* Matrix (Fin 2) (Fin 2) k,
+      r = s.comp (AbsoluteGaloisQuotients.restriction K j) ∧
+      UnramifiedIn K (AbsoluteGaloisQuotients.extension K j) p ∧
+      ∃ sigma, frobeniusClass K (AbsoluteGaloisQuotients.extension K j) p =
+        ConjClasses.mk sigma ∧ (s sigma).trace = a
+
+theorem unramified_trace_eq_arithmetic
+    (r : AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) k)
+    (p : Ideal (𝓞 K)) (hp : p.IsPrime) (a : k)
+    (h : HasUnramifiedTrace r p a) :
+    (r (chosenArithmeticFrobenius p)).trace = a := by
+  obtain ⟨j,s,hr,hu,sigma,hf,ha⟩ := h
+  exact (finite_quotient_frobenius_trace j r s hr p hp hu sigma hf).trans ha
+
+/-- Lemma 9 over the actual algebraic closure of the residual prime field.
+The trace premise is the standard finite unramified quotient formulation;
+there is no fixed finite quotient or Frobenius-coverage hypothesis. -/
+theorem manuscript9_actual_residual (ell : ℕ) [Fact ell.Prime] (hell : 2 < ell)
+    [TopologicalSpace (AlgebraicClosure (ZMod ell))]
+    [DiscreteTopology (AlgebraicClosure (ZMod ell))]
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (r s : AbsoluteGaloisQuotients.AbsGal K →*
+      Matrix (Fin 2) (Fin 2) (AlgebraicClosure (ZMod ell)))
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (hrt : Continuous r) (hst : Continuous s)
+    (ht : ∀ p ∈ D, p.IsPrime → ∃ a,
+      HasUnramifiedTrace r p a ∧ HasUnramifiedTrace s p a) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep r)
+      (FinalOddness.matrixRep s)) := by
+  have h2 : (2 : AlgebraicClosure (ZMod ell)) ≠ 0 := by
+    intro h
+    have hz : (2 : ZMod ell) = 0 := (algebraMap (ZMod ell) (AlgebraicClosure (ZMod ell))).injective
+      (by rw [map_ofNat,map_zero]; exact h)
+    have hd := (CharP.cast_eq_zero_iff (ZMod ell) ell 2).mp (by simpa using hz)
+    exact (not_le_of_gt hell) (Nat.le_of_dvd (by decide : 0 < 2) hd)
+  apply residual_iso_from_arithmetic_prime_traces D hD r s h2 hrt hst
+  intro p hp hpr
+  obtain ⟨a,ha,hb⟩ := ht p hp hpr
+  rw [unramified_trace_eq_arithmetic r p hpr a ha,
+    unramified_trace_eq_arithmetic s p hpr a hb]
+
 end
 end PaperIII.ExternalChebotarevBridge

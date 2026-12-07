@@ -44,3 +44,7 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.finite_quotient_frobenius_trace
 #print axioms PaperIII.ExternalChebotarevBridge.manuscript9_unramified_finite_quotient
 #print axioms PaperIII.ExternalChebotarevBridge.manuscript32_twist_realizations
+
+#print axioms PaperIII.ExternalChebotarevBridge.HasUnramifiedTrace
+#print axioms PaperIII.ExternalChebotarevBridge.unramified_trace_eq_arithmetic
+#print axioms PaperIII.ExternalChebotarevBridge.manuscript9_actual_residual
