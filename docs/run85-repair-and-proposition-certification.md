@@ -1,0 +1,3 @@
+# Run 85 repair and propositions 66/78
+
+Run 85 passed 88/90 isolated jobs. Run 82 passed all 84 jobs, independent replay 9017 build jobs and 479 distinct audited declarations. Run 85 Elementary passed three declarations. Two remaining reported errors repaired without changing statements: ParallelFiniteGroup normalize the bound to n < 6561; ParallelGeometry explicitly change the target to 1-x=0 before rewriting. Added exact statement specializations and independent two-runner replay for propositions 66 and 78. No register promotion before successful independent proof audit. No source change or new custom axiom. Other tracks remain active.

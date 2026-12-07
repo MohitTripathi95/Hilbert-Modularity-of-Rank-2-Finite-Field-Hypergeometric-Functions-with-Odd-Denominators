@@ -1,0 +1,7 @@
+# Proposition 66 — source correspondence completed, replay pending
+
+Register ID 66; source lines 3293–3314, original Nov 1 manuscript reopened directly. Recorded source SHA256 ecee68996255484d7fb65b89b7dc3dbc55193e22020e6269f089e03e804f51ee (not freshly hashed). Manuscript unchanged.
+
+Run 85 (47796924495), component job 146552902499 compiled ParallelElementary, audited its three declarations under only propext, Classical.choice, Quot.sound. Principal theorem matrix_certificate_absolute_irreducible is stronger than manuscript: any group, any field, no continuity required. A monoid homomorphism from a group to square matrices has invertible values with inverses r(g^-1); sigma and tau belong to the same representation and basis. AbsolutelyIrreducible is irreducibility after actual scalar extension to algebraic closure. Proof: a common eigenline over the algebraic closure is killed by AB-BA, contradicting invertibility; determinant maps injectively. The optional Frobenius application uses any two genuine elements, not assumed Frobenius matrices constructed separately.
+
+New theorem ManuscriptPropositions66And78.proposition66 specializes to the actual AbsGal of a number field, prime ell, and AlgebraicClosure (ZMod ell). No extra hypothesis beyond the existential pair. Source correspondence reviewed; no unproved arithmetic input. Independent statement replays requested on separate runners, not blocked by other tracks. Register remains not certified until both actual replay/audit successes are inspected.

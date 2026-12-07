@@ -781,7 +781,8 @@ No native_decide, externally trusted oracle, or axiom is used. -/
 theorem all_encoded_sl2_generated (n : ℕ) (hn : n < 9^4) (hd : matdet n = 1) :
     ∃ w : List Bool, evaluateWord w = n := by
   have hm : n ∈ determinantOneCodes := by
-    simp [determinantOneCodes,hn,hd]
+    have hn' : n < 6561 := by simpa using hn
+    simp [determinantOneCodes,hn',hd]
   rw [← witnesses_exact_keys] at hm
   obtain ⟨p,hp,he⟩ := List.mem_map.mp hm
   have hw := List.all_eq_true.mp witnesses_correct p hp

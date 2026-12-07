@@ -1,0 +1,57 @@
+name: Propositions 66 and 78 independent certification replay
+on:
+  push:
+    paths:
+      - 'PaperIII/ManuscriptPropositions66And78.lean'
+      - 'PaperIII/Audit_ManuscriptPropositions66And78.lean'
+      - 'PaperIII/ParallelElementary.lean'
+      - '.github/workflows/propositions-66-78.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-statement-replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        replay: [1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib cache
+        run: lake exe cache get
+      - name: Compile exact statements independently
+        run: |
+          lean --version
+          lake build +PaperIII.ManuscriptPropositions66And78
+      - name: Strict transitive axiom audit
+        run: |
+          set -o pipefail
+          lake env lean PaperIII/Audit_ParallelElementary.lean | tee elementary-audit.txt
+          lake env lean PaperIII/Audit_ManuscriptPropositions66And78.lean | tee statement-audit.txt
+          python3 - <<'PY'
+          import re
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for logfile,source in [('elementary-audit.txt','PaperIII/Audit_ParallelElementary.lean'),('statement-audit.txt','PaperIII/Audit_ManuscriptPropositions66And78.lean')]:
+              s=open(logfile).read()
+              entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+              expected=sum(l.startswith('#print axioms ') for l in open(source))
+              if len(entries)+s.count('does not depend on any axioms') != expected:
+                  raise SystemExit('Incomplete audit: '+source)
+              for entry in entries:
+                  bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
+                  if bad: raise SystemExit(f'Unapproved axioms: {bad}')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proposition-certification-replay-${{ matrix.replay }}
+          path: |
+            elementary-audit.txt
+            statement-audit.txt
+            lake-manifest.json

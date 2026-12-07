@@ -572,3 +572,8 @@ import PaperIII
 #print axioms PaperIII.ParallelFiniteGroup.witnesses_correct
 #print axioms PaperIII.ParallelFiniteGroup.generator_determinants
 #print axioms PaperIII.ParallelFiniteGroup.all_encoded_sl2_generated
+
+#print axioms PaperIII.ManuscriptPropositions66And78.proposition66
+#print axioms PaperIII.ManuscriptPropositions66And78.primeLocalization
+#print axioms PaperIII.ManuscriptPropositions66And78.integer_div_prime_power_mem
+#print axioms PaperIII.ManuscriptPropositions66And78.proposition78

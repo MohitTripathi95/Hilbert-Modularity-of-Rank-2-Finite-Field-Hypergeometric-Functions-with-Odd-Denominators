@@ -32,7 +32,9 @@ def eulerOpenInvolution (N m : ℕ) (t : F) (ht : t ≠ 0) :
     have hx1 : x = 1 := by
       apply mul_left_cancel₀ ht
       simpa using hh.symm
-    exact h1 (by rw [hx1,sub_self])
+    exact h1 (by
+      change 1 - x = 0
+      rw [hx1,sub_self])
   · exact inversion_preserves_euler N m t x y ht hx h1 h2 hY
 
 theorem euler_open_involution_square (N m : ℕ) (t : F) (ht : t ≠ 0)

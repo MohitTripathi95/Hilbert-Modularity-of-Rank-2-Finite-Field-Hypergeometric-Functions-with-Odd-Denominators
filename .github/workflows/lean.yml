@@ -189,6 +189,8 @@ jobs:
             module: ParallelInduction
           - component: parallel-ParallelFiniteGroup
             module: ParallelFiniteGroup
+          - component: manuscript-propositions-66-78
+            module: ManuscriptPropositions66And78
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

@@ -100,3 +100,5 @@ import PaperIII.ParallelGeometry
 import PaperIII.ParallelInduction
 
 import PaperIII.ParallelFiniteGroup
+
+import PaperIII.ManuscriptPropositions66And78
