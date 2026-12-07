@@ -283,8 +283,9 @@ theorem valuation_ring_embedding_local
     have he : (↑(u : A) : E) * (↑(↑u⁻¹ : A) : E) = 1 := by
       exact congrArg (fun y : A => (y : E)) (Units.mul_inv u)
     have hi : (↑(u : A) : E)⁻¹ = (↑(↑u⁻¹ : A) : E) := by
-      apply (mul_left_cancel₀ ((u.isUnit.map A.subtype).ne_zero))
-      rw [mul_inv_cancel₀ ((u.isUnit.map A.subtype).ne_zero),he]
+      have hz : (↑(u : A) : E) ≠ 0 := (u.isUnit.map A.subtype).ne_zero
+      apply mul_left_cancel₀ hz
+      rw [mul_inv_cancel₀ hz, he]
     rw [hi]
     exact ((↑u⁻¹ : A)).property
   refine IsUnit.of_mul_eq_one ⟨(x : F)⁻¹,hy⟩ ?_
