@@ -33,7 +33,7 @@ theorem integer_div_prime_power_mem (ell f : ℕ) (c : ℤ) :
     Subring.subset_closure (Set.mem_singleton _)
   rw [div_eq_mul_inv, ← inv_pow]
   exact (primeLocalization ell).mul_mem
-    ((primeLocalization ell).intCast_mem c) (pow_mem hi f)
+    (intCast_mem (primeLocalization ell) c) (pow_mem hi f)
 
 /-- Proposition 78, with the exact middle rational expression and
 membership in Z[1/ell]. The proof is stronger than stated: it only
@@ -61,7 +61,6 @@ theorem proposition78 (N ell f d : ℕ) (m b : ℤ)
   refine ⟨?_,?_,c,he,?_⟩
   · rw [hcast]
     field_simp
-    <;> ring
   · rw [he]
     exact integer_div_prime_power_mem ell f c
   · rw [neg_div]
