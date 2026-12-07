@@ -187,6 +187,8 @@ jobs:
             module: ParallelGeometry
           - component: parallel-ParallelInduction
             module: ParallelInduction
+          - component: parallel-ParallelFiniteGroup
+            module: ParallelFiniteGroup
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

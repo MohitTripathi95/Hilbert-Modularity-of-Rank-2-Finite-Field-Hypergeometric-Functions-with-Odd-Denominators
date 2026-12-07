@@ -98,3 +98,5 @@ import PaperIII.ParallelElementary
 import PaperIII.ParallelPointCounts
 import PaperIII.ParallelGeometry
 import PaperIII.ParallelInduction
+
+import PaperIII.ParallelFiniteGroup

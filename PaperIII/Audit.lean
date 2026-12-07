@@ -565,3 +565,10 @@ import PaperIII
 #print axioms PaperIII.ParallelGeometry.euler_open_jacobian
 #print axioms PaperIII.ParallelInduction.backward_induction
 #print axioms PaperIII.ParallelInduction.pointwise_block_lowering_relative
+
+#print axioms PaperIII.ParallelFiniteGroup.quadratic_no_root
+#print axioms PaperIII.ParallelFiniteGroup.determinant_one_count
+#print axioms PaperIII.ParallelFiniteGroup.witnesses_exact_keys
+#print axioms PaperIII.ParallelFiniteGroup.witnesses_correct
+#print axioms PaperIII.ParallelFiniteGroup.generator_determinants
+#print axioms PaperIII.ParallelFiniteGroup.all_encoded_sl2_generated

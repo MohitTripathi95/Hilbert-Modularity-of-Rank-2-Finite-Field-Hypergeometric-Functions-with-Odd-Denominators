@@ -12,3 +12,6 @@ F ParallelGeometry: actual branch-free Euler points, inversion and nonzero fiber
 G ParallelInduction: relative proof of theorem 40 on an exact block path, with prop39 explicitly supplied. No claim of proving modularity lifting or propagation.
 
 All new declarations audited by existing strict workflow, integrated build and independent replay. No change to certification register until verified exact statements. No new confirmed manuscript error. Original manuscript unchanged.
+
+## Proposition 82 computational supplement
+Independent exact breadth-first computation using base-nine codes returned 720 distinct generated matrices, equal to all 720 determinant-one codes. Each matrix has a concrete word in the two generators, included in ParallelFiniteGroup.lean. The list, count and witness correctness are checked by kernel `decide` in a separate CI job. Formal identification of the code algebra with F3[a]/(a²+a+2) and its SL2 group is still a correspondence obligation. No certification granted pending audit.
