@@ -633,8 +633,9 @@ theorem actual_euler_edge_residual_iso
 /-- A chosen global arithmetic Frobenius lift, constructed from the
 verified finite-extension compatibility and compactness theorem. -/
 def chosenArithmeticFrobenius (p : Ideal (𝓞 K)) :
-    AbsoluteGaloisQuotients.AbsGal K :=
-  if h : p.IsPrime ∧ p ≠ ⊥ then
+    AbsoluteGaloisQuotients.AbsGal K := by
+  classical
+  exact if h : p.IsPrime ∧ p ≠ ⊥ then
     letI : p.IsPrime := h.1
     Classical.choose (actual_global_frobenius_lift p h.2)
   else 1
@@ -643,6 +644,7 @@ theorem chosen_arithmetic_frobenius_spec (p : Ideal (𝓞 K))
     (hp : p.IsPrime) (j : AbsoluteGaloisQuotients.FiniteNormal K) :
     AbsoluteGaloisQuotients.restriction K j (chosenArithmeticFrobenius p) ∈
       FrobeniusConstraint p j := by
+  classical
   intro hu
   letI : p.IsPrime := hp
   have hn : p ≠ ⊥ := hu.1
@@ -678,7 +680,8 @@ theorem twisted_frob_polynomial_map {E C G : Type*} [Field E] [Field C] [Group G
     (s : G →* Matrix (Fin 2) (Fin 2) C) (g : G) (a b u : E)
     (ha : (s g).trace = i a) (hb : (s g).det = i b) (hu : (chi g:C) = i u) :
     (TrackCTwists.twist chi s g).charpoly = (twistedFrobPolynomial a b u).map i := by
-  rw [ArithmeticContinuityAndTwists.scalar_twist_charpoly,ha,hb,hu]
+  rw [Matrix.charpoly_fin_two, TrackCTwists.twist_trace,
+    TrackCTwists.twist_det, ha, hb, hu]
   simp [twistedFrobPolynomial]
 
 /-- Lemma 32: construct the twisted Frobenius polynomials at each
