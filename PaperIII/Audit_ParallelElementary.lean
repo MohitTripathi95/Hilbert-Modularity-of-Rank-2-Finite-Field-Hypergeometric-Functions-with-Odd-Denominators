@@ -1,0 +1,5 @@
+import PaperIII.ParallelElementary
+
+#print axioms PaperIII.ParallelElementary.commutator_common_eigenline_det_zero
+#print axioms PaperIII.ParallelElementary.matrix_certificate_absolute_irreducible
+#print axioms PaperIII.ParallelElementary.exact_block_arithmetic

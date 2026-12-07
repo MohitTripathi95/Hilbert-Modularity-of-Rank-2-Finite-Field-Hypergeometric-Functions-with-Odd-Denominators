@@ -1,0 +1,11 @@
+import PaperIII.ParallelPointCounts
+
+#print axioms PaperIII.ParallelPointCounts.affinePoints181
+#print axioms PaperIII.ParallelPointCounts.infinityPoints181
+#print axioms PaperIII.ParallelPointCounts.infinity_points181
+#print axioms PaperIII.ParallelPointCounts.verticalCount181
+#print axioms PaperIII.ParallelPointCounts.count_affine181
+#print axioms PaperIII.ParallelPointCounts.count181
+#print axioms PaperIII.ParallelPointCounts.trace181
+#print axioms PaperIII.ParallelPointCounts.level_three_actual_discriminant
+#print axioms PaperIII.ParallelPointCounts.tangent_triple_intersection

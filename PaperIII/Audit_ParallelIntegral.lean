@@ -1,0 +1,4 @@
+import PaperIII.ParallelIntegral
+
+#print axioms PaperIII.ParallelIntegral.common_valuation_residual_comparison
+#print axioms PaperIII.ParallelIntegral.irreducible_graded_implies_original

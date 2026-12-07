@@ -90,3 +90,11 @@ import PaperIII.AbsoluteGaloisQuotients
 import PaperIII.ArithmeticFrobeniusRestriction
 import PaperIII.GPRVNormalizationExtension
 import PaperIII.AbsoluteFrobeniusCompactness
+
+import PaperIII.ParallelArithmetic
+import PaperIII.ParallelIntegral
+import PaperIII.ParallelMonodromy
+import PaperIII.ParallelElementary
+import PaperIII.ParallelPointCounts
+import PaperIII.ParallelGeometry
+import PaperIII.ParallelInduction

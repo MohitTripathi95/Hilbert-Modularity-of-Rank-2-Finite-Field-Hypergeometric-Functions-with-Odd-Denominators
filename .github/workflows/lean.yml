@@ -173,6 +173,20 @@ jobs:
             module: AbsoluteFrobeniusCompactness
           - component: geometric-GPRVNormalizationExtension
             module: GPRVNormalizationExtension
+          - component: parallel-ParallelArithmetic
+            module: ParallelArithmetic
+          - component: parallel-ParallelIntegral
+            module: ParallelIntegral
+          - component: parallel-ParallelMonodromy
+            module: ParallelMonodromy
+          - component: parallel-ParallelElementary
+            module: ParallelElementary
+          - component: parallel-ParallelPointCounts
+            module: ParallelPointCounts
+          - component: parallel-ParallelGeometry
+            module: ParallelGeometry
+          - component: parallel-ParallelInduction
+            module: ParallelInduction
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
