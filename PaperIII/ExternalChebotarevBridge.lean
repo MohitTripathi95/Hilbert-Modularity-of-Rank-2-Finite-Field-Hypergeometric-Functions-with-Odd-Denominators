@@ -1,5 +1,6 @@
 import CebotarevDensity.Main
 import PaperIII.AbsoluteGaloisQuotients
+import PaperIII.ArithmeticFrobeniusRestriction
 import PaperIII.ArithmeticContinuityAndTwists
 import PaperIII.EdgeDescentAssembly
 /-! Conditional port gate: actual external Chebotarev theorem, not a new
@@ -66,7 +67,8 @@ theorem frobenius_in_density_one (S : Set (Ideal (𝓞 K)))
     (Set.subset_univ (S ∪ A)) hu.hasLower (hasDirichletDensity_univ K).hasLower
   have hpos : 0 < (Nat.card (ConjClasses.mk g).carrier : ℝ) / Nat.card (L ≃ₐ[K] L) := by
     apply div_pos
-    · exact_mod_cast ConjClasses_carrier_card_pos (ConjClasses.mk g)
+    · haveI : Nonempty (ConjClasses.mk g).carrier := ⟨⟨g, ConjClasses.mem_carrier_mk⟩⟩
+      exact_mod_cast (Nat.card_pos (α := (ConjClasses.mk g).carrier))
     · exact_mod_cast Nat.card_pos (α := L ≃ₐ[K] L)
   linarith
 
@@ -272,6 +274,23 @@ theorem actual_absolute_galois_density
     (AbsoluteGaloisQuotients.restriction K)
     (AbsoluteGaloisQuotients.restriction_surjective K) S D hD
     (AbsoluteGaloisQuotients.restriction_neighborhood_basis K) hfrob
+
+/-- Actual Frobenius classes are compatible with restriction between
+finite Galois extensions. The same upstairs prime determines both. -/
+theorem arithmetic_class_restriction {E : Type*} [Field E] [NumberField E]
+    [Algebra K E] [Algebra E L] [IsScalarTower K E L] [IsGalois K E]
+    (p : Ideal (𝓞 K)) [p.IsPrime]
+    (hE : UnramifiedIn K E p) (hL : UnramifiedIn K L p)
+    (P : Ideal (𝓞 L)) [P.IsPrime] [P.LiesOver p]
+    (σ : L ≃ₐ[K] L) (hσ : IsArithFrobAt (𝓞 K) σ P) :
+    frobeniusClass K L p = ConjClasses.mk σ ∧
+      frobeniusClass K E p = ConjClasses.mk (σ.restrictNormal E) := by
+  let Q : Ideal (𝓞 E) := P.under (𝓞 E)
+  letI : Q.IsPrime := inferInstance
+  letI : Q.LiesOver p := Ideal.LiesOver.tower_bot P Q p
+  refine ⟨frobeniusClass_eq_mk_of_isArithFrobAt K L p hL σ P hσ inferInstance, ?_⟩
+  exact frobeniusClass_eq_mk_of_isArithFrobAt K E p hE (σ.restrictNormal E) Q
+    (ArithmeticFrobeniusRestriction.isArithFrobAt_restrict P σ hσ) inferInstance
 
 end
 end PaperIII.ExternalChebotarevBridge

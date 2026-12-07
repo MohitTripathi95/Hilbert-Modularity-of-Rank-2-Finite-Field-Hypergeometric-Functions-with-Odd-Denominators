@@ -87,3 +87,5 @@ import PaperIII.LevelFiveDescent
 import PaperIII.ActualLevelFiveResidue
 import PaperIII.GPRVInversionChart
 import PaperIII.AbsoluteGaloisQuotients
+import PaperIII.ArithmeticFrobeniusRestriction
+import PaperIII.GPRVNormalizationExtension

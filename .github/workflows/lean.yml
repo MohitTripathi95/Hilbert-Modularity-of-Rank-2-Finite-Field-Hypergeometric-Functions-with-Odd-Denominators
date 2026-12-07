@@ -167,6 +167,10 @@ jobs:
             module: GPRVInversionChart
           - component: arithmetic-AbsoluteGaloisQuotients
             module: AbsoluteGaloisQuotients
+          - component: arithmetic-ArithmeticFrobeniusRestriction
+            module: ArithmeticFrobeniusRestriction
+          - component: geometric-GPRVNormalizationExtension
+            module: GPRVNormalizationExtension
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

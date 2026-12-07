@@ -1,3 +1,5 @@
+import PaperIII.GPRVNormalizationExtension
+import PaperIII.ArithmeticFrobeniusRestriction
 import PaperIII.AbsoluteGaloisQuotients
 import PaperIII.GPRVInversionChart
 import PaperIII.ActualLevelFiveResidue
@@ -491,3 +493,11 @@ import PaperIII
 #print axioms PaperIII.AbsoluteGaloisQuotients.restriction
 #print axioms PaperIII.AbsoluteGaloisQuotients.restriction_surjective
 #print axioms PaperIII.AbsoluteGaloisQuotients.restriction_neighborhood_basis
+
+#print axioms PaperIII.ArithmeticFrobeniusRestriction.ringOfIntegers_restriction_commutes
+#print axioms PaperIII.ArithmeticFrobeniusRestriction.isArithFrobAt_restrict
+
+#print axioms PaperIII.GPRVNormalizationExtension.extendInvolution
+#print axioms PaperIII.GPRVNormalizationExtension.extension_on_source
+#print axioms PaperIII.GPRVNormalizationExtension.extension_on_base
+#print axioms PaperIII.GPRVNormalizationExtension.extension_squared

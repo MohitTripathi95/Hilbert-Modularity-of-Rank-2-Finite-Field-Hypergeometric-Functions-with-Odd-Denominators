@@ -1,0 +1,5 @@
+import PaperIII.GPRVNormalizationExtension
+#print axioms PaperIII.GPRVNormalizationExtension.extendInvolution
+#print axioms PaperIII.GPRVNormalizationExtension.extension_on_source
+#print axioms PaperIII.GPRVNormalizationExtension.extension_on_base
+#print axioms PaperIII.GPRVNormalizationExtension.extension_squared
