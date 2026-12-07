@@ -332,5 +332,65 @@ theorem global_frobenius_density_of_finite_witnesses
     (hfin p hp hpr hu.1)
   exact ⟨f, ⟨p,hp,hpr,hf⟩, hf j hu⟩
 
+/-- Every finite family of actual arithmetic Frobenius constraints has
+a witness. Choose one prime in the common finite normal compositum,
+take its arithmetic Frobenius (the compositum may be ramified), and
+restrict to each unramified subextension. -/
+theorem finite_arithmetic_frobenius_witness (p : Ideal (𝓞 K)) [p.IsPrime]
+    (hp : p ≠ ⊥) (s : Finset (AbsoluteGaloisQuotients.FiniteNormal K)) :
+    ∃ f : AbsoluteGaloisQuotients.AbsGal K, ∀ j ∈ s,
+      AbsoluteGaloisQuotients.restriction K j f ∈ FrobeniusConstraint p j := by
+  obtain ⟨m,hm⟩ := AbsoluteFrobeniusCompactness.finite_common_extension K s
+  let M := AbsoluteGaloisQuotients.extension K m
+  obtain ⟨P,_,hPp,hPcomap⟩ :=
+    Ideal.exists_ideal_over_prime_of_isIntegral (S := 𝓞 M) p ⊥ (by simp)
+  letI : P.IsPrime := hPp
+  letI : P.LiesOver p := ⟨hPcomap.symm⟩
+  have hPne : P ≠ ⊥ := Ideal.ne_bot_of_liesOver_of_ne_bot hp P
+  letI : Finite ((𝓞 M) ⧸ P) := Ideal.finiteQuotientOfFreeOfNeBot P hPne
+  let σ : M ≃ₐ[K] M := arithFrobAt (𝓞 K) (M ≃ₐ[K] M) P
+  have hσ : IsArithFrobAt (𝓞 K) σ P :=
+    IsArithFrobAt.arithFrobAt (𝓞 K) (M ≃ₐ[K] M) P
+  obtain ⟨f,hf⟩ := AbsoluteGaloisQuotients.restriction_surjective K m σ
+  refine ⟨f,?_⟩
+  intro j hj
+  change UnramifiedIn K (AbsoluteGaloisQuotients.extension K j) p → _
+  intro hu
+  let E := AbsoluteGaloisQuotients.extension K j
+  letI : Algebra E M := (IntermediateField.inclusion (hm j hj)).toRingHom.toAlgebra
+  letI : IsScalarTower K E M := IsScalarTower.of_algebraMap_eq' rfl
+  letI : IsScalarTower E M (AlgebraicClosure K) := IsScalarTower.of_algebraMap_eq' rfl
+  let Q : Ideal (𝓞 E) := P.under (𝓞 E)
+  letI : Q.IsPrime := inferInstance
+  letI : P.LiesOver Q := Ideal.over_under (A := 𝓞 E) (P := P)
+  letI : Q.LiesOver p := Ideal.LiesOver.tower_bot P Q p
+  have hcomp : AbsoluteGaloisQuotients.restriction K j f =
+      (AbsoluteGaloisQuotients.restriction K m f).restrictNormal E := by
+    first
+    | exact IsScalarTower.AlgEquiv.restrictNormalHom_comp_apply E M f
+    | exact (IsScalarTower.AlgEquiv.restrictNormalHom_comp_apply E M f).symm
+  rw [hf] at hcomp
+  rw [hcomp]
+  exact frobeniusClass_eq_mk_of_isArithFrobAt K E p hu (σ.restrictNormal E) Q
+    (ArithmeticFrobeniusRestriction.isArithFrobAt_restrict P σ hσ) inferInstance
+
+/-- Global arithmetic Frobenius lift at every nonzero prime. -/
+theorem actual_global_frobenius_lift (p : Ideal (𝓞 K)) [p.IsPrime]
+    (hp : p ≠ ⊥) :
+    ∃ f : AbsoluteGaloisQuotients.AbsGal K, ∀ j,
+      AbsoluteGaloisQuotients.restriction K j f ∈ FrobeniusConstraint p j :=
+  global_frobenius_lift_of_finite_witnesses p (finite_arithmetic_frobenius_witness p hp)
+
+/-- Chebotarev density of actual simultaneous Frobenius lifts. -/
+theorem actual_global_frobenius_density
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1) :
+    Dense (DenseFrobeniusPromotion.conjugates
+      {f : AbsoluteGaloisQuotients.AbsGal K | ∃ p ∈ D, p.IsPrime ∧
+        ∀ j, AbsoluteGaloisQuotients.restriction K j f ∈ FrobeniusConstraint p j}) :=
+  global_frobenius_density_of_finite_witnesses D hD
+    (fun p _ hp hne => by
+      letI := hp
+      exact finite_arithmetic_frobenius_witness p hne)
+
 end
 end PaperIII.ExternalChebotarevBridge

@@ -19,3 +19,7 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.FrobeniusConstraint
 #print axioms PaperIII.ExternalChebotarevBridge.global_frobenius_lift_of_finite_witnesses
 #print axioms PaperIII.ExternalChebotarevBridge.global_frobenius_density_of_finite_witnesses
+
+#print axioms PaperIII.ExternalChebotarevBridge.finite_arithmetic_frobenius_witness
+#print axioms PaperIII.ExternalChebotarevBridge.actual_global_frobenius_lift
+#print axioms PaperIII.ExternalChebotarevBridge.actual_global_frobenius_density
