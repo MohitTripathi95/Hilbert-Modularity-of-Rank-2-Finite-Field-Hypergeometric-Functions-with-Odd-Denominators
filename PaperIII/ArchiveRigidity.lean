@@ -176,6 +176,5 @@ theorem trace_third_eq_trace_product
       (hprod'.trans hstd.symm)
     simpa only [← mul_assoc,Matrix.nonsing_inv_mul _ hu,one_mul] using he
   rw [LinearMap.trace_eq_matrix_trace K b, hc, trace_Uinf]
-  rfl
 
 end PaperIII.ArchiveRigidity
