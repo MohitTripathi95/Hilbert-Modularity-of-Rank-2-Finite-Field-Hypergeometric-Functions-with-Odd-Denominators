@@ -13,3 +13,4 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.arithmetic_edge_quadratic_descent
 #print axioms PaperIII.ExternalChebotarevBridge.arithmetic_residual_comparison
 #print axioms PaperIII.ExternalChebotarevBridge.arithmetic_compatible_promotion
+#print axioms PaperIII.ExternalChebotarevBridge.actual_absolute_galois_density

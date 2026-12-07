@@ -1,4 +1,5 @@
 import CebotarevDensity.Main
+import PaperIII.AbsoluteGaloisQuotients
 import PaperIII.ArithmeticContinuityAndTwists
 import PaperIII.EdgeDescentAssembly
 /-! Conditional port gate: actual external Chebotarev theorem, not a new
@@ -255,6 +256,22 @@ theorem arithmetic_compatible_promotion {G J E I : Type*}
     (fun i => ArithmeticContinuityAndTwists.continuous_matrix_trace (s i) (hst i))
     (fun i x h => matrix_rep_trace_conj (r i) x h)
     (fun i x h => matrix_rep_trace_conj (s i) x h)
+
+/-- Specialization of the density theorem to the actual absolute Galois
+group with its Krull topology. Frobenius realization across the finite
+extensions is the remaining arithmetic input, not an assumed density. -/
+theorem actual_absolute_galois_density
+    (S : Set (AbsoluteGaloisQuotients.AbsGal K))
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (hfrob : ∀ (j : AbsoluteGaloisQuotients.FiniteNormal K) p,
+      p ∈ D → p.IsPrime → UnramifiedIn K (AbsoluteGaloisQuotients.extension K j) p →
+      ∃ f ∈ S, frobeniusClass K (AbsoluteGaloisQuotients.extension K j) p =
+        ConjClasses.mk (AbsoluteGaloisQuotients.restriction K j f)) :
+    Dense (DenseFrobeniusPromotion.conjugates S) :=
+  dense_from_arithmetic_quotients (AbsoluteGaloisQuotients.extension K)
+    (AbsoluteGaloisQuotients.restriction K)
+    (AbsoluteGaloisQuotients.restriction_surjective K) S D hD
+    (AbsoluteGaloisQuotients.restriction_neighborhood_basis K) hfrob
 
 end
 end PaperIII.ExternalChebotarevBridge

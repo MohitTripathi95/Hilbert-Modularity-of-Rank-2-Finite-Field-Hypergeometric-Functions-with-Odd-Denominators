@@ -1,3 +1,4 @@
+import PaperIII.AbsoluteGaloisQuotients
 import PaperIII.GPRVInversionChart
 import PaperIII.ActualLevelFiveResidue
 import PaperIII.LevelFiveDescent
@@ -481,3 +482,12 @@ import PaperIII
 #print axioms PaperIII.GPRVInversionChart.inversion_preserves_euler
 #print axioms PaperIII.GPRVInversionChart.inversion_twice
 #print axioms PaperIII.GPRVInversionChart.inversion_deck_relation
+#print axioms PaperIII.ActualLevelFiveResidue.sqrtFive
+#print axioms PaperIII.ActualLevelFiveResidue.sqrtFive_sq
+#print axioms PaperIII.ActualLevelFiveResidue.sqrtFiveInteger
+#print axioms PaperIII.ActualLevelFiveResidue.sqrtFiveInteger_sq
+#print axioms PaperIII.ActualLevelFiveResidue.real_five_residue_nine
+#print axioms PaperIII.AbsoluteGaloisQuotients.FiniteNormal
+#print axioms PaperIII.AbsoluteGaloisQuotients.restriction
+#print axioms PaperIII.AbsoluteGaloisQuotients.restriction_surjective
+#print axioms PaperIII.AbsoluteGaloisQuotients.restriction_neighborhood_basis

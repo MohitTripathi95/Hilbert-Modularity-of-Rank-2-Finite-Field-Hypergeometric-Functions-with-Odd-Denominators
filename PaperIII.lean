@@ -86,3 +86,4 @@ import PaperIII.FiniteFieldDescentAssembly
 import PaperIII.LevelFiveDescent
 import PaperIII.ActualLevelFiveResidue
 import PaperIII.GPRVInversionChart
+import PaperIII.AbsoluteGaloisQuotients

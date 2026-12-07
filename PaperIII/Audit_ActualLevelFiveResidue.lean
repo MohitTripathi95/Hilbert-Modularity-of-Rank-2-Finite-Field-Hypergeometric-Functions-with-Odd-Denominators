@@ -5,3 +5,8 @@ import PaperIII.ActualLevelFiveResidue
 #print axioms PaperIII.ActualLevelFiveResidue.actual_residue_card_three_or_nine
 #print axioms PaperIII.ActualLevelFiveResidue.real_five_number_field
 #print axioms PaperIII.ActualLevelFiveResidue.subfield_residue_card
+#print axioms PaperIII.ActualLevelFiveResidue.sqrtFive
+#print axioms PaperIII.ActualLevelFiveResidue.sqrtFive_sq
+#print axioms PaperIII.ActualLevelFiveResidue.sqrtFiveInteger
+#print axioms PaperIII.ActualLevelFiveResidue.sqrtFiveInteger_sq
+#print axioms PaperIII.ActualLevelFiveResidue.real_five_residue_nine
