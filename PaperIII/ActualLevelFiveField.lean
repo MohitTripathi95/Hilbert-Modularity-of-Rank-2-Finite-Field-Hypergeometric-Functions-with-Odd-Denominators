@@ -38,18 +38,20 @@ def basis : Module.Basis (Fin 2) (ZMod 3) K :=
 
 theorem basis_zero : basis 0 = 1 := by
   rw [basis,Module.Basis.reindex_apply,PowerBasis.basis_eq_pow]
+  change AdjoinRoot.root quad ^ (0 : ℕ) = 1
   simp
 
 theorem basis_one : basis 1 = alpha := by
   rw [basis,Module.Basis.reindex_apply,PowerBasis.basis_eq_pow]
+  change AdjoinRoot.root quad ^ (1 : ℕ) = alpha
   simp [alpha]
 
 theorem root_relation : alpha^2 = 1+2*alpha := by
-  have hr := AdjoinRoot.eval₂_root quad
-  change quad.eval₂ (AdjoinRoot.of quad) alpha = 0 at hr
-  simp only [quad,eval₂_add,eval₂_pow,eval₂_X,eval₂_C] at hr
-  have h2 : AdjoinRoot.of quad (2:ZMod 3) = (2:K) := map_ofNat _ 2
-  rw [h2] at hr
+  have hr : alpha^2 + alpha + (2:K) = 0 := by
+    calc
+      _ = (X^2+X+C 2 : Polynomial (ZMod 3)).eval₂ (AdjoinRoot.of quad) alpha := by
+        simp only [eval₂_add,eval₂_pow,eval₂_X,eval₂_C,map_ofNat]
+      _ = 0 := AdjoinRoot.eval₂_root quad
   have h3 : (3:K) = 0 := by
     rw [← map_ofNat (AdjoinRoot.of quad) 3]
     simp
@@ -70,9 +72,9 @@ theorem decode_surjective (x : K) : ∃ n : Fin 9, decode n.val = x := by
   obtain ⟨n,h0,h1⟩ := coefficient_codes (basis.repr x 0) (basis.repr x 1)
   refine ⟨n,?_⟩
   unfold decode
-  rw [h0,h1,← basis_one,← basis_zero]
+  rw [h0,h1]
   have hs := basis.sum_repr x
-  simpa only [Fin.sum_univ_two,Algebra.smul_def,mul_one] using hs
+  simpa only [Fin.sum_univ_two,Algebra.smul_def,basis_zero,basis_one,mul_one] using hs
 
 theorem coefficients_of_decode (n : ℕ) :
     basis.repr (decode n) 0 = ((n%3 : ℕ):ZMod 3) ∧

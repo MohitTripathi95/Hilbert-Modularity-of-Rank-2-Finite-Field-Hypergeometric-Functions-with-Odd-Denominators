@@ -16,7 +16,7 @@ theorem rootInteger_primitive (N : ℕ) [NeZero N] :
     IsPrimitiveRoot (rootInteger N) N := by
   apply (root_primitive N).of_map_of_injective
     (f := algebraMap (𝓞 (full N)) (full N))
-  exact (algebraMap (𝓞 (full N)) (full N)).injective
+  exact NumberField.RingOfIntegers.coe_injective (K := full N)
 
 def inverseRootInteger (N : ℕ) [NeZero N] : 𝓞 (full N) :=
   ⟨(root N)⁻¹,(root_primitive N).inv.isIntegral (NeZero.pos N)⟩

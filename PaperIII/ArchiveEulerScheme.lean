@@ -74,7 +74,7 @@ theorem root_ring_domain (N : ℕ) (t : K) (hN : N ≠ 0) :
 
 def branchProduct (t : K) : K[X] := X*(1-X)*(1-C t*X)
 
-def openRootRing (N : ℕ) (t : K) :=
+abbrev openRootRing (N : ℕ) (t : K) :=
   Localization.Away (algebraMap K[X] (RootRing N t) (branchProduct t))
 
 def affineScheme (N : ℕ) (t : K) : Scheme :=
@@ -90,7 +90,15 @@ def affineStructureMap (N : ℕ) (t : K) :
 theorem root_equation (N : ℕ) (t : K) :
     (AdjoinRoot.root (eulerPolynomial N t))^N =
       algebraMap K[X] (RootRing N t) (branchPolynomial N t) :=
-  AdjoinRoot.root_X_pow_sub_C_pow N (branchPolynomial N t)
+by
+  have h : (AdjoinRoot.root (eulerPolynomial N t))^N -
+      algebraMap K[X] (RootRing N t) (branchPolynomial N t) = 0 := by
+    calc
+      _ = (X^N-C (branchPolynomial N t)).eval₂
+          (AdjoinRoot.of (eulerPolynomial N t)) (AdjoinRoot.root (eulerPolynomial N t)) := by
+        simp [eval₂_sub,eval₂_pow,eval₂_X,eval₂_C,AdjoinRoot.algebraMap_eq]
+      _ = 0 := AdjoinRoot.eval₂_root _
+  exact sub_eq_zero.mp h
 
 end
 end PaperIII.ArchiveEulerScheme

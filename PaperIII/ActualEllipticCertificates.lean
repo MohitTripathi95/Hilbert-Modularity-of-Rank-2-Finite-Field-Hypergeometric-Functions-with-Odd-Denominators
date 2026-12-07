@@ -42,7 +42,8 @@ theorem origin_double (t : ℚ) (ht : t ≠ 0) :
   unfold origin
   rw [Affine.Point.add_self_of_Y_ne' hn]
   congr 1
-  simp [levelThree,hs,Affine.addX,Affine.negAddY]
+  simp only [Affine.addX,Affine.negAddY,hs]
+  simp [levelThree]
 
 theorem origin_order_three (t : ℚ) (ht : t ≠ 0) :
     addOrderOf (origin t ht) = 3 := by
@@ -52,23 +53,27 @@ theorem origin_order_three (t : ℚ) (ht : t ≠ 0) :
     Affine.Point.some_ne_zero (levelThree_origin_nonsingular t ht)
   exact addOrderOf_eq_prime (p := 3) h3 hn
 
+instance : Fact (Nat.Prime 181) := ⟨by decide⟩
+
 def curve181 : WeierstrassCurve (ZMod 181) :=
   {a₁ := 3,a₂ := 0,a₃ := 2,a₄ := 0,a₆ := 0}
 
 theorem curve181_discriminant_nonzero : curve181.Δ ≠ 0 := by
   norm_num [curve181,WeierstrassCurve.Δ,WeierstrassCurve.b₂,
     WeierstrassCurve.b₄,WeierstrassCurve.b₆,WeierstrassCurve.b₈]
+  decide
 
 instance : curve181.IsElliptic :=
   ⟨isUnit_iff_ne_zero.mpr curve181_discriminant_nonzero⟩
 
-def Affine181 := {xy : ZMod 181 × ZMod 181 //
+abbrev Affine181 := {xy : ZMod 181 × ZMod 181 //
   xy.2^2+3*xy.1*xy.2+2*xy.2=xy.1^3}
 
 def affinePointEquiv : {xy : ZMod 181 × ZMod 181 //
     curve181.toAffine.Equation xy.1 xy.2} ≃ Affine181 :=
   Equiv.subtypeEquivProp (by
-    intro xy
+    funext xy
+    apply propext
     simp [Affine181,Affine.equation_iff,curve181])
 
 def actualPointEquiv : curve181.toAffine.Point ≃ Option Affine181 :=

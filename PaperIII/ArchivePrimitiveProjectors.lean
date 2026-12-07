@@ -1,5 +1,4 @@
-import PaperIII.ArchiveEulerScheme
-import PaperIII.ArchiveCoefficientLattices
+import Mathlib
 import Mathlib.RepresentationTheory.Basic
 
 /-! Track F. Selective port of the archive CharacterProjector.lean.

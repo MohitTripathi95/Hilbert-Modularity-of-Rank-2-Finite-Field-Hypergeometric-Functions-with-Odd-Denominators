@@ -1,5 +1,6 @@
 import PaperIII.ParallelArithmetic
 import Mathlib.NumberTheory.NumberField.Ideal.Basic
+import Mathlib.RingTheory.DedekindDomain.Factorization
 
 /-! Track E: actual height-one primes and pairwise finite exceptional
 sets. Adapted from the supplied archive FiniteExceptionalPrimes.lean.
@@ -15,8 +16,9 @@ def coefficientExceptional (ell : ℕ) : Set (HeightOneSpectrum (𝓞 F)) :=
 
 theorem coefficient_exceptional_finite (ell : ℕ) (h : ell ≠ 0) :
     (coefficientExceptional F ell).Finite := by
-  apply HeightOneSpectrum.finite_primes_containing
-  exact_mod_cast h
+  have ha : (ell : 𝓞 F) ≠ 0 := by exact_mod_cast h
+  simpa only [coefficientExceptional,Ideal.dvd_iff_le,Ideal.span_singleton_le_iff_mem] using
+    Ideal.finite_factors (I := Ideal.span {(ell : 𝓞 F)}) (Ideal.span_singleton_eq_bot.not.mpr ha)
 
 def comparisonBad (B C : Set (HeightOneSpectrum (𝓞 F)))
     (ell0 ell : ℕ) : Set (HeightOneSpectrum (𝓞 F)) :=
