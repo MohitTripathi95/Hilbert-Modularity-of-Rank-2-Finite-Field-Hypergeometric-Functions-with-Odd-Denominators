@@ -29,7 +29,7 @@ theorem actual_residue_card_three_or_nine {E : Type*} [Field E] [NumberField E]
     Nat.card ((𝓞 E) ⧸ P) = 3 ∨ Nat.card ((𝓞 E) ⧸ P) = 9 := by
   have hp : P ≠ ⊥ := Ideal.ne_bot_of_liesOver_of_ne_bot primeThree_ne_bot P
   letI : P.IsMaximal := ‹P.IsPrime›.isMaximal hp
-  have hdeg := Ideal.inertiaDeg_le_finrank (𝓞 E) ℚ E P primeThree_ne_bot
+  have hdeg := Ideal.inertiaDeg_le_finrank (S := 𝓞 E) (K := ℚ) (L := E) P primeThree_ne_bot
   rw [Ideal.inertiaDeg'_eq_inertiaDeg] at hdeg
   have hpos : 0 < P.inertiaDeg ℤ := Ideal.inertiaDeg_pos P ℤ
   have hle : P.inertiaDeg ℤ ≤ 2 := hdeg.trans hE
@@ -61,15 +61,17 @@ def sqrtFive : real 5 :=
 
 theorem sqrtFive_sq : sqrtFive^2 = 5 := by
   apply (real 5).val.injective
-  simpa [sqrtFive] using LevelFiveDescent.level_five_trace_sqrt
+  norm_num [sqrtFive] 
+  exact LevelFiveDescent.level_five_trace_sqrt
 
 def sqrtFiveInteger : 𝓞 (real 5) :=
   ⟨sqrtFive, ⟨Polynomial.X^2 - Polynomial.C (5:ℤ),
     Polynomial.monic_X_pow_sub_C _ (by decide), by simp [sqrtFive_sq]⟩⟩
 
 theorem sqrtFiveInteger_sq : sqrtFiveInteger^2 = 5 := by
-  apply (algebraMap (𝓞 (real 5)) (real 5)).injective
-  simpa [sqrtFiveInteger] using sqrtFive_sq
+  apply NumberField.RingOfIntegers.coe_injective (K := real 5)
+  rw [map_pow, map_ofNat]
+  exact sqrtFive_sq
 
 /-- Every actual prime of K_5 above 3 has residue cardinality 9.
 The finite-field contradiction uses the actual reduction of sqrt(5). -/
@@ -94,7 +96,8 @@ theorem real_five_residue_nine (P : Ideal (𝓞 (real 5)))
         ((P.mem_of_liesOver primeThree (3:ℤ)).mp (Ideal.mem_span_singleton_self _))
     have hz2 : z^2 = (5:k) := by
       change (Ideal.Quotient.mk P sqrtFiveInteger)^2 = (5:k)
-      rw [← map_pow,sqrtFiveInteger_sq,map_natCast]
+      rw [← map_pow,sqrtFiveInteger_sq]
+      exact map_ofNat (Ideal.Quotient.mk P) 5
     have hcard : Fintype.card k = 3 := by rw [← Nat.card_eq_fintype_card]; exact h3
     have hpow := FiniteField.pow_card z
     rw [hcard] at hpow

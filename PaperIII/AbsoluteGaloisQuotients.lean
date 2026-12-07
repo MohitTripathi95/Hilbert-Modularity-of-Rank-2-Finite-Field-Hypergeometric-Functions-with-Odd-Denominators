@@ -28,7 +28,7 @@ def restriction (j : FiniteNormal K) : AbsGal K →* (extension K j ≃ₐ[K] ex
 
 theorem restriction_surjective (j : FiniteNormal K) :
     Function.Surjective (restriction K j) :=
-  AlgEquiv.restrictNormalHom_surjective
+  AlgEquiv.restrictNormalHom_surjective (AlgebraicClosure K)
 
 theorem restriction_neighborhood_basis
     (x : AbsGal K) (U : Set (AbsGal K)) (hU : IsOpen U) (hx : x ∈ U) :
