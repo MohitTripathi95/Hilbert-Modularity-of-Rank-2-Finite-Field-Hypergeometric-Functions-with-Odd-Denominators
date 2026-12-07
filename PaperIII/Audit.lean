@@ -1,3 +1,5 @@
+import PaperIII.GPRVInversionChart
+import PaperIII.ActualLevelFiveResidue
 import PaperIII.LevelFiveDescent
 import PaperIII.FiniteFieldDescentAssembly
 import PaperIII.AbsoluteRankTwoSchur
@@ -465,3 +467,17 @@ import PaperIII
 #print axioms PaperIII.LevelFiveDescent.residue_card_three_or_nine
 #print axioms PaperIII.LevelFiveDescent.trace_field_from_dense_frobenius
 #print axioms PaperIII.LevelFiveDescent.level_five_residual_model
+
+#print axioms PaperIII.ActualLevelFiveResidue.primeThree
+#print axioms PaperIII.ActualLevelFiveResidue.primeThree_ne_bot
+#print axioms PaperIII.ActualLevelFiveResidue.primeThree_norm
+#print axioms PaperIII.ActualLevelFiveResidue.actual_residue_card_three_or_nine
+#print axioms PaperIII.ActualLevelFiveResidue.real_five_number_field
+#print axioms PaperIII.ActualLevelFiveResidue.subfield_residue_card
+
+#print axioms PaperIII.GPRVInversionChart.eulerRatio
+#print axioms PaperIII.GPRVInversionChart.ratio_inversion
+#print axioms PaperIII.GPRVInversionChart.normalized_euler_equation
+#print axioms PaperIII.GPRVInversionChart.inversion_preserves_euler
+#print axioms PaperIII.GPRVInversionChart.inversion_twice
+#print axioms PaperIII.GPRVInversionChart.inversion_deck_relation

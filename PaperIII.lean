@@ -84,3 +84,5 @@ import PaperIII.EulerQuadraticEdge
 import PaperIII.AbsoluteRankTwoSchur
 import PaperIII.FiniteFieldDescentAssembly
 import PaperIII.LevelFiveDescent
+import PaperIII.ActualLevelFiveResidue
+import PaperIII.GPRVInversionChart

@@ -1,0 +1,7 @@
+import PaperIII.ActualLevelFiveResidue
+#print axioms PaperIII.ActualLevelFiveResidue.primeThree
+#print axioms PaperIII.ActualLevelFiveResidue.primeThree_ne_bot
+#print axioms PaperIII.ActualLevelFiveResidue.primeThree_norm
+#print axioms PaperIII.ActualLevelFiveResidue.actual_residue_card_three_or_nine
+#print axioms PaperIII.ActualLevelFiveResidue.real_five_number_field
+#print axioms PaperIII.ActualLevelFiveResidue.subfield_residue_card

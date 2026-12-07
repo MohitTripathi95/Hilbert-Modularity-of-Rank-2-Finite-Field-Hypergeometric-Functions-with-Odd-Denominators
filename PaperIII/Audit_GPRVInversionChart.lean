@@ -1,0 +1,7 @@
+import PaperIII.GPRVInversionChart
+#print axioms PaperIII.GPRVInversionChart.eulerRatio
+#print axioms PaperIII.GPRVInversionChart.ratio_inversion
+#print axioms PaperIII.GPRVInversionChart.normalized_euler_equation
+#print axioms PaperIII.GPRVInversionChart.inversion_preserves_euler
+#print axioms PaperIII.GPRVInversionChart.inversion_twice
+#print axioms PaperIII.GPRVInversionChart.inversion_deck_relation

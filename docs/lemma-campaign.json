@@ -114,7 +114,8 @@
       "completion_module": "ActualAdmissibleNormalization",
       "completion_scope": "candidate partial mathematical bridge; not source-level certification",
       "integration_module": "ActualCyclotomicLabels",
-      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending"
+      "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending",
+      "latest_development": "GPRV Proposition 9.5 inversion on actual normalized Euler chart, preservation of equation, involution and deck relation. Smooth proper extension and new cohomological factor remain open."
     },
     {
       "id": 20,
@@ -428,7 +429,8 @@
       "additional_track": "TrackBNormalization",
       "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain",
       "integration_module": "LevelFiveDescent",
-      "integration_scope": "Actual degree-two real cyclotomic field, finite residue-field cardinality, dense trace-field closure and application of certified Lemma 46; actual GPRV motive and residue-field comparison remain."
+      "integration_scope": "Actual degree-two real cyclotomic field, finite residue-field cardinality, dense trace-field closure and application of certified Lemma 46; actual GPRV motive and residue-field comparison remain.",
+      "latest_development": "Run 63 verified all seven LevelFiveDescent declarations. Actual ring-of-integers prime above 3 residue cardinality candidate from actual degree bound; GPRV geometric descent and arithmetic specialization remain open."
     },
     {
       "id": 59,
