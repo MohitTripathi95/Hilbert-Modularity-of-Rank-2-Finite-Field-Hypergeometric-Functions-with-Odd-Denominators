@@ -51,6 +51,26 @@ theorem comparison_after_coefficient_enlargement {R' k' : Type*} [CommRing R'] [
     Nonempty (Representation.Equiv (FinalOddness.matrixRep rr) (FinalOddness.matrixRep ss)) :=
   stable_lattice_semisimplifications inc hi (red.comp j) r s P hP h rr ss hr hs
 
+/-- Scalar extension of an integral matrix action over arbitrary
+commutative rings. Unlike the residual map, the target need not
+be a field. -/
+def integralScalarExtension {A B : Type*} [CommRing A] [CommRing B]
+    (j : A →+* B) (r : G →* Matrix (Fin 2) (Fin 2) A) :
+    G →* Matrix (Fin 2) (Fin 2) B where
+  toFun g := (r g).map j
+  map_one' := by simp [map_one]
+  map_mul' g h := by rw [map_mul]; exact Matrix.map_mul
+
+theorem reduction_scalar_extension {A B : Type*} [CommRing A] [CommRing B]
+    (j : A →+* B) (red : B →+* k)
+    (r : G →* Matrix (Fin 2) (Fin 2) A) :
+    Manuscript38.reductionRepresentation red (integralScalarExtension j r) =
+      Manuscript38.reductionRepresentation (red.comp j) r := by
+  apply MonoidHom.ext
+  intro g
+  ext i j
+  rfl
+
 /-- Distinct integral coefficient rings, embedded in one common
 valuation ring. No identification of the two stable lattices is
 required, and there is no restriction on the residual characteristic. -/
@@ -70,17 +90,19 @@ theorem distinct_coefficient_lattices {R₁ R₂ : Type*}
     [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep rr)]
     [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep ss)] :
     Nonempty (Representation.Equiv (FinalOddness.matrixRep rr) (FinalOddness.matrixRep ss)) := by
-  let r' := Manuscript38.reductionRepresentation j₁ r
-  let s' := Manuscript38.reductionRepresentation j₂ s
+  let r' := integralScalarExtension j₁ r
+  let s' := integralScalarExtension j₂ s
   have hc : ∀ g, (r' g).map inc = P*(s' g).map inc*P⁻¹ := by
     intro g
-    convert h g using 1
+    exact h g
   have hr' : IsSemisimplification (FinalOddness.matrixRep
       (Manuscript38.reductionRepresentation red r')) (FinalOddness.matrixRep rr) := by
-    convert hr using 1
+    rw [show r' = integralScalarExtension j₁ r from rfl, reduction_scalar_extension]
+    exact hr
   have hs' : IsSemisimplification (FinalOddness.matrixRep
       (Manuscript38.reductionRepresentation red s')) (FinalOddness.matrixRep ss) := by
-    convert hs using 1
+    rw [show s' = integralScalarExtension j₂ s from rfl, reduction_scalar_extension]
+    exact hs
   exact stable_lattice_semisimplifications inc hi red r' s' P hP hc rr ss hr' hs'
 
 /-- Repeat the comparison over any larger common integral coefficient

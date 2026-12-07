@@ -510,3 +510,5 @@ import PaperIII
 
 #print axioms PaperIII.StableLatticeAssembly.distinct_coefficient_lattices
 #print axioms PaperIII.StableLatticeAssembly.distinct_lattices_after_enlargement
+#print axioms PaperIII.StableLatticeAssembly.integralScalarExtension
+#print axioms PaperIII.StableLatticeAssembly.reduction_scalar_extension

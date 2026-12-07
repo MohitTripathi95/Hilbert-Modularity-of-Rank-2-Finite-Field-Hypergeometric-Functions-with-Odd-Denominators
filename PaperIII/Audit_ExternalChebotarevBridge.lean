@@ -26,3 +26,6 @@ import PaperIII.ExternalChebotarevBridge
 
 #print axioms PaperIII.ExternalChebotarevBridge.actual_residual_trace_iso
 #print axioms PaperIII.ExternalChebotarevBridge.actual_compatible_system_promotion
+
+#print axioms PaperIII.ExternalChebotarevBridge.actual_level_five_residual_model
+#print axioms PaperIII.ExternalChebotarevBridge.actual_edge_quadratic_from_cyclotomic

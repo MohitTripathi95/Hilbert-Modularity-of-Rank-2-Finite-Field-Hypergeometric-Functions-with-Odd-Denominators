@@ -4,6 +4,7 @@ import PaperIII.AbsoluteFrobeniusCompactness
 import PaperIII.ArithmeticFrobeniusRestriction
 import PaperIII.ArithmeticContinuityAndTwists
 import PaperIII.EdgeDescentAssembly
+import PaperIII.LevelFiveDescent
 /-! Conditional port gate: actual external Chebotarev theorem, not a new
 axiom. The finite arithmetic extension is explicit. For global absolute
 Galois applications the quotient-to-extension and density-one specialization
@@ -444,6 +445,84 @@ theorem actual_compatible_system_promotion {E I : Type*} [Field E]
     (fun i => ArithmeticContinuityAndTwists.continuous_matrix_trace (s i) (hst i))
     (fun i x h => matrix_rep_trace_conj (r i) x h)
     (fun i x h => matrix_rep_trace_conj (s i) x h)
+
+/-- Actual arithmetic density supplies all trace values needed by
+Lemma 48's finite-field descent, not just a chosen finite sample. -/
+theorem actual_level_five_residual_model {a b : Type*}
+    [Field a] [Field b] [Algebra a b] [Fintype a] [Fintype b]
+    [FiniteDimensional a b] [IsGalois a b]
+    [TopologicalSpace b] [T2Space b] [ContinuousAdd b]
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (r : AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) b)
+    (hr : Continuous r) (h2 : (2:a) ≠ 0)
+    (ha : AbsoluteRankTwoSchur.AbsolutelyIrreducible r)
+    (ht : ∀ p ∈ D, p.IsPrime → ∀ f : AbsoluteGaloisQuotients.AbsGal K,
+      (∀ j, AbsoluteGaloisQuotients.restriction K j f ∈ FrobeniusConstraint p j) →
+      ∃ t : a, algebraMap a b t = (r f).trace) :
+    ∃ (B : Module.Basis (Fin 2) b (Fin 2 → b))
+      (s : AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) a),
+      ∀ g, (s g).map (algebraMap a b) =
+        LinearMap.toMatrix B B (FinalOddness.matrixRep r g) := by
+  apply LevelFiveDescent.level_five_residual_model r hr h2 ha _
+    (actual_global_frobenius_density D hD)
+  rintro f ⟨p,hp,hpr,hf⟩
+  exact ht p hp hpr f hf
+
+/-- Pass the actual density-one trace comparison over the cyclotomic
+field through a surjective identification of its absolute Galois
+group with the quadratic restriction kernel. The geometric trace
+input and the kernel identification remain explicit. -/
+theorem actual_edge_quadratic_from_cyclotomic {G Q : Type*} [Group G] [Group Q]
+    [IsAlgClosed k] [TopologicalSpace k] [T2Space k] [ContinuousAdd k]
+    (q : G →* Q) (hq : Function.Surjective q) (hQ : Nat.card Q = 2)
+    (u : AbsoluteGaloisQuotients.AbsGal K →* q.ker) (hu : Function.Surjective u)
+    (r s : G →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsIrreducible (show Representation k q.ker (Fin 2 → k) from
+      (FinalOddness.matrixRep r).comp q.ker.subtype)]
+    [Representation.IsSemisimpleRepresentation (show Representation k q.ker (Fin 2 → k) from
+      (FinalOddness.matrixRep s).comp q.ker.subtype)]
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (h2 : (2:k) ≠ 0)
+    (hr : Continuous (r.comp (q.ker.subtype.comp u)))
+    (hs : Continuous (s.comp (q.ker.subtype.comp u)))
+    (ht : ∀ p ∈ D, p.IsPrime → ∀ f : AbsoluteGaloisQuotients.AbsGal K,
+      (∀ j, AbsoluteGaloisQuotients.restriction K j f ∈ FrobeniusConstraint p j) →
+      (r (u f).val).trace = (s (u f).val).trace) :
+    ∃ (chi : G →* kˣ) (e : (Fin 2 → k) ≃ₗ[k] (Fin 2 → k)),
+      (chi = 1 ∨ chi = (FinalDescent.signCharacter (K := k) hQ).comp q) ∧
+      ∀ g v, FinalOddness.matrixRep r g (e v) =
+        (chi g:k) • e (FinalOddness.matrixRep s g v) := by
+  let R := r.comp (q.ker.subtype.comp u)
+  let T := s.comp (q.ker.subtype.comp u)
+  have he := DenseFrobeniusPromotion.dense_class_functions _
+    (actual_global_frobenius_density D hD)
+    (fun g => (R g).trace) (fun g => (T g).trace)
+    (ArithmeticContinuityAndTwists.continuous_matrix_trace R hr)
+    (ArithmeticContinuityAndTwists.continuous_matrix_trace T hs)
+    (fun x h => matrix_rep_trace_conj R x h)
+    (fun x h => matrix_rep_trace_conj T x h)
+    (by
+      rintro f ⟨p,hp,hpr,hf⟩
+      exact ht p hp hpr f hf)
+  have htrace : ∀ g : q.ker, (r.comp q.ker.subtype g).trace =
+      (s.comp q.ker.subtype g).trace := by
+    intro g
+    obtain ⟨f,hf⟩ := hu g
+    subst g
+    exact congrFun he f
+  have hp := residual_charpoly_of_joint_image_trace
+    (r.comp q.ker.subtype) (s.comp q.ker.subtype) h2 htrace
+  apply EdgeDescentAssembly.edge_from_restriction_coefficients q hq hQ
+    (FinalOddness.matrixRep r) (FinalOddness.matrixRep s) (by simp)
+  · intro g
+    change (FinalOddness.matrixRep r).character g.val =
+      (FinalOddness.matrixRep s).character g.val
+    rw [ComparisonIntegration.matrix_character,ComparisonIntegration.matrix_character]
+    exact htrace g
+  · intro g
+    rw [FinalOddness.matrixRep_det,FinalOddness.matrixRep_det]
+    have hh := congrArg (fun p : Polynomial k => p.coeff 0) (hp g)
+    simpa [Matrix.charpoly_fin_two] using hh
 
 end
 end PaperIII.ExternalChebotarevBridge
