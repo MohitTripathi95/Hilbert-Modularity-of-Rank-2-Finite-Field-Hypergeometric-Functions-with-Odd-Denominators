@@ -29,3 +29,7 @@ import PaperIII.ExternalChebotarevBridge
 
 #print axioms PaperIII.ExternalChebotarevBridge.actual_level_five_residual_model
 #print axioms PaperIII.ExternalChebotarevBridge.actual_edge_quadratic_from_cyclotomic
+
+#print axioms PaperIII.ExternalChebotarevBridge.residual_iso_from_chosen_frobenius
+#print axioms PaperIII.ExternalChebotarevBridge.actual_pairwise_compatible_promotion
+#print axioms PaperIII.ExternalChebotarevBridge.actual_euler_edge_residual_iso

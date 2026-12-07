@@ -5,6 +5,7 @@ import PaperIII.ArithmeticFrobeniusRestriction
 import PaperIII.ArithmeticContinuityAndTwists
 import PaperIII.EdgeDescentAssembly
 import PaperIII.LevelFiveDescent
+import PaperIII.EulerEdgeTraceIntegration
 /-! Conditional port gate: actual external Chebotarev theorem, not a new
 axiom. The finite arithmetic extension is explicit. For global absolute
 Galois applications the quotient-to-extension and density-one specialization
@@ -523,6 +524,110 @@ theorem actual_edge_quadratic_from_cyclotomic {G Q : Type*} [Group G] [Group Q]
     rw [FinalOddness.matrixRep_det,FinalOddness.matrixRep_det]
     have hh := congrArg (fun p : Polynomial k => p.coeff 0) (hp g)
     simpa [Matrix.charpoly_fin_two] using hh
+
+
+/-- Lemma 9 in terms of one chosen arithmetic Frobenius lift per prime.
+The choice is required to represent Frobenius in every unramified
+finite Galois quotient; equality on all choices is not required. -/
+theorem residual_iso_from_chosen_frobenius
+    [TopologicalSpace k] [T2Space k] [ContinuousAdd k]
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (F : Ideal (𝓞 K) → AbsoluteGaloisQuotients.AbsGal K)
+    (hF : ∀ p ∈ D, p.IsPrime → ∀ j,
+      AbsoluteGaloisQuotients.restriction K j (F p) ∈ FrobeniusConstraint p j)
+    (r s : AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (h2 : (2:k) ≠ 0) (hr : Continuous r) (hs : Continuous s)
+    (ht : ∀ p ∈ D, p.IsPrime → (r (F p)).trace = (s (F p)).trace) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep r) (FinalOddness.matrixRep s)) := by
+  let S : Set (AbsoluteGaloisQuotients.AbsGal K) :=
+    {g | ∃ p ∈ D, p.IsPrime ∧ g = F p}
+  have hd : Dense (DenseFrobeniusPromotion.conjugates S) := by
+    apply actual_absolute_galois_density S D hD
+    intro j p hp hpr hu
+    exact ⟨F p, ⟨p,hp,hpr,rfl⟩, hF p hp hpr j hu⟩
+  apply ArithmeticContinuityAndTwists.dense_frobenius_comparison r s S hd h2 hr hs
+  rintro g ⟨p,hp,hpr,rfl⟩
+  exact ht p hp hpr
+
+/-- Lemma 32 with a separate density-one set for each pair of coefficient
+places. In particular the excluded residue-characteristic primes may
+depend on the realization. The input s is the already existing
+semisimple compatible system of the twisted eigenform. -/
+theorem actual_pairwise_compatible_promotion {E I : Type*} [Field E]
+    {C : I → Type*} [∀ i, Field (C i)] [∀ i, TopologicalSpace (C i)]
+    [∀ i, T2Space (C i)] [∀ i, ContinuousAdd (C i)]
+    (iota : ∀ i, E →+* C i)
+    (r s : ∀ i, AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) (C i))
+    (i₀ : I) (D : I → Set (Ideal (𝓞 K)))
+    (hD : ∀ i, HasDirichletDensity (D i) 1)
+    (F : Ideal (𝓞 K) → AbsoluteGaloisQuotients.AbsGal K)
+    (hF : ∀ i p, p ∈ D i → p.IsPrime → ∀ j,
+      AbsoluteGaloisQuotients.restriction K j (F p) ∈ FrobeniusConstraint p j)
+    (P Q : Ideal (𝓞 K) → Polynomial E)
+    (hr : ∀ i p, p ∈ D i → p.IsPrime →
+      (r i (F p)).charpoly = (P p).map (iota i) ∧
+      (r i₀ (F p)).charpoly = (P p).map (iota i₀))
+    (hs : ∀ i p, p ∈ D i → p.IsPrime →
+      (s i (F p)).charpoly = (Q p).map (iota i) ∧
+      (s i₀ (F p)).charpoly = (Q p).map (iota i₀))
+    (h₀ : Nonempty (Representation.Equiv
+      (FinalOddness.matrixRep (r i₀)) (FinalOddness.matrixRep (s i₀))))
+    (h2 : ∀ i, (2:C i) ≠ 0)
+    (hrt : ∀ i, Continuous (r i)) (hst : ∀ i, Continuous (s i))
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (r i))]
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (s i))] :
+    ∀ i, Nonempty (Representation.Equiv
+      (FinalOddness.matrixRep (r i)) (FinalOddness.matrixRep (s i))) := by
+  obtain ⟨e⟩ := h₀
+  have ht₀ : ∀ g, (r i₀ g).trace = (s i₀ g).trace := by
+    intro g
+    rw [← ComparisonIntegration.matrix_character, ← ComparisonIntegration.matrix_character]
+    exact congrFun (Representation.char_iso e) g
+  have hp₀ := residual_charpoly_of_joint_image_trace (r i₀) (s i₀) (h2 i₀) ht₀
+  intro i
+  apply residual_iso_from_chosen_frobenius (D i) (hD i) F (hF i)
+    (r i) (s i) (h2 i) (hrt i) (hst i)
+  intro p hp hpr
+  have he : (P p).map (iota i₀) = (Q p).map (iota i₀) := by
+    rw [← (hr i p hp hpr).2, ← (hs i p hp hpr).2]
+    exact hp₀ (F p)
+  have hPQ := CompatiblePromotion.polynomial_embedding_injective (iota i₀) he
+  rw [Matrix.trace_eq_neg_charpoly_nextCoeff, Matrix.trace_eq_neg_charpoly_nextCoeff,
+    (hr i p hp hpr).1, (hs i p hp hpr).1, hPQ]
+
+/-- Proposition 19's strictly verified integral congruence is combined
+with actual arithmetic density, with no assumed Frobenius coverage.
+The two geometric trace identities remain explicit inputs. This
+proves the first comparison of Lemma 37 without irreducibility. -/
+theorem actual_euler_edge_residual_iso
+    [TopologicalSpace k] [T2Space k] [ContinuousAdd k]
+    {R : Type*} [CommRing R]
+    {A : AbsoluteGaloisQuotients.AbsGal K → Type*}
+    [∀ g, Field (A g)] [∀ g, Fintype (A g)]
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (F : Ideal (𝓞 K) → AbsoluteGaloisQuotients.AbsGal K)
+    (hF : ∀ p ∈ D, p.IsPrime → ∀ j,
+      AbsoluteGaloisQuotients.restriction K j (F p) ∈ FrobeniusConstraint p j)
+    (r s : AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (h2 : (2:k) ≠ 0) (hrt : Continuous r) (hst : Continuous s)
+    (P : Ideal R) [P.IsMaximal] (red : (R ⧸ P) →+* k)
+    (ell a d m b : ℕ) (hell : ell.Prime) (hP : (ell : R) ∈ P)
+    (hm : m % d = (ell^a*b) % d)
+    (chi : ∀ g, MulChar (A g) R) (t : ∀ g, A g)
+    (hc : ∀ p ∈ D, p.IsPrime → chi (F p) ^ (ell^a*d) = 1)
+    (hr : ∀ p ∈ D, p.IsPrime → (r (F p)).trace =
+      red (Ideal.Quotient.mk P (actualEulerT (chi (F p) ^ m) (t (F p)))))
+    (hs : ∀ p ∈ D, p.IsPrime → (s (F p)).trace =
+      red (Ideal.Quotient.mk P (actualEulerT ((chi (F p) ^ (ell^a))^b) (t (F p))))) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep r) (FinalOddness.matrixRep s)) := by
+  apply residual_iso_from_chosen_frobenius D hD F hF r s h2 hrt hst
+  intro p hp hpr
+  rw [hr p hp hpr, hs p hp hpr,
+    actualEulerT_mod_prime (chi (F p)) ell a d m b hell (hc p hp hpr) hm P hP (t (F p))]
 
 end
 end PaperIII.ExternalChebotarevBridge
