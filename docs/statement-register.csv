@@ -78,6 +78,6 @@ id,environment,source_line,label,status
 77,proposition,3958,prop:RMgeneral,not certified
 78,proposition,4135,prop:restored-blocks,certified
 79,proposition,4167,prop:restored-trace,not certified
-80,proposition,4195,,not certified
-81,proposition,4228,prop:count181,not certified
+80,proposition,4195,,certified
+81,proposition,4228,prop:count181,certified
 82,proposition,4268,,not certified

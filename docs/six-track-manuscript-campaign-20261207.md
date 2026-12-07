@@ -11,3 +11,6 @@ Second deployment: actual Lemma 9 specialization in the external Chebotarev brid
 
 ## First replay and repair
 Run 47927019066: both ArchiveCoefficientLattices jobs passed; seven other modules failed (two dependent failures). Repairs use the actual ring-of-integers inclusion, explicit quotient polynomial evaluation, affine slope rewrite, prime-field instances, localization abbreviation, and the archive's Dedekind ideal finite-factor argument. Projector verification now has no unnecessary scheme dependency. Replays remain required; no manuscript certification count changes.
+
+## Run 3 certification evidence
+14/22 isolated jobs passed, seven modules each independently replayed: ActualIntegralLevelt (7), ActualEllipticCertificates (14), ArchiveCoefficientLattices (9), ArchiveExceptionalPrimes (5), ArchivePrimitiveProjectors (6), ArchiveProEtale (12), ArchiveCohomologyCoefficients (10): 63 unique new audited entries. External Run 25 passed 41 distinct audit entries including the 3 new residual trace declarations. Internal Run 91 passed 95/95, 531 audits, 9028 replay build jobs. Source correspondence for propositions 80 and 81 reviewed and both certified; register 15/82, 11 lemmas and 4 propositions. See individual certificates. Lemma 9 still requires independent external replay and final unramified quotient correspondence review. No other promotions.
