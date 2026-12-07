@@ -14,7 +14,9 @@ theorem commutator_common_eigenline_det_zero {k : Type*} [Field k]
     rw [Matrix.sub_mulVec,← Matrix.mulVec_mulVec,← Matrix.mulVec_mulVec,
       ha,hb,Matrix.mulVec_smul,Matrix.mulVec_smul,ha,hb,smul_smul,smul_smul,mul_comm b a,sub_self]
   by_contra h
-  have hi := Matrix.mulVec_injective_iff_isUnit.mpr (isUnit_iff_ne_zero.mpr h)
+  have hu : IsUnit (A*B-B*A) :=
+    (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr h)
+  have hi := Matrix.mulVec_injective_iff_isUnit.mpr hu
   apply hv
   apply hi
   simpa using hz
@@ -33,7 +35,8 @@ theorem matrix_certificate_absolute_irreducible {k G : Type*} [Field k] [Group G
     ((r sigma).map f) ((r tau).map f) v hv a b ha hb
   have hd : ((r sigma*r tau-r tau*r sigma).map f).det = 0 := by
     rw [Matrix.map_sub,Matrix.map_mul,Matrix.map_mul]
-    exact hz
+    · exact hz
+    · exact map_sub f
   have hm : ((r sigma*r tau-r tau*r sigma).map f).det =
       f (r sigma*r tau-r tau*r sigma).det := by
     simp [Matrix.det_fin_two,Matrix.map_apply]

@@ -13,8 +13,10 @@ theorem primitive_root_block_reduction {R k : Type*} [CommRing R]
     [Fact ell.Prime] [CharP k ell] [NeZero d] [NeZero (d:k)]
     (red : R →+* k) {z : R} (hz : IsPrimitiveRoot z (ell^a*d)) :
     IsPrimitiveRoot (red z) d := by
+  have hell : ell.Prime := Fact.out
+  have hpos : 0 < ell^a*d := Nat.mul_pos (pow_pos hell.pos _) (NeZero.pos d)
   have hpow : IsPrimitiveRoot (z^(ell^a)) d :=
-    hz.pow (by positivity) rfl
+    hz.pow hpos rfl
   have hgood := primitive_root_good_reduction hpow red
   have hroot := reduce_root_order red ell a d z hz.pow_eq_one
   refine ⟨hroot,?_⟩

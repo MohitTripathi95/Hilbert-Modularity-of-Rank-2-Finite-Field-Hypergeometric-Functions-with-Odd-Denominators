@@ -15,11 +15,12 @@ def EulerOpenPoint (N m : ℕ) (t : F) :=
 def eulerOpenInvolution (N m : ℕ) (t : F) (ht : t ≠ 0) :
     EulerOpenPoint N m t → EulerOpenPoint N m t := by
   intro p
+  refine ⟨((t*p.val.1)⁻¹,p.val.2⁻¹),?_⟩
   obtain ⟨hx,h1,h2,hy,hY⟩ := p.property
   let x := p.val.1
   let y := p.val.2
   have htx : t*x ≠ 0 := mul_ne_zero ht hx
-  refine ⟨((t*x)⁻¹,y⁻¹),inv_ne_zero htx,?_,?_,inv_ne_zero hy,?_⟩
+  refine ⟨inv_ne_zero htx,?_,?_,inv_ne_zero hy,?_⟩
   · intro h
     have he : (t*x)⁻¹ = 1 := by linear_combination -h
     have hh := congrArg Inv.inv he
@@ -27,7 +28,7 @@ def eulerOpenInvolution (N m : ℕ) (t : F) (ht : t ≠ 0) :
     exact h2 (by linear_combination -hh)
   · intro h
     have he : t*(t*x)⁻¹ = 1 := by linear_combination -h
-    have hh := (eq_div_iff htx).mp (by simpa [div_eq_mul_inv] using he : t/(t*x)=1)
+    have hh := (div_eq_iff htx).mp (by simpa [div_eq_mul_inv] using he : t/(t*x)=1)
     have hx1 : x = 1 := by
       apply mul_left_cancel₀ ht
       simpa using hh.symm
@@ -38,6 +39,7 @@ theorem euler_open_involution_square (N m : ℕ) (t : F) (ht : t ≠ 0)
     (p : EulerOpenPoint N m t) :
     eulerOpenInvolution N m t ht (eulerOpenInvolution N m t ht p) = p := by
   apply Subtype.ext
+  change ((t*(t*p.val.1)⁻¹)⁻¹,(p.val.2⁻¹)⁻¹) = p.val
   exact inversion_twice t p.val.1 p.val.2 ht p.property.1
 
 def eulerOpenEquiv (N m : ℕ) (t : F) (ht : t ≠ 0) :
