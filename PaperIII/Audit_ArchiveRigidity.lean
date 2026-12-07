@@ -1,0 +1,10 @@
+import PaperIII.ArchiveRigidity
+
+#print axioms PaperIII.ArchiveRigidity.exists_basis_of_square_zero
+#print axioms PaperIII.ArchiveRigidity.exists_smul_of_square_zero
+#print axioms PaperIII.ArchiveRigidity.equiv_comp_of_toMatrix_eq
+#print axioms PaperIII.ArchiveRigidity.exists_basis_unipotent_pair
+#print axioms PaperIII.ArchiveRigidity.exists_basis_unipotent_pair_trace
+#print axioms PaperIII.ArchiveRigidity.exists_equiv_unipotent_pair
+#print axioms PaperIII.ArchiveRigidity.trace_Uinf
+#print axioms PaperIII.ArchiveRigidity.trace_third_eq_trace_product

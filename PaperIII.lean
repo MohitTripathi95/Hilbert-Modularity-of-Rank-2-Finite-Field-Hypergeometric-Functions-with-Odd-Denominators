@@ -104,3 +104,5 @@ import PaperIII.ParallelFiniteGroup
 import PaperIII.ManuscriptPropositions66And78
 
 import PaperIII.ArchiveAdmissible
+
+import PaperIII.ArchiveRigidity

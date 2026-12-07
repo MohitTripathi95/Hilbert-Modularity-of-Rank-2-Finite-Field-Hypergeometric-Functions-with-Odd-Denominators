@@ -15,3 +15,5 @@ Author-supplied Hilbert-Modularity-Lean-Formalization (2).zip inspected directly
 - RepresentationTheory/PromotionFiniteSet: 30, no sorry/admit token detected.
 
 ArchiveAdmissible adapts the semisimple finite-order construction, actual special-linear triple, invariant-submodule and admissibility proofs to existing Paper III matrices. Eight declarations submitted for independent component verification. Actual GPRV local conjugacy and geometric rigidity must still be supplied, so Lemma 15 is not certified. Algebraic rigidity and Euler geometric modules are next selective ports; do not publish the entire archive. All archive dependency scans are preliminary, not an axiom audit. No archive literature admissions imported. Source manuscript unchanged.
+
+ArchiveRigidity now ports the square-zero basis, simultaneous normal form, trace determination and conjugacy of two unipotents, plus the third-matrix trace equality. Eight additional audited candidates submitted. Algebraic conjugacy is not yet GPRV geometric local-monodromy correspondence. Total 16 archive-derived declarations submitted across two parallel jobs.

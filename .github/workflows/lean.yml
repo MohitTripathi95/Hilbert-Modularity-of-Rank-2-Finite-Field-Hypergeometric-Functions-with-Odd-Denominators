@@ -193,6 +193,8 @@ jobs:
             module: ManuscriptPropositions66And78
           - component: archive-admissibility
             module: ArchiveAdmissible
+          - component: archive-rigidity
+            module: ArchiveRigidity
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
