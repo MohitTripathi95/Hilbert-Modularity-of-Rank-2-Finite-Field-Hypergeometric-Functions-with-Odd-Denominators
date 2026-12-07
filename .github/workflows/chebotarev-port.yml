@@ -103,6 +103,19 @@ jobs:
         run: |
           set -o pipefail
           lake build +CebotarevDensity.Main 2>&1 | tee port-build.txt
+      - name: Strict standalone audit of ported Chebotarev
+        run: |
+          set -o pipefail
+          printf 'import CebotarevDensity.Main\n#print axioms Chebotarev.chebotarev_density\n' > AuditPortedChebotarev.lean
+          lake env lean AuditPortedChebotarev.lean | tee standalone-port-audit.txt
+          python3 - <<'PY'
+          import re
+          s=open('standalone-port-audit.txt').read()
+          assert "'Chebotarev.chebotarev_density'" in s
+          a=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert len(a)+s.count('does not depend on any axioms')==1
+          assert all(set(x.strip() for x in e.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'} for e in a), s
+          PY
       - name: Compile arithmetic bridge in Paper III
         run: |
           set -o pipefail
@@ -132,6 +145,7 @@ jobs:
             component-port.txt
             bridge-build.txt
             port-audit.txt
+            standalone-port-audit.txt
             upstream-chebotarev-LICENSE
             lake-manifest.json
             lean-toolchain

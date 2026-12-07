@@ -1,6 +1,7 @@
 import PaperIII.AbsoluteGaloisQuotients
 import Mathlib.RingTheory.Frobenius
 import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.RingTheory.DedekindDomain.Different
 /-! Arithmetic Frobenius restriction through actual finite normal
 number-field towers, without postulating Frobenius compatibility. -/
 namespace PaperIII.ArithmeticFrobeniusRestriction
@@ -9,7 +10,7 @@ noncomputable section
 variable {K E L : Type*} [Field K] [Field E] [Field L]
   [NumberField K] [NumberField E] [NumberField L]
   [Algebra K E] [Algebra E L] [Algebra K L] [IsScalarTower K E L]
-  [Normal K E] [IsGalois K L]
+  [IsGalois K E] [IsGalois K L]
 
 theorem ringOfIntegers_restriction_commutes (σ : L ≃ₐ[K] L) (x : 𝓞 E) :
     algebraMap (𝓞 E) (𝓞 L) ((σ.restrictNormal E) • x) =

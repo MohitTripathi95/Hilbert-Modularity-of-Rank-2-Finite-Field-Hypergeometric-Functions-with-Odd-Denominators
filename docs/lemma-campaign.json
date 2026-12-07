@@ -23,7 +23,7 @@
       "completion_scope": "candidate partial mathematical bridge; not source-level certification",
       "integration_module": "ArithmeticContinuityAndTwists",
       "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending",
-      "external_chebotarev": "Native theorem verified; port IdealCongruenceCount passed; four Frobenius API repairs submitted; arithmetic bridge and absolute Galois instantiation still pending.",
+      "external_chebotarev": "Run 15 completed all 4017 external build jobs including Main; standalone strict axiom audit separated from bridge; Frobenius restriction instance repaired, awaiting CI.",
       "arithmetic_assembly": "ExternalChebotarevBridge.arithmetic_residual_comparison",
       "arithmetic_scope": "Proof candidate using actual Chebotarev and explicit arithmetic quotient compatibility; external port and actual absolute Galois instantiation pending.",
       "latest_development": "Run 69 actual Krull quotient basis verified; actual finite arithmetic Frobenius restriction candidate deployed, compatible class bridge pending external port. Global simultaneous lift and manuscript realization comparison remain."
@@ -221,7 +221,7 @@
       "completion_scope": "candidate partial mathematical bridge; not source-level certification",
       "integration_module": "ArithmeticContinuityAndTwists",
       "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending",
-      "external_chebotarev": "Native theorem verified; port IdealCongruenceCount passed; four Frobenius API repairs submitted; arithmetic bridge and absolute Galois instantiation still pending.",
+      "external_chebotarev": "Run 15 completed all 4017 external build jobs including Main; standalone strict axiom audit separated from bridge; Frobenius restriction instance repaired, awaiting CI.",
       "arithmetic_assembly": "ExternalChebotarevBridge.arithmetic_compatible_promotion",
       "arithmetic_scope": "Proof candidate using actual Chebotarev and explicit arithmetic quotient compatibility; external port and actual absolute Galois instantiation pending.",
       "latest_development": "Run 69 actual Krull quotient basis verified; actual finite arithmetic Frobenius restriction candidate deployed, compatible class bridge pending external port. Global simultaneous lift and manuscript realization comparison remain."
@@ -329,7 +329,7 @@
       "completion_scope": "candidate partial mathematical bridge; not source-level certification",
       "integration_module": "EulerQuadraticEdge",
       "integration_scope": "candidate partial mathematical integration; actual manuscript certification pending",
-      "external_chebotarev": "Native theorem verified; port IdealCongruenceCount passed; four Frobenius API repairs submitted; arithmetic bridge and absolute Galois instantiation still pending.",
+      "external_chebotarev": "Run 15 completed all 4017 external build jobs including Main; standalone strict axiom audit separated from bridge; Frobenius restriction instance repaired, awaiting CI.",
       "arithmetic_assembly": "ExternalChebotarevBridge.arithmetic_edge_quadratic_descent",
       "arithmetic_scope": "Proof candidate using actual Chebotarev and explicit arithmetic quotient compatibility; external port and actual absolute Galois instantiation pending.",
       "latest_development": "Run 69 actual Krull quotient basis verified; actual finite arithmetic Frobenius restriction candidate deployed, compatible class bridge pending external port. Global simultaneous lift and manuscript realization comparison remain."
@@ -433,7 +433,8 @@
       "additional_track_scope": "supporting mathematical components only; exact manuscript and external arithmetic/geometric obligations remain",
       "integration_module": "LevelFiveDescent",
       "integration_scope": "Actual degree-two real cyclotomic field, finite residue-field cardinality, dense trace-field closure and application of certified Lemma 46; actual GPRV motive and residue-field comparison remain.",
-      "latest_development": "Actual residue cardinality and inertness verified in Run 69, all 11 declarations independently replayed. GPRV smooth proper correspondence remains."
+      "latest_development": "Actual residue cardinality and inertness verified in Run 69, all 11 declarations independently replayed. GPRV smooth proper correspondence remains.",
+      "external_chebotarev": "Run 15 completed all 4017 external build jobs including Main; standalone strict axiom audit separated from bridge; Frobenius restriction instance repaired, awaiting CI."
     },
     {
       "id": 59,
