@@ -63,5 +63,71 @@ theorem extension_squared (hb : b ≫ b = 𝟙 Y) (h : a ≫ f = f ≫ b) (ha : 
       _ = f.fromNormalization := by rw [Category.assoc, hb, Category.comp_id]
   · simp
 
+
+/-- The extension is an actual automorphism of the normalization,
+with its own inverse. The finite smooth proper Euler model still
+needs to be constructed from the manuscript's specific curve. -/
+def normalizedInvolutionIso (hb : b ≫ b = 𝟙 Y) (h : a ≫ f = f ≫ b)
+    (ha : a ≫ a = 𝟙 X) : f.normalization ≅ f.normalization where
+  hom := extendInvolution f a b hb h
+  inv := extendInvolution f a b hb h
+  hom_inv_id := extension_squared f a b hb h ha
+  inv_hom_id := extension_squared f a b hb h ha
+
+section CharacterFactors
+variable {C D V : Type*} [Field C] [Group D] [AddCommGroup V] [Module C V]
+
+/-- A labelled deck-character submodule in a realization. -/
+def deckEigenspace (d : Representation C D V) (chi : D → C) : Submodule C V where
+  carrier := {v | ∀ g, d g v = chi g • v}
+  zero_mem' := by intro g; simp
+  add_mem' := by intro u v hu hv g; rw [map_add,hu g,hv g,smul_add]
+  smul_mem' := by intro c v hv g; rw [map_smul,hv g,smul_comm c (chi g)]
+
+/-- An involution conjugating the deck action by inversion sends the
+character factor to the inverse-character factor, with inverse itself. -/
+def inverseCharacterEquiv (d : Representation C D V) (chi : D → C)
+    (J : V ≃ₗ[C] V) (hJ : ∀ g v, d g (J v) = J (d g⁻¹ v))
+    (hJ2 : ∀ v, J (J v) = v) :
+    deckEigenspace d chi ≃ₗ[C] deckEigenspace d (fun g => chi g⁻¹) where
+  toFun v := ⟨J v, by
+    intro g
+    change d g (J v) = chi g⁻¹ • J v
+    rw [hJ,v.property g⁻¹,map_smul]⟩
+  invFun v := ⟨J v, by
+    intro g
+    change d g (J v) = chi g • J v
+    rw [hJ,v.property g⁻¹,map_smul]
+    simp⟩
+  left_inv v := Subtype.ext (hJ2 v)
+  right_inv v := Subtype.ext (hJ2 v)
+  map_add' v w := Subtype.ext (J.map_add v w)
+  map_smul' c v := Subtype.ext (J.map_smul c v)
+
+/-- Any commuting Frobenius endomorphism restricts to the actual
+labelled character submodule. -/
+def deckFrobenius (d : Representation C D V) (chi : D → C)
+    (F : Module.End C V) (hF : ∀ g v, d g (F v) = F (d g v)) :
+    Module.End C (deckEigenspace d chi) where
+  toFun v := ⟨F v,by
+    intro g
+    change d g (F v) = chi g • F v
+    rw [hF,v.property g,map_smul]⟩
+  map_add' v w := Subtype.ext (F.map_add v w)
+  map_smul' c v := Subtype.ext (F.map_smul c v)
+
+theorem inverse_character_frobenius_equivariant
+    (d : Representation C D V) (chi : D → C)
+    (J : V ≃ₗ[C] V) (hJ : ∀ g v, d g (J v) = J (d g⁻¹ v))
+    (hJ2 : ∀ v, J (J v) = v)
+    (F : Module.End C V) (hF : ∀ g v, d g (F v) = F (d g v))
+    (hcomm : ∀ v, J (F v) = F (J v))
+    (v : deckEigenspace d chi) :
+    inverseCharacterEquiv d chi J hJ hJ2 (deckFrobenius d chi F hF v) =
+      deckFrobenius d (fun g => chi g⁻¹) F hF
+        (inverseCharacterEquiv d chi J hJ hJ2 v) :=
+  Subtype.ext (hcomm v)
+end CharacterFactors
+
 end
 end PaperIII.GPRVNormalizationExtension

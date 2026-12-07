@@ -629,5 +629,99 @@ theorem actual_euler_edge_residual_iso
   rw [hr p hp hpr, hs p hp hpr,
     actualEulerT_mod_prime (chi (F p)) ell a d m b hell (hc p hp hpr) hm P hP (t (F p))]
 
+
+/-- A chosen global arithmetic Frobenius lift, constructed from the
+verified finite-extension compatibility and compactness theorem. -/
+def chosenArithmeticFrobenius (p : Ideal (𝓞 K)) :
+    AbsoluteGaloisQuotients.AbsGal K :=
+  if h : p.IsPrime ∧ p ≠ ⊥ then
+    letI : p.IsPrime := h.1
+    Classical.choose (actual_global_frobenius_lift p h.2)
+  else 1
+
+theorem chosen_arithmetic_frobenius_spec (p : Ideal (𝓞 K))
+    (hp : p.IsPrime) (j : AbsoluteGaloisQuotients.FiniteNormal K) :
+    AbsoluteGaloisQuotients.restriction K j (chosenArithmeticFrobenius p) ∈
+      FrobeniusConstraint p j := by
+  intro hu
+  letI : p.IsPrime := hp
+  have hn : p ≠ ⊥ := hu.1
+  unfold chosenArithmeticFrobenius
+  rw [dif_pos (show p.IsPrime ∧ p ≠ ⊥ from ⟨hp,hn⟩)]
+  exact Classical.choose_spec (actual_global_frobenius_lift p hn) j hu
+
+/-- Lemma 9: no additional choice or coverage hypothesis for Frobenius.
+The equality premise is the ordinary equality of unramified traces,
+evaluated at the constructed arithmetic lift. -/
+theorem residual_iso_from_arithmetic_prime_traces
+    [TopologicalSpace k] [T2Space k] [ContinuousAdd k]
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (r s : AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (h2 : (2:k) ≠ 0) (hr : Continuous r) (hs : Continuous s)
+    (ht : ∀ p ∈ D, p.IsPrime → (r (chosenArithmeticFrobenius p)).trace =
+      (s (chosenArithmeticFrobenius p)).trace) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep r) (FinalOddness.matrixRep s)) :=
+  residual_iso_from_chosen_frobenius D hD chosenArithmeticFrobenius
+    (fun p _ hp j => chosen_arithmetic_frobenius_spec p hp j)
+    r s h2 hr hs ht
+
+/-- The algebraic polynomial of the finite-order twist is constructed
+from the common trace, determinant and character value, not assumed
+as a separate compatible-system polynomial. -/
+def twistedFrobPolynomial {E : Type*} [Field E] (a b u : E) : Polynomial E :=
+  Polynomial.X^2 - Polynomial.C (u*a)*Polynomial.X + Polynomial.C (u^2*b)
+
+theorem twisted_frob_polynomial_map {E C G : Type*} [Field E] [Field C] [Group G]
+    (i : E →+* C) (chi : G →* Cˣ)
+    (s : G →* Matrix (Fin 2) (Fin 2) C) (g : G) (a b u : E)
+    (ha : (s g).trace = i a) (hb : (s g).det = i b) (hu : (chi g:C) = i u) :
+    (TrackCTwists.twist chi s g).charpoly = (twistedFrobPolynomial a b u).map i := by
+  rw [ArithmeticContinuityAndTwists.scalar_twist_charpoly,ha,hb,hu]
+  simp [twistedFrobPolynomial]
+
+/-- Lemma 32: construct the twisted Frobenius polynomials at each
+pair of coefficient places and use the actual arithmetic lift.
+Automorphic Galois realizations and the continuity and semisimplicity
+of their twists remain explicit literature/representation inputs. -/
+theorem actual_twisted_pairwise_promotion {E I : Type*} [Field E]
+    {C : I → Type*} [∀ i, Field (C i)] [∀ i, TopologicalSpace (C i)]
+    [∀ i, T2Space (C i)] [∀ i, ContinuousAdd (C i)]
+    (iota : ∀ i, E →+* C i)
+    (r s : ∀ i, AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) (C i))
+    (chi : ∀ i, AbsoluteGaloisQuotients.AbsGal K →* (C i)ˣ)
+    (i₀ : I) (D : I → Set (Ideal (𝓞 K)))
+    (hD : ∀ i, HasDirichletDensity (D i) 1)
+    (P : Ideal (𝓞 K) → Polynomial E)
+    (A B U : Ideal (𝓞 K) → E)
+    (hr : ∀ i p, p ∈ D i → p.IsPrime →
+      (r i (chosenArithmeticFrobenius p)).charpoly = (P p).map (iota i) ∧
+      (r i₀ (chosenArithmeticFrobenius p)).charpoly = (P p).map (iota i₀))
+    (hs : ∀ i p, p ∈ D i → p.IsPrime → ∀ j, j = i ∨ j = i₀ →
+      (s j (chosenArithmeticFrobenius p)).trace = iota j (A p) ∧
+      (s j (chosenArithmeticFrobenius p)).det = iota j (B p) ∧
+      (chi j (chosenArithmeticFrobenius p) : C j) = iota j (U p))
+    (h₀ : Nonempty (Representation.Equiv
+      (FinalOddness.matrixRep (r i₀))
+      (FinalOddness.matrixRep (TrackCTwists.twist (chi i₀) (s i₀)))))
+    (h2 : ∀ i, (2:C i) ≠ 0) (hrt : ∀ i, Continuous (r i))
+    (hst : ∀ i, Continuous (TrackCTwists.twist (chi i) (s i)))
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (r i))]
+    [∀ i, Representation.IsSemisimpleRepresentation
+      (FinalOddness.matrixRep (TrackCTwists.twist (chi i) (s i)))] :
+    ∀ i, Nonempty (Representation.Equiv (FinalOddness.matrixRep (r i))
+      (FinalOddness.matrixRep (TrackCTwists.twist (chi i) (s i)))) := by
+  apply actual_pairwise_compatible_promotion iota r
+    (fun i => TrackCTwists.twist (chi i) (s i)) i₀ D hD
+    chosenArithmeticFrobenius
+    (fun _ p _ hp j => chosen_arithmetic_frobenius_spec p hp j)
+    P (fun p => twistedFrobPolynomial (A p) (B p) (U p)) hr _ h₀ h2 hrt hst
+  intro i p hp hpr
+  obtain ⟨ha,hb,hu⟩ := hs i p hp hpr i (Or.inl rfl)
+  obtain ⟨ha₀,hb₀,hu₀⟩ := hs i p hp hpr i₀ (Or.inr rfl)
+  exact ⟨twisted_frob_polynomial_map (iota i) (chi i) (s i) _ _ _ _ ha hb hu,
+    twisted_frob_polynomial_map (iota i₀) (chi i₀) (s i₀) _ _ _ _ ha₀ hb₀ hu₀⟩
+
 end
 end PaperIII.ExternalChebotarevBridge

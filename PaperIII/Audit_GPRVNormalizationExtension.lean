@@ -3,3 +3,9 @@ import PaperIII.GPRVNormalizationExtension
 #print axioms PaperIII.GPRVNormalizationExtension.extension_on_source
 #print axioms PaperIII.GPRVNormalizationExtension.extension_on_base
 #print axioms PaperIII.GPRVNormalizationExtension.extension_squared
+
+#print axioms PaperIII.GPRVNormalizationExtension.normalizedInvolutionIso
+#print axioms PaperIII.GPRVNormalizationExtension.deckEigenspace
+#print axioms PaperIII.GPRVNormalizationExtension.inverseCharacterEquiv
+#print axioms PaperIII.GPRVNormalizationExtension.deckFrobenius
+#print axioms PaperIII.GPRVNormalizationExtension.inverse_character_frobenius_equivariant

@@ -33,3 +33,10 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.residual_iso_from_chosen_frobenius
 #print axioms PaperIII.ExternalChebotarevBridge.actual_pairwise_compatible_promotion
 #print axioms PaperIII.ExternalChebotarevBridge.actual_euler_edge_residual_iso
+
+#print axioms PaperIII.ExternalChebotarevBridge.chosenArithmeticFrobenius
+#print axioms PaperIII.ExternalChebotarevBridge.chosen_arithmetic_frobenius_spec
+#print axioms PaperIII.ExternalChebotarevBridge.residual_iso_from_arithmetic_prime_traces
+#print axioms PaperIII.ExternalChebotarevBridge.twistedFrobPolynomial
+#print axioms PaperIII.ExternalChebotarevBridge.twisted_frob_polynomial_map
+#print axioms PaperIII.ExternalChebotarevBridge.actual_twisted_pairwise_promotion

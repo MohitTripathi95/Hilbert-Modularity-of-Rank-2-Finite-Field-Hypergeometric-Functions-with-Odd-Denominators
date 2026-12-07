@@ -512,3 +512,14 @@ import PaperIII
 #print axioms PaperIII.StableLatticeAssembly.distinct_lattices_after_enlargement
 #print axioms PaperIII.StableLatticeAssembly.integralScalarExtension
 #print axioms PaperIII.StableLatticeAssembly.reduction_scalar_extension
+
+#print axioms PaperIII.StableLatticeAssembly.basisMatrix
+#print axioms PaperIII.StableLatticeAssembly.stableSubmoduleMatrix
+#print axioms PaperIII.StableLatticeAssembly.stable_submodule_matrix_entry
+#print axioms PaperIII.StableLatticeAssembly.common_integral_charpoly_of_equiv
+#print axioms PaperIII.StableLatticeAssembly.actual_stable_submodule_comparison
+#print axioms PaperIII.GPRVNormalizationExtension.normalizedInvolutionIso
+#print axioms PaperIII.GPRVNormalizationExtension.deckEigenspace
+#print axioms PaperIII.GPRVNormalizationExtension.inverseCharacterEquiv
+#print axioms PaperIII.GPRVNormalizationExtension.deckFrobenius
+#print axioms PaperIII.GPRVNormalizationExtension.inverse_character_frobenius_equivariant

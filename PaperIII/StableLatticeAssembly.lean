@@ -125,5 +125,118 @@ theorem distinct_lattices_after_enlargement {R₁ R₂ R' k' : Type*}
     Nonempty (Representation.Equiv (FinalOddness.matrixRep rr) (FinalOddness.matrixRep ss)) :=
   distinct_coefficient_lattices j₁ j₂ inc hi (red.comp j) r s P hP h rr ss hr hs
 
+
+/-- The matrix action of an actual integral representation in its
+chosen free rank-two basis. This works over a ring, not only a field. -/
+def basisMatrix {A V : Type*} [CommRing A] [AddCommGroup V] [Module A V]
+    (b : Module.Basis (Fin 2) A V) (r : Representation A G V) :
+    G →* Matrix (Fin 2) (Fin 2) A where
+  toFun g := LinearMap.toMatrix b b (r g)
+  map_one' := by simp
+  map_mul' g h := by rw [map_mul,LinearMap.toMatrix_mul]
+
+/-- Integral matrices of the restricted action on an actual stable
+submodule equipped with a basis. -/
+def stableSubmoduleMatrix {A V : Type*} [CommRing A] [AddCommGroup V] [Module A V]
+    (r : Representation A G V) (U : Subrepresentation r)
+    (b : Module.Basis (Fin 2) A U.toSubmodule) :
+    G →* Matrix (Fin 2) (Fin 2) A :=
+  basisMatrix b U.toRepresentation
+
+theorem stable_submodule_matrix_entry {A V : Type*} [CommRing A]
+    [AddCommGroup V] [Module A V]
+    (r : Representation A G V) (U : Subrepresentation r)
+    (b : Module.Basis (Fin 2) A U.toSubmodule) (g : G) (i j : Fin 2) :
+    stableSubmoduleMatrix r U b g i j = b.repr (U.toRepresentation g (b j)) i := by
+  simp [stableSubmoduleMatrix,basisMatrix,LinearMap.toMatrix_apply]
+
+/-- An actual characteristic-zero representation equivalence suffices:
+no chosen conjugating matrix is required as an additional hypothesis. -/
+theorem common_integral_charpoly_of_equiv
+    (inc : R →+* L) (hi : Function.Injective inc)
+    (r s : G →* Matrix (Fin 2) (Fin 2) R)
+    (e : Representation.Equiv
+      (FinalOddness.matrixRep (integralScalarExtension inc r))
+      (FinalOddness.matrixRep (integralScalarExtension inc s))) :
+    ∀ g, (r g).charpoly = (s g).charpoly := by
+  intro g
+  let rr := integralScalarExtension inc r
+  let ss := integralScalarExtension inc s
+  have ht : (rr g).trace = (ss g).trace := by
+    rw [← ComparisonIntegration.matrix_character,← ComparisonIntegration.matrix_character]
+    exact congrFun (Representation.char_iso e) g
+  have hd : (rr g).det = (ss g).det := by
+    rw [← FinalOddness.matrixRep_det,← FinalOddness.matrixRep_det]
+    exact RankTwoSemisimplification.intertwines_det _ _ e.toLinearEquiv
+      (fun h v => Representation.IntertwiningMap.isIntertwining _ _
+        e.toIntertwiningMap h v) g
+  have hp : (rr g).charpoly = (ss g).charpoly := by
+    rw [Matrix.charpoly_fin_two,Matrix.charpoly_fin_two,ht,hd]
+  change ((r g).map inc).charpoly = ((s g).map inc).charpoly at hp
+  rw [Matrix.charpoly_map,Matrix.charpoly_map] at hp
+  ext n
+  apply hi
+  simpa only [Polynomial.coeff_map] using congrArg (fun q : Polynomial L => q.coeff n) hp
+
+/-- Lemma 20 comparison from actual stable lattice bases and an
+equivalence after common field extension. Both reductions may be
+nonsemisimple; the conclusion concerns their associated gradeds.
+The valuation-ring embeddings and the comparison with the original
+characteristic-zero realization must be supplied by the caller. -/
+theorem actual_stable_submodule_comparison
+    {R₁ R₂ V W : Type*} [CommRing R₁] [CommRing R₂]
+    [AddCommGroup V] [Module R₁ V] [AddCommGroup W] [Module R₂ W]
+    (j₁ : R₁ →+* R) (j₂ : R₂ →+* R)
+    (inc : R →+* L) (hi : Function.Injective inc) (red : R →+* k)
+    (r : Representation R₁ G V) (s : Representation R₂ G W)
+    (U : Subrepresentation r) (T : Subrepresentation s)
+    (b : Module.Basis (Fin 2) R₁ U.toSubmodule)
+    (c : Module.Basis (Fin 2) R₂ T.toSubmodule)
+    (e : Representation.Equiv
+      (FinalOddness.matrixRep (integralScalarExtension inc
+        (integralScalarExtension j₁ (stableSubmoduleMatrix r U b))))
+      (FinalOddness.matrixRep (integralScalarExtension inc
+        (integralScalarExtension j₂ (stableSubmoduleMatrix s T c)))))
+    (rr ss : G →* Matrix (Fin 2) (Fin 2) k)
+    (hr : IsSemisimplification (FinalOddness.matrixRep
+      (Manuscript38.reductionRepresentation (red.comp j₁) (stableSubmoduleMatrix r U b)))
+      (FinalOddness.matrixRep rr))
+    (hs : IsSemisimplification (FinalOddness.matrixRep
+      (Manuscript38.reductionRepresentation (red.comp j₂) (stableSubmoduleMatrix s T c)))
+      (FinalOddness.matrixRep ss))
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep rr)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep ss)] :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep rr) (FinalOddness.matrixRep ss)) := by
+  let r' := integralScalarExtension j₁ (stableSubmoduleMatrix r U b)
+  let s' := integralScalarExtension j₂ (stableSubmoduleMatrix s T c)
+  have hp := common_integral_charpoly_of_equiv inc hi r' s' e
+  have hr' : IsSemisimplification (FinalOddness.matrixRep
+      (Manuscript38.reductionRepresentation red r')) (FinalOddness.matrixRep rr) := by
+    dsimp only [r']
+    rw [reduction_scalar_extension]
+    exact hr
+  have hs' : IsSemisimplification (FinalOddness.matrixRep
+      (Manuscript38.reductionRepresentation red s')) (FinalOddness.matrixRep ss) := by
+    dsimp only [s']
+    rw [reduction_scalar_extension]
+    exact hs
+  apply AssociatedGradedComparison.arbitrary_semisimplification_comparison
+    (FinalOddness.matrixRep (Manuscript38.reductionRepresentation red r'))
+    (FinalOddness.matrixRep (Manuscript38.reductionRepresentation red s'))
+    (FinalOddness.matrixRep rr) (FinalOddness.matrixRep ss)
+    (by simp) (by simp) (by simp) (by simp) hr' hs'
+  · intro g
+    rw [ComparisonIntegration.matrix_character,ComparisonIntegration.matrix_character]
+    change ((r' g).map red).trace = ((s' g).map red).trace
+    rw [Matrix.trace_eq_neg_charpoly_nextCoeff,Matrix.trace_eq_neg_charpoly_nextCoeff,
+      Matrix.charpoly_map,Matrix.charpoly_map,hp g]
+  · intro g
+    rw [FinalOddness.matrixRep_det,FinalOddness.matrixRep_det]
+    change ((r' g).map red).det = ((s' g).map red).det
+    have hpol : ((r' g).map red).charpoly = ((s' g).map red).charpoly := by
+      rw [Matrix.charpoly_map,Matrix.charpoly_map,hp g]
+    have h := congrArg (fun p : Polynomial k => p.coeff 0) hpol
+    simpa [Matrix.charpoly_fin_two] using h
+
 end
 end PaperIII.StableLatticeAssembly
