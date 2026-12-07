@@ -66,6 +66,12 @@ jobs:
               s=p.read_text()
               assert s.count(old)==count, f'Unexpected source: {name}'
               p.write_text(s.replace(old,new))
+          round6=[["CebotarevDensity/ZetaProduct.lean","Finset.prod_le_one (fun i _ => norm_nonneg _)","Finset.prod_le_one₀ (fun i _ => norm_nonneg _)",1],["CebotarevDensity/ZetaProduct.lean","MonoidHom.restrictHom (Subgroup.zpowers σ)","MonoidHom.domRestrictHom (Subgroup.zpowers σ)",1],["CebotarevDensity/ZetaProduct.lean","MonoidHom.restrictHom_apply, MonoidHom.restrict_eq_one_iff","MonoidHom.domRestrictHom_apply, MonoidHom.domRestrict_eq_one_iff",1],["CebotarevDensity/ZetaProduct.lean","CommGroup.card_restrictHom_ker]","CommGroup.card_domRestrictHom_ker]",1],["CebotarevDensity/ZetaProduct.lean","Subtype.ext (by simpa using hab)","Subtype.ext (congrArg Subtype.val hab)",5],["CebotarevDensity/ZetaProduct.lean","    have hdeg : (𝔓.1.under (𝓞 K)).inertiaDeg 𝔓.1 = f := by\n      rw [Ideal.inertiaDeg_algebraMap, hf]","    haveI : 𝔓.1.IsMaximal := 𝔓.2.1.isMaximal 𝔓.2.2.2\n    haveI : (𝔓.1.under (𝓞 K)).IsMaximal := hlo.over ▸ ‹𝔭.IsMaximal›\n    have hdeg : 𝔓.1.inertiaDeg (𝓞 K) = f := by\n      rw [Ideal.inertiaDeg_eq_of_isMaximal (𝔓.1.under (𝓞 K)) 𝔓.1, hf]",1],["CebotarevDensity/ZetaProduct.lean","Ideal.absNorm_eq_pow_inertiaDeg_of_liesOver 𝔓.1 (𝔓.1.under (𝓞 K)) inferInstance hpubot","← Ideal.absNorm_pow_inertiaDeg (𝔓.1.under (𝓞 K)) 𝔓.1",1],["CebotarevDensity/ZetaProduct.lean","rw [Nat.card_eq_fintype_card, Complex.card_rootsOfUnity]","exact Complex.card_rootsOfUnity _",1],["CebotarevDensity/ZetaProduct.lean","refine Finset.prod_le_prod\n          (fun 𝔭 h𝔭 => Finset.sum_nonneg","refine Finset.prod_le_prod₀\n          (fun 𝔭 h𝔭 => Finset.sum_nonneg",1],["CebotarevDensity/ZetaProduct.lean","[Module.Free ℤ R] [Module.Finite ℤ R] {𝔭 : Ideal R}","[Module.Free ℤ R] [Module.Finite ℤ R] [Infinite R] {𝔭 : Ideal R}",1],["CebotarevDensity/ZetaProduct.lean","[Module.Free ℤ R] [Module.Finite ℤ R] {s : ℂ} (hs : 1 < s.re)","[Module.Free ℤ R] [Module.Finite ℤ R] [Infinite R] {s : ℂ} (hs : 1 < s.re)",1]]
+          for name,old,new,count in round6:
+              p=Path(name)
+              s=p.read_text()
+              assert s.count(old)==count, f'Unexpected source: {name}'
+              p.write_text(s.replace(old,new))
           for name,old,new in edits:
               p=Path(name)
               s=p.read_text()
