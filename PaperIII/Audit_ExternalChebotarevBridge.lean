@@ -23,3 +23,6 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.finite_arithmetic_frobenius_witness
 #print axioms PaperIII.ExternalChebotarevBridge.actual_global_frobenius_lift
 #print axioms PaperIII.ExternalChebotarevBridge.actual_global_frobenius_density
+
+#print axioms PaperIII.ExternalChebotarevBridge.actual_residual_trace_iso
+#print axioms PaperIII.ExternalChebotarevBridge.actual_compatible_system_promotion

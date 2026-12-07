@@ -507,3 +507,6 @@ import PaperIII
 #print axioms PaperIII.AbsoluteFrobeniusCompactness.finite_common_extension
 #print axioms PaperIII.AbsoluteFrobeniusCompactness.restriction_preimage_closed
 #print axioms PaperIII.AbsoluteFrobeniusCompactness.simultaneous_lift
+
+#print axioms PaperIII.StableLatticeAssembly.distinct_coefficient_lattices
+#print axioms PaperIII.StableLatticeAssembly.distinct_lattices_after_enlargement

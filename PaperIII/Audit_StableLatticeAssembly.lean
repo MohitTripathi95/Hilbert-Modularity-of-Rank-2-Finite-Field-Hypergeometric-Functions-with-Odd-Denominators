@@ -2,3 +2,6 @@ import PaperIII.StableLatticeAssembly
 
 #print axioms PaperIII.StableLatticeAssembly.stable_lattice_semisimplifications
 #print axioms PaperIII.StableLatticeAssembly.comparison_after_coefficient_enlargement
+
+#print axioms PaperIII.StableLatticeAssembly.distinct_coefficient_lattices
+#print axioms PaperIII.StableLatticeAssembly.distinct_lattices_after_enlargement

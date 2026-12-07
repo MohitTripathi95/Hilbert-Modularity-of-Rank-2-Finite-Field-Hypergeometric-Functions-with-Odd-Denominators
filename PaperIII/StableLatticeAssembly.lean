@@ -51,5 +51,57 @@ theorem comparison_after_coefficient_enlargement {R' k' : Type*} [CommRing R'] [
     Nonempty (Representation.Equiv (FinalOddness.matrixRep rr) (FinalOddness.matrixRep ss)) :=
   stable_lattice_semisimplifications inc hi (red.comp j) r s P hP h rr ss hr hs
 
+/-- Distinct integral coefficient rings, embedded in one common
+valuation ring. No identification of the two stable lattices is
+required, and there is no restriction on the residual characteristic. -/
+theorem distinct_coefficient_lattices {R₁ R₂ : Type*}
+    [CommRing R₁] [CommRing R₂]
+    (j₁ : R₁ →+* R) (j₂ : R₂ →+* R)
+    (inc : R →+* L) (hi : Function.Injective inc) (red : R →+* k)
+    (r : G →* Matrix (Fin 2) (Fin 2) R₁)
+    (s : G →* Matrix (Fin 2) (Fin 2) R₂)
+    (P : Matrix (Fin 2) (Fin 2) L) (hP : IsUnit P.det)
+    (h : ∀ g, (r g).map (inc.comp j₁) = P*(s g).map (inc.comp j₂)*P⁻¹)
+    (rr ss : G →* Matrix (Fin 2) (Fin 2) k)
+    (hr : IsSemisimplification (FinalOddness.matrixRep
+      (Manuscript38.reductionRepresentation (red.comp j₁) r)) (FinalOddness.matrixRep rr))
+    (hs : IsSemisimplification (FinalOddness.matrixRep
+      (Manuscript38.reductionRepresentation (red.comp j₂) s)) (FinalOddness.matrixRep ss))
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep rr)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep ss)] :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep rr) (FinalOddness.matrixRep ss)) := by
+  let r' := Manuscript38.reductionRepresentation j₁ r
+  let s' := Manuscript38.reductionRepresentation j₂ s
+  have hc : ∀ g, (r' g).map inc = P*(s' g).map inc*P⁻¹ := by
+    intro g
+    convert h g using 1
+  have hr' : IsSemisimplification (FinalOddness.matrixRep
+      (Manuscript38.reductionRepresentation red r')) (FinalOddness.matrixRep rr) := by
+    convert hr using 1
+  have hs' : IsSemisimplification (FinalOddness.matrixRep
+      (Manuscript38.reductionRepresentation red s')) (FinalOddness.matrixRep ss) := by
+    convert hs using 1
+  exact stable_lattice_semisimplifications inc hi red r' s' P hP hc rr ss hr' hs'
+
+/-- Repeat the comparison over any larger common integral coefficient
+ring with its own residue map. -/
+theorem distinct_lattices_after_enlargement {R₁ R₂ R' k' : Type*}
+    [CommRing R₁] [CommRing R₂] [CommRing R'] [Field k']
+    (j₁ : R₁ →+* R) (j₂ : R₂ →+* R) (j : R →+* R')
+    (inc : R →+* L) (hi : Function.Injective inc) (red : R' →+* k')
+    (r : G →* Matrix (Fin 2) (Fin 2) R₁)
+    (s : G →* Matrix (Fin 2) (Fin 2) R₂)
+    (P : Matrix (Fin 2) (Fin 2) L) (hP : IsUnit P.det)
+    (h : ∀ g, (r g).map (inc.comp j₁) = P*(s g).map (inc.comp j₂)*P⁻¹)
+    (rr ss : G →* Matrix (Fin 2) (Fin 2) k')
+    (hr : IsSemisimplification (FinalOddness.matrixRep
+      (Manuscript38.reductionRepresentation ((red.comp j).comp j₁) r)) (FinalOddness.matrixRep rr))
+    (hs : IsSemisimplification (FinalOddness.matrixRep
+      (Manuscript38.reductionRepresentation ((red.comp j).comp j₂) s)) (FinalOddness.matrixRep ss))
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep rr)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep ss)] :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep rr) (FinalOddness.matrixRep ss)) :=
+  distinct_coefficient_lattices j₁ j₂ inc hi (red.comp j) r s P hP h rr ss hr hs
+
 end
 end PaperIII.StableLatticeAssembly

@@ -271,10 +271,14 @@ theorem actual_absolute_galois_density
       ∃ f ∈ S, frobeniusClass K (AbsoluteGaloisQuotients.extension K j) p =
         ConjClasses.mk (AbsoluteGaloisQuotients.restriction K j f)) :
     Dense (DenseFrobeniusPromotion.conjugates S) :=
-  dense_from_arithmetic_quotients (AbsoluteGaloisQuotients.extension K)
-    (AbsoluteGaloisQuotients.restriction K)
-    (AbsoluteGaloisQuotients.restriction_surjective K) S D hD
-    (AbsoluteGaloisQuotients.restriction_neighborhood_basis K) hfrob
+  dense_from_arithmetic_quotients
+    (G := AbsoluteGaloisQuotients.AbsGal K)
+    (J := AbsoluteGaloisQuotients.FiniteNormal K)
+    (fun j => ↥(AbsoluteGaloisQuotients.extension K j))
+    (fun j => AbsoluteGaloisQuotients.restriction K j)
+    (fun j => AbsoluteGaloisQuotients.restriction_surjective K j) S D hD
+    (AbsoluteGaloisQuotients.restriction_neighborhood_basis K)
+    (fun j p hp hpr hu => hfrob j p hp hpr hu)
 
 /-- Actual Frobenius classes are compatible with restriction between
 finite Galois extensions. The same upstairs prime determines both. -/
@@ -391,6 +395,55 @@ theorem actual_global_frobenius_density
     (fun p _ hp hne => by
       letI := hp
       exact finite_arithmetic_frobenius_witness p hne)
+
+/-- Actual absolute Galois form of the manuscript residual comparison.
+Agreement is tested on simultaneous arithmetic Frobenius lifts above
+a Dirichlet-density-one set of primes. -/
+theorem actual_residual_trace_iso
+    [TopologicalSpace k] [T2Space k] [ContinuousAdd k]
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (r s : AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (h2 : (2:k) ≠ 0) (hr : Continuous r) (hs : Continuous s)
+    (ht : ∀ p ∈ D, p.IsPrime → ∀ f : AbsoluteGaloisQuotients.AbsGal K,
+      (∀ j, AbsoluteGaloisQuotients.restriction K j f ∈ FrobeniusConstraint p j) →
+      (r f).trace = (s f).trace) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep r) (FinalOddness.matrixRep s)) := by
+  apply ArithmeticContinuityAndTwists.dense_frobenius_comparison r s _
+    (actual_global_frobenius_density D hD) h2 hr hs
+  rintro f ⟨p,hp,hpr,hf⟩
+  exact ht p hp hpr f hf
+
+/-- Promotion using actual global Frobenius density, with the
+automorphic compatible realization represented by the second system. -/
+theorem actual_compatible_system_promotion {E I : Type*} [Field E]
+    {C : I → Type*} [∀ i, Field (C i)] [∀ i, TopologicalSpace (C i)]
+    [∀ i, T2Space (C i)] [∀ i, ContinuousAdd (C i)]
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (iota : ∀ i, E →+* C i)
+    (r s : ∀ i, AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) (C i))
+    (P Q : AbsoluteGaloisQuotients.AbsGal K → Polynomial E) (i₀ : I)
+    (S : Set (AbsoluteGaloisQuotients.AbsGal K))
+    (hS : S = {f | ∃ p ∈ D, p.IsPrime ∧
+      ∀ j, AbsoluteGaloisQuotients.restriction K j f ∈ FrobeniusConstraint p j})
+    (hr : CompatiblePromotion.CompatiblePolynomials iota r S P)
+    (hs : CompatiblePromotion.CompatiblePolynomials iota s S Q)
+    (h₀ : ∀ g ∈ S, (r i₀ g).charpoly = (s i₀ g).charpoly)
+    (h2 : ∀ i, (2:C i) ≠ 0)
+    (hrt : ∀ i, Continuous (r i)) (hst : ∀ i, Continuous (s i))
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (r i))]
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (s i))] :
+    ∀ i, Nonempty (Representation.Equiv
+      (FinalOddness.matrixRep (r i)) (FinalOddness.matrixRep (s i))) := by
+  have hd : Dense (DenseFrobeniusPromotion.conjugates S) := by
+    rw [hS]
+    exact actual_global_frobenius_density D hD
+  exact DenseFrobeniusPromotion.dense_compatible_promotion iota r s S hd P Q i₀ hr hs h₀ h2
+    (fun i => ArithmeticContinuityAndTwists.continuous_matrix_trace (r i) (hrt i))
+    (fun i => ArithmeticContinuityAndTwists.continuous_matrix_trace (s i) (hst i))
+    (fun i x h => matrix_rep_trace_conj (r i) x h)
+    (fun i x h => matrix_rep_trace_conj (s i) x h)
 
 end
 end PaperIII.ExternalChebotarevBridge
