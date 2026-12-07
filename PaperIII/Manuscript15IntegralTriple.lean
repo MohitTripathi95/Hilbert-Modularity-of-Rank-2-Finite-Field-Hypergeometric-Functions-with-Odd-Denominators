@@ -54,7 +54,8 @@ theorem real_trace_admissible (N m : ℕ) [NeZero N] (hN : 3 ≤ N) (hm : m.Copr
     rw [Matrix.map_pow,(coefficient_map i.toRingHom (realTrace N m)).2.2]
     change Uinf (i (realTrace N m))^N = 1
     rw [ht,hh]
-  ext a b
+  apply Matrix.ext
+  intro a b
   apply i.injective
   have h := congrFun (congrFun hmapped a) b
   simpa only [Matrix.map_apply,Matrix.one_apply,map_ite,map_one,map_zero] using h

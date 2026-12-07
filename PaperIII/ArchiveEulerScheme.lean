@@ -91,14 +91,14 @@ theorem root_equation (N : ℕ) (t : K) :
     (AdjoinRoot.root (eulerPolynomial N t))^N =
       algebraMap K[X] (RootRing N t) (branchPolynomial N t) :=
 by
-  have h : (AdjoinRoot.root (eulerPolynomial N t))^N -
-      algebraMap K[X] (RootRing N t) (branchPolynomial N t) = 0 := by
-    calc
-      _ = (X^N-C (branchPolynomial N t)).eval₂
-          (AdjoinRoot.of (eulerPolynomial N t)) (AdjoinRoot.root (eulerPolynomial N t)) := by
-        simp [eval₂_sub,eval₂_pow,eval₂_X,eval₂_C,AdjoinRoot.algebraMap_eq]
-      _ = 0 := AdjoinRoot.eval₂_root _
+  have h := AdjoinRoot.eval₂_root (eulerPolynomial N t)
+  change Polynomial.eval₂ (AdjoinRoot.of (eulerPolynomial N t))
+    (AdjoinRoot.root (eulerPolynomial N t))
+    (Polynomial.X^N-Polynomial.C (branchPolynomial N t)) = 0 at h
+  rw [Polynomial.eval₂_sub,Polynomial.eval₂_pow,Polynomial.eval₂_X,
+    Polynomial.eval₂_C] at h
   exact sub_eq_zero.mp h
+
 
 end
 end PaperIII.ArchiveEulerScheme
