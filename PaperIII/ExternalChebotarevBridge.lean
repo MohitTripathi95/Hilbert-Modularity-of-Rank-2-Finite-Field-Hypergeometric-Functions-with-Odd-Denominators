@@ -1,5 +1,6 @@
 import CebotarevDensity.Main
 import PaperIII.AbsoluteGaloisQuotients
+import PaperIII.AbsoluteFrobeniusCompactness
 import PaperIII.ArithmeticFrobeniusRestriction
 import PaperIII.ArithmeticContinuityAndTwists
 import PaperIII.EdgeDescentAssembly
@@ -291,6 +292,45 @@ theorem arithmetic_class_restriction {E : Type*} [Field E] [NumberField E]
   refine ⟨frobeniusClass_eq_mk_of_isArithFrobAt K L p hL σ P hσ inferInstance, ?_⟩
   exact frobeniusClass_eq_mk_of_isArithFrobAt K E p hE (σ.restrictNormal E) Q
     (ArithmeticFrobeniusRestriction.isArithFrobAt_restrict P σ hσ) inferInstance
+
+/-- Simultaneous global lifts of arithmetic Frobenius conjugacy
+classes, using actual profinite compactness. The finite witness
+condition will be supplied by a common compositum and restriction
+of arithmetic Frobenius even at ramified upstairs primes. -/
+def FrobeniusConstraint (p : Ideal (𝓞 K))
+    (j : AbsoluteGaloisQuotients.FiniteNormal K) :
+    Set (AbsoluteGaloisQuotients.extension K j ≃ₐ[K]
+      AbsoluteGaloisQuotients.extension K j) :=
+  {g | UnramifiedIn K (AbsoluteGaloisQuotients.extension K j) p →
+    frobeniusClass K (AbsoluteGaloisQuotients.extension K j) p = ConjClasses.mk g}
+
+theorem global_frobenius_lift_of_finite_witnesses (p : Ideal (𝓞 K))
+    (hfin : ∀ s : Finset (AbsoluteGaloisQuotients.FiniteNormal K),
+      ∃ f : AbsoluteGaloisQuotients.AbsGal K, ∀ j ∈ s,
+        AbsoluteGaloisQuotients.restriction K j f ∈ FrobeniusConstraint p j) :
+    ∃ f : AbsoluteGaloisQuotients.AbsGal K, ∀ j,
+      UnramifiedIn K (AbsoluteGaloisQuotients.extension K j) p →
+      frobeniusClass K (AbsoluteGaloisQuotients.extension K j) p =
+        ConjClasses.mk (AbsoluteGaloisQuotients.restriction K j f) :=
+  AbsoluteFrobeniusCompactness.simultaneous_lift K (FrobeniusConstraint p) hfin
+
+/-- The union of compatible arithmetic Frobenius lifts over a
+density-one prime set, with no separately assumed density or class
+coverage. The only remaining construction input is finite witnesses. -/
+theorem global_frobenius_density_of_finite_witnesses
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (hfin : ∀ p ∈ D, p.IsPrime → p ≠ ⊥ →
+      ∀ s : Finset (AbsoluteGaloisQuotients.FiniteNormal K),
+        ∃ f : AbsoluteGaloisQuotients.AbsGal K, ∀ j ∈ s,
+          AbsoluteGaloisQuotients.restriction K j f ∈ FrobeniusConstraint p j) :
+    Dense (DenseFrobeniusPromotion.conjugates
+      {f : AbsoluteGaloisQuotients.AbsGal K | ∃ p ∈ D, p.IsPrime ∧
+        ∀ j, AbsoluteGaloisQuotients.restriction K j f ∈ FrobeniusConstraint p j}) := by
+  apply actual_absolute_galois_density _ D hD
+  intro j p hp hpr hu
+  obtain ⟨f,hf⟩ := global_frobenius_lift_of_finite_witnesses p
+    (hfin p hp hpr hu.1)
+  exact ⟨f, ⟨p,hp,hpr,hf⟩, hf j hu⟩
 
 end
 end PaperIII.ExternalChebotarevBridge

@@ -169,6 +169,8 @@ jobs:
             module: AbsoluteGaloisQuotients
           - component: arithmetic-ArithmeticFrobeniusRestriction
             module: ArithmeticFrobeniusRestriction
+          - component: arithmetic-AbsoluteFrobeniusCompactness
+            module: AbsoluteFrobeniusCompactness
           - component: geometric-GPRVNormalizationExtension
             module: GPRVNormalizationExtension
     runs-on: ubuntu-latest

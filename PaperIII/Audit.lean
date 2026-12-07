@@ -1,3 +1,4 @@
+import PaperIII.AbsoluteFrobeniusCompactness
 import PaperIII.GPRVNormalizationExtension
 import PaperIII.ArithmeticFrobeniusRestriction
 import PaperIII.AbsoluteGaloisQuotients
@@ -501,3 +502,8 @@ import PaperIII
 #print axioms PaperIII.GPRVNormalizationExtension.extension_on_source
 #print axioms PaperIII.GPRVNormalizationExtension.extension_on_base
 #print axioms PaperIII.GPRVNormalizationExtension.extension_squared
+
+#print axioms PaperIII.AbsoluteFrobeniusCompactness.asFiniteGalois
+#print axioms PaperIII.AbsoluteFrobeniusCompactness.finite_common_extension
+#print axioms PaperIII.AbsoluteFrobeniusCompactness.restriction_preimage_closed
+#print axioms PaperIII.AbsoluteFrobeniusCompactness.simultaneous_lift

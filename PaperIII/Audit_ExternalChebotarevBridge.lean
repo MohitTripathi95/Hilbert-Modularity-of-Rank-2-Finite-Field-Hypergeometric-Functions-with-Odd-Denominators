@@ -15,3 +15,7 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.arithmetic_compatible_promotion
 #print axioms PaperIII.ExternalChebotarevBridge.actual_absolute_galois_density
 #print axioms PaperIII.ExternalChebotarevBridge.arithmetic_class_restriction
+
+#print axioms PaperIII.ExternalChebotarevBridge.FrobeniusConstraint
+#print axioms PaperIII.ExternalChebotarevBridge.global_frobenius_lift_of_finite_witnesses
+#print axioms PaperIII.ExternalChebotarevBridge.global_frobenius_density_of_finite_witnesses

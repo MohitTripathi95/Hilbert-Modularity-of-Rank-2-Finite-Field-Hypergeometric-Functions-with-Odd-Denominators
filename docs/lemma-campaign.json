@@ -26,7 +26,8 @@
       "external_chebotarev": "Run 15 completed all 4017 external build jobs including Main; standalone strict axiom audit separated from bridge; Frobenius restriction instance repaired, awaiting CI.",
       "arithmetic_assembly": "ExternalChebotarevBridge.arithmetic_residual_comparison",
       "arithmetic_scope": "Proof candidate using actual Chebotarev and explicit arithmetic quotient compatibility; external port and actual absolute Galois instantiation pending.",
-      "latest_development": "Run 69 actual Krull quotient basis verified; actual finite arithmetic Frobenius restriction candidate deployed, compatible class bridge pending external port. Global simultaneous lift and manuscript realization comparison remain."
+      "latest_development": "Run 69 actual Krull quotient basis verified; actual finite arithmetic Frobenius restriction candidate deployed, compatible class bridge pending external port. Global simultaneous lift and manuscript realization comparison remain.",
+      "global_frobenius": "Actual profinite compactness and finite-compositum construction candidate; bridge to compatible simultaneous Frobenius lifts and density. Finite arithmetic witnesses via prime lying-over and tower restriction remain to be supplied."
     },
     {
       "id": 10,
@@ -224,7 +225,8 @@
       "external_chebotarev": "Run 15 completed all 4017 external build jobs including Main; standalone strict axiom audit separated from bridge; Frobenius restriction instance repaired, awaiting CI.",
       "arithmetic_assembly": "ExternalChebotarevBridge.arithmetic_compatible_promotion",
       "arithmetic_scope": "Proof candidate using actual Chebotarev and explicit arithmetic quotient compatibility; external port and actual absolute Galois instantiation pending.",
-      "latest_development": "Run 69 actual Krull quotient basis verified; actual finite arithmetic Frobenius restriction candidate deployed, compatible class bridge pending external port. Global simultaneous lift and manuscript realization comparison remain."
+      "latest_development": "Run 69 actual Krull quotient basis verified; actual finite arithmetic Frobenius restriction candidate deployed, compatible class bridge pending external port. Global simultaneous lift and manuscript realization comparison remain.",
+      "global_frobenius": "Actual profinite compactness and finite-compositum construction candidate; bridge to compatible simultaneous Frobenius lifts and density. Finite arithmetic witnesses via prime lying-over and tower restriction remain to be supplied."
     },
     {
       "id": 33,
@@ -332,7 +334,8 @@
       "external_chebotarev": "Run 15 completed all 4017 external build jobs including Main; standalone strict axiom audit separated from bridge; Frobenius restriction instance repaired, awaiting CI.",
       "arithmetic_assembly": "ExternalChebotarevBridge.arithmetic_edge_quadratic_descent",
       "arithmetic_scope": "Proof candidate using actual Chebotarev and explicit arithmetic quotient compatibility; external port and actual absolute Galois instantiation pending.",
-      "latest_development": "Run 69 actual Krull quotient basis verified; actual finite arithmetic Frobenius restriction candidate deployed, compatible class bridge pending external port. Global simultaneous lift and manuscript realization comparison remain."
+      "latest_development": "Run 69 actual Krull quotient basis verified; actual finite arithmetic Frobenius restriction candidate deployed, compatible class bridge pending external port. Global simultaneous lift and manuscript realization comparison remain.",
+      "global_frobenius": "Actual profinite compactness and finite-compositum construction candidate; bridge to compatible simultaneous Frobenius lifts and density. Finite arithmetic witnesses via prime lying-over and tower restriction remain to be supplied."
     },
     {
       "id": 38,
@@ -434,7 +437,8 @@
       "integration_module": "LevelFiveDescent",
       "integration_scope": "Actual degree-two real cyclotomic field, finite residue-field cardinality, dense trace-field closure and application of certified Lemma 46; actual GPRV motive and residue-field comparison remain.",
       "latest_development": "Actual residue cardinality and inertness verified in Run 69, all 11 declarations independently replayed. GPRV smooth proper correspondence remains.",
-      "external_chebotarev": "Run 15 completed all 4017 external build jobs including Main; standalone strict axiom audit separated from bridge; Frobenius restriction instance repaired, awaiting CI."
+      "external_chebotarev": "Run 15 completed all 4017 external build jobs including Main; standalone strict axiom audit separated from bridge; Frobenius restriction instance repaired, awaiting CI.",
+      "global_frobenius": "Actual profinite compactness and finite-compositum construction candidate; bridge to compatible simultaneous Frobenius lifts and density. Finite arithmetic witnesses via prime lying-over and tower restriction remain to be supplied."
     },
     {
       "id": 59,

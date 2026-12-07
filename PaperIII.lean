@@ -89,3 +89,4 @@ import PaperIII.GPRVInversionChart
 import PaperIII.AbsoluteGaloisQuotients
 import PaperIII.ArithmeticFrobeniusRestriction
 import PaperIII.GPRVNormalizationExtension
+import PaperIII.AbsoluteFrobeniusCompactness
