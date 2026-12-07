@@ -577,3 +577,12 @@ import PaperIII
 #print axioms PaperIII.ManuscriptPropositions66And78.primeLocalization
 #print axioms PaperIII.ManuscriptPropositions66And78.integer_div_prime_power_mem
 #print axioms PaperIII.ManuscriptPropositions66And78.proposition78
+
+#print axioms PaperIII.ArchiveAdmissible.finiteOrder_semisimple_part_of_unipotent
+#print axioms PaperIII.ArchiveAdmissible.finiteOrder_semisimple_part_of_pow_eq_one
+#print axioms PaperIII.ArchiveAdmissible.invariant_submodule_eq_bot_or_top
+#print axioms PaperIII.ArchiveAdmissible.standardTriple
+#print axioms PaperIII.ArchiveAdmissible.AdmissibleTriple
+#print axioms PaperIII.ArchiveAdmissible.matrix_finiteOrder_semisimple_part_of_unipotent
+#print axioms PaperIII.ArchiveAdmissible.standardTriple_admissible_of_pow
+#print axioms PaperIII.ArchiveAdmissible.standardTriple_admissible

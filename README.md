@@ -2,7 +2,7 @@
 
 Lean 4 formalization of the research manuscript by Mohit Tripathi, Department of Mathematics and Statistics, Texas Tech University.
 
-**Development status:** Initial proof candidates; full manuscript certification is not yet achieved. One manuscript lemma (lem:generalblock) is certified; see [its correspondence audit](docs/certificates/lem-generalblock.md). The original LaTeX is retained separately; the public repository contains formalization materials, not the unpublished manuscript.
+**Development status:** 13 of 82 manuscript entries are certified (11 of 31 lemmas and 2 of 21 propositions); full manuscript certification is not yet achieved. See the [statement register](docs/statement-register.csv), and the independent replay certificates for [Proposition 66](docs/certificates/prop-matrix-certificate.md) and [Proposition 78](docs/certificates/prop-restored-blocks.md). The original LaTeX is retained separately; the public repository contains formalization materials, not the unpublished manuscript.
 
 ## Reproduce the build
 
@@ -22,7 +22,7 @@ Open `PaperIII/Arithmetic.lean` to inspect the declarations and Lean Infoview. L
 
 The [statement register](docs/statement-register.csv) lists 82 source environments, including introductory restatements and examples. It records the source labels and line numbers in the supplied November 1, 2026 manuscript. These are inventory entries, not 82 independent theorems. The [verification policy](docs/verification.md) distinguishes elementary proof components, conditional results and full manuscript certification.
 
-The [active statement](docs/active-statement.md) records the single manuscript obligation currently being formalized.
+The [active statement](docs/active-statement.md) records the original Euler-congruence obligation and the later parallel campaign.
 
 The first arithmetic components concern complete-block parameter transport, the residual trace obstruction, the rank-two Frobenius trace identity and the level-three discriminant simplification. The Euler module records the finite-sum step of termwise integral congruence; it does not yet establish character reduction, GPRV normalization or the Galois comparison.
 

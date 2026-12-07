@@ -64,7 +64,7 @@ id,environment,source_line,label,status
 63,corollary,3124,cor:n15-hecke,not certified
 64,example,3226,ex:n15-certificate,not certified
 65,proposition,3256,prop:n15geom,not certified
-66,proposition,3293,prop:matrix-certificate,not certified
+66,proposition,3293,prop:matrix-certificate,certified
 67,lemma,3316,lem:unipotent-frobenius,certified
 68,proposition,3331,prop:n15xi2,not certified
 69,corollary,3422,cor:n15xi2-automorphy,not certified
@@ -76,7 +76,7 @@ id,environment,source_line,label,status
 75,lemma,3804,lem:certified-interface,not certified
 76,lemma,3848,lem:labelled-geometric-source,not certified
 77,proposition,3958,prop:RMgeneral,not certified
-78,proposition,4135,prop:restored-blocks,not certified
+78,proposition,4135,prop:restored-blocks,certified
 79,proposition,4167,prop:restored-trace,not certified
 80,proposition,4195,,not certified
 81,proposition,4228,prop:count181,not certified
