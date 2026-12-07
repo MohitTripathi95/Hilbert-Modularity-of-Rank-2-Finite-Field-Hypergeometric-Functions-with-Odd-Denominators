@@ -1,0 +1,11 @@
+import PaperIII.ArchiveCoefficientLattices
+
+#print axioms PaperIII.ArchiveCoefficientLattices.full_lattice_image
+#print axioms PaperIII.ArchiveCoefficientLattices.restrictRep
+#print axioms PaperIII.ArchiveCoefficientLattices.restrictIntertwiner
+#print axioms PaperIII.ArchiveCoefficientLattices.mapStable
+#print axioms PaperIII.ArchiveCoefficientLattices.stable_image_full_lattice
+#print axioms PaperIII.ArchiveCoefficientLattices.integralBaseChangeMap
+#print axioms PaperIII.ArchiveCoefficientLattices.integralBaseChangeMap_tmul
+#print axioms PaperIII.ArchiveCoefficientLattices.integralBaseChangeLattice
+#print axioms PaperIII.ArchiveCoefficientLattices.integral_base_change_full_lattice

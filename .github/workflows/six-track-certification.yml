@@ -1,0 +1,62 @@
+name: Six-track manuscript certification
+on:
+  push:
+    paths:
+      - 'PaperIII/ActualIntegralLevelt.lean'
+      - 'PaperIII/ActualLevelFiveField.lean'
+      - 'PaperIII/ActualEllipticCertificates.lean'
+      - 'PaperIII/Manuscript15IntegralTriple.lean'
+      - 'PaperIII/ArchiveCoefficientLattices.lean'
+      - 'PaperIII/ArchiveExceptionalPrimes.lean'
+      - 'PaperIII/ArchiveEulerScheme.lean'
+      - 'PaperIII/ArchivePrimitiveProjectors.lean'
+      - 'PaperIII/Audit_*.lean'
+      - '.github/workflows/six-track-certification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-component:
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [ActualIntegralLevelt, ActualLevelFiveField, ActualEllipticCertificates, Manuscript15IntegralTriple, ArchiveCoefficientLattices, ArchiveExceptionalPrimes, ArchiveEulerScheme, ArchivePrimitiveProjectors]
+        replay: [1, 2]
+    name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        run: lake exe cache get
+      - name: Verify component
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          lean --version
+          lake build "+PaperIII.$MODULE"
+          set -o pipefail
+          lake env lean "PaperIII/Audit_$MODULE.lean" | tee audit.txt
+          python3 - <<'PY'
+          import os,re
+          s=open('audit.txt').read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          expected=sum(l.startswith('#print axioms ') for l in open('PaperIII/Audit_'+os.environ['MODULE']+'.lean'))
+          if len(entries)+s.count('does not depend on any axioms') != expected:
+              raise SystemExit('Incomplete audit')
+          for entry in entries:
+              bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
+              if bad: raise SystemExit(f'Unapproved axioms: {bad}')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-${{ matrix.module }}-${{ matrix.replay }}
+          path: |
+            audit.txt
+            lake-manifest.json
