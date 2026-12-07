@@ -1,0 +1,78 @@
+name: Paper II exact-source reuse
+on:
+  push:
+    paths:
+      - 'docs/paperii-reuse-manifest.json'
+      - 'scripts/stage-paperii-reuse.py'
+      - 'PaperIII/ReusePaperII/**'
+      - '.github/workflows/paperii-reuse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reuse:
+    name: "${{ matrix.track }} / clean replay ${{ matrix.replay }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [lattice, datum, scheme, trace, polarization, primitive, automorphic]
+        replay: [1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MT200024/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-for-Odd-Prime-Power-Denominators
+          ref: 215b27f0db7109e360c87730e8e8ba0d0e355215
+          path: upstream-paperii
+          persist-credentials: false
+      - name: Stage verified exact-source closure
+        env:
+          TRACK: ${{ matrix.track }}
+        run: python3 scripts/stage-paperii-reuse.py upstream-paperii "$TRACK"
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib cache
+        run: |
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+      - name: Compile exact reused proofs and manuscript bridges
+        run: |
+          set -o pipefail
+          mapfile -t targets < paperii-reuse-targets.txt
+          lake build "${targets[@]}" 2>&1 | tee reuse-build.txt
+      - name: Strict transitive audit
+        run: |
+          set -o pipefail
+          lake env lean PaperIIReuseAudit.lean | tee reuse-audit.txt
+          python3 - <<'PY'
+          import re,json
+          s=open('reuse-audit.txt').read()
+          expected=set(json.load(open('paperii-reuse-evidence.json'))['audit_names'])
+          observed=set()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for match in re.finditer(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s):
+              name,axioms=match.groups()
+              observed.add(name)
+              bad=set(x.strip() for x in (axioms or '').split(',') if x.strip())-allowed
+              if bad: raise SystemExit(f'Unapproved axioms in {name}: {bad}')
+          assert observed==expected, (expected-observed,observed-expected)
+          print(len(observed), "target declarations strictly audited")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paperii-reuse-${{ matrix.track }}-${{ matrix.replay }}
+          path: |
+            paperii-reuse-evidence.json
+            PaperIIReuseAudit.lean
+            reuse-build.txt
+            reuse-audit.txt
+            lean-toolchain
+            lake-manifest.json

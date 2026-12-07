@@ -1,0 +1,99 @@
+{
+  "repository": "MT200024/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-for-Odd-Prime-Power-Denominators",
+  "commit": "215b27f0db7109e360c87730e8e8ba0d0e355215",
+  "tree": "0c04d9af72145e1db90d723045c6022a0581f7ff",
+  "source_bundle": "PaperII-Complete.bundle",
+  "source_branch": "focus-external-dependency-closure",
+  "lean": "leanprover/lean4:v4.34.0",
+  "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+  "union_closure": 105,
+  "source_root_audits": 78,
+  "groups": {
+    "lattice": {
+      "roots": [
+        "LocalFieldLattice24",
+        "IntegralResidualChebotarev"
+      ],
+      "closure": 23,
+      "targets": [
+        20,
+        21,
+        22,
+        37
+      ],
+      "bridge": "PaperIII.ReusePaperII.Lattice"
+    },
+    "datum": {
+      "roots": [
+        "GPRVDatumArithmetic",
+        "GPRVGeometricIrreducibility"
+      ],
+      "closure": 9,
+      "targets": [
+        16,
+        19
+      ],
+      "bridge": "PaperIII.ReusePaperII.Datum"
+    },
+    "scheme": {
+      "roots": [
+        "ActualEulerScheme",
+        "EulerAffinePowerBridge"
+      ],
+      "closure": 14,
+      "targets": [
+        16,
+        21,
+        22,
+        72
+      ]
+    },
+    "trace": {
+      "roots": [
+        "ActualGPRVTraceComparison",
+        "NamedPrimeGeometricNormalization58",
+        "GeometricNormalization58"
+      ],
+      "closure": 32,
+      "targets": [
+        19,
+        37,
+        48
+      ]
+    },
+    "polarization": {
+      "roots": [
+        "ProjectorPairing23",
+        "ActualPolarizationComparison"
+      ],
+      "closure": 18,
+      "targets": [
+        23,
+        72
+      ]
+    },
+    "primitive": {
+      "roots": [
+        "ActualRMIdentification",
+        "ActualPrimitiveFactor"
+      ],
+      "closure": 38,
+      "targets": [
+        48,
+        72
+      ]
+    },
+    "automorphic": {
+      "roots": [
+        "ActualAutomorphicSystemComparison"
+      ],
+      "closure": 50,
+      "targets": [
+        32,
+        39,
+        40,
+        48
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Stage exact, read-only Paper II source closure for one independent proof track.
+No proof body or namespace is rewritten. Verify source revision and blob IDs.
+Only Lean source in the selected closure is copied, never manuscript files.
+"""
+import json, pathlib, re, subprocess, sys, hashlib
+P = pathlib.Path
+manifest = json.loads(P("docs/paperii-reuse-manifest.json").read_text())
+upstream = P(sys.argv[1])
+group = sys.argv[2]
+track = manifest["groups"][group]
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(upstream), *args])
+def checked_text(*args):
+    return git(*args).decode().strip()
+assert checked_text("rev-parse", "HEAD") == manifest["commit"]
+assert checked_text("rev-parse", "HEAD^{tree}") == manifest["tree"]
+assert P("lean-toolchain").read_text().strip() == manifest["lean"]
+assert checked_text("show", "HEAD:lean-toolchain") == manifest["lean"]
+assert next(x["rev"] for x in json.loads(P("lake-manifest.json").read_text())["packages"] if x["name"]=="mathlib") == manifest["mathlib"]
+source_manifest = json.loads(git("show", "HEAD:lake-manifest.json"))
+assert next(x["rev"] for x in source_manifest["packages"] if x["name"]=="mathlib") == manifest["mathlib"]
+roots = ["PaperIIClean." + x for x in track["roots"]]
+stack = list(roots)
+seen = {}
+while stack:
+    mod = stack.pop()
+    if mod in seen:
+        continue
+    assert re.fullmatch(r"PaperIIClean(?:\.[A-Za-z0-9_]+)+", mod), mod
+    path = P(mod.replace(".", "/") + ".lean")
+    blob = git("show", "HEAD:" + path.as_posix())
+    oid = checked_text("rev-parse", "HEAD:" + path.as_posix())
+    assert hashlib.sha1(b"blob " + str(len(blob)).encode() + b"\0" + blob).hexdigest() == oid
+    text = blob.decode()
+    seen[mod] = (path, blob, oid)
+    for line in text.splitlines():
+        m = re.match(r"\s*(?:public )?import\s+(.+)", line)
+        if m:
+            for dependency in m[1].split("--",1)[0].split():
+                if dependency.startswith("PaperIIClean."):
+                    stack.append(dependency)
+                elif not dependency.startswith(("Mathlib", "Lean", "Init")):
+                    raise RuntimeError("Unexpected imported module: " + dependency)
+assert len(seen) == track["closure"], (group, len(seen), track["closure"])
+for path, blob, _ in seen.values():
+    assert not path.exists(), "Refusing overwrite: " + str(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(blob)
+# Preserve the upstream library's original autoImplicit option.
+with P("lakefile.toml").open("a") as f:
+    f.write('\n[[lean_lib]]\nname = "PaperIIClean"\nleanOptions = { autoImplicit = false }\n')
+target_modules = roots + ([track["bridge"]] if "bridge" in track else [])
+# Root audits suffice to inspect the full transitive axioms of every
+# selected reusable theorem. Do not count compilation-log declarations.
+audit_names = set()
+for mod in roots:
+    text = seen[mod][1].decode()
+    audit_names.update(re.findall(r"^#print axioms\s+(\S+)", text, re.M))
+if "bridge" in track:
+    audit_file = P(track["bridge"].replace(".", "/") + ".lean")
+    audit_names.update(re.findall(r"^#print axioms\s+(\S+)", audit_file.read_text(), re.M))
+assert audit_names and all("." in name for name in audit_names), sorted(audit_names)
+P("PaperIIReuseAudit.lean").write_text("\n".join("import "+m for m in target_modules) + "\n" +
+    "\n".join("#print axioms "+n for n in sorted(audit_names)) + "\n")
+P("paperii-reuse-evidence.json").write_text(json.dumps({
+    "group": group, "source_commit": manifest["commit"], "source_tree": manifest["tree"],
+    "roots": target_modules, "source_files": {str(path): oid for path, _, oid in seen.values()},
+    "audit_names": sorted(audit_names)}, indent=2) + "\n")
+P("paperii-reuse-targets.txt").write_text("\n".join("+"+m for m in target_modules)+"\n")
+print(group, len(seen), "unchanged dependency files;", len(audit_names), "audit declarations")
