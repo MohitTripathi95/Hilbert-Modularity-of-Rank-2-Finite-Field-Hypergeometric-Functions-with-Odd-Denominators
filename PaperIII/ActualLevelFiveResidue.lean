@@ -29,7 +29,7 @@ theorem actual_residue_card_three_or_nine {E : Type*} [Field E] [NumberField E]
     Nat.card ((𝓞 E) ⧸ P) = 3 ∨ Nat.card ((𝓞 E) ⧸ P) = 9 := by
   have hp : P ≠ ⊥ := Ideal.ne_bot_of_liesOver_of_ne_bot primeThree_ne_bot P
   letI : P.IsMaximal := ‹P.IsPrime›.isMaximal hp
-  have hdeg := Ideal.inertiaDeg_le_finrank ℚ E P primeThree_ne_bot
+  have hdeg := Ideal.inertiaDeg_le_finrank (𝓞 E) ℚ E P primeThree_ne_bot
   rw [Ideal.inertiaDeg'_eq_inertiaDeg] at hdeg
   have hpos : 0 < P.inertiaDeg ℤ := Ideal.inertiaDeg_pos P ℤ
   have hle : P.inertiaDeg ℤ ≤ 2 := hdeg.trans hE
@@ -41,7 +41,7 @@ theorem actual_residue_card_three_or_nine {E : Type*} [Field E] [NumberField E]
   rcases hcases with h | h <;> simp [h]
 
 theorem real_five_number_field : NumberField (real 5) :=
-  ⟨inferInstance,inferInstance⟩
+  ⟨⟩
 
 /-- Any actual intermediate coefficient field of the real level-five
 field has residue cardinality 3 or 9 at an actual prime above 3. -/
@@ -51,7 +51,7 @@ theorem subfield_residue_card (E : IntermediateField ℚ (real 5))
   letI := real_five_number_field
   letI : NumberField E := NumberField.of_intermediateField E
   have he : Module.finrank ℚ E ≤ Module.finrank ℚ (real 5) :=
-    LinearMap.finrank_le_finrank_of_injective E.val.toLinearMap E.val.injective
+    LinearMap.finrank_le_finrank_of_injective (f := E.val.toLinearMap) E.val.injective
   rw [LevelFiveDescent.level_five_real_degree] at he
   exact actual_residue_card_three_or_nine he P
 

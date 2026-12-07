@@ -21,8 +21,13 @@ theorem ratio_inversion (t x : F) (ht : t ≠ 0) (hx : x ≠ 0)
     have he' := congrArg Inv.inv he
     simp at he'
     exact h2 (sub_eq_zero.mpr he'.symm)
+  have htx : t*x ≠ 0 := mul_ne_zero ht hx
+  have htx1 : t*x-1 ≠ 0 := by
+    intro h
+    exact h2 (by linear_combination -h)
+  have hnum : x*(1-t*x) ≠ 0 := mul_ne_zero hx h2
   unfold eulerRatio
-  field_simp
+  field_simp [ht,hx,h1,h2,hi,htx,htx1,hnum]
   <;> ring
 
 theorem normalized_euler_equation (N m : ℕ) (hm : m ≤ N)
@@ -58,7 +63,11 @@ theorem inversion_twice (t x Y : F) (ht : t ≠ 0) (hx : x ≠ 0) :
 
 theorem inversion_deck_relation (z Y : F) :
     (z*Y)⁻¹ = z⁻¹*Y⁻¹ := by
-  rw [mul_inv_rev₀,mul_comm]
+  by_cases hz : z = 0
+  · simp [hz]
+  by_cases hy : Y = 0
+  · simp [hy]
+  field_simp [hz,hy]
 
 end
 end PaperIII.GPRVInversionChart
