@@ -3,3 +3,8 @@ import PaperIII.ArithmeticContinuityAndTwists
 #print axioms PaperIII.ArithmeticContinuityAndTwists.continuous_matrix_trace
 #print axioms PaperIII.ArithmeticContinuityAndTwists.dense_frobenius_comparison
 #print axioms PaperIII.ArithmeticContinuityAndTwists.scalar_twist_charpoly
+
+#print axioms PaperIII.ArithmeticContinuityAndTwists.twist_matrix_action
+#print axioms PaperIII.ArithmeticContinuityAndTwists.twistSubrepresentationOrderIso
+#print axioms PaperIII.ArithmeticContinuityAndTwists.twist_semisimple
+#print axioms PaperIII.ArithmeticContinuityAndTwists.continuous_twist

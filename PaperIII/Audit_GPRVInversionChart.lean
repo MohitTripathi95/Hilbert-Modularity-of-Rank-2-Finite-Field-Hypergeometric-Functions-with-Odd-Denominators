@@ -5,3 +5,8 @@ import PaperIII.GPRVInversionChart
 #print axioms PaperIII.GPRVInversionChart.inversion_preserves_euler
 #print axioms PaperIII.GPRVInversionChart.inversion_twice
 #print axioms PaperIII.GPRVInversionChart.inversion_deck_relation
+
+#print axioms PaperIII.GPRVInversionChart.normalizedFiberPolynomial
+#print axioms PaperIII.GPRVInversionChart.normalized_fiber_root_iff
+#print axioms PaperIII.GPRVInversionChart.normalized_fiber_derivative_ne_zero
+#print axioms PaperIII.GPRVInversionChart.normalized_fiber_inversion_root

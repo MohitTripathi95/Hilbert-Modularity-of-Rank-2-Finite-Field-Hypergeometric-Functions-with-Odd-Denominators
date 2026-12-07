@@ -40,3 +40,7 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.twistedFrobPolynomial
 #print axioms PaperIII.ExternalChebotarevBridge.twisted_frob_polynomial_map
 #print axioms PaperIII.ExternalChebotarevBridge.actual_twisted_pairwise_promotion
+
+#print axioms PaperIII.ExternalChebotarevBridge.finite_quotient_frobenius_trace
+#print axioms PaperIII.ExternalChebotarevBridge.manuscript9_unramified_finite_quotient
+#print axioms PaperIII.ExternalChebotarevBridge.manuscript32_twist_realizations

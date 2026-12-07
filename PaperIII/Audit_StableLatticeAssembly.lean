@@ -13,3 +13,10 @@ import PaperIII.StableLatticeAssembly
 #print axioms PaperIII.StableLatticeAssembly.stable_submodule_matrix_entry
 #print axioms PaperIII.StableLatticeAssembly.common_integral_charpoly_of_equiv
 #print axioms PaperIII.StableLatticeAssembly.actual_stable_submodule_comparison
+
+#print axioms PaperIII.StableLatticeAssembly.valuationRingEmbedding
+#print axioms PaperIII.StableLatticeAssembly.valuation_ring_embedding_commutes
+#print axioms PaperIII.StableLatticeAssembly.valuation_ring_embedding_local
+#print axioms PaperIII.StableLatticeAssembly.valuationResidueEmbedding
+#print axioms PaperIII.StableLatticeAssembly.valuation_residue_square
+#print axioms PaperIII.StableLatticeAssembly.valuation_lattice_base_change

@@ -1,3 +1,5 @@
+import Mathlib.RingTheory.Valuation.ValuationSubring
+import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import PaperIII.AssociatedGradedComparison
 import PaperIII.IntegralLatticeComparison
 /-! The common integral matrix model and arbitrary associated-graded
@@ -237,6 +239,89 @@ theorem actual_stable_submodule_comparison
       rw [Matrix.charpoly_map,Matrix.charpoly_map,hp g]
     have h := congrArg (fun p : Polynomial k => p.coeff 0) hpol
     simpa [Matrix.charpoly_fin_two] using h
+
+
+section ActualValuationRings
+variable {F E : Type*} [Field F] [Field E]
+
+/-- The canonical map from the pullback of an actual valuation subring
+to the common valuation ring along a field embedding. -/
+def valuationRingEmbedding (A : ValuationSubring E) (i : F →+* E) :
+    A.comap i →+* A where
+  toFun x := ⟨i x.val, x.property⟩
+  map_zero' := Subtype.ext (map_zero i)
+  map_one' := Subtype.ext (map_one i)
+  map_add' x y := Subtype.ext (map_add i x.val y.val)
+  map_mul' x y := Subtype.ext (map_mul i x.val y.val)
+
+theorem valuation_ring_embedding_commutes
+    (A : ValuationSubring E) (i : F →+* E) :
+    A.subtype.comp (valuationRingEmbedding A i) =
+      i.comp (A.comap i).subtype := by
+  ext x
+  rfl
+
+theorem valuation_ring_embedding_local
+    (A : ValuationSubring E) (i : F →+* E) :
+    IsLocalHom (valuationRingEmbedding A i) := by
+  constructor
+  intro x hx
+  obtain ⟨u,hu⟩ := hx
+  have hne : (x : F) ≠ 0 := by
+    intro h
+    have hz : i (x : F) = 0 := by rw [h,map_zero]
+    have hh := congrArg (fun y : A => (y : E)) hu
+    change (↑(u : A) : E) = i (x : F) at hh
+    have hunit : IsUnit ((u : A) : E) := u.isUnit.map A.subtype
+    exact hunit.ne_zero (hh.trans hz)
+  have hy : (x : F)⁻¹ ∈ A.comap i := by
+    change i ((x : F)⁻¹) ∈ A
+    rw [map_inv₀]
+    have hh := congrArg (fun y : A => (y : E)) hu
+    change (↑(u : A) : E) = i (x : F) at hh
+    rw [← hh]
+    have he : (↑(u : A) : E) * (↑(↑u⁻¹ : A) : E) = 1 := by
+      exact congrArg (fun y : A => (y : E)) (Units.mul_inv u)
+    have hi : (↑(u : A) : E)⁻¹ = (↑(↑u⁻¹ : A) : E) := by
+      apply (mul_left_cancel₀ ((u.isUnit.map A.subtype).ne_zero))
+      rw [mul_inv_cancel₀ ((u.isUnit.map A.subtype).ne_zero),he]
+    rw [hi]
+    exact ((↑u⁻¹ : A)).property
+  refine IsUnit.of_mul_eq_one ⟨(x : F)⁻¹,hy⟩ ?_
+  apply (A.comap i).subtype_injective
+  change (x : F) * (x : F)⁻¹ = 1
+  exact mul_inv_cancel₀ hne
+
+/-- Construct the residue-field embedding from the local ring map,
+rather than taking it as a free-standing ring-hom hypothesis. -/
+def valuationResidueEmbedding (A : ValuationSubring E) (i : F →+* E) :
+    IsLocalRing.ResidueField (A.comap i) →+* IsLocalRing.ResidueField A := by
+  letI := valuation_ring_embedding_local A i
+  exact IsLocalRing.ResidueField.map (valuationRingEmbedding A i)
+
+theorem valuation_residue_square
+    (A : ValuationSubring E) (i : F →+* E) :
+    (valuationResidueEmbedding A i).comp (IsLocalRing.residue (A.comap i)) =
+      (IsLocalRing.residue A).comp (valuationRingEmbedding A i) := by
+  letI := valuation_ring_embedding_local A i
+  exact IsLocalRing.ResidueField.map_comp_residue (valuationRingEmbedding A i)
+
+/-- Reduction after actual valuation-ring scalar extension equals
+scalar extension of the original residue-field representation. -/
+theorem valuation_lattice_base_change
+    (A : ValuationSubring E) (i : F →+* E)
+    (r : G →* Matrix (Fin 2) (Fin 2) (A.comap i)) :
+    Manuscript38.reductionRepresentation (IsLocalRing.residue A)
+      (integralScalarExtension (valuationRingEmbedding A i) r) =
+    integralScalarExtension (valuationResidueEmbedding A i)
+      (Manuscript38.reductionRepresentation (IsLocalRing.residue (A.comap i)) r) := by
+  rw [reduction_scalar_extension, ← valuation_residue_square]
+  apply MonoidHom.ext
+  intro g
+  ext a b
+  rfl
+
+end ActualValuationRings
 
 end
 end PaperIII.StableLatticeAssembly

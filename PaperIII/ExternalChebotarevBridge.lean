@@ -726,5 +726,99 @@ theorem actual_twisted_pairwise_promotion {E I : Type*} [Field E]
   exact ⟨twisted_frob_polynomial_map (iota i) (chi i) (s i) _ _ _ _ ha hb hu,
     twisted_frob_polynomial_map (iota i₀) (chi i₀) (s i₀) _ _ _ _ ha₀ hb₀ hu₀⟩
 
+
+/-- Unramified Frobenius evaluation in any finite normal quotient
+through which a given representation factors. The trace is independent
+of the chosen representative of the arithmetic conjugacy class. -/
+theorem finite_quotient_frobenius_trace
+    (j : AbsoluteGaloisQuotients.FiniteNormal K)
+    (r : AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) k)
+    (rj : (AbsoluteGaloisQuotients.extension K j ≃ₐ[K]
+      AbsoluteGaloisQuotients.extension K j) →* Matrix (Fin 2) (Fin 2) k)
+    (hr : r = rj.comp (AbsoluteGaloisQuotients.restriction K j))
+    (p : Ideal (𝓞 K)) (hp : p.IsPrime)
+    (hu : UnramifiedIn K (AbsoluteGaloisQuotients.extension K j) p)
+    (sigma : AbsoluteGaloisQuotients.extension K j ≃ₐ[K]
+      AbsoluteGaloisQuotients.extension K j)
+    (hs : frobeniusClass K (AbsoluteGaloisQuotients.extension K j) p =
+      ConjClasses.mk sigma) :
+    (r (chosenArithmeticFrobenius p)).trace = (rj sigma).trace := by
+  rw [hr]
+  change (rj (AbsoluteGaloisQuotients.restriction K j
+    (chosenArithmeticFrobenius p))).trace = _
+  have hc := chosen_arithmetic_frobenius_spec p hp j hu
+  have hh := ConjClasses.mk_eq_mk_iff_isConj.mp (hs.symm.trans hc)
+  obtain ⟨z,hz⟩ := isConj_iff.mp hh
+  rw [← hz]
+  exact matrix_rep_trace_conj rj sigma z
+
+/-- Manuscript Lemma 9 in the finite-quotient formulation of unramified
+residual Frobenius traces. Each representation may use its own finite
+normal quotient; equality is required only on the density-one set.
+No equality at all Galois elements is postulated. -/
+theorem manuscript9_unramified_finite_quotient
+    [TopologicalSpace k] [T2Space k] [ContinuousAdd k]
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (r s : AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (h2 : (2:k) ≠ 0) (hrt : Continuous r) (hst : Continuous s)
+    (j l : AbsoluteGaloisQuotients.FiniteNormal K)
+    (rj : (AbsoluteGaloisQuotients.extension K j ≃ₐ[K]
+      AbsoluteGaloisQuotients.extension K j) →* Matrix (Fin 2) (Fin 2) k)
+    (sl : (AbsoluteGaloisQuotients.extension K l ≃ₐ[K]
+      AbsoluteGaloisQuotients.extension K l) →* Matrix (Fin 2) (Fin 2) k)
+    (hr : r = rj.comp (AbsoluteGaloisQuotients.restriction K j))
+    (hs : s = sl.comp (AbsoluteGaloisQuotients.restriction K l))
+    (ht : ∀ p ∈ D, p.IsPrime → ∃
+      (hu : UnramifiedIn K (AbsoluteGaloisQuotients.extension K j) p)
+      (hv : UnramifiedIn K (AbsoluteGaloisQuotients.extension K l) p)
+      (a : AbsoluteGaloisQuotients.extension K j ≃ₐ[K]
+        AbsoluteGaloisQuotients.extension K j)
+      (b : AbsoluteGaloisQuotients.extension K l ≃ₐ[K]
+        AbsoluteGaloisQuotients.extension K l),
+      frobeniusClass K (AbsoluteGaloisQuotients.extension K j) p = ConjClasses.mk a ∧
+      frobeniusClass K (AbsoluteGaloisQuotients.extension K l) p = ConjClasses.mk b ∧
+      (rj a).trace = (sl b).trace) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep r) (FinalOddness.matrixRep s)) := by
+  apply residual_iso_from_arithmetic_prime_traces D hD r s h2 hrt hst
+  intro p hp hpr
+  obtain ⟨hu,hv,a,b,ha,hb,he⟩ := ht p hp hpr
+  rw [finite_quotient_frobenius_trace j r rj hr p hpr hu a ha,
+      finite_quotient_frobenius_trace l s sl hs p hpr hv b hb, he]
+
+/-- Compatibility of the twisted realization, with semisimplicity and
+continuity proved from those of the original realization. -/
+theorem manuscript32_twist_realizations {E I : Type*} [Field E]
+    {C : I → Type*} [∀ i, Field (C i)] [∀ i, TopologicalSpace (C i)]
+    [∀ i, T2Space (C i)] [∀ i, IsTopologicalRing (C i)]
+    (iota : ∀ i, E →+* C i)
+    (r s : ∀ i, AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) (C i))
+    (chi : ∀ i, AbsoluteGaloisQuotients.AbsGal K →* (C i)ˣ)
+    (i₀ : I) (D : I → Set (Ideal (𝓞 K)))
+    (hD : ∀ i, HasDirichletDensity (D i) 1)
+    (P : Ideal (𝓞 K) → Polynomial E) (A B U : Ideal (𝓞 K) → E)
+    (hr : ∀ i p, p ∈ D i → p.IsPrime →
+      (r i (chosenArithmeticFrobenius p)).charpoly = (P p).map (iota i) ∧
+      (r i₀ (chosenArithmeticFrobenius p)).charpoly = (P p).map (iota i₀))
+    (hs : ∀ i p, p ∈ D i → p.IsPrime → ∀ j, j = i ∨ j = i₀ →
+      (s j (chosenArithmeticFrobenius p)).trace = iota j (A p) ∧
+      (s j (chosenArithmeticFrobenius p)).det = iota j (B p) ∧
+      (chi j (chosenArithmeticFrobenius p) : C j) = iota j (U p))
+    (h₀ : Nonempty (Representation.Equiv (FinalOddness.matrixRep (r i₀))
+      (FinalOddness.matrixRep (TrackCTwists.twist (chi i₀) (s i₀)))))
+    (h2 : ∀ i, (2:C i) ≠ 0) (hrt : ∀ i, Continuous (r i))
+    (hst : ∀ i, Continuous (s i))
+    (hc : ∀ i, Continuous (fun g => (chi i g : C i)))
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (r i))]
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (s i))] :
+    ∀ i, Nonempty (Representation.Equiv (FinalOddness.matrixRep (r i))
+      (FinalOddness.matrixRep (TrackCTwists.twist (chi i) (s i)))) := by
+  letI (i : I) : Representation.IsSemisimpleRepresentation
+      (FinalOddness.matrixRep (TrackCTwists.twist (chi i) (s i))) :=
+    ArithmeticContinuityAndTwists.twist_semisimple (s i) (chi i)
+  exact actual_twisted_pairwise_promotion iota r s chi i₀ D hD P A B U hr hs h₀ h2 hrt
+    (fun i => ArithmeticContinuityAndTwists.continuous_twist (s i) (chi i) (hst i) (hc i))
+
 end
 end PaperIII.ExternalChebotarevBridge

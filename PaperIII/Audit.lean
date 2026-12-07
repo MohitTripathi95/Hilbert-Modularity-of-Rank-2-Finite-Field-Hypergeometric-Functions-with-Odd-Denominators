@@ -523,3 +523,18 @@ import PaperIII
 #print axioms PaperIII.GPRVNormalizationExtension.inverseCharacterEquiv
 #print axioms PaperIII.GPRVNormalizationExtension.deckFrobenius
 #print axioms PaperIII.GPRVNormalizationExtension.inverse_character_frobenius_equivariant
+
+#print axioms PaperIII.ArithmeticContinuityAndTwists.twist_matrix_action
+#print axioms PaperIII.ArithmeticContinuityAndTwists.twistSubrepresentationOrderIso
+#print axioms PaperIII.ArithmeticContinuityAndTwists.twist_semisimple
+#print axioms PaperIII.ArithmeticContinuityAndTwists.continuous_twist
+#print axioms PaperIII.StableLatticeAssembly.valuationRingEmbedding
+#print axioms PaperIII.StableLatticeAssembly.valuation_ring_embedding_commutes
+#print axioms PaperIII.StableLatticeAssembly.valuation_ring_embedding_local
+#print axioms PaperIII.StableLatticeAssembly.valuationResidueEmbedding
+#print axioms PaperIII.StableLatticeAssembly.valuation_residue_square
+#print axioms PaperIII.StableLatticeAssembly.valuation_lattice_base_change
+#print axioms PaperIII.GPRVInversionChart.normalizedFiberPolynomial
+#print axioms PaperIII.GPRVInversionChart.normalized_fiber_root_iff
+#print axioms PaperIII.GPRVInversionChart.normalized_fiber_derivative_ne_zero
+#print axioms PaperIII.GPRVInversionChart.normalized_fiber_inversion_root
