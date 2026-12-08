@@ -231,6 +231,14 @@ jobs:
             module: ArchiveSchemeCohomologyIso
           - component: integrated-Manuscript16Parameters
             module: Manuscript16Parameters
+          - component: integrated-Manuscript20FinalComparison
+            module: Manuscript20FinalComparison
+          - component: integrated-Manuscript16And21Geometry
+            module: Manuscript16And21Geometry
+          - component: integrated-Manuscript15LocalRigidity
+            module: Manuscript15LocalRigidity
+          - component: integrated-Manuscript37CommonPrime
+            module: Manuscript37CommonPrime
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

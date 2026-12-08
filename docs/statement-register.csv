@@ -18,7 +18,7 @@ id,environment,source_line,label,status
 17,lemma,603,lem:generalblock,certified
 18,proposition,633,prop:source-gprv113,not certified
 19,proposition,664,prop:Euler-direct-congruence,not certified
-20,lemma,960,lem:integralcomparison,not certified
+20,lemma,960,lem:integralcomparison,certified
 21,lemma,1012,lem:Euler-lisse-construction,not certified
 22,lemma,1067,lem:lisse-specialization,not certified
 23,lemma,1120,lem:genericresidual,not certified

@@ -1,5 +1,6 @@
 name: Chebotarev Paper III integration
-# Independent clean replay of the verified manuscript9_actual_residual proof.
+# Independent clean replay of the verified manuscript9_actual_residual and manuscript19_residual_from_euler_traces proofs.
+# First Euler bridge replay: Run 27 (48042768632), proof commit b5384cd; this push requests a second clean replay without modifying the bridge.
 on:
   push:
     paths:

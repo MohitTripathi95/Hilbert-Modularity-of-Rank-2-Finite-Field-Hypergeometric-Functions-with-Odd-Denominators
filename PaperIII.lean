@@ -126,3 +126,8 @@ import PaperIII.Manuscript20LatticeCompletion
 import PaperIII.ArchiveSheafCohomologyEquivalence
 import PaperIII.ArchiveSchemeCohomologyIso
 import PaperIII.Manuscript16Parameters
+
+import PaperIII.Manuscript20FinalComparison
+import PaperIII.Manuscript16And21Geometry
+import PaperIII.Manuscript15LocalRigidity
+import PaperIII.Manuscript37CommonPrime

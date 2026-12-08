@@ -782,3 +782,20 @@ import PaperIII
 #print axioms AlgebraicGeometry.Scheme.ellAdicCohomologyLinearEquiv
 #print axioms AlgebraicGeometry.Scheme.rationalEllAdicCohomologyEquiv
 #print axioms AlgebraicGeometry.Scheme.rationalEllAdicCohomologyEquiv_tmul
+
+#print axioms PaperIII.Manuscript20FinalComparison.latticeCoordinates
+#print axioms PaperIII.Manuscript20FinalComparison.arbitrary_lattices_charpoly
+#print axioms PaperIII.Manuscript20FinalComparison.comparison_of_integral_charpoly
+#print axioms PaperIII.Manuscript20FinalComparison.every_coefficient_enlargement
+#print axioms PaperIII.Manuscript16And21Geometry.jacobiDelta
+#print axioms PaperIII.Manuscript16And21Geometry.actual_jacobi_delta
+#print axioms PaperIII.Manuscript16And21Geometry.jacobi_correction_gauss
+#print axioms PaperIII.Manuscript16And21Geometry.branch_sections_distinct
+#print axioms PaperIII.Manuscript16And21Geometry.all_branch_exponents_prime_to_N
+#print axioms PaperIII.Manuscript15LocalRigidity.local_triple_normal_form
+#print axioms PaperIII.Manuscript37CommonPrime.restrictedPrime
+#print axioms PaperIII.Manuscript37CommonPrime.restricted_prime_maximal
+#print axioms PaperIII.Manuscript37CommonPrime.commonResidueEmbedding
+#print axioms PaperIII.Manuscript37CommonPrime.common_residue_embedding_injective
+#print axioms PaperIII.Manuscript37CommonPrime.common_residue_square
+#print axioms PaperIII.Manuscript37CommonPrime.common_prime_residue_characteristic
