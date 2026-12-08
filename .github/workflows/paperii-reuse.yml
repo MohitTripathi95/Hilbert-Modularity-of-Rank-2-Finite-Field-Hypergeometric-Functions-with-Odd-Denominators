@@ -5,6 +5,8 @@ on:
       - 'docs/paperii-reuse-manifest.json'
       - 'scripts/stage-paperii-reuse.py'
       - 'PaperIII/ReusePaperII/**'
+      - 'PaperIII/Manuscript20LatticeCompletion.lean'
+      - 'PaperIII/Manuscript20And22Comparison.lean'
       - '.github/workflows/paperii-reuse.yml'
   workflow_dispatch:
 permissions:

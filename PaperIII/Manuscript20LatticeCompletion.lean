@@ -57,8 +57,7 @@ theorem stableIntegralMatrix_realizes (g : G) :
         intro l _
         change (algebraMap R E (b.repr (M.toRepresentation g (b j)) l)) •
           rationalBasis M.toSubmodule l = _
-        rw [rationalBasis_value, IsScalarTower.algebraMap_smul]
-        rfl
+        rw [rationalBasis_value, IsScalarTower.algebraMap_smul] <;> rfl
       _ = r g (c j) := by
         have hh := congrArg (fun x : M.toSubmodule => (x : Fin 2 → E)) hsum
         simpa only [Submodule.coe_sum, Submodule.coe_smul] using hh
