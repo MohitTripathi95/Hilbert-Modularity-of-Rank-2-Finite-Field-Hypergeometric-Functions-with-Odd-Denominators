@@ -195,6 +195,34 @@ jobs:
             module: ArchiveAdmissible
           - component: archive-rigidity
             module: ArchiveRigidity
+          - component: integrated-ActualIntegralLevelt
+            module: ActualIntegralLevelt
+          - component: integrated-ActualLevelFiveField
+            module: ActualLevelFiveField
+          - component: integrated-ActualEllipticCertificates
+            module: ActualEllipticCertificates
+          - component: integrated-Manuscript15IntegralTriple
+            module: Manuscript15IntegralTriple
+          - component: integrated-ArchiveCoefficientLattices
+            module: ArchiveCoefficientLattices
+          - component: integrated-ArchiveExceptionalPrimes
+            module: ArchiveExceptionalPrimes
+          - component: integrated-ArchiveEulerScheme
+            module: ArchiveEulerScheme
+          - component: integrated-ArchivePrimitiveProjectors
+            module: ArchivePrimitiveProjectors
+          - component: integrated-ArchiveProEtale
+            module: ArchiveProEtale
+          - component: integrated-ArchiveCohomologyCoefficients
+            module: ArchiveCohomologyCoefficients
+          - component: integrated-ArchiveEulerCohomology
+            module: ArchiveEulerCohomology
+          - component: integrated-Manuscript79PrimeReduction
+            module: Manuscript79PrimeReduction
+          - component: integrated-Manuscript20And22Comparison
+            module: Manuscript20And22Comparison
+          - component: integrated-ActualLevelFiveGeneration
+            module: ActualLevelFiveGeneration
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
