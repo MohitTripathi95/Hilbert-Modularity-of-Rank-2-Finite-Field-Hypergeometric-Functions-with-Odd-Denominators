@@ -45,7 +45,9 @@ theorem local_field_rank_two_lattice
   have h := actual_local_field_stable_lattice E 2 r S hc hs
   let M : Subrepresentation r :=
     { toSubmodule := orbitSpan r (S : Set (Fin 2 → E))
-      apply_mem_toSubmodule := fun g hx => h.2.2 g _ hx }
+      apply_mem_toSubmodule := by
+        intro g x hx
+        exact h.2.2 g x hx }
   have hM : Submodule.IsLattice E M.toSubmodule := ⟨h.1,h.2.1⟩
   letI := hM
   exact ⟨M,hM,⟨Manuscript20LatticeCompletion.integralBasis M.toSubmodule⟩⟩
