@@ -1,0 +1,3 @@
+import PaperIII.Manuscript15LocalRigidity
+
+#print axioms PaperIII.Manuscript15LocalRigidity.local_triple_normal_form

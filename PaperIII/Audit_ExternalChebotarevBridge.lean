@@ -48,3 +48,4 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.HasUnramifiedTrace
 #print axioms PaperIII.ExternalChebotarevBridge.unramified_trace_eq_arithmetic
 #print axioms PaperIII.ExternalChebotarevBridge.manuscript9_actual_residual
+#print axioms PaperIII.ExternalChebotarevBridge.manuscript19_residual_from_euler_traces

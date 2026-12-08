@@ -20,6 +20,10 @@ on:
       - 'PaperIII/ArchiveSheafCohomologyEquivalence.lean'
       - 'PaperIII/ArchiveSchemeCohomologyIso.lean'
       - 'PaperIII/Manuscript16Parameters.lean'
+      - 'PaperIII/Manuscript20FinalComparison.lean'
+      - 'PaperIII/Manuscript16And21Geometry.lean'
+      - 'PaperIII/Manuscript15LocalRigidity.lean'
+      - 'PaperIII/Manuscript37CommonPrime.lean'
       - 'PaperIII/Audit_*.lean'
       - '.github/workflows/six-track-certification.yml'
   workflow_dispatch:
@@ -30,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [ActualIntegralLevelt, ActualLevelFiveField, ActualEllipticCertificates, Manuscript15IntegralTriple, ArchiveCoefficientLattices, ArchiveExceptionalPrimes, ArchiveEulerScheme, ArchivePrimitiveProjectors, ArchiveProEtale, ArchiveCohomologyCoefficients, ArchiveEulerCohomology, Manuscript79PrimeReduction, Manuscript20And22Comparison, ActualLevelFiveGeneration, Manuscript20LatticeCompletion, ArchiveSheafCohomologyEquivalence, ArchiveSchemeCohomologyIso, Manuscript16Parameters]
+        module: [ActualIntegralLevelt, ActualLevelFiveField, ActualEllipticCertificates, Manuscript15IntegralTriple, ArchiveCoefficientLattices, ArchiveExceptionalPrimes, ArchiveEulerScheme, ArchivePrimitiveProjectors, ArchiveProEtale, ArchiveCohomologyCoefficients, ArchiveEulerCohomology, Manuscript79PrimeReduction, Manuscript20And22Comparison, ActualLevelFiveGeneration, Manuscript20LatticeCompletion, ArchiveSheafCohomologyEquivalence, ArchiveSchemeCohomologyIso, Manuscript16Parameters, Manuscript20FinalComparison, Manuscript16And21Geometry, Manuscript15LocalRigidity, Manuscript37CommonPrime]
         replay: [1, 2]
     name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
     runs-on: ubuntu-latest

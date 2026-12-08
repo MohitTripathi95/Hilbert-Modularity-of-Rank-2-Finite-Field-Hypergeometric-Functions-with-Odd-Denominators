@@ -223,6 +223,14 @@ jobs:
             module: Manuscript20And22Comparison
           - component: integrated-ActualLevelFiveGeneration
             module: ActualLevelFiveGeneration
+          - component: integrated-Manuscript20LatticeCompletion
+            module: Manuscript20LatticeCompletion
+          - component: integrated-ArchiveSheafCohomologyEquivalence
+            module: ArchiveSheafCohomologyEquivalence
+          - component: integrated-ArchiveSchemeCohomologyIso
+            module: ArchiveSchemeCohomologyIso
+          - component: integrated-Manuscript16Parameters
+            module: Manuscript16Parameters
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

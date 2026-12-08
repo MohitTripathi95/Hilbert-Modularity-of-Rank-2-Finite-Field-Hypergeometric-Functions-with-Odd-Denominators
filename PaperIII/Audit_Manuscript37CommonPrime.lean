@@ -1,0 +1,8 @@
+import PaperIII.Manuscript37CommonPrime
+
+#print axioms PaperIII.Manuscript37CommonPrime.restrictedPrime
+#print axioms PaperIII.Manuscript37CommonPrime.restricted_prime_maximal
+#print axioms PaperIII.Manuscript37CommonPrime.commonResidueEmbedding
+#print axioms PaperIII.Manuscript37CommonPrime.common_residue_embedding_injective
+#print axioms PaperIII.Manuscript37CommonPrime.common_residue_square
+#print axioms PaperIII.Manuscript37CommonPrime.common_prime_residue_characteristic

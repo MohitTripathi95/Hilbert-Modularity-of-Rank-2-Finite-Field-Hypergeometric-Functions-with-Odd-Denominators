@@ -1,0 +1,7 @@
+import PaperIII.Manuscript16And21Geometry
+
+#print axioms PaperIII.Manuscript16And21Geometry.jacobiDelta
+#print axioms PaperIII.Manuscript16And21Geometry.actual_jacobi_delta
+#print axioms PaperIII.Manuscript16And21Geometry.jacobi_correction_gauss
+#print axioms PaperIII.Manuscript16And21Geometry.branch_sections_distinct
+#print axioms PaperIII.Manuscript16And21Geometry.all_branch_exponents_prime_to_N

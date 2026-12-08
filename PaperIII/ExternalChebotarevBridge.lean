@@ -870,5 +870,36 @@ theorem manuscript9_actual_residual (ell : ℕ) [Fact ell.Prime] (hell : 2 < ell
   rw [unramified_trace_eq_arithmetic r p hpr a ha,
     unramified_trace_eq_arithmetic s p hpr a hb]
 
+
+/-- Proposition 19 arithmetic bridge at actual primes. The Euler
+trace identifications are the remaining geometric inputs; equality of
+the residual traces is deduced from the proved integral Euler congruence
+and actual Chebotarev, not assumed. -/
+theorem manuscript19_residual_from_euler_traces
+    {C : Type*} [Field C] [NumberField C]
+    [TopologicalSpace k] [T2Space k] [ContinuousAdd k]
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (r s : AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (P : Ideal (𝓞 C)) [P.IsMaximal] (red : (𝓞 C ⧸ P) →+* k)
+    (ell a d m b : ℕ) (hell : ell.Prime) (hP : (ell : 𝓞 C) ∈ P)
+    (hm : m % d = (ell^a*b) % d)
+    (F : Ideal (𝓞 K) → Type*) [∀ p, Field (F p)] [∀ p, Fintype (F p)]
+    (chi : ∀ p, MulChar (F p) (𝓞 C)) (t : ∀ p, F p)
+    (hc : ∀ p ∈ D, p.IsPrime → chi p ^ (ell^a*d) = 1)
+    (hr : ∀ p ∈ D, p.IsPrime →
+      HasUnramifiedTrace r p (red (Ideal.Quotient.mk P (actualEulerT (chi p ^ m) (t p)))))
+    (hs : ∀ p ∈ D, p.IsPrime →
+      HasUnramifiedTrace s p
+        (red (Ideal.Quotient.mk P (actualEulerT ((chi p ^ (ell^a))^b) (t p)))))
+    (h2 : (2:k) ≠ 0) (hrt : Continuous r) (hst : Continuous s) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep r) (FinalOddness.matrixRep s)) := by
+  apply residual_iso_from_arithmetic_prime_traces D hD r s h2 hrt hst
+  intro p hp hpr
+  rw [unramified_trace_eq_arithmetic r p hpr _ (hr p hp hpr),
+    unramified_trace_eq_arithmetic s p hpr _ (hs p hp hpr),
+    actualEulerT_mod_prime (chi p) ell a d m b hell (hc p hp hpr) hm P hP (t p)]
+
 end
 end PaperIII.ExternalChebotarevBridge

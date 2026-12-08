@@ -121,3 +121,8 @@ import PaperIII.ArchiveEulerCohomology
 import PaperIII.Manuscript79PrimeReduction
 import PaperIII.Manuscript20And22Comparison
 import PaperIII.ActualLevelFiveGeneration
+
+import PaperIII.Manuscript20LatticeCompletion
+import PaperIII.ArchiveSheafCohomologyEquivalence
+import PaperIII.ArchiveSchemeCohomologyIso
+import PaperIII.Manuscript16Parameters
