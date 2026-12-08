@@ -7,7 +7,7 @@ id,environment,source_line,label,status
 6,introcor,125,,not certified
 7,definition,236,def:effective-normalization,not certified
 8,proposition,297,prop:GPRVinputs,not certified
-9,lemma,353,lem:residualtraces,not certified
+9,lemma,353,lem:residualtraces,certified
 10,lemma,371,lem:finitetwists,not certified
 11,lemma,379,lem:automorphic-duality,certified
 12,lemma,404,lem:twistbookkeeping,not certified
@@ -77,7 +77,7 @@ id,environment,source_line,label,status
 76,lemma,3848,lem:labelled-geometric-source,not certified
 77,proposition,3958,prop:RMgeneral,not certified
 78,proposition,4135,prop:restored-blocks,certified
-79,proposition,4167,prop:restored-trace,not certified
+79,proposition,4167,prop:restored-trace,certified
 80,proposition,4195,,certified
 81,proposition,4228,prop:count181,certified
-82,proposition,4268,,not certified
+82,proposition,4268,,certified
