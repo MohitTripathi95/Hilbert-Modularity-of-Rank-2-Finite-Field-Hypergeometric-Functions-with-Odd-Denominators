@@ -1,0 +1,16 @@
+import PaperIII.Manuscript20LatticeCompletion
+
+#print axioms PaperIII.Manuscript20LatticeCompletion.integralBasis
+#print axioms PaperIII.Manuscript20LatticeCompletion.rationalBasis
+#print axioms PaperIII.Manuscript20LatticeCompletion.rationalBasis_value
+#print axioms PaperIII.Manuscript20LatticeCompletion.stableIntegralMatrix
+#print axioms PaperIII.Manuscript20LatticeCompletion.stableIntegralMatrix_realizes
+#print axioms PaperIII.Manuscript20LatticeCompletion.line_irreducible
+#print axioms PaperIII.Manuscript20LatticeCompletion.product_of_irreducibles_semisimple
+#print axioms PaperIII.Manuscript20LatticeCompletion.transport
+#print axioms PaperIII.Manuscript20LatticeCompletion.transport_intertwines
+#print axioms PaperIII.Manuscript20LatticeCompletion.transport_semisimple
+#print axioms PaperIII.Manuscript20LatticeCompletion.rank_two_semisimplification_exists
+#print axioms PaperIII.Manuscript20LatticeCompletion.matrixOfRep
+#print axioms PaperIII.Manuscript20LatticeCompletion.matrixOfRep_recovers
+#print axioms PaperIII.Manuscript20LatticeCompletion.residual_matrix_semisimplification_exists

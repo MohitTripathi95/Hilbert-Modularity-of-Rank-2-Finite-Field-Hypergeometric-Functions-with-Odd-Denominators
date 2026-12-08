@@ -1,0 +1,199 @@
+import PaperIII.Manuscript20And22Comparison
+import Mathlib.Algebra.Module.Lattice
+import Mathlib.RepresentationTheory.Semisimple
+
+/-! Complete the linear-algebra prerequisites of Lemma 20, using
+Mathlib's existing lattice basis extension and the verified rank-two
+associated graded comparison. No new Brauer–Nesbitt argument. -/
+namespace PaperIII.Manuscript20LatticeCompletion
+open RankTwoSemisimplification StableLatticeAssembly
+open scoped MonoidAlgebra
+noncomputable section
+
+section Lattice
+variable {R E : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+  [Field E] [Algebra R E] [IsFractionRing R E] [Module.IsTorsionFree R E]
+
+def integralBasis (M : Submodule R (Fin 2 → E)) [Submodule.IsLattice E M] :
+    Module.Basis (Fin 2) R M :=
+  Module.finBasisOfFinrankEq R M (by
+    rw [Submodule.IsLattice.finrank_of_pi E M]
+    simp)
+
+def rationalBasis (M : Submodule R (Fin 2 → E)) [Submodule.IsLattice E M] :
+    Module.Basis (Fin 2) E (Fin 2 → E) :=
+  (integralBasis M).extendOfIsLattice E
+
+theorem rationalBasis_value (M : Submodule R (Fin 2 → E))
+    [Submodule.IsLattice E M] (i : Fin 2) :
+    rationalBasis M i = (integralBasis M i : Fin 2 → E) :=
+  Module.Basis.extendOfIsLattice_apply E (integralBasis M) i
+
+variable {G : Type*} [Group G]
+    (r : Representation E G (Fin 2 → E))
+    (M : Subrepresentation (ArchiveCoefficientLattices.restrictRep (R := R) r))
+    [Submodule.IsLattice E M.toSubmodule]
+
+def stableIntegralMatrix : G →* Matrix (Fin 2) (Fin 2) R :=
+  stableSubmoduleMatrix (ArchiveCoefficientLattices.restrictRep (R := R) r)
+    M (integralBasis M.toSubmodule)
+
+theorem stableIntegralMatrix_realizes (g : G) :
+    (stableIntegralMatrix r M g).map (algebraMap R E) =
+      LinearMap.toMatrix (rationalBasis M.toSubmodule) (rationalBasis M.toSubmodule) (r g) := by
+  apply Matrix.ext
+  intro i j
+  rw [Matrix.map_apply,stableIntegralMatrix,stable_submodule_matrix_entry,
+    LinearMap.toMatrix_apply]
+  let b := integralBasis M.toSubmodule
+  let c := rationalBasis M.toSubmodule
+  have hsum := b.sum_repr (M.toRepresentation g (b j))
+  have h : (∑ l : Fin 2, (algebraMap R E (b.repr (M.toRepresentation g (b j)) l)) • c l) =
+      r g (c j) := by
+    rw [rationalBasis_value]
+    have hh := congrArg (fun x : M.toSubmodule => (x : Fin 2 → E)) hsum
+    simpa only [Submodule.coe_sum,Submodule.coe_smul,Algebra.smul_def,
+      ← rationalBasis_value,ArchiveCoefficientLattices.restrictRep] using hh
+  have hh := congrArg (fun x : Fin 2 → E => c.repr x i) h
+  simpa [c,b] using hh
+
+end Lattice
+
+section Semisimple
+variable {k G V W : Type*} [Field k] [Group G]
+  [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
+
+theorem line_irreducible [FiniteDimensional k V] (r : Representation k G V)
+    (h : Module.finrank k V = 1) : Representation.IsIrreducible r := by
+  have hbt : (⊥ : Subrepresentation r) ≠ ⊤ := by
+    intro he
+    have he' := congrArg (fun U : Subrepresentation r => Module.finrank k U.toSubmodule) he
+    change Module.finrank k (⊥ : Submodule k V) = Module.finrank k (⊤ : Submodule k V) at he'
+    simp [h] at he'
+  letI : Nontrivial (Subrepresentation r) := ⟨⟨⊥,⊤,hbt⟩⟩
+  apply IsSimpleOrder.of_forall_eq_top
+  intro U hu
+  by_contra ht
+  have hbot : U.toSubmodule ≠ ⊥ := fun he => hu (Subrepresentation.toSubmodule_injective he)
+  have htop : U.toSubmodule ≠ ⊤ := fun he => ht (Subrepresentation.toSubmodule_injective he)
+  have h0 : Module.finrank k U.toSubmodule ≠ 0 := fun he => hbot (Submodule.finrank_eq_zero.mp he)
+  have hl := Submodule.finrank_lt htop
+  omega
+
+theorem product_of_irreducibles_semisimple
+    (r : Representation k G V) (s : Representation k G W)
+    [Representation.IsIrreducible r] [Representation.IsIrreducible s] :
+    Representation.IsSemisimpleRepresentation (r.prod s) := by
+  rw [Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule]
+  let f := Representation.IntertwiningMap.equivLinearMapAsModule r (r.prod s)
+    (Representation.IntertwiningMap.inl k r s)
+  let g := Representation.IntertwiningMap.equivLinearMapAsModule s (r.prod s)
+    (Representation.IntertwiningMap.inr k r s)
+  have hf : Function.Injective f := by
+    intro a b h
+    exact congrArg Prod.fst h
+  have hg : Function.Injective g := by
+    intro a b h
+    exact congrArg Prod.snd h
+  let ef : r.asModule ≃ₗ[k[G]] f.range :=
+    LinearEquiv.ofBijective f.rangeRestrict
+      ⟨fun a b h => hf (congrArg Subtype.val h),fun ⟨x,hx⟩ => by
+        obtain ⟨y,hy⟩ := hx
+        exact ⟨y,Subtype.ext hy⟩⟩
+  let eg : s.asModule ≃ₗ[k[G]] g.range :=
+    LinearEquiv.ofBijective g.rangeRestrict
+      ⟨fun a b h => hg (congrArg Subtype.val h),fun ⟨x,hx⟩ => by
+        obtain ⟨y,hy⟩ := hx
+        exact ⟨y,Subtype.ext hy⟩⟩
+  have hfs : IsSimpleModule k[G] f.range := (LinearEquiv.isSimpleModule_iff ef).mp inferInstance
+  have hgs : IsSimpleModule k[G] g.range := (LinearEquiv.isSimpleModule_iff eg).mp inferInstance
+  apply IsSemisimpleModule.of_sSup_simples_eq_top
+  apply top_unique
+  intro x _
+  have h1 : f x.1 ∈ sSup {m : Submodule k[G] (r.prod s).asModule | IsSimpleModule k[G] m} :=
+    (le_sSup hfs) ⟨x.1,rfl⟩
+  have h2 : g x.2 ∈ sSup {m : Submodule k[G] (r.prod s).asModule | IsSimpleModule k[G] m} :=
+    (le_sSup hgs) ⟨x.2,rfl⟩
+  have h := Submodule.add_mem _ h1 h2
+  change (x.1,0) + (0,x.2) ∈ _ at h
+  simpa using h
+
+/-- Conjugate a representation by an actual vector-space isomorphism. -/
+def transport (r : Representation k G V) (e : V ≃ₗ[k] W) : Representation k G W where
+  toFun g := e.toLinearMap.comp ((r g).comp e.symm.toLinearMap)
+  map_one' := by ext x; simp
+  map_mul' g h := by ext x; simp [map_mul,Module.End.mul_apply]
+
+theorem transport_intertwines (r : Representation k G V) (e : V ≃ₗ[k] W) :
+    Intertwines r (transport r e) e := by
+  intro g v
+  simp [transport]
+
+theorem transport_semisimple (r : Representation k G V) (e : V ≃ₗ[k] W)
+    [Representation.IsSemisimpleRepresentation r] :
+    Representation.IsSemisimpleRepresentation (transport r e) := by
+  rw [Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule]
+  let h : Representation.Equiv r (transport r e) :=
+    Representation.Equiv.mk e (fun g => LinearMap.ext (transport_intertwines r e g))
+  let f := Representation.IntertwiningMap.equivLinearMapAsModule r (transport r e)
+    h.toIntertwiningMap
+  have hf : Function.Bijective f := e.bijective
+  letI : IsSemisimpleModule k[G] r.asModule :=
+    (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule r).mp inferInstance
+  exact IsSemisimpleModule.of_surjective f hf.2
+
+theorem rank_two_semisimplification_exists [FiniteDimensional k V]
+    (r : Representation k G V) (hd : Module.finrank k V = 2) :
+    ∃ s : Representation k G V,
+      IsSemisimplification r s ∧ Representation.IsSemisimpleRepresentation s := by
+  classical
+  by_cases hi : Representation.IsIrreducible r
+  · letI := hi
+    refine ⟨r,Or.inl ⟨hi,LinearEquiv.refl k V,?_⟩,?_⟩
+    · intro g v; rfl
+    · rw [Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule]
+      infer_instance
+  · have hbt : (⊥ : Subrepresentation r) ≠ ⊤ := by
+      intro he
+      have he' := congrArg (fun U : Subrepresentation r => Module.finrank k U.toSubmodule) he
+      change Module.finrank k (⊥ : Submodule k V) = Module.finrank k (⊤ : Submodule k V) at he'
+      simp [hd] at he'
+    letI : Nontrivial (Subrepresentation r) := ⟨⟨⊥,⊤,hbt⟩⟩
+    have hp : ∃ U : Subrepresentation r, U ≠ ⊥ ∧ U ≠ ⊤ := by
+      by_contra! h
+      exact hi ⟨fun U => or_iff_not_imp_left.mpr (h U)⟩
+    obtain ⟨U,h0,h1⟩ := hp
+    obtain ⟨hu,hq⟩ := proper_subrep_dims r hd U h0 h1
+    letI := line_irreducible U.toRepresentation hu
+    letI := line_irreducible (quotientRep r U) hq
+    letI : Representation.IsSemisimpleRepresentation (gradedRep r U) :=
+      product_of_irreducibles_semisimple _ _
+    let e : (U.toSubmodule × (V ⧸ U.toSubmodule)) ≃ₗ[k] V :=
+      LinearEquiv.ofFinrankEq _ _ (by rw [Module.finrank_prod,hu,hq,hd])
+    exact ⟨transport (gradedRep r U) e,
+      Or.inr ⟨U,hu,hq,e,transport_intertwines _ _⟩,transport_semisimple _ _⟩
+
+def matrixOfRep (r : Representation k G (Fin 2 → k)) :
+    G →* Matrix (Fin 2) (Fin 2) k where
+  toFun g := LinearMap.toMatrix' (r g)
+  map_one' := by rw [map_one,LinearMap.toMatrix'_one]
+  map_mul' g h := by rw [map_mul,LinearMap.toMatrix'_mul]
+
+theorem matrixOfRep_recovers (r : Representation k G (Fin 2 → k)) :
+    FinalOddness.matrixRep (matrixOfRep r) = r := by
+  apply MonoidHom.ext
+  intro g
+  exact Matrix.toLin'_toMatrix' (r g)
+
+theorem residual_matrix_semisimplification_exists
+    (r : G →* Matrix (Fin 2) (Fin 2) k) :
+    ∃ s : G →* Matrix (Fin 2) (Fin 2) k,
+      IsSemisimplification (FinalOddness.matrixRep r) (FinalOddness.matrixRep s) ∧
+      Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s) := by
+  obtain ⟨s,hs,hss⟩ := rank_two_semisimplification_exists (FinalOddness.matrixRep r) (by simp)
+  exact ⟨matrixOfRep s,by rw [matrixOfRep_recovers]; exact hs,
+    by rw [matrixOfRep_recovers]; exact hss⟩
+
+end Semisimple
+end
+end PaperIII.Manuscript20LatticeCompletion
