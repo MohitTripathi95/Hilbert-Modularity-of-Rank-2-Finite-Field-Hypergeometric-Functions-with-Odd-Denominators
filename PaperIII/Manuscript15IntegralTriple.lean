@@ -58,7 +58,8 @@ theorem real_trace_admissible (N m : ℕ) [NeZero N] (hN : 3 ≤ N) (hm : m.Copr
   intro a b
   apply i.injective
   have h := congrFun (congrFun hmapped a) b
-  simpa only [Matrix.map_apply,Matrix.one_apply,map_ite,map_one,map_zero] using h
+  by_cases hab : a = b <;>
+    simpa only [Matrix.map_apply,Matrix.one_apply,hab,if_true,if_false,map_one,map_zero] using h
 
 end
 end PaperIII.Manuscript15IntegralTriple

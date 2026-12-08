@@ -51,8 +51,7 @@ theorem root_relation : alpha^2 = 1+2*alpha := by
     calc
       _ = (X^2+X+C 2 : Polynomial (ZMod 3)).eval₂ (AdjoinRoot.of quad) alpha := by
         simp only [eval₂_add,eval₂_pow,eval₂_X]
-        have hc : (2 : Polynomial (ZMod 3)) = C (2 : ZMod 3) := (map_ofNat C 2).symm
-        rw [hc,eval₂_C,map_ofNat]
+        rw [eval₂_C,map_ofNat]
       _ = 0 := AdjoinRoot.eval₂_root quad
   have h3 : (3:K) = 0 := by
     have hh : (3 : ZMod 3) = 0 := by decide
