@@ -1,0 +1,30 @@
+import PaperIII.ActualLevelFiveGeneration
+
+#print axioms PaperIII.ActualLevelFiveGeneration.fadd_bound
+#print axioms PaperIII.ActualLevelFiveGeneration.fmul_bound
+#print axioms PaperIII.ActualLevelFiveGeneration.fneg_bound
+#print axioms PaperIII.ActualLevelFiveGeneration.entry_bound
+#print axioms PaperIII.ActualLevelFiveGeneration.add_coefficients
+#print axioms PaperIII.ActualLevelFiveGeneration.mul_coefficients
+#print axioms PaperIII.ActualLevelFiveGeneration.neg_coefficients
+#print axioms PaperIII.ActualLevelFiveGeneration.decode_add
+#print axioms PaperIII.ActualLevelFiveGeneration.decode_mul
+#print axioms PaperIII.ActualLevelFiveGeneration.decode_neg
+#print axioms PaperIII.ActualLevelFiveGeneration.decode_zero
+#print axioms PaperIII.ActualLevelFiveGeneration.decode_one
+#print axioms PaperIII.ActualLevelFiveGeneration.decode_four
+#print axioms PaperIII.ActualLevelFiveGeneration.encode_bound
+#print axioms PaperIII.ActualLevelFiveGeneration.encode_entries
+#print axioms PaperIII.ActualLevelFiveGeneration.decodeMatrix
+#print axioms PaperIII.ActualLevelFiveGeneration.decodeMatrix_encode
+#print axioms PaperIII.ActualLevelFiveGeneration.decodeMatrix_mul
+#print axioms PaperIII.ActualLevelFiveGeneration.decodeMatrix_det
+#print axioms PaperIII.ActualLevelFiveGeneration.decodeMatrix_surjective
+#print axioms PaperIII.ActualLevelFiveGeneration.decodeMatrix_A
+#print axioms PaperIII.ActualLevelFiveGeneration.decodeMatrix_B
+#print axioms PaperIII.ActualLevelFiveGeneration.decodeMatrix_identity
+#print axioms PaperIII.ActualLevelFiveGeneration.A
+#print axioms PaperIII.ActualLevelFiveGeneration.B
+#print axioms PaperIII.ActualLevelFiveGeneration.generated
+#print axioms PaperIII.ActualLevelFiveGeneration.decode_word_aux
+#print axioms PaperIII.ActualLevelFiveGeneration.actual_sl2_generated

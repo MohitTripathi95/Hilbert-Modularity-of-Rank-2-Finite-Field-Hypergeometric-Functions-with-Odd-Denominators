@@ -1,4 +1,5 @@
 name: Chebotarev Paper III integration
+# Independent clean replay of the verified manuscript9_actual_residual proof.
 on:
   push:
     paths:

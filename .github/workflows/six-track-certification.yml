@@ -13,6 +13,9 @@ on:
       - 'PaperIII/ArchiveProEtale.lean'
       - 'PaperIII/ArchiveCohomologyCoefficients.lean'
       - 'PaperIII/ArchiveEulerCohomology.lean'
+      - 'PaperIII/Manuscript79PrimeReduction.lean'
+      - 'PaperIII/Manuscript20And22Comparison.lean'
+      - 'PaperIII/ActualLevelFiveGeneration.lean'
       - 'PaperIII/Audit_*.lean'
       - '.github/workflows/six-track-certification.yml'
   workflow_dispatch:
@@ -23,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [ActualIntegralLevelt, ActualLevelFiveField, ActualEllipticCertificates, Manuscript15IntegralTriple, ArchiveCoefficientLattices, ArchiveExceptionalPrimes, ArchiveEulerScheme, ArchivePrimitiveProjectors, ArchiveProEtale, ArchiveCohomologyCoefficients, ArchiveEulerCohomology]
+        module: [ActualIntegralLevelt, ActualLevelFiveField, ActualEllipticCertificates, Manuscript15IntegralTriple, ArchiveCoefficientLattices, ArchiveExceptionalPrimes, ArchiveEulerScheme, ArchivePrimitiveProjectors, ArchiveProEtale, ArchiveCohomologyCoefficients, ArchiveEulerCohomology, Manuscript79PrimeReduction, Manuscript20And22Comparison, ActualLevelFiveGeneration]
         replay: [1, 2]
     name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
     runs-on: ubuntu-latest
