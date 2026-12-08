@@ -14,3 +14,6 @@ import PaperIII.Manuscript20LatticeCompletion
 #print axioms PaperIII.Manuscript20LatticeCompletion.matrixOfRep
 #print axioms PaperIII.Manuscript20LatticeCompletion.matrixOfRep_recovers
 #print axioms PaperIII.Manuscript20LatticeCompletion.residual_matrix_semisimplification_exists
+
+#print axioms PaperIII.Manuscript20LatticeCompletion.common_valuation_semisimplifications_exist
+#print axioms PaperIII.Manuscript20LatticeCompletion.specialized_valuation_semisimplifications_exist

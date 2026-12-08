@@ -194,6 +194,72 @@ theorem residual_matrix_semisimplification_exists
   exact ⟨matrixOfRep s,by rw [matrixOfRep_recovers]; exact hs,
     by rw [matrixOfRep_recovers]; exact hss⟩
 
+
+/-- Existence of isomorphic semisimplifications in the common residual
+coefficient field; the comparison is the previously verified theorem,
+not a new trace or determinant argument. -/
+theorem common_valuation_semisimplifications_exist
+    {F H E : Type*} [Field F] [Field H] [Field E]
+    (A : ValuationSubring E) (i : F →+* E) (j : H →+* E)
+    (r : G →* Matrix (Fin 2) (Fin 2) (A.comap i))
+    (s : G →* Matrix (Fin 2) (Fin 2) (A.comap j))
+    (e : Representation.Equiv
+      (FinalOddness.matrixRep (integralScalarExtension A.subtype
+        (integralScalarExtension (valuationRingEmbedding A i) r)))
+      (FinalOddness.matrixRep (integralScalarExtension A.subtype
+        (integralScalarExtension (valuationRingEmbedding A j) s)))) :
+    ∃ rr ss : G →* Matrix (Fin 2) (Fin 2) (IsLocalRing.ResidueField A),
+      IsSemisimplification (FinalOddness.matrixRep
+        (Manuscript38.reductionRepresentation (IsLocalRing.residue A)
+          (integralScalarExtension (valuationRingEmbedding A i) r)))
+        (FinalOddness.matrixRep rr) ∧
+      IsSemisimplification (FinalOddness.matrixRep
+        (Manuscript38.reductionRepresentation (IsLocalRing.residue A)
+          (integralScalarExtension (valuationRingEmbedding A j) s)))
+        (FinalOddness.matrixRep ss) ∧
+      Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep rr) ∧
+      Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep ss) ∧
+      Nonempty (Representation.Equiv (FinalOddness.matrixRep rr) (FinalOddness.matrixRep ss)) := by
+  obtain ⟨rr,hr,hrss⟩ := residual_matrix_semisimplification_exists
+    (Manuscript38.reductionRepresentation (IsLocalRing.residue A)
+      (integralScalarExtension (valuationRingEmbedding A i) r))
+  obtain ⟨ss,hs,hsss⟩ := residual_matrix_semisimplification_exists
+    (Manuscript38.reductionRepresentation (IsLocalRing.residue A)
+      (integralScalarExtension (valuationRingEmbedding A j) s))
+  letI := hrss
+  letI := hsss
+  exact ⟨rr,ss,hr,hs,hrss,hsss,
+    Manuscript20And22Comparison.common_valuation_comparison_of_equiv A i j r s e rr ss hr hs⟩
+
+/-- The same comparison for a specialization, using the exact reduction
+under restriction already proved in Manuscript20And22Comparison.
+The section map must be the actual geometric fibre map when applied to
+a lisse sheaf; this theorem does not construct that geometric map. -/
+theorem specialized_valuation_semisimplifications_exist
+    {H₀ F H E : Type*} [Group H₀] [Field F] [Field H] [Field E]
+    (sectionMap : H₀ →* G) (A : ValuationSubring E)
+    (i : F →+* E) (j : H →+* E)
+    (r : G →* Matrix (Fin 2) (Fin 2) (A.comap i))
+    (s : H₀ →* Matrix (Fin 2) (Fin 2) (A.comap j))
+    (e : Representation.Equiv
+      (FinalOddness.matrixRep (integralScalarExtension A.subtype
+        (integralScalarExtension (valuationRingEmbedding A i) (r.comp sectionMap))))
+      (FinalOddness.matrixRep (integralScalarExtension A.subtype
+        (integralScalarExtension (valuationRingEmbedding A j) s)))) :
+    ∃ rr ss : H₀ →* Matrix (Fin 2) (Fin 2) (IsLocalRing.ResidueField A),
+      IsSemisimplification (FinalOddness.matrixRep
+        (Manuscript38.reductionRepresentation (IsLocalRing.residue A)
+          (integralScalarExtension (valuationRingEmbedding A i) (r.comp sectionMap))))
+        (FinalOddness.matrixRep rr) ∧
+      IsSemisimplification (FinalOddness.matrixRep
+        (Manuscript38.reductionRepresentation (IsLocalRing.residue A)
+          (integralScalarExtension (valuationRingEmbedding A j) s)))
+        (FinalOddness.matrixRep ss) ∧
+      Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep rr) ∧
+      Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep ss) ∧
+      Nonempty (Representation.Equiv (FinalOddness.matrixRep rr) (FinalOddness.matrixRep ss)) :=
+  common_valuation_semisimplifications_exist A i j (r.comp sectionMap) s e
+
 end Semisimple
 end
 end PaperIII.Manuscript20LatticeCompletion

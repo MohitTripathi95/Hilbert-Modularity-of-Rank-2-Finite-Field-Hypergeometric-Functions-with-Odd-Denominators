@@ -1,6 +1,7 @@
 import PaperIIClean.LocalFieldLattice24
 import PaperIII.ArchiveCoefficientLattices
 import PaperIII.AbsoluteGaloisQuotients
+import PaperIII.Manuscript20LatticeCompletion
 
 /-! Reuse the exact local-field compact orbit proof. The only bridge
 here restricts a field-linear representation to its actual valuation
@@ -25,6 +26,32 @@ theorem actual_galois_stable_lattice
   have h := actual_local_field_stable_lattice E 2 r S hc hs
   exact ⟨orbitSpan r (S : Set (Fin 2 → E)), h.1, h.2.1, h.2.2⟩
 
+
+/-- Apply the existing Paper II compact-orbit construction to any compact
+acting group, including the geometric fundamental group of Lemma 20.
+Use Mathlib's DVR lattice basis theorem rather than prove freeness again. -/
+theorem local_field_rank_two_lattice
+    {G E : Type*} [Group G] [TopologicalSpace G] [CompactSpace G]
+    [Field E] [ValuativeRel E] [UniformSpace E] [IsUniformAddGroup E]
+    [IsNonarchimedeanLocalField E]
+    (rho : Representation E G (Fin 2 → E))
+    (S : Finset (Fin 2 → E))
+    (hc : ∀ x, Continuous (fun g : G => rho g x))
+    (hs : Submodule.span E (S : Set (Fin 2 → E)) = ⊤) :
+    ∃ M : Subrepresentation (ArchiveCoefficientLattices.restrictRep (R := 𝒪[E]) rho),
+      Submodule.IsLattice E M.toSubmodule ∧
+      Nonempty (Module.Basis (Fin 2) (𝒪[E]) M.toSubmodule) := by
+  let r := ArchiveCoefficientLattices.restrictRep (R := 𝒪[E]) rho
+  have h := actual_local_field_stable_lattice E 2 r S hc hs
+  let M : Subrepresentation r :=
+    { toSubmodule := orbitSpan r (S : Set (Fin 2 → E))
+      apply_mem_toSubmodule := fun g hx => h.2.2 g _ hx }
+  have hM : Submodule.IsLattice E M.toSubmodule := ⟨h.1,h.2.1⟩
+  letI := hM
+  exact ⟨M,hM,⟨Manuscript20LatticeCompletion.integralBasis M.toSubmodule⟩⟩
+
 end
 end PaperIII.ReusePaperII.Lattice
 #print axioms PaperIII.ReusePaperII.Lattice.actual_galois_stable_lattice
+
+#print axioms PaperIII.ReusePaperII.Lattice.local_field_rank_two_lattice
