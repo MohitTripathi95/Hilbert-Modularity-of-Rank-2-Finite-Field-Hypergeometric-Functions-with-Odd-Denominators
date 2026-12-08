@@ -50,12 +50,21 @@ theorem stableIntegralMatrix_realizes (g : G) :
   have hsum := b.sum_repr (M.toRepresentation g (b j))
   have h : (∑ l : Fin 2, (algebraMap R E (b.repr (M.toRepresentation g (b j)) l)) • c l) =
       r g (c j) := by
-    rw [rationalBasis_value]
-    have hh := congrArg (fun x : M.toSubmodule => (x : Fin 2 → E)) hsum
-    simpa only [Submodule.coe_sum,Submodule.coe_smul,Algebra.smul_def,
-      ← rationalBasis_value,ArchiveCoefficientLattices.restrictRep] using hh
-  have hh := congrArg (fun x : Fin 2 → E => c.repr x i) h
-  simpa [c,b] using hh
+    calc
+      _ = ∑ l : Fin 2, b.repr (M.toRepresentation g (b j)) l •
+          (b l : Fin 2 → E) := by
+        apply Finset.sum_congr rfl
+        intro l _
+        change (algebraMap R E (b.repr (M.toRepresentation g (b j)) l)) •
+          rationalBasis M.toSubmodule l = _
+        rw [rationalBasis_value, IsScalarTower.algebraMap_smul]
+        rfl
+      _ = r g (c j) := by
+        have hh := congrArg (fun x : M.toSubmodule => (x : Fin 2 → E)) hsum
+        simpa only [Submodule.coe_sum, Submodule.coe_smul] using hh
+  change algebraMap R E (b.repr (M.toRepresentation g (b j)) i) =
+    c.repr (r g (c j)) i
+  rw [← h, Module.Basis.repr_sum_self]
 
 end Lattice
 
@@ -110,13 +119,19 @@ theorem product_of_irreducibles_semisimple
   apply IsSemisimpleModule.of_sSup_simples_eq_top
   apply top_unique
   intro x _
-  have h1 : f x.1 ∈ sSup {m : Submodule k[G] (r.prod s).asModule | IsSimpleModule k[G] m} :=
-    (le_sSup hfs) ⟨x.1,rfl⟩
-  have h2 : g x.2 ∈ sSup {m : Submodule k[G] (r.prod s).asModule | IsSimpleModule k[G] m} :=
-    (le_sSup hgs) ⟨x.2,rfl⟩
-  have h := Submodule.add_mem _ h1 h2
-  change (x.1,0) + (0,x.2) ∈ _ at h
-  simpa using h
+  let S : Set (Submodule k[G] (r.prod s).asModule) :=
+    {m | IsSimpleModule k[G] m}
+  have hfle : f.range ≤ sSup S := le_sSup (show f.range ∈ S from hfs)
+  have hgle : g.range ≤ sSup S := le_sSup (show g.range ∈ S from hgs)
+  have h1 : f x.1 ∈ sSup S := hfle ⟨x.1,rfl⟩
+  have h2 : g x.2 ∈ sSup S := hgle ⟨x.2,rfl⟩
+  have h := Submodule.add_mem (sSup S) h1 h2
+  change ((x.1,0) : (r.prod s).asModule) + (0,x.2) ∈ sSup S at h
+  have he : ((x.1,0) : (r.prod s).asModule) + (0,x.2) = x := by
+    change ((x.1, (0 : W)) : V × W) + (0,x.2) = x
+    exact Prod.ext (add_zero _) (zero_add _)
+  rw [he] at h
+  exact h
 
 /-- Conjugate a representation by an actual vector-space isomorphism. -/
 def transport (r : Representation k G V) (e : V ≃ₗ[k] W) : Representation k G W where
