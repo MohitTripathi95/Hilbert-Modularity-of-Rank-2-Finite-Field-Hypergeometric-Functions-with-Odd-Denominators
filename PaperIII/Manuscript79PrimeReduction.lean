@@ -28,7 +28,9 @@ def residueEmbedding (N : ℕ) [NeZero N]
     (p : Ideal (𝓞 (real N))) (q : Ideal (𝓞 (full N))) [q.LiesOver p] :
     (𝓞 (real N) ⧸ p) →+* (𝓞 (full N) ⧸ q) :=
   Ideal.quotientMap q (algebraMap (𝓞 (real N)) (𝓞 (full N)))
-    (by rw [← Ideal.over_def q p])
+    (by
+      change p ≤ q.under (𝓞 (real N))
+      exact (Ideal.over_def q p).le)
 
 theorem residue_embedding_injective (N : ℕ) [NeZero N]
     (p : Ideal (𝓞 (real N))) [p.IsMaximal]

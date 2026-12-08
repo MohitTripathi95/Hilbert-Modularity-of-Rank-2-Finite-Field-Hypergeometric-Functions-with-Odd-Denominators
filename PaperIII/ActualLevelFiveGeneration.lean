@@ -184,5 +184,81 @@ theorem actual_sl2_generated : generated = ⊤ := by
   have hgh : g = h := Subtype.ext hword
   exact hgh.symm ▸ hh
 
+
+/-- Recover the original bounded code from its four base-nine digits. -/
+theorem recover_code (n : ℕ) (hn : n < 9^4) :
+    encode (entry n 0) (entry n 1) (entry n 2) (entry n 3) = n := by
+  norm_num [entry,encode] at *
+  omega
+
+theorem decodeMatrix_injective_bounded (n m : ℕ) (hn : n < 9^4)
+    (hm : m < 9^4) (h : decodeMatrix n = decodeMatrix m) : n = m := by
+  have hi (i : ℕ) (he : decode (entry n i) = decode (entry m i)) :
+      entry n i = entry m i :=
+    congrArg Fin.val (code_injective
+      (a₁ := ⟨entry n i,entry_bound n i⟩)
+      (a₂ := ⟨entry m i,entry_bound m i⟩) he)
+  have h0 := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 0 0) h
+  have h1 := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 0 1) h
+  have h2 := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 1 0) h
+  have h3 := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 1 1) h
+  change decode (entry n 0) = decode (entry m 0) at h0
+  change decode (entry n 1) = decode (entry m 1) at h1
+  change decode (entry n 2) = decode (entry m 2) at h2
+  change decode (entry n 3) = decode (entry m 3) at h3
+  calc
+    n = encode (entry n 0) (entry n 1) (entry n 2) (entry n 3) :=
+      (recover_code n hn).symm
+    _ = encode (entry m 0) (entry m 1) (entry m 2) (entry m 3) := by
+      rw [hi 0 h0,hi 1 h1,hi 2 h2,hi 3 h3]
+    _ = m := recover_code m hm
+
+abbrev determinantCodes : Finset ℕ := determinantOneCodes.toFinset
+
+theorem mem_determinantCodes (n : ℕ) :
+    n ∈ determinantCodes ↔ n < 9^4 ∧ matdet n = 1 := by
+  simp [determinantCodes,determinantOneCodes]
+
+def decodeSL (n : determinantCodes) : SL(2,K) :=
+  ⟨decodeMatrix n.val,by
+    rw [← decodeMatrix_det,((mem_determinantCodes n.val).mp n.property).2,
+      decode_one]⟩
+
+theorem decodeSL_bijective : Function.Bijective decodeSL := by
+  constructor
+  · intro n m h
+    apply Subtype.ext
+    apply decodeMatrix_injective_bounded _ _
+      ((mem_determinantCodes n.val).mp n.property).1
+      ((mem_determinantCodes m.val).mp m.property).1
+    exact congrArg (fun g : SL(2,K) => (g : Matrix (Fin 2) (Fin 2) K)) h
+  · intro g
+    obtain ⟨n,hn,he⟩ := decodeMatrix_surjective (g : Matrix (Fin 2) (Fin 2) K)
+    have hdet : decode (matdet n) = decode 1 := by
+      rw [decodeMatrix_det,he,decode_one,g.property]
+    have hd : matdet n = 1 :=
+      congrArg Fin.val (code_injective (a₁ := ⟨matdet n,fadd_bound _ _⟩)
+        (a₂ := ⟨1,by decide⟩) hdet)
+    refine ⟨⟨n,(mem_determinantCodes n).mpr ⟨hn,hd⟩⟩,?_⟩
+    exact Subtype.ext he
+
+/-- Bijection with the existing verified determinant-one enumeration,
+not a second enumeration or an unverified cardinality formula. -/
+def determinantCodeEquiv : determinantCodes ≃ SL(2,K) :=
+  Equiv.ofBijective decodeSL decodeSL_bijective
+
+theorem actual_sl2_card : Nat.card (SL(2,K)) = 720 := by
+  rw [← Nat.card_congr determinantCodeEquiv,Nat.card_eq_fintype_card,
+    Fintype.card_coe]
+  unfold determinantCodes
+  rw [List.toFinset_card_of_nodup,determinant_one_count]
+  unfold determinantOneCodes
+  exact List.nodup_range.filter _
+
+theorem proposition82 : Nat.card K = 9 ∧ generated = ⊤ ∧
+    Nat.card (SL(2,K)) = 9*(9^2-1) ∧ Nat.card (SL(2,K)) = 720 := by
+  exact ⟨actual_field_card,actual_sl2_generated,by rw [actual_sl2_card]; decide,
+    actual_sl2_card⟩
+
 end
 end PaperIII.ActualLevelFiveGeneration

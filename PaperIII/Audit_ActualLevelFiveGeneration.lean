@@ -28,3 +28,13 @@ import PaperIII.ActualLevelFiveGeneration
 #print axioms PaperIII.ActualLevelFiveGeneration.generated
 #print axioms PaperIII.ActualLevelFiveGeneration.decode_word_aux
 #print axioms PaperIII.ActualLevelFiveGeneration.actual_sl2_generated
+
+#print axioms PaperIII.ActualLevelFiveGeneration.recover_code
+#print axioms PaperIII.ActualLevelFiveGeneration.decodeMatrix_injective_bounded
+#print axioms PaperIII.ActualLevelFiveGeneration.determinantCodes
+#print axioms PaperIII.ActualLevelFiveGeneration.mem_determinantCodes
+#print axioms PaperIII.ActualLevelFiveGeneration.decodeSL
+#print axioms PaperIII.ActualLevelFiveGeneration.decodeSL_bijective
+#print axioms PaperIII.ActualLevelFiveGeneration.determinantCodeEquiv
+#print axioms PaperIII.ActualLevelFiveGeneration.actual_sl2_card
+#print axioms PaperIII.ActualLevelFiveGeneration.proposition82
