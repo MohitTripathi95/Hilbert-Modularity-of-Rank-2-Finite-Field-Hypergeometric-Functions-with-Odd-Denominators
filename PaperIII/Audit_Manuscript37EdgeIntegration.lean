@@ -1,0 +1,7 @@
+import PaperIII.Manuscript37EdgeIntegration
+
+#print axioms PaperIII.Manuscript37EdgeIntegration.CommonResidue
+#print axioms PaperIII.Manuscript37EdgeIntegration.commonReduction
+#print axioms PaperIII.Manuscript37EdgeIntegration.common_reduction_factors
+#print axioms PaperIII.Manuscript37EdgeIntegration.commonResidualRep
+#print axioms PaperIII.Manuscript37EdgeIntegration.common_prime_edge_descent

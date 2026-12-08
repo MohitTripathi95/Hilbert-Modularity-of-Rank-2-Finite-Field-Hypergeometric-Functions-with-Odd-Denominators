@@ -1,0 +1,15 @@
+import PaperIII.ArchiveGeometricBaseChangeAction
+
+#print axioms AlgebraicGeometry.GroupScheme.fieldPoint
+#print axioms AlgebraicGeometry.GroupScheme.fieldPointMap
+#print axioms AlgebraicGeometry.GroupScheme.fieldPointMap_one
+#print axioms AlgebraicGeometry.GroupScheme.fieldPointMap_mul
+#print axioms AlgebraicGeometry.Scheme.fieldPointGaloisAut
+#print axioms AlgebraicGeometry.Scheme.fieldPointGaloisAut_hom
+#print axioms AlgebraicGeometry.Scheme.fieldBaseChangeGaloisAut
+#print axioms AlgebraicGeometry.Scheme.fieldBaseChangeGaloisAut_fst
+#print axioms AlgebraicGeometry.Scheme.fieldBaseChangeGaloisAut_snd
+#print axioms AlgebraicGeometry.Scheme.baseChangedIso
+#print axioms AlgebraicGeometry.Scheme.baseChangedIso_fst
+#print axioms AlgebraicGeometry.Scheme.baseChangedIso_snd
+#print axioms AlgebraicGeometry.Scheme.baseChangedIso_comm_fieldBaseChangeGaloisAut
