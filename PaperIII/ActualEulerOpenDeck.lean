@@ -26,8 +26,11 @@ theorem scale_pow (z : rootsOfUnity N K) : scale N t z ^ N = 1 := by
 theorem scaledRoot_satisfies (z : rootsOfUnity N K) :
     (eulerPolynomial N t).eval₂ (AdjoinRoot.of (eulerPolynomial N t))
       (scale N t z * AdjoinRoot.root (eulerPolynomial N t)) = 0 := by
-  rw [eulerPolynomial, Polynomial.eval₂_sub, Polynomial.eval₂_pow,
-    Polynomial.eval₂_X, Polynomial.eval₂_C, mul_pow, scale_pow, one_mul]
+  change Polynomial.eval₂ (AdjoinRoot.of (eulerPolynomial N t))
+    (scale N t z * AdjoinRoot.root (eulerPolynomial N t))
+    (Polynomial.X^N - Polynomial.C (branchPolynomial N t)) = 0
+  rw [Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_X,
+    Polynomial.eval₂_C, mul_pow, scale_pow, one_mul]
   exact sub_eq_zero.mpr (root_equation N t)
 
 def rootDeck (z : rootsOfUnity N K) : RootRing N t →+* RootRing N t :=
@@ -108,8 +111,15 @@ theorem openDeckMap_one : openDeckMap N t (1 : rootsOfUnity N K) = 𝟙 _ := by
 
 theorem openDeckMap_mul (z w : rootsOfUnity N K) :
     openDeckMap N t (z*w) = openDeckMap N t z ≫ openDeckMap N t w := by
-  unfold openDeckMap
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, openDeck_comp]
+  change Spec.map (CommRingCat.ofHom (openDeck N t (z*w))) =
+    Spec.map (CommRingCat.ofHom (openDeck N t z)) ≫
+      Spec.map (CommRingCat.ofHom (openDeck N t w))
+  calc
+    _ = Spec.map (CommRingCat.ofHom ((openDeck N t z).comp (openDeck N t w))) :=
+      congrArg (fun f : openRootRing N t →+* openRootRing N t =>
+        Spec.map (CommRingCat.ofHom f)) (openDeck_comp N t z w).symm
+    _ = _ := Spec.map_comp (CommRingCat.ofHom (openDeck N t w))
+      (CommRingCat.ofHom (openDeck N t z))
 
 def openDeckAut :
     rootsOfUnity N K →* (Aut (branchFreeScheme N t))ᵐᵒᵖ where

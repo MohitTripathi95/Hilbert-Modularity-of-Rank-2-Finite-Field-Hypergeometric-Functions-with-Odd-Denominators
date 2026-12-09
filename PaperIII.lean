@@ -143,3 +143,4 @@ import PaperIII.ArchiveCohomologyGaloisAction
 
 import PaperIII.Manuscript14Normalization
 import PaperIII.Manuscript45SerreType
+import PaperIII.ActualQuadraticRestriction

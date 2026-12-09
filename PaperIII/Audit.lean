@@ -856,3 +856,13 @@ import PaperIII
 #print axioms PaperIII.Manuscript45SerreType.IsComplexConjugationAt
 #print axioms PaperIII.Manuscript45SerreType.complex_conjugation_sq
 #print axioms PaperIII.Manuscript45SerreType.SerreType
+
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticField
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticField_degree
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticField_finite
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticField_galois
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticQuotient
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticQuotient_surjective
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticQuotient_card
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticQuotient_kernel
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticKernelEquiv
