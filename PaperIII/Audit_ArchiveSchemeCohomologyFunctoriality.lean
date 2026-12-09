@@ -1,0 +1,4 @@
+import PaperIII.ArchiveSchemeCohomologyFunctoriality
+
+#print axioms AlgebraicGeometry.Scheme.ellAdicCohomologyEquiv_refl
+#print axioms AlgebraicGeometry.Scheme.ellAdicCohomologyEquiv_trans

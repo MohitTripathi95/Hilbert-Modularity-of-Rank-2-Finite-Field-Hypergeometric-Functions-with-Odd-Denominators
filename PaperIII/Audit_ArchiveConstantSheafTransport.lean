@@ -1,0 +1,8 @@
+import PaperIII.ArchiveConstantSheafTransport
+
+#print axioms CategoryTheory.constantSheafAdj_homEquiv_symm_toSheafify
+#print axioms CategoryTheory.Equivalence.sheafCongrConstant_inv_toSheafify
+#print axioms CategoryTheory.Equivalence.sheafCongrConstant_inv_eq
+#print axioms CategoryTheory.Equivalence.trans_inverse_isDenseSubsite
+#print axioms CategoryTheory.Equivalence.sheafCongr_trans_functor
+#print axioms CategoryTheory.Equivalence.sheafCongrConstant_trans_inv_app

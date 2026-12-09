@@ -1,0 +1,9 @@
+import PaperIII.ArchiveCohomologyCoherence
+
+#print axioms CategoryTheory.Equivalence.refl_inverse_isDenseSubsite
+#print axioms CategoryTheory.Equivalence.sheafCongr_refl_functor
+#print axioms CategoryTheory.Equivalence.sheafCongrConstant_refl_hom_app
+#print axioms CategoryTheory.Equivalence.sheafCongrConstant_refl_inv_app
+#print axioms CategoryTheory.Equivalence.sheafCongrCohomology_refl
+#print axioms CategoryTheory.Equivalence.sheafCongrCohomology_congr_terminal
+#print axioms CategoryTheory.Equivalence.sheafCongrCohomology_trans
