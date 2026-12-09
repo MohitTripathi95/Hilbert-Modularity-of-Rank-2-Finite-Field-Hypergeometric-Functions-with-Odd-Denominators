@@ -923,3 +923,7 @@ import PaperIII
 #print axioms PaperIII.ActualEulerGeneralDeck.deckCoefficientH1
 #print axioms PaperIII.ActualEulerGeneralDeck.characterSpace
 #print axioms PaperIII.ActualEulerGeneralDeck.mem_characterSpace
+
+#print axioms PaperIII.PrimitiveRankTrace.idempotent_trace_range
+#print axioms PaperIII.PrimitiveRankTrace.idempotent_rank_two
+#print axioms PaperIII.PrimitiveRankTrace.character_projector_rank_two
