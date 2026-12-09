@@ -17,7 +17,6 @@ theorem idempotent_trace_range (P : V →ₗ[L] V) (hP : P.comp P = P) :
     rfl
   have hright : P.rangeRestrict.comp P.range.subtype = LinearMap.id := by
     ext x
-    apply Subtype.ext
     obtain ⟨v,hv⟩ := x.property
     change P (x : V) = (x : V)
     rw [← hv]

@@ -27,7 +27,7 @@ id,environment,source_line,label,status
 26,proposition,1432,prop:target-fibre-certificate,not certified
 27,lemma,1474,cert:target-arithmetic-precise,not certified
 28,proposition,1591,prop:rationalHilbert,not certified
-29,definition,1698,def:edgecertificate,not certified
+29,definition,1698,def:edgecertificate,certified
 30,proposition,1770,prop:edgegeneric,not certified
 31,theorem,1779,thm:uniformodd,not certified
 32,lemma,1796,lem:promotion,not certified

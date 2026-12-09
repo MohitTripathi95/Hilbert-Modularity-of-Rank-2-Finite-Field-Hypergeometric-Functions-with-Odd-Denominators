@@ -261,6 +261,10 @@ jobs:
             module: ActualQuadraticRestriction
           - component: integrated-ActualEulerOpenDeck
             module: ActualEulerOpenDeck
+          - component: integrated-Manuscript29EdgeCertificate
+            module: Manuscript29EdgeCertificate
+          - component: integrated-ActualEulerGeneralDeck
+            module: ActualEulerGeneralDeck
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
