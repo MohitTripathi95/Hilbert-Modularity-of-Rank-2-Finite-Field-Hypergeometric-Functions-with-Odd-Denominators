@@ -12,7 +12,7 @@ id,environment,source_line,label,status
 11,lemma,379,lem:automorphic-duality,certified
 12,lemma,404,lem:twistbookkeeping,not certified
 13,lemma,418,lem:rankonezero,not certified
-14,proposition,467,prop:McCarthy-normalization,not certified
+14,proposition,467,prop:McCarthy-normalization,certified
 15,lemma,505,lem:admissibletriple,not certified
 16,lemma,521,lem:symmetric-gprv-direct,not certified
 17,lemma,603,lem:generalblock,certified
@@ -43,7 +43,7 @@ id,environment,source_line,label,status
 42,lemma,2223,lem:BCM-GPRV-normalization,certified
 43,proposition,2301,prop:threeanchor,not certified
 44,theorem,2344,thm:threeprime,not certified
-45,definition,2362,,not certified
+45,definition,2362,,certified
 46,lemma,2378,lem:finitefielddescent,certified
 47,proposition,2411,prop:aux3template,not certified
 48,lemma,2461,lem:fivefield,not certified

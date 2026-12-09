@@ -2,7 +2,7 @@
 
 Lean 4 formalization of the research manuscript by Mohit Tripathi, Department of Mathematics and Statistics, Texas Tech University.
 
-**Development status:** 19 of 82 manuscript entries are certified (13 of 31 lemmas and 6 of 21 propositions); full manuscript certification is not yet achieved. See the [statement register](docs/statement-register.csv), the [Lemma 20 certificate](docs/certificates/lem-integralcomparison.md), and the independent replay certificates for [Proposition 66](docs/certificates/prop-matrix-certificate.md) and [Proposition 78](docs/certificates/prop-restored-blocks.md). The original LaTeX is retained separately; the public repository contains formalization materials, not the unpublished manuscript.
+**Development status:** 21 of 82 manuscript entries are certified (13 of 31 lemmas, 7 of 21 propositions and 1 definition); full manuscript certification is not yet achieved. See the [statement register](docs/statement-register.csv), the [Lemma 20 certificate](docs/certificates/lem-integralcomparison.md), and the independent replay certificates for [Proposition 66](docs/certificates/prop-matrix-certificate.md) and [Proposition 78](docs/certificates/prop-restored-blocks.md). The original LaTeX is retained separately; the public repository contains formalization materials, not the unpublished manuscript.
 
 ## Reproduce the build
 
