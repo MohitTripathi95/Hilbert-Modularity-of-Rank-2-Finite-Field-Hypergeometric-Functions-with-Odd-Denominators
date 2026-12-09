@@ -253,6 +253,10 @@ jobs:
             module: ArchiveSchemeCohomologyFunctoriality
           - component: integrated-ArchiveCohomologyGaloisAction
             module: ArchiveCohomologyGaloisAction
+          - component: integrated-Manuscript14Normalization
+            module: Manuscript14Normalization
+          - component: integrated-Manuscript45SerreType
+            module: Manuscript45SerreType
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

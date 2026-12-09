@@ -140,3 +140,6 @@ import PaperIII.ArchiveCohomologyCoherence
 import PaperIII.ArchiveCohomologyTransportComparison
 import PaperIII.ArchiveSchemeCohomologyFunctoriality
 import PaperIII.ArchiveCohomologyGaloisAction
+
+import PaperIII.Manuscript14Normalization
+import PaperIII.Manuscript45SerreType

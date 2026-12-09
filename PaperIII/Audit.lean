@@ -846,3 +846,13 @@ import PaperIII
 #print axioms AlgebraicGeometry.Scheme.rationalEllAdicCohomologyGaloisRepresentation
 #print axioms AlgebraicGeometry.Scheme.rationalEllAdicCohomologyGaloisRepresentation_tmul
 #print axioms AlgebraicGeometry.Scheme.ellAdicCohomologyEquiv_baseChangedIso_comm_galois
+
+#print axioms PaperIII.Manuscript14Normalization.gprvSymmetricTerm
+#print axioms PaperIII.Manuscript14Normalization.gprvSymmetricValue
+#print axioms PaperIII.Manuscript14Normalization.mcCarthySymmetricValue
+#print axioms PaperIII.Manuscript14Normalization.symmetric_term
+#print axioms PaperIII.Manuscript14Normalization.exact_gprv_rank_two
+#print axioms PaperIII.Manuscript14Normalization.exact_mccarthy_gprv
+#print axioms PaperIII.Manuscript45SerreType.IsComplexConjugationAt
+#print axioms PaperIII.Manuscript45SerreType.complex_conjugation_sq
+#print axioms PaperIII.Manuscript45SerreType.SerreType
