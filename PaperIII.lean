@@ -131,3 +131,6 @@ import PaperIII.Manuscript20FinalComparison
 import PaperIII.Manuscript16And21Geometry
 import PaperIII.Manuscript15LocalRigidity
 import PaperIII.Manuscript37CommonPrime
+
+import PaperIII.Manuscript37EdgeIntegration
+import PaperIII.ArchiveGeometricBaseChangeAction

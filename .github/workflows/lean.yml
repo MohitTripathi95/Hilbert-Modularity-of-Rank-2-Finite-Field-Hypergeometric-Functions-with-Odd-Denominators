@@ -239,6 +239,10 @@ jobs:
             module: Manuscript15LocalRigidity
           - component: integrated-Manuscript37CommonPrime
             module: Manuscript37CommonPrime
+          - component: integrated-Manuscript37EdgeIntegration
+            module: Manuscript37EdgeIntegration
+          - component: integrated-ArchiveGeometricBaseChangeAction
+            module: ArchiveGeometricBaseChangeAction
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

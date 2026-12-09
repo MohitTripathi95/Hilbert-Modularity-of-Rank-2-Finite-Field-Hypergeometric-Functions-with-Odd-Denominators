@@ -799,3 +799,22 @@ import PaperIII
 #print axioms PaperIII.Manuscript37CommonPrime.common_residue_embedding_injective
 #print axioms PaperIII.Manuscript37CommonPrime.common_residue_square
 #print axioms PaperIII.Manuscript37CommonPrime.common_prime_residue_characteristic
+
+#print axioms PaperIII.Manuscript37EdgeIntegration.CommonResidue
+#print axioms PaperIII.Manuscript37EdgeIntegration.commonReduction
+#print axioms PaperIII.Manuscript37EdgeIntegration.common_reduction_factors
+#print axioms PaperIII.Manuscript37EdgeIntegration.commonResidualRep
+#print axioms PaperIII.Manuscript37EdgeIntegration.common_prime_edge_descent
+#print axioms AlgebraicGeometry.GroupScheme.fieldPoint
+#print axioms AlgebraicGeometry.GroupScheme.fieldPointMap
+#print axioms AlgebraicGeometry.GroupScheme.fieldPointMap_one
+#print axioms AlgebraicGeometry.GroupScheme.fieldPointMap_mul
+#print axioms AlgebraicGeometry.Scheme.fieldPointGaloisAut
+#print axioms AlgebraicGeometry.Scheme.fieldPointGaloisAut_hom
+#print axioms AlgebraicGeometry.Scheme.fieldBaseChangeGaloisAut
+#print axioms AlgebraicGeometry.Scheme.fieldBaseChangeGaloisAut_fst
+#print axioms AlgebraicGeometry.Scheme.fieldBaseChangeGaloisAut_snd
+#print axioms AlgebraicGeometry.Scheme.baseChangedIso
+#print axioms AlgebraicGeometry.Scheme.baseChangedIso_fst
+#print axioms AlgebraicGeometry.Scheme.baseChangedIso_snd
+#print axioms AlgebraicGeometry.Scheme.baseChangedIso_comm_fieldBaseChangeGaloisAut
