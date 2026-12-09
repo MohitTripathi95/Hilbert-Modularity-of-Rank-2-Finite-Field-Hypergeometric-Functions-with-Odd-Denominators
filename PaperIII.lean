@@ -134,3 +134,9 @@ import PaperIII.Manuscript37CommonPrime
 
 import PaperIII.Manuscript37EdgeIntegration
 import PaperIII.ArchiveGeometricBaseChangeAction
+
+import PaperIII.ArchiveConstantSheafTransport
+import PaperIII.ArchiveCohomologyCoherence
+import PaperIII.ArchiveCohomologyTransportComparison
+import PaperIII.ArchiveSchemeCohomologyFunctoriality
+import PaperIII.ArchiveCohomologyGaloisAction

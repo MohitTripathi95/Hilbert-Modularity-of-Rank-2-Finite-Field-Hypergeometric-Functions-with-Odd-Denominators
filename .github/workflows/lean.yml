@@ -243,6 +243,16 @@ jobs:
             module: Manuscript37EdgeIntegration
           - component: integrated-ArchiveGeometricBaseChangeAction
             module: ArchiveGeometricBaseChangeAction
+          - component: integrated-ArchiveConstantSheafTransport
+            module: ArchiveConstantSheafTransport
+          - component: integrated-ArchiveCohomologyCoherence
+            module: ArchiveCohomologyCoherence
+          - component: integrated-ArchiveCohomologyTransportComparison
+            module: ArchiveCohomologyTransportComparison
+          - component: integrated-ArchiveSchemeCohomologyFunctoriality
+            module: ArchiveSchemeCohomologyFunctoriality
+          - component: integrated-ArchiveCohomologyGaloisAction
+            module: ArchiveCohomologyGaloisAction
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
