@@ -6,6 +6,7 @@ import PaperIII.ArithmeticContinuityAndTwists
 import PaperIII.EdgeDescentAssembly
 import PaperIII.LevelFiveDescent
 import PaperIII.EulerEdgeTraceIntegration
+import PaperIII.Manuscript37EdgeIntegration
 /-! Conditional port gate: actual external Chebotarev theorem, not a new
 axiom. The finite arithmetic extension is explicit. For global absolute
 Galois applications the quotient-to-extension and density-one specialization
@@ -900,6 +901,121 @@ theorem manuscript19_residual_from_euler_traces
   rw [unramified_trace_eq_arithmetic r p hpr _ (hr p hp hpr),
     unramified_trace_eq_arithmetic s p hpr _ (hs p hp hpr),
     actualEulerT_mod_prime (chi p) ell a d m b hell (hc p hp hpr) hm P hP (t p)]
+
+
+section Edge
+open RankTwoSemisimplification Manuscript37EdgeIntegration
+
+/-- Reuse a comparison isomorphism to change the representative of an
+associated graded representation. No semisimplification choice is fixed. -/
+theorem semisimplification_of_equiv
+    {G V W X : Type*} [Group G] [AddCommGroup V] [Module k V]
+    [AddCommGroup W] [Module k W] [AddCommGroup X] [Module k X]
+    (r : Representation k G V) (s : Representation k G W)
+    (t : Representation k G X) (h : IsSemisimplification r s)
+    (e : Representation.Equiv s t) : IsSemisimplification r t := by
+  rcases h with ⟨hi,f,hf⟩ | ⟨U,hU,hQ,f,hf⟩
+  · left
+    refine ⟨hi,f.trans e.toLinearEquiv,?_⟩
+    intro g v
+    change e.toLinearEquiv (f (r g v)) = t g (e.toLinearEquiv (f v))
+    rw [hf g v]
+    exact Representation.IntertwiningMap.isIntertwining s t e.toIntertwiningMap g (f v)
+  · right
+    refine ⟨U,hU,hQ,f.trans e.toLinearEquiv,?_⟩
+    intro g v
+    change e.toLinearEquiv (f (gradedRep r U g v)) = t g (e.toLinearEquiv (f v))
+    rw [hf g v]
+    exact Representation.IntertwiningMap.isIntertwining s t e.toIntertwiningMap g (f v)
+
+/-- Actual common prime and quadratic edge descent from an equivalence
+of the two residual semisimplifications. The group identification
+identifies the quadratic kernel with the actual absolute Galois group
+of the cyclotomic field, after a choice of algebraic closure. -/
+theorem manuscript37_from_actual_residual_iso
+    {E H C G Q : Type*} [Field E] [NumberField E] [Field H] [NumberField H]
+    [Field C] [NumberField C] [Algebra E C] [Algebra H C]
+    [Group G] [Group Q]
+    (P : Ideal (𝓞 C)) [P.IsMaximal]
+    (q : G →* Q) (hq : Function.Surjective q) (hQ : Nat.card Q = 2)
+    (a : q.ker ≃* AbsoluteGaloisQuotients.AbsGal K)
+    (r : G →* Matrix (Fin 2) (Fin 2) (𝓞 E))
+    (s : G →* Matrix (Fin 2) (Fin 2) (𝓞 H))
+    (rr ss : AbsoluteGaloisQuotients.AbsGal K →*
+      Matrix (Fin 2) (Fin 2) (CommonResidue P))
+    (hr : IsSemisimplification ((commonResidualRep P r).comp q.ker.subtype)
+      ((FinalOddness.matrixRep rr).comp a.toMonoidHom))
+    (hs : IsSemisimplification ((commonResidualRep P s).comp q.ker.subtype)
+      ((FinalOddness.matrixRep ss).comp a.toMonoidHom))
+    [Representation.IsIrreducible ((FinalOddness.matrixRep rr).comp a.toMonoidHom)]
+    (he : Nonempty (Representation.Equiv (FinalOddness.matrixRep rr)
+      (FinalOddness.matrixRep ss))) :
+    ∃ (chi : G →* (CommonResidue P)ˣ) (eta : G →* ℤˣ)
+      (e : (Fin 2 → CommonResidue P) ≃ₗ[CommonResidue P] (Fin 2 → CommonResidue P)),
+      (chi = 1 ∨ chi = (FinalDescent.signCharacter (K := CommonResidue P) hQ).comp q) ∧
+      (∀ g, eta g * eta g = 1) ∧
+      (∀ g, Units.map (Int.castRingHom (CommonResidue P)) (eta g) = chi g) ∧
+      (∀ g v, commonResidualRep P r g (e v) =
+        (chi g : CommonResidue P) • e (commonResidualRep P s g v)) := by
+  obtain ⟨e⟩ := he
+  let f : Representation.Equiv ((FinalOddness.matrixRep ss).comp a.toMonoidHom)
+      ((FinalOddness.matrixRep rr).comp a.toMonoidHom) :=
+    Representation.Equiv.mk e.symm.toLinearEquiv (by
+      intro g
+      exact e.symm.toIntertwiningMap.isIntertwining' (a g))
+  exact common_prime_edge_descent P q hq hQ r s _ hr
+    (semisimplification_of_equiv _ _ _ hs f)
+
+/-- Compose the actual arithmetic Euler--Chebotarev bridge with
+the common-prime and quadratic descent bridge. The hypotheses hrTrace
+and hsTrace are the genuinely geometric motivic trace identification,
+not assertions of the desired comparison. -/
+theorem manuscript37_from_euler_traces
+    {E H C G Q : Type*} [Field E] [NumberField E] [Field H] [NumberField H]
+    [Field C] [NumberField C] [Algebra E C] [Algebra H C]
+    [Group G] [Group Q]
+    (P : Ideal (𝓞 C)) [P.IsMaximal]
+    [TopologicalSpace (CommonResidue P)] [T2Space (CommonResidue P)]
+    [ContinuousAdd (CommonResidue P)]
+    (q : G →* Q) (hq : Function.Surjective q) (hQ : Nat.card Q = 2)
+    (a : q.ker ≃* AbsoluteGaloisQuotients.AbsGal K)
+    (r : G →* Matrix (Fin 2) (Fin 2) (𝓞 E))
+    (s : G →* Matrix (Fin 2) (Fin 2) (𝓞 H))
+    (rr ss : AbsoluteGaloisQuotients.AbsGal K →*
+      Matrix (Fin 2) (Fin 2) (CommonResidue P))
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep rr)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep ss)]
+    (hr : IsSemisimplification ((commonResidualRep P r).comp q.ker.subtype)
+      ((FinalOddness.matrixRep rr).comp a.toMonoidHom))
+    (hs : IsSemisimplification ((commonResidualRep P s).comp q.ker.subtype)
+      ((FinalOddness.matrixRep ss).comp a.toMonoidHom))
+    [Representation.IsIrreducible ((FinalOddness.matrixRep rr).comp a.toMonoidHom)]
+    (D : Set (Ideal (𝓞 K))) (hD : HasDirichletDensity D 1)
+    (ell b d m n : ℕ) (hell : ell.Prime) (hP : (ell : 𝓞 C) ∈ P)
+    (hm : m % d = (ell^b*n) % d)
+    (F : Ideal (𝓞 K) → Type*) [∀ p, Field (F p)] [∀ p, Fintype (F p)]
+    (chi : ∀ p, MulChar (F p) (𝓞 C)) (t : ∀ p, F p)
+    (hc : ∀ p ∈ D, p.IsPrime → chi p ^ (ell^b*d) = 1)
+    (hrTrace : ∀ p ∈ D, p.IsPrime →
+      HasUnramifiedTrace rr p (algebraMap (𝓞 C ⧸ P) (CommonResidue P)
+        (Ideal.Quotient.mk P (actualEulerT (chi p ^ m) (t p)))))
+    (hsTrace : ∀ p ∈ D, p.IsPrime →
+      HasUnramifiedTrace ss p (algebraMap (𝓞 C ⧸ P) (CommonResidue P)
+        (Ideal.Quotient.mk P (actualEulerT ((chi p ^ (ell^b))^n) (t p)))))
+    (h2 : (2:CommonResidue P) ≠ 0) (hrt : Continuous rr) (hst : Continuous ss) :
+    ∃ (c : G →* (CommonResidue P)ˣ) (eta : G →* ℤˣ)
+      (e : (Fin 2 → CommonResidue P) ≃ₗ[CommonResidue P] (Fin 2 → CommonResidue P)),
+      (c = 1 ∨ c = (FinalDescent.signCharacter (K := CommonResidue P) hQ).comp q) ∧
+      (∀ g, eta g * eta g = 1) ∧
+      (∀ g, Units.map (Int.castRingHom (CommonResidue P)) (eta g) = c g) ∧
+      (∀ g v, commonResidualRep P r g (e v) =
+        (c g : CommonResidue P) • e (commonResidualRep P s g v)) :=
+  manuscript37_from_actual_residual_iso P q hq hQ a r s rr ss hr hs
+    (manuscript19_residual_from_euler_traces D hD rr ss P
+      (algebraMap (𝓞 C ⧸ P) (CommonResidue P)) ell b d m n hell hP hm F chi t hc
+      hrTrace hsTrace h2 hrt hst)
+
+end Edge
 
 end
 end PaperIII.ExternalChebotarevBridge

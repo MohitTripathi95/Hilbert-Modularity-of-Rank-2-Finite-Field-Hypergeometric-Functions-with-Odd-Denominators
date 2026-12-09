@@ -49,3 +49,6 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.unramified_trace_eq_arithmetic
 #print axioms PaperIII.ExternalChebotarevBridge.manuscript9_actual_residual
 #print axioms PaperIII.ExternalChebotarevBridge.manuscript19_residual_from_euler_traces
+#print axioms PaperIII.ExternalChebotarevBridge.semisimplification_of_equiv
+#print axioms PaperIII.ExternalChebotarevBridge.manuscript37_from_actual_residual_iso
+#print axioms PaperIII.ExternalChebotarevBridge.manuscript37_from_euler_traces
