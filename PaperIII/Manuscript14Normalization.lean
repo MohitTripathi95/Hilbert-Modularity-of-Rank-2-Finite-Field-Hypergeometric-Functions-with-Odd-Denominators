@@ -53,7 +53,7 @@ theorem exact_mccarthy_gprv (A : MulChar F K) (psi : AddChar F K)
   rw [exact_gprv_rank_two A psi hpsi t]
   unfold gprvGaussRankTwo mcCarthySymmetricValue
   rw [show (1-(Fintype.card F : K)) = -((Fintype.card F : K)-1) by ring]
-  rw [div_neg,neg_div,div_eq_mul_inv,div_eq_mul_inv,neg_one_mul]
+  rw [div_neg,neg_div,div_eq_mul_inv,div_eq_mul_inv]
   ring
 
 end
