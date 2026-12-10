@@ -1,5 +1,7 @@
 import Mathlib
 import Mathlib.AlgebraicGeometry.Sites.Etale
+import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
+import Mathlib.CategoryTheory.Sites.LeftExact
 import Mathlib.CategoryTheory.Sites.Point.Over
 import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
@@ -17,15 +19,28 @@ noncomputable section
 universe u
 
 -- The big site has objects in Type (u+1). Use that universe for
--- coefficient modules so the sheafification cover colimits exist.
+-- coefficient ring AND modules so the same-universe filtered-colimit
+-- preservation instance applies. Small coefficient rings can be
+-- universe-lifted before using this construction.
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 2000000
 
-local instance bigSiteSheafify (U : Scheme.{u}) (R : Type u) [CommRing R] :
+-- Fix the size parameters of the product/colimit instances used by
+-- the point of the site, rather than asking unification to solve max
+-- universe metavariables at the adjunction.
+local instance stalkModuleLimits (R : Type (u+1)) [CommRing R] :
+    HasLimitsOfSize.{u,u} (ModuleCat.{u+1} R) :=
+  ModuleCat.hasLimitsOfSize.{u,u,u+1,u+1}
+
+local instance stalkModuleColimits (R : Type (u+1)) [CommRing R] :
+    HasColimitsOfSize.{u,u} (ModuleCat.{u+1} R) :=
+  ModuleCat.hasColimitsOfSize
+
+local instance bigSiteSheafify (U : Scheme.{u}) (R : Type (u+1)) [CommRing R] :
     HasSheafify (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R) := by
   infer_instance
 
-local instance bigSiteFiniteColimits (U : Scheme.{u}) (R : Type u) [CommRing R] :
+local instance bigSiteFiniteColimits (U : Scheme.{u}) (R : Type (u+1)) [CommRing R] :
     HasFiniteColimits (Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)) := by
   infer_instance
 
@@ -34,19 +49,19 @@ def point (U : Scheme.{u}) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
     (Scheme.etaleTopology.over U).Point :=
   (Scheme.geometricFiber Ω).over x
 
-def stalk (U : Scheme.{u}) (Ω R : Type u) [Field Ω] [IsSepClosed Ω]
+def stalk (U : Scheme.{u}) (Ω : Type u) (R : Type (u+1)) [Field Ω] [IsSepClosed Ω]
     [CommRing R] (x : Spec (CommRingCat.of Ω) ⟶ U) :
     Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R) ⥤ ModuleCat.{u+1} R :=
   (point U Ω x).sheafFiber
 
-instance stalk_leftAdjoint (U : Scheme.{u}) (Ω R : Type u)
+instance stalk_leftAdjoint (U : Scheme.{u}) (Ω : Type u) (R : Type (u+1))
     [Field Ω] [IsSepClosed Ω] [CommRing R]
     (x : Spec (CommRingCat.of Ω) ⟶ U) :
     (stalk U Ω R x).IsLeftAdjoint := by
   unfold stalk
-  infer_instance
+  exact ((point U Ω x).skyscraperSheafAdjunction (A := ModuleCat.{u+1} R)).isLeftAdjoint
 
-def stalkReduction (U : Scheme.{u}) (Ω R : Type u)
+def stalkReduction (U : Scheme.{u}) (Ω : Type u) (R : Type (u+1))
     [Field Ω] [IsSepClosed Ω] [CommRing R]
     (x : Spec (CommRingCat.of Ω) ⟶ U)
     {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)}
@@ -55,7 +70,7 @@ def stalkReduction (U : Scheme.{u}) (Ω R : Type u)
       cokernel ((stalk U Ω R x).map μ) :=
   PreservesCokernel.iso (stalk U Ω R x) μ
 
-theorem stalkReduction_quotient (U : Scheme.{u}) (Ω R : Type u)
+theorem stalkReduction_quotient (U : Scheme.{u}) (Ω : Type u) (R : Type (u+1))
     [Field Ω] [IsSepClosed Ω] [CommRing R]
     (x : Spec (CommRingCat.of Ω) ⟶ U)
     {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)}
@@ -70,7 +85,7 @@ def sectionGeometricPoint (U : Scheme.{u}) (K Ω : Type u)
     Spec (CommRingCat.of Ω) ⟶ U :=
   Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ≫ ξ
 
-def specializationReduction (U : Scheme.{u}) (K Ω R : Type u)
+def specializationReduction (U : Scheme.{u}) (K Ω : Type u) (R : Type (u+1))
     [Field K] [Field Ω] [IsSepClosed Ω] [Algebra K Ω] [CommRing R]
     (ξ : Spec (CommRingCat.of K) ⟶ U)
     {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)}
