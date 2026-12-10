@@ -158,3 +158,5 @@ import PaperIII.ActualEdgeFieldEquality
 import PaperIII.TameUnitChart
 import PaperIII.EulerFourBranchUnits
 import PaperIII.EulerTraceRealField
+import PaperIII.CoefficientUniverseReduction
+import PaperIII.LevelFiveTraceGeneratedField

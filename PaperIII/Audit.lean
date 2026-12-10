@@ -1006,3 +1006,16 @@ import PaperIII
 #print axioms PaperIII.EulerTraceRealField.conjugation_character_value
 #print axioms PaperIII.EulerTraceRealField.euler_trace_fixed
 #print axioms PaperIII.EulerTraceRealField.euler_trace_mem_real
+
+#print axioms PaperIII.CoefficientUniverseReduction.liftRing
+#print axioms PaperIII.CoefficientUniverseReduction.downRing
+#print axioms PaperIII.CoefficientUniverseReduction.liftIntegral
+#print axioms PaperIII.CoefficientUniverseReduction.integral_round_trip
+#print axioms PaperIII.CoefficientUniverseReduction.liftedReduction
+#print axioms PaperIII.CoefficientUniverseReduction.reduction_round_trip
+#print axioms PaperIII.CoefficientUniverseReduction.specialization_round_trip
+#print axioms PaperIII.LevelFiveTraceGeneratedField.traceField
+#print axioms PaperIII.LevelFiveTraceGeneratedField.traceField_le_real
+#print axioms PaperIII.LevelFiveTraceGeneratedField.traceField_finite
+#print axioms PaperIII.LevelFiveTraceGeneratedField.traceField_degree_bound
+#print axioms PaperIII.LevelFiveTraceGeneratedField.traceField_residue_card

@@ -1026,7 +1026,7 @@ of the Hilbert eigenform Galois representations is not asserted here. -/
 open Filter Set Topology in
 theorem cofinite_dirichlet_density (B : Set (Ideal (𝓞 K))) (hB : B.Finite) :
     HasDirichletDensity Bᶜ 1 := by
-  have h₀ := hasDirichletDensity_of_finite hB
+  have h₀ := hasDirichletDensity_of_finite K hB
   have h₁ := hasDirichletDensity_univ K
   rw [HasDirichletDensity] at h₀ h₁ ⊢
   have hlim := h₁.sub h₀
@@ -1074,9 +1074,11 @@ theorem manuscript32_cofinite_promotion {E I : Type*} [Field E]
       hr i₀ p (fun hi => h (Or.inr hi)) hpr⟩
   · intro i p hp hpr j hj
     have h : p ∉ bad i ∪ bad i₀ := hp
-    rcases hj with rfl | rfl
-    · exact hs i p (fun hi => h (Or.inl hi)) hpr
-    · exact hs i₀ p (fun hi => h (Or.inr hi)) hpr
+    rcases hj with hj | hj
+    · subst j
+      exact hs i p (fun hi => h (Or.inl hi)) hpr
+    · subst j
+      exact hs i₀ p (fun hi => h (Or.inr hi)) hpr
 
 end
 end PaperIII.ExternalChebotarevBridge

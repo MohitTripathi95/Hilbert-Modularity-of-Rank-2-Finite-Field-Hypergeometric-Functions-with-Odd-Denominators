@@ -34,7 +34,7 @@ local instance stalkModuleLimits (R : Type (u+1)) [CommRing R] :
 
 local instance stalkModuleColimits (R : Type (u+1)) [CommRing R] :
     HasColimitsOfSize.{u,u} (ModuleCat.{u+1} R) :=
-  ModuleCat.hasColimitsOfSize R
+  ModuleCat.hasColimitsOfSize.{u,u,u+1,u+1} R
 
 local instance bigSiteSheafify (U : Scheme.{u}) (R : Type (u+1)) [CommRing R] :
     HasSheafify (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R) := by
