@@ -16,6 +16,19 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 universe u
 
+-- The big site has objects in Type (u+1). Use that universe for
+-- coefficient modules so the sheafification cover colimits exist.
+set_option synthInstance.maxHeartbeats 400000
+set_option maxHeartbeats 2000000
+
+local instance bigSiteSheafify (U : Scheme.{u}) (R : Type u) [CommRing R] :
+    HasSheafify (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R) := by
+  infer_instance
+
+local instance bigSiteFiniteColimits (U : Scheme.{u}) (R : Type u) [CommRing R] :
+    HasFiniteColimits (Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)) := by
+  infer_instance
+
 def point (U : Scheme.{u}) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
     (x : Spec (CommRingCat.of Ω) ⟶ U) :
     (Scheme.etaleTopology.over U).Point :=
@@ -23,7 +36,7 @@ def point (U : Scheme.{u}) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
 
 def stalk (U : Scheme.{u}) (Ω R : Type u) [Field Ω] [IsSepClosed Ω]
     [CommRing R] (x : Spec (CommRingCat.of Ω) ⟶ U) :
-    Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u} R) ⥤ ModuleCat.{u} R :=
+    Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R) ⥤ ModuleCat.{u+1} R :=
   (point U Ω x).sheafFiber
 
 instance stalk_leftAdjoint (U : Scheme.{u}) (Ω R : Type u)
@@ -36,7 +49,7 @@ instance stalk_leftAdjoint (U : Scheme.{u}) (Ω R : Type u)
 def stalkReduction (U : Scheme.{u}) (Ω R : Type u)
     [Field Ω] [IsSepClosed Ω] [CommRing R]
     (x : Spec (CommRingCat.of Ω) ⟶ U)
-    {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u} R)}
+    {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)}
     (μ : T ⟶ T) :
     (stalk U Ω R x).obj (cokernel μ) ≅
       cokernel ((stalk U Ω R x).map μ) :=
@@ -45,7 +58,7 @@ def stalkReduction (U : Scheme.{u}) (Ω R : Type u)
 theorem stalkReduction_quotient (U : Scheme.{u}) (Ω R : Type u)
     [Field Ω] [IsSepClosed Ω] [CommRing R]
     (x : Spec (CommRingCat.of Ω) ⟶ U)
-    {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u} R)}
+    {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)}
     (μ : T ⟶ T) :
     (stalk U Ω R x).map (cokernel.π μ) ≫ (stalkReduction U Ω R x μ).hom =
       cokernel.π ((stalk U Ω R x).map μ) :=
@@ -60,7 +73,7 @@ def sectionGeometricPoint (U : Scheme.{u}) (K Ω : Type u)
 def specializationReduction (U : Scheme.{u}) (K Ω R : Type u)
     [Field K] [Field Ω] [IsSepClosed Ω] [Algebra K Ω] [CommRing R]
     (ξ : Spec (CommRingCat.of K) ⟶ U)
-    {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u} R)}
+    {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)}
     (μ : T ⟶ T) :
     (stalk U Ω R (sectionGeometricPoint U K Ω ξ)).obj (cokernel μ) ≅
       cokernel ((stalk U Ω R (sectionGeometricPoint U K Ω ξ)).map μ) :=

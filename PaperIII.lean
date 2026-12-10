@@ -155,3 +155,6 @@ import PaperIII.PrimitiveRankFourBranch
 import PaperIII.TameBranchParameter
 import PaperIII.PairwisePromotionFromIso
 import PaperIII.ActualEdgeFieldEquality
+import PaperIII.TameUnitChart
+import PaperIII.EulerFourBranchUnits
+import PaperIII.EulerTraceRealField
