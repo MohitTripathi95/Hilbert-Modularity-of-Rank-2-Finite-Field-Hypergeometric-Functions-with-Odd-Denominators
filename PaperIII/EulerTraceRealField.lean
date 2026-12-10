@@ -29,12 +29,12 @@ theorem inverse_integrand {K : Type*} [Field K] (A : MulChar F K)
       A⁻¹ (GPRVInversionChart.eulerRatio t x) := by
   by_cases hx : x = 0
   · subst x
-    simp [GPRVInversionChart.eulerRatio]
+    simp [GPRVInversionChart.eulerRatio, MulChar.map_zero]
   by_cases h1 : x = 1
   · subst x
-    simp [GPRVInversionChart.eulerRatio, ht]
+    simp [GPRVInversionChart.eulerRatio, ht, MulChar.map_zero]
   by_cases h2 : t*x = 1
-  · simp [GPRVInversionChart.eulerRatio, h2]
+  · simp [GPRVInversionChart.eulerRatio, h2, MulChar.map_zero]
   rw [GPRVInversionChart.ratio_inversion t x ht hx (sub_ne_zero.mpr (Ne.symm h1))
     (sub_ne_zero.mpr (Ne.symm h2)), ← MulChar.inv_apply']
 
@@ -57,7 +57,7 @@ theorem conjugation_character_value (A : MulChar F (full N)) (hA : A^N = 1)
     (x : F) : conjugation N (A x) = A⁻¹ x := by
   by_cases hx : x = 0
   · subst x
-    simp
+    rw [MulChar.map_zero, MulChar.map_zero, map_zero]
   have hp := actualChar_root_value A N hA x hx
   obtain ⟨m,_,hm⟩ := (root_primitive N).eq_pow_of_pow_eq_one hp
   have ha : A x⁻¹ = (A x)⁻¹ := by
@@ -65,7 +65,8 @@ theorem conjugation_character_value (A : MulChar F (full N)) (hA : A^N = 1)
       intro hz
       rw [hz, zero_pow (NeZero.ne N)] at hp
       exact zero_ne_one hp
-    apply (eq_inv_iff_mul_eq_one hz).mpr
+    rw [← one_div]
+    apply (eq_div_iff hz).mpr
     rw [← map_mul, inv_mul_cancel₀ hx, map_one]
   rw [MulChar.inv_apply', ha, ← hm, map_pow, conjugation_root, inv_pow]
 
@@ -81,7 +82,7 @@ theorem euler_trace_fixed (A : MulChar F (full N)) (hA : A^N = 1)
 
 theorem euler_trace_mem_real (A : MulChar F (full N)) (hA : A^N = 1)
     (t : F) (ht : t ≠ 0) :
-    (actualEulerT A t : Qbar) ∈ real N :=
+    (↑(actualEulerT A t : full N) : Qbar) ∈ real N :=
   (conjugation_fixed_iff N _).mp (euler_trace_fixed N A hA t ht)
 
 end

@@ -21,10 +21,15 @@ theorem zeta_not_real (hd : ell ∣ N) (hell : 2 < ell) :
   have hw : IsPrimitiveRoot w ell := by
     refine ⟨?_,?_⟩
     · apply (full N).val.injective
-      simpa only [map_pow,map_one] using (zeta_primitive ell).pow_eq_one
+      rw [map_pow,map_one]
+      change (zeta ell)^ell = 1
+      exact (zeta_primitive ell).pow_eq_one
     · intro l hl
       apply (zeta_primitive ell).dvd_of_pow_eq_one l
-      simpa only [map_pow,map_one] using congrArg (full N).val hl
+      have hh := congrArg (full N).val hl
+      rw [map_pow,map_one] at hh
+      change (zeta ell)^l = 1 at hh
+      exact hh
   have hfix : conjugation N w = w :=
     (conjugation_fixed_iff N w).mpr hr
   have hinv := conjugation_primitive N ell w hw hd

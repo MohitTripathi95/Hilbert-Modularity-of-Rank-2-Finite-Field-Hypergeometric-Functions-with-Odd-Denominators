@@ -152,3 +152,5 @@ import PaperIII.PrimitiveRankTrace
 import PaperIII.EulerRelativeEtale
 import PaperIII.ActualCyclotomicKernel
 import PaperIII.PrimitiveRankFourBranch
+import PaperIII.TameBranchParameter
+import PaperIII.PairwisePromotionFromIso
