@@ -1084,5 +1084,70 @@ theorem manuscript32_cofinite_promotion {E I : Type*} [Field E]
     · subst j
       exact hs i₀ p (fun hi => h (Or.inr hi)) hpr
 
+
+/-! A single algebraic finite-image character, rather than independent
+characters at the coefficient places. The finite normal quotient
+provides continuity at every realization. -/
+def finiteCharacterRealization {E C : Type*} [Field E] [Field C]
+    (j : AbsoluteGaloisQuotients.FiniteNormal K)
+    (nu : (AbsoluteGaloisQuotients.extension K j ≃ₐ[K]
+      AbsoluteGaloisQuotients.extension K j) →* Eˣ)
+    (iota : E →+* C) : AbsoluteGaloisQuotients.AbsGal K →* Cˣ :=
+  (Units.map iota).comp (nu.comp (AbsoluteGaloisQuotients.restriction K j))
+
+theorem finiteCharacterRealization_value {E C : Type*} [Field E] [Field C]
+    (j : AbsoluteGaloisQuotients.FiniteNormal K)
+    (nu : (AbsoluteGaloisQuotients.extension K j ≃ₐ[K]
+      AbsoluteGaloisQuotients.extension K j) →* Eˣ)
+    (iota : E →+* C) (g : AbsoluteGaloisQuotients.AbsGal K) :
+    (finiteCharacterRealization j nu iota g : C) =
+      iota (nu (AbsoluteGaloisQuotients.restriction K j g) : E) := rfl
+
+theorem finiteCharacterRealization_continuous {E C : Type*}
+    [Field E] [Field C] [TopologicalSpace C]
+    (j : AbsoluteGaloisQuotients.FiniteNormal K)
+    (nu : (AbsoluteGaloisQuotients.extension K j ≃ₐ[K]
+      AbsoluteGaloisQuotients.extension K j) →* Eˣ)
+    (iota : E →+* C) :
+    Continuous (fun g => (finiteCharacterRealization j nu iota g : C)) := by
+  have h : Continuous (AbsoluteGaloisQuotients.restriction K j) :=
+    InfiniteGalois.restrictNormalHom_continuous (AbsoluteGaloisQuotients.extension K j)
+  exact (continuous_of_discreteTopology :
+    Continuous (fun a : AbsoluteGaloisQuotients.extension K j ≃ₐ[K]
+      AbsoluteGaloisQuotients.extension K j => iota (nu a : E))).comp h
+
+theorem manuscript32_common_finite_character {E I : Type*} [Field E] [NumberField E]
+    {C : I → Type*} [∀ i, Field (C i)] [∀ i, TopologicalSpace (C i)]
+    [∀ i, T2Space (C i)] [∀ i, IsTopologicalRing (C i)] [∀ i, CharZero (C i)]
+    (iota : ∀ i, E →+* C i)
+    (r s : ∀ i, AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) (C i))
+    (j : AbsoluteGaloisQuotients.FiniteNormal K)
+    (nu : (AbsoluteGaloisQuotients.extension K j ≃ₐ[K]
+      AbsoluteGaloisQuotients.extension K j) →* Eˣ)
+    (i₀ : I) (bad : I → Set (Ideal (𝓞 K))) (hbad : ∀ i, (bad i).Finite)
+    (P : Ideal (𝓞 K) → Polynomial E) (A B : Ideal (𝓞 K) → E)
+    (hr : ∀ i p, p ∉ bad i → p.IsPrime →
+      (r i (chosenArithmeticFrobenius p)).charpoly = (P p).map (iota i))
+    (hs : ∀ i p, p ∉ bad i → p.IsPrime →
+      (s i (chosenArithmeticFrobenius p)).trace = iota i (A p) ∧
+      (s i (chosenArithmeticFrobenius p)).det = iota i (B p))
+    (h₀ : Nonempty (Representation.Equiv (FinalOddness.matrixRep (r i₀))
+      (FinalOddness.matrixRep (TrackCTwists.twist
+        (finiteCharacterRealization j nu (iota i₀)) (s i₀)))))
+    (hrt : ∀ i, Continuous (r i)) (hst : ∀ i, Continuous (s i))
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (r i))]
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (s i))] :
+    ∀ i, Nonempty (Representation.Equiv (FinalOddness.matrixRep (r i))
+      (FinalOddness.matrixRep (TrackCTwists.twist
+        (finiteCharacterRealization j nu (iota i)) (s i)))) := by
+  apply manuscript32_cofinite_promotion iota r s
+    (fun i => finiteCharacterRealization j nu (iota i)) i₀ bad hbad P A B
+    (fun p => (nu (AbsoluteGaloisQuotients.restriction K j
+      (chosenArithmeticFrobenius p)) : E)) hr _ h₀ hrt hst
+    (fun i => finiteCharacterRealization_continuous j nu (iota i))
+  intro i p hp hpr
+  exact ⟨(hs i p hp hpr).1,(hs i p hp hpr).2,
+    finiteCharacterRealization_value j nu (iota i) (chosenArithmeticFrobenius p)⟩
+
 end
 end PaperIII.ExternalChebotarevBridge

@@ -54,3 +54,7 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.manuscript37_from_euler_traces
 #print axioms PaperIII.ExternalChebotarevBridge.cofinite_dirichlet_density
 #print axioms PaperIII.ExternalChebotarevBridge.manuscript32_cofinite_promotion
+#print axioms PaperIII.ExternalChebotarevBridge.finiteCharacterRealization
+#print axioms PaperIII.ExternalChebotarevBridge.finiteCharacterRealization_value
+#print axioms PaperIII.ExternalChebotarevBridge.finiteCharacterRealization_continuous
+#print axioms PaperIII.ExternalChebotarevBridge.manuscript32_common_finite_character
