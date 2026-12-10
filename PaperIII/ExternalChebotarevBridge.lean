@@ -1028,18 +1028,22 @@ theorem cofinite_dirichlet_density (B : Set (Ideal (𝓞 K))) (hB : B.Finite) :
     HasDirichletDensity Bᶜ 1 := by
   have h₀ := hasDirichletDensity_of_finite K hB
   have h₁ := hasDirichletDensity_univ K
-  rw [HasDirichletDensity] at h₀ h₁ ⊢
+  rw [Chebotarev.HasDirichletDensity] at h₀ h₁ ⊢
   have hlim := h₁.sub h₀
   rw [sub_zero] at hlim
   refine hlim.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with s hs
   have hs' : 1 < s := hs
   have hu := primeIdealZetaSum_union_of_disjoint (S := B) (T := Bᶜ)
-    disjoint_compl_right hs'
-  rw [union_compl_self] at hu
-  rw [← sub_div, hu]
+    (Set.disjoint_left.mpr (fun x hx hxc => hxc hx)) hs'
+  rw [Set.union_compl_self] at hu
+  change primeIdealZetaSum (Set.univ : Set (Ideal (𝓞 K))) s /
+      primeIdealZetaSum (Set.univ : Set (Ideal (𝓞 K))) s -
+      primeIdealZetaSum B s / primeIdealZetaSum (Set.univ : Set (Ideal (𝓞 K))) s =
+    primeIdealZetaSum Bᶜ s / primeIdealZetaSum (Set.univ : Set (Ideal (𝓞 K))) s
+  rw [← sub_div]
   congr 1
-  ring
+  linarith [hu]
 
 theorem manuscript32_cofinite_promotion {E I : Type*} [Field E]
     {C : I → Type*} [∀ i, Field (C i)] [∀ i, TopologicalSpace (C i)]

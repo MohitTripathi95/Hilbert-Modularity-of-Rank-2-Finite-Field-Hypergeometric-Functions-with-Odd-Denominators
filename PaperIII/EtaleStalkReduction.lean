@@ -34,7 +34,11 @@ local instance stalkModuleLimits (R : Type (u+1)) [CommRing R] :
 
 local instance stalkModuleColimits (R : Type (u+1)) [CommRing R] :
     HasColimitsOfSize.{u,u} (ModuleCat.{u+1} R) :=
-  ModuleCat.hasColimitsOfSize.{u,u,u+1,u+1} R
+  by
+    -- Fix the source size and coefficient-object universe through the
+    -- explicit additive-group colimit instance, not positional levels.
+    let h : HasColimitsOfSize.{u,u} (AddCommGrpCat.{u+1}) := inferInstance
+    exact @ModuleCat.hasColimitsOfSize R _ h
 
 local instance bigSiteSheafify (U : Scheme.{u}) (R : Type (u+1)) [CommRing R] :
     HasSheafify (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R) := by
