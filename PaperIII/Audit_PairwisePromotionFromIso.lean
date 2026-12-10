@@ -1,0 +1,3 @@
+import PaperIII.PairwisePromotionFromIso
+
+#print axioms PaperIII.PairwisePromotionFromIso.promote_from_one_iso
