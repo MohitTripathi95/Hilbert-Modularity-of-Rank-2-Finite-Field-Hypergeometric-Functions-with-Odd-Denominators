@@ -1,0 +1,70 @@
+import Mathlib
+import Mathlib.AlgebraicGeometry.Sites.Etale
+import Mathlib.CategoryTheory.Sites.Point.Over
+import Mathlib.CategoryTheory.Sites.Point.Skyscraper
+import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
+
+/-! Actual geometric stalk on the big etale site over a scheme.
+For a sheaf of modules and the multiplication map by a uniformizer,
+the cokernel is the reduction. The geometric stalk preserves this
+cokernel, including its canonical quotient map. The construction
+uses actual scheme points and the stalk/skyscraper adjunction,
+not a supplied abstract group restriction. Identification with the
+small etale lisse Galois representation is still separate. -/
+namespace PaperIII.EtaleStalkReduction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+noncomputable section
+universe u
+
+def point (U : Scheme.{u}) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
+    (x : Spec (CommRingCat.of Ω) ⟶ U) :
+    (Scheme.etaleTopology.over U).Point :=
+  (Scheme.geometricFiber Ω).over x
+
+def stalk (U : Scheme.{u}) (Ω R : Type u) [Field Ω] [IsSepClosed Ω]
+    [CommRing R] (x : Spec (CommRingCat.of Ω) ⟶ U) :
+    Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u} R) ⥤ ModuleCat.{u} R :=
+  (point U Ω x).sheafFiber
+
+instance stalk_leftAdjoint (U : Scheme.{u}) (Ω R : Type u)
+    [Field Ω] [IsSepClosed Ω] [CommRing R]
+    (x : Spec (CommRingCat.of Ω) ⟶ U) :
+    (stalk U Ω R x).IsLeftAdjoint := by
+  unfold stalk
+  infer_instance
+
+def stalkReduction (U : Scheme.{u}) (Ω R : Type u)
+    [Field Ω] [IsSepClosed Ω] [CommRing R]
+    (x : Spec (CommRingCat.of Ω) ⟶ U)
+    {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u} R)}
+    (μ : T ⟶ T) :
+    (stalk U Ω R x).obj (cokernel μ) ≅
+      cokernel ((stalk U Ω R x).map μ) :=
+  PreservesCokernel.iso (stalk U Ω R x) μ
+
+theorem stalkReduction_quotient (U : Scheme.{u}) (Ω R : Type u)
+    [Field Ω] [IsSepClosed Ω] [CommRing R]
+    (x : Spec (CommRingCat.of Ω) ⟶ U)
+    {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u} R)}
+    (μ : T ⟶ T) :
+    (stalk U Ω R x).map (cokernel.π μ) ≫ (stalkReduction U Ω R x μ).hom =
+      cokernel.π ((stalk U Ω R x).map μ) :=
+  PreservesCokernel.π_iso_hom (stalk U Ω R x) μ
+
+def sectionGeometricPoint (U : Scheme.{u}) (K Ω : Type u)
+    [Field K] [Field Ω] [IsSepClosed Ω] [Algebra K Ω]
+    (ξ : Spec (CommRingCat.of K) ⟶ U) :
+    Spec (CommRingCat.of Ω) ⟶ U :=
+  Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ≫ ξ
+
+def specializationReduction (U : Scheme.{u}) (K Ω R : Type u)
+    [Field K] [Field Ω] [IsSepClosed Ω] [Algebra K Ω] [CommRing R]
+    (ξ : Spec (CommRingCat.of K) ⟶ U)
+    {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u} R)}
+    (μ : T ⟶ T) :
+    (stalk U Ω R (sectionGeometricPoint U K Ω ξ)).obj (cokernel μ) ≅
+      cokernel ((stalk U Ω R (sectionGeometricPoint U K Ω ξ)).map μ) :=
+  stalkReduction U Ω R (sectionGeometricPoint U K Ω ξ) μ
+
+end
+end PaperIII.EtaleStalkReduction

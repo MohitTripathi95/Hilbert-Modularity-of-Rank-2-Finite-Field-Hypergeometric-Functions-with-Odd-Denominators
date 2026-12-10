@@ -966,3 +966,8 @@ import PaperIII
 #print axioms PaperIII.TameBranchParameter.parameter_recovery
 #print axioms PaperIII.TameBranchParameter.parameter_monic_relation
 #print axioms PaperIII.PairwisePromotionFromIso.promote_from_one_iso
+
+#print axioms PaperIII.ActualEdgeFieldEquality.edgeField_le
+#print axioms PaperIII.ActualEdgeFieldEquality.zeta_not_real
+#print axioms PaperIII.ActualEdgeFieldEquality.actual_edge_field_eq
+#print axioms PaperIII.ActualEdgeFieldEquality.edge_subgroup_is_quadratic_kernel

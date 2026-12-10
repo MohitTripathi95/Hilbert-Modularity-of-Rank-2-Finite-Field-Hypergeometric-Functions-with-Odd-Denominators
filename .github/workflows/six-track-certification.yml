@@ -45,6 +45,9 @@ on:
       - 'PaperIII/ActualEdgeFieldEquality.lean'
       - 'PaperIII/EulerTraceRealField.lean'
       - 'PaperIII/PairwisePromotionFromIso.lean'
+      - 'PaperIII/TameUnitChart.lean'
+      - 'PaperIII/EulerFourBranchUnits.lean'
+      - 'PaperIII/EtaleStalkReduction.lean'
       - 'PaperIII/Audit_*.lean'
       - '.github/workflows/six-track-certification.yml'
   workflow_dispatch:
@@ -55,7 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [ActualIntegralLevelt, ActualLevelFiveField, ActualEllipticCertificates, Manuscript15IntegralTriple, ArchiveCoefficientLattices, ArchiveExceptionalPrimes, ArchiveEulerScheme, ArchivePrimitiveProjectors, ArchiveProEtale, ArchiveCohomologyCoefficients, ArchiveEulerCohomology, Manuscript79PrimeReduction, Manuscript20And22Comparison, ActualLevelFiveGeneration, Manuscript20LatticeCompletion, ArchiveSheafCohomologyEquivalence, ArchiveSchemeCohomologyIso, Manuscript16Parameters, Manuscript20FinalComparison, Manuscript16And21Geometry, Manuscript15LocalRigidity, Manuscript37CommonPrime, Manuscript37EdgeIntegration, ArchiveGeometricBaseChangeAction, ArchiveConstantSheafTransport, ArchiveCohomologyCoherence, ArchiveCohomologyTransportComparison, ArchiveSchemeCohomologyFunctoriality, ArchiveCohomologyGaloisAction, Manuscript14Normalization, Manuscript45SerreType, ActualEulerOpenDeck, ActualQuadraticRestriction, Manuscript29EdgeCertificate, ActualEulerGeneralDeck, PrimitiveRankTrace, PrimitiveRankFourBranch, EulerRelativeEtale, ActualCyclotomicKernel, TameBranchParameter, ActualEdgeFieldEquality, EulerTraceRealField, PairwisePromotionFromIso]
+        module: [ActualIntegralLevelt, ActualLevelFiveField, ActualEllipticCertificates, Manuscript15IntegralTriple, ArchiveCoefficientLattices, ArchiveExceptionalPrimes, ArchiveEulerScheme, ArchivePrimitiveProjectors, ArchiveProEtale, ArchiveCohomologyCoefficients, ArchiveEulerCohomology, Manuscript79PrimeReduction, Manuscript20And22Comparison, ActualLevelFiveGeneration, Manuscript20LatticeCompletion, ArchiveSheafCohomologyEquivalence, ArchiveSchemeCohomologyIso, Manuscript16Parameters, Manuscript20FinalComparison, Manuscript16And21Geometry, Manuscript15LocalRigidity, Manuscript37CommonPrime, Manuscript37EdgeIntegration, ArchiveGeometricBaseChangeAction, ArchiveConstantSheafTransport, ArchiveCohomologyCoherence, ArchiveCohomologyTransportComparison, ArchiveSchemeCohomologyFunctoriality, ArchiveCohomologyGaloisAction, Manuscript14Normalization, Manuscript45SerreType, ActualEulerOpenDeck, ActualQuadraticRestriction, Manuscript29EdgeCertificate, ActualEulerGeneralDeck, PrimitiveRankTrace, PrimitiveRankFourBranch, EulerRelativeEtale, ActualCyclotomicKernel, TameBranchParameter, ActualEdgeFieldEquality, EulerTraceRealField, PairwisePromotionFromIso, TameUnitChart, EulerFourBranchUnits, EtaleStalkReduction]
         replay: [1, 2]
     name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
     runs-on: ubuntu-latest

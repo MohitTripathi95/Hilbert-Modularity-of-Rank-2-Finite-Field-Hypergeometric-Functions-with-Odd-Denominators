@@ -154,3 +154,4 @@ import PaperIII.ActualCyclotomicKernel
 import PaperIII.PrimitiveRankFourBranch
 import PaperIII.TameBranchParameter
 import PaperIII.PairwisePromotionFromIso
+import PaperIII.ActualEdgeFieldEquality

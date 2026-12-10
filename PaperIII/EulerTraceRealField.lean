@@ -65,9 +65,10 @@ theorem conjugation_character_value (A : MulChar F (full N)) (hA : A^N = 1)
       intro hz
       rw [hz, zero_pow (NeZero.ne N)] at hp
       exact zero_ne_one hp
-    rw [← one_div]
-    apply (eq_div_iff hz).mpr
-    rw [← map_mul, inv_mul_cancel₀ hx, map_one]
+    calc
+      A x⁻¹ = 1 / A x := (eq_div_iff hz).mpr (by
+        rw [← map_mul, inv_mul_cancel₀ hx, map_one])
+      _ = (A x)⁻¹ := one_div _
   rw [MulChar.inv_apply', ha, ← hm, map_pow, conjugation_root, inv_pow]
 
 theorem euler_trace_fixed (A : MulChar F (full N)) (hA : A^N = 1)

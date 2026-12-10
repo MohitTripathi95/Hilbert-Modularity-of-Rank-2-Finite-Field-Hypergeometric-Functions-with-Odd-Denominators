@@ -277,6 +277,8 @@ jobs:
             module: TameBranchParameter
           - component: integrated-PairwisePromotionFromIso
             module: PairwisePromotionFromIso
+          - component: integrated-ActualEdgeFieldEquality
+            module: ActualEdgeFieldEquality
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
