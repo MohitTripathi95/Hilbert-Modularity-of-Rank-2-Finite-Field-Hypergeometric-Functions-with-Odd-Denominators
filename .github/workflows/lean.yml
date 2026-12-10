@@ -271,6 +271,8 @@ jobs:
             module: EulerRelativeEtale
           - component: integrated-ActualCyclotomicKernel
             module: ActualCyclotomicKernel
+          - component: integrated-PrimitiveRankFourBranch
+            module: PrimitiveRankFourBranch
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
