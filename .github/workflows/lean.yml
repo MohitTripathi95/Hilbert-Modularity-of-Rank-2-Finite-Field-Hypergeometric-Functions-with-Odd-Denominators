@@ -267,6 +267,10 @@ jobs:
             module: ActualEulerGeneralDeck
           - component: integrated-PrimitiveRankTrace
             module: PrimitiveRankTrace
+          - component: integrated-EulerRelativeEtale
+            module: EulerRelativeEtale
+          - component: integrated-ActualCyclotomicKernel
+            module: ActualCyclotomicKernel
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

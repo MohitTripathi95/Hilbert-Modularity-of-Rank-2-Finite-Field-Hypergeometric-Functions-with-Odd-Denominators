@@ -927,3 +927,24 @@ import PaperIII
 #print axioms PaperIII.PrimitiveRankTrace.idempotent_trace_range
 #print axioms PaperIII.PrimitiveRankTrace.idempotent_rank_two
 #print axioms PaperIII.PrimitiveRankTrace.character_projector_rank_two
+
+#print axioms PaperIII.EulerRelativeEtale.branchProduct
+#print axioms PaperIII.EulerRelativeEtale.Base
+#print axioms PaperIII.EulerRelativeEtale.radicand
+#print axioms PaperIII.EulerRelativeEtale.radicand_unit
+#print axioms PaperIII.EulerRelativeEtale.kummerPair
+#print axioms PaperIII.EulerRelativeEtale.eulerPair
+#print axioms PaperIII.EulerRelativeEtale.eulerPair_equation
+#print axioms PaperIII.EulerRelativeEtale.EulerChart
+#print axioms PaperIII.EulerRelativeEtale.chart_etale
+#print axioms PaperIII.EulerRelativeEtale.chart_smooth
+#print axioms PaperIII.EulerRelativeEtale.chart_base_change_etale
+#print axioms PaperIII.ActualCyclotomicKernel.commonClosure
+#print axioms PaperIII.ActualCyclotomicKernel.quadraticClosure
+#print axioms PaperIII.ActualCyclotomicKernel.realClosure
+#print axioms PaperIII.ActualCyclotomicKernel.kernelToAbsolute
+#print axioms PaperIII.ActualCyclotomicKernel.realToAbsolute
+#print axioms PaperIII.ActualCyclotomicKernel.quotient_continuous
+#print axioms PaperIII.ActualCyclotomicKernel.quadraticIntegralCharacter
+#print axioms PaperIII.ActualCyclotomicKernel.quadraticIntegralCharacter_sq
+#print axioms PaperIII.ActualCyclotomicKernel.quadraticIntegralCharacter_reduction

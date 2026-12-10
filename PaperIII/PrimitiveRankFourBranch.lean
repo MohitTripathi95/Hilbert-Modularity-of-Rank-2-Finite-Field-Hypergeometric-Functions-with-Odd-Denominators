@@ -30,7 +30,7 @@ theorem inverse_character_sum_zero (chi : G →* Lˣ)
 
 variable {V : Type*} [AddCommGroup V] [Module L V] [FiniteDimensional L V]
 
-theorem rank_from_four_branch_traces [CharZero L]
+theorem rank_from_four_branch_traces [CharZero L] [DecidableEq G]
     (chi : G →* Lˣ) (rho : Representation L G V)
     (hchi : ∃ h : G, chi h ≠ 1)
     (hcard : (Fintype.card G : L) ≠ 0)
