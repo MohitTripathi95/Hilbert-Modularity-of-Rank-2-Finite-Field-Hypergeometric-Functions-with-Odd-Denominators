@@ -1017,5 +1017,66 @@ theorem manuscript37_from_euler_traces
 
 end Edge
 
+
+/-! Source-shaped promotion: a finite exceptional set at each
+coefficient place, common algebraic trace, determinant and character
+values of the supplied eigenform and finite-order character systems.
+The source assumes the one-place identification. Actual construction
+of the Hilbert eigenform Galois representations is not asserted here. -/
+open Filter Set Topology in
+theorem cofinite_dirichlet_density (B : Set (Ideal (𝓞 K))) (hB : B.Finite) :
+    HasDirichletDensity Bᶜ 1 := by
+  have h₀ := hasDirichletDensity_of_finite hB
+  have h₁ := hasDirichletDensity_univ K
+  rw [HasDirichletDensity] at h₀ h₁ ⊢
+  have hlim := h₁.sub h₀
+  rw [sub_zero] at hlim
+  refine hlim.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with s hs
+  have hs' : 1 < s := hs
+  have hu := primeIdealZetaSum_union_of_disjoint (S := B) (T := Bᶜ)
+    disjoint_compl_right hs'
+  rw [union_compl_self] at hu
+  rw [← sub_div, hu]
+  congr 1
+  ring
+
+theorem manuscript32_cofinite_promotion {E I : Type*} [Field E]
+    {C : I → Type*} [∀ i, Field (C i)] [∀ i, TopologicalSpace (C i)]
+    [∀ i, T2Space (C i)] [∀ i, IsTopologicalRing (C i)] [∀ i, CharZero (C i)]
+    (iota : ∀ i, E →+* C i)
+    (r s : ∀ i, AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) (C i))
+    (chi : ∀ i, AbsoluteGaloisQuotients.AbsGal K →* (C i)ˣ)
+    (i₀ : I) (bad : I → Set (Ideal (𝓞 K))) (hbad : ∀ i, (bad i).Finite)
+    (P : Ideal (𝓞 K) → Polynomial E) (A B U : Ideal (𝓞 K) → E)
+    (hr : ∀ i p, p ∉ bad i → p.IsPrime →
+      (r i (chosenArithmeticFrobenius p)).charpoly = (P p).map (iota i))
+    (hs : ∀ i p, p ∉ bad i → p.IsPrime →
+      (s i (chosenArithmeticFrobenius p)).trace = iota i (A p) ∧
+      (s i (chosenArithmeticFrobenius p)).det = iota i (B p) ∧
+      (chi i (chosenArithmeticFrobenius p) : C i) = iota i (U p))
+    (h₀ : Nonempty (Representation.Equiv (FinalOddness.matrixRep (r i₀))
+      (FinalOddness.matrixRep (TrackCTwists.twist (chi i₀) (s i₀))))) 
+    (hrt : ∀ i, Continuous (r i)) (hst : ∀ i, Continuous (s i))
+    (hc : ∀ i, Continuous (fun g => (chi i g : C i)))
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (r i))]
+    [∀ i, Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep (s i))] :
+    ∀ i, Nonempty (Representation.Equiv (FinalOddness.matrixRep (r i))
+      (FinalOddness.matrixRep (TrackCTwists.twist (chi i) (s i)))) := by
+  let D : I → Set (Ideal (𝓞 K)) := fun i => (bad i ∪ bad i₀)ᶜ
+  have hd : ∀ i, HasDirichletDensity (D i) 1 :=
+    fun i => cofinite_dirichlet_density _ ((hbad i).union (hbad i₀))
+  apply manuscript32_twist_realizations iota r s chi i₀ D hd P A B U
+    _ _ h₀ (fun i => by norm_num) hrt hst hc
+  · intro i p hp hpr
+    have h : p ∉ bad i ∪ bad i₀ := hp
+    exact ⟨hr i p (fun hi => h (Or.inl hi)) hpr,
+      hr i₀ p (fun hi => h (Or.inr hi)) hpr⟩
+  · intro i p hp hpr j hj
+    have h : p ∉ bad i ∪ bad i₀ := hp
+    rcases hj with rfl | rfl
+    · exact hs i p (fun hi => h (Or.inl hi)) hpr
+    · exact hs i₀ p (fun hi => h (Or.inr hi)) hpr
+
 end
 end PaperIII.ExternalChebotarevBridge

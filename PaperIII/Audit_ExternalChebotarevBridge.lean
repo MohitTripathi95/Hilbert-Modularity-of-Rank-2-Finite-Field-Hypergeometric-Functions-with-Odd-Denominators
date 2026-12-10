@@ -52,3 +52,5 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.semisimplification_of_equiv
 #print axioms PaperIII.ExternalChebotarevBridge.manuscript37_from_actual_residual_iso
 #print axioms PaperIII.ExternalChebotarevBridge.manuscript37_from_euler_traces
+#print axioms PaperIII.ExternalChebotarevBridge.cofinite_dirichlet_density
+#print axioms PaperIII.ExternalChebotarevBridge.manuscript32_cofinite_promotion
