@@ -289,6 +289,8 @@ jobs:
             module: CoefficientUniverseReduction
           - component: integrated-LevelFiveTraceGeneratedField
             module: LevelFiveTraceGeneratedField
+          - component: integrated-EtaleStalkReduction
+            module: EtaleStalkReduction
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

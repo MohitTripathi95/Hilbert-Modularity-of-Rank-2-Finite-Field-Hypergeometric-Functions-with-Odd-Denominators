@@ -160,3 +160,4 @@ import PaperIII.EulerFourBranchUnits
 import PaperIII.EulerTraceRealField
 import PaperIII.CoefficientUniverseReduction
 import PaperIII.LevelFiveTraceGeneratedField
+import PaperIII.EtaleStalkReduction
