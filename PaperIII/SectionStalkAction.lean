@@ -48,21 +48,24 @@ theorem specAutomorphism_over (σ : Ω ≃ₐ[K] Ω) :
   ext a
   exact σ.commutes a
 
+set_option backward.isDefEq.respectTransparency false in
 def sectionPointEnd (σ : Ω ≃ₐ[K] Ω) :
     point U Ω (sectionGeometricPoint U K Ω ξ) ⟶
       point U Ω (sectionGeometricPoint U K Ω ξ) where
   hom :=
     { app := fun Y => ↾fun z =>
         ⟨specAutomorphism K Ω σ ≫ z.1, by
-          change (specAutomorphism K Ω σ ≫ z.1) ≫ Y.hom =
-            sectionGeometricPoint U K Ω ξ
-          rw [Category.assoc]
-          have hz : z.1 ≫ Y.hom = sectionGeometricPoint U K Ω ξ := z.property
-          rw [hz,specAutomorphism_over]⟩
+          change {a : Spec (CommRingCat.of Ω) ⟶ Y.left //
+            a ≫ Y.hom = sectionGeometricPoint U K Ω ξ} at z
+          exact (Category.assoc (specAutomorphism K Ω σ) z.1 Y.hom).trans
+            ((congrArg (fun a => specAutomorphism K Ω σ ≫ a) z.property).trans
+              (specAutomorphism_over U K Ω ξ σ))⟩
       naturality := by
         intro Y Z f
         apply ConcreteCategory.hom_ext
         intro z
+        change {a : Spec (CommRingCat.of Ω) ⟶ Y.left //
+          a ≫ Y.hom = sectionGeometricPoint U K Ω ξ} at z
         apply Subtype.ext
         change specAutomorphism K Ω σ ≫ (z.1 ≫ f.left) =
           (specAutomorphism K Ω σ ≫ z.1) ≫ f.left

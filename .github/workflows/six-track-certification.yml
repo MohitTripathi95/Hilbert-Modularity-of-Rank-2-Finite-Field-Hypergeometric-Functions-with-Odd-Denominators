@@ -71,15 +71,29 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if curl --retry 3 --retry-delay 5 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Mathlib cache
-        run: lake exe cache get
+        run: |
+          for attempt in 1 2 3; do
+            if lake exe cache get; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
       - name: Verify component
         env:
           MODULE: ${{ matrix.module }}
         run: |
-          lean --version
+          for attempt in 1 2 3; do
+            if lean --version; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
           lake build "+PaperIII.$MODULE"
           set -o pipefail
           lake env lean "PaperIII/Audit_$MODULE.lean" | tee audit.txt

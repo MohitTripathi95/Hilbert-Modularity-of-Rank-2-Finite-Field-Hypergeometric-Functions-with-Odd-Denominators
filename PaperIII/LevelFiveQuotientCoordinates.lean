@@ -40,7 +40,7 @@ theorem wCoord_inversion (t x y : F) (ht : t ≠ 0) (hx : x ≠ 0)
   have h := fifthPower_quadratic t x y h1 hy
   unfold wCoord
   field_simp [ht,hx,hy0]
-  <;> linear_combination -2*h
+  <;> linear_combination 2*h
 
 theorem vCoord_inversion (t x y : F) (ht : t ≠ 0) (hx : x ≠ 0)
     (hy0 : y ≠ 0) (h1 : 1-x ≠ 0)
