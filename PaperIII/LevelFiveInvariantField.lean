@@ -28,8 +28,8 @@ theorem recover_x (t x y : F) (h2t : 2*t ≠ 0)
     x = (vCoord t x y*y^3/(y-1)+1+y^5)/(2*t) := by
   rw [recover_w t x y hy1 hy0]
   unfold wCoord
-  field_simp [h2t]
-  <;> ring
+  apply (eq_div_iff h2t).mpr
+  ring
 
 theorem adjoin_y_eq_top (t : K) (x y : F)
     (h2t : 2*algebraMap K F t ≠ 0) (hy1 : y-1 ≠ 0) (hy0 : y ≠ 0)
@@ -45,8 +45,8 @@ theorem adjoin_y_eq_top (t : K) (x y : F)
   have hx : x ∈ L := by
     rw [recover_x (algebraMap K F t) x y h2t hy1 hy0]
     exact L.div_mem (L.add_mem (L.add_mem
-      (L.div_mem (L.mul_mem hv (L.pow_mem hy 3)) (L.sub_mem hy L.one_mem))
-      L.one_mem) (L.pow_mem hy 5)) (L.mul_mem (L.natCast_mem 2) ht)
+      (L.div_mem (L.mul_mem hv ((show y^(3:ℕ) ∈ L from pow_mem hy 3))) (L.sub_mem hy L.one_mem))
+      L.one_mem) ((show y^(5:ℕ) ∈ L from pow_mem hy 5))) (L.mul_mem (L.natCast_mem 2) ht)
   have htop : IntermediateField.adjoin Q ({x,y} : Set F) = ⊤ :=
     IntermediateField.adjoin_eq_top_of_adjoin_eq_top K hgen
   change L = ⊤
@@ -71,7 +71,7 @@ theorem yPolynomial_degree (t : K) (x y : F) :
 theorem yPolynomial_monic (t : K) (x y : F) :
     (yPolynomial K t x y).Monic := by
   rw [Polynomial.Monic,Polynomial.leadingCoeff,yPolynomial_degree]
-  simp [yPolynomial,Polynomial.coeff_sub,Polynomial.coeff_add,Polynomial.coeff_mul_X]
+  simp [yPolynomial,Polynomial.coeff_sub,Polynomial.coeff_add,Polynomial.coeff_mul_X,Polynomial.coeff_one]
 
 theorem yPolynomial_root (t : K) (x y : F) (hy : y ≠ 0) :
     aeval y (yPolynomial K t x y) = 0 := by
@@ -101,7 +101,6 @@ theorem quotient_le_fixed (t : K) (x y : F) (σ : F ≃ₐ[K] F)
     quotientField K t x y ≤ FixedBy.intermediateField K F σ := by
   apply IntermediateField.adjoin_le_iff.mpr
   intro z hz
-  rw [FixedBy.intermediateField_mem_iff]
   change σ z = z
   rcases hz with rfl | hz
   · simp only [uCoord,map_add,map_inv₀,hsy,inv_inv,add_comm]
@@ -137,7 +136,8 @@ theorem quotient_eq_fixed (t : K) (x y : F) (σ : F ≃ₐ[K] F)
     exact Module.finrank_pos
   have hnotone : Module.finrank H F ≠ 1 :=
     fun h => hn (IntermediateField.finrank_eq_one_iff_eq_top.mp h)
-  have hbound := quotient_degree_le_two K t x y h2t hy1 hy0 hgen
+  have hbound : Module.finrank Q F ≤ 2 :=
+    quotient_degree_le_two K t x y h2t hy1 hy0 hgen
   apply IntermediateField.eq_of_le_of_finrank_le' hle
   change Module.finrank Q F ≤ Module.finrank H F
   omega

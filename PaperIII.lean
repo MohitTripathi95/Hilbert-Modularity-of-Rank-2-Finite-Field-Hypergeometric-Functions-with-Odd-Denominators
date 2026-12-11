@@ -163,3 +163,4 @@ import PaperIII.LevelFiveTraceGeneratedField
 import PaperIII.EtaleStalkReduction
 import PaperIII.SectionStalkAction
 import PaperIII.LevelFiveQuotientCoordinates
+import PaperIII.LevelFiveRealOperator

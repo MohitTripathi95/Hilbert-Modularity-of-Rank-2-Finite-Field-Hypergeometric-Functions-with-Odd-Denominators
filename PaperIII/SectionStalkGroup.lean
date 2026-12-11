@@ -44,7 +44,7 @@ theorem specAutomorphism_one :
 
 theorem specAutomorphism_mul (σ τ : Ω ≃ₐ[K] Ω) :
     specAutomorphism K Ω (σ*τ) =
-      specAutomorphism K Ω τ ≫ specAutomorphism K Ω σ := by
+      specAutomorphism K Ω σ ≫ specAutomorphism K Ω τ := by
   unfold specAutomorphism
   rw [← Spec.map_comp]
   congr 1
@@ -55,7 +55,8 @@ set_option backward.isDefEq.respectTransparency false in
 theorem sectionPointEnd_one :
     sectionPointEnd U K Ω ξ (1 : Ω ≃ₐ[K] Ω) = 𝟙 _ := by
   apply GrothendieckTopology.Point.hom_ext
-  ext Y : 1
+  apply NatTrans.ext
+  funext Y
   apply ConcreteCategory.hom_ext
   intro z
   change {a : Spec (CommRingCat.of Ω) ⟶ Y.left //
@@ -67,16 +68,17 @@ theorem sectionPointEnd_one :
 set_option backward.isDefEq.respectTransparency false in
 theorem sectionPointEnd_mul (σ τ : Ω ≃ₐ[K] Ω) :
     sectionPointEnd U K Ω ξ (σ*τ) =
-      sectionPointEnd U K Ω ξ τ ≫ sectionPointEnd U K Ω ξ σ := by
+      sectionPointEnd U K Ω ξ σ ≫ sectionPointEnd U K Ω ξ τ := by
   apply GrothendieckTopology.Point.hom_ext
-  ext Y : 1
+  apply NatTrans.ext
+  funext Y
   apply ConcreteCategory.hom_ext
   intro z
   change {a : Spec (CommRingCat.of Ω) ⟶ Y.left //
     a ≫ Y.hom = sectionGeometricPoint U K Ω ξ} at z
   apply Subtype.ext
   change specAutomorphism K Ω (σ*τ) ≫ z.1 =
-    specAutomorphism K Ω τ ≫ (specAutomorphism K Ω σ ≫ z.1)
+    specAutomorphism K Ω σ ≫ (specAutomorphism K Ω τ ≫ z.1)
   rw [specAutomorphism_mul,Category.assoc]
 
 variable (R : Type (u+1)) [CommRing R]
@@ -85,35 +87,37 @@ theorem sectionStalkEnd_one :
     sectionStalkEnd U K Ω ξ R (1 : Ω ≃ₐ[K] Ω) = 𝟙 _ := by
   unfold sectionStalkEnd
   rw [sectionPointEnd_one,GrothendieckTopology.Point.Hom.sheafFiber_id]
+  rfl
 
 theorem sectionStalkEnd_mul (σ τ : Ω ≃ₐ[K] Ω) :
     sectionStalkEnd U K Ω ξ R (σ*τ) =
-      sectionStalkEnd U K Ω ξ R σ ≫ sectionStalkEnd U K Ω ξ R τ := by
+      sectionStalkEnd U K Ω ξ R τ ≫ sectionStalkEnd U K Ω ξ R σ := by
   unfold sectionStalkEnd
   rw [sectionPointEnd_mul,GrothendieckTopology.Point.Hom.sheafFiber_comp]
+  rfl
 
-/-- Use inverse automorphisms to turn the contravariant fibre action
-into the conventional left linear representation. -/
+/-- The two contravariant constructions give the conventional left
+linear representation: categorical composition is opposite to endomorphism multiplication. -/
 def sectionStalkRepresentation
     (T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)) :
     Representation R (Ω ≃ₐ[K] Ω)
       ((stalk U Ω R (sectionGeometricPoint U K Ω ξ)).obj T) where
-  toFun σ := ((sectionStalkEnd U K Ω ξ R σ⁻¹).app T).hom
+  toFun σ := ((sectionStalkEnd U K Ω ξ R σ).app T).hom
   map_one' := by
-    rw [inv_one,sectionStalkEnd_one]
+    rw [sectionStalkEnd_one]
     rfl
   map_mul' σ τ := by
-    rw [mul_inv_rev,sectionStalkEnd_mul]
+    rw [sectionStalkEnd_mul]
     rfl
 
 /-- The actual fibre functor restricted to objects of the small
 étale category, with the induced field-automorphism action. -/
 def smallEtaleFiber : U.Etale ⥤ Type u :=
-  Etale.forget U ⋙ (point U Ω (sectionGeometricPoint U K Ω ξ)).fiber
+  Scheme.Etale.forget U ⋙ (point U Ω (sectionGeometricPoint U K Ω ξ)).fiber
 
 def smallEtaleFiberEnd (σ : Ω ≃ₐ[K] Ω) :
     smallEtaleFiber U K Ω ξ ⟶ smallEtaleFiber U K Ω ξ :=
-  Functor.whiskerLeft (Etale.forget U) (sectionPointEnd U K Ω ξ σ).hom
+  Functor.whiskerLeft (Scheme.Etale.forget U) (sectionPointEnd U K Ω ξ σ).hom
 
 theorem smallEtaleFiberEnd_one :
     smallEtaleFiberEnd U K Ω ξ (1 : Ω ≃ₐ[K] Ω) = 𝟙 _ := by
@@ -123,7 +127,7 @@ theorem smallEtaleFiberEnd_one :
 
 theorem smallEtaleFiberEnd_mul (σ τ : Ω ≃ₐ[K] Ω) :
     smallEtaleFiberEnd U K Ω ξ (σ*τ) =
-      smallEtaleFiberEnd U K Ω ξ σ ≫ smallEtaleFiberEnd U K Ω ξ τ := by
+      smallEtaleFiberEnd U K Ω ξ τ ≫ smallEtaleFiberEnd U K Ω ξ σ := by
   unfold smallEtaleFiberEnd
   rw [sectionPointEnd_mul]
   rfl
