@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stage exact, read-only Paper II source closure for one independent proof track.
-No proof body or namespace is rewritten. Verify source revision and blob IDs.
+Verify source revision and blob IDs; apply explicitly recorded local API-only patches.
+Preserve original namespaces and theorem meaning.
 Only Lean source in the selected closure is copied, never manuscript files.
 """
 import json, pathlib, re, subprocess, sys, hashlib
@@ -50,6 +51,9 @@ for path, blob, _ in seen.values():
 # Local v4.36 compatibility edits AFTER exact source verification.
 # The original blob hashes above remain the provenance record.
 compat_edits = [
+    ("PaperIIClean/CuspValuedCompletion.lean",
+     "theorem completion_nat_order (n : ℕ) (hn : n ≠ 0) :\n    Module25.vnorm w p (n : E) = (padicValNat p n : ℚ) := by\n  obtain ⟨m,hm⟩ := (padicValNat_dvd_iff_le (p := p) (n := padicValNat p n) hn).2 le_rfl\n  have hc : ¬ p ∣ m := by\n    rintro ⟨t,ht⟩\n    apply pow_succ_padicValNat_not_dvd (p := p) hn\n    refine ⟨t,?_⟩\n    calc\n      n = p ^ padicValNat p n * m := hm\n      _ = p ^ (padicValNat p n + 1) * t := by\n        rw [ht, pow_succ]\n        ring\n  have hm0 : m ≠ 0 := by\n    intro h\n    rw [h] at hc\n    exact hc (dvd_zero p)\n  have hcast : (n : E) = (p : E)^(padicValNat p n)*(m : E) := by\n    have hc' := congrArg (fun k : ℕ => (k : E)) hm\n    simpa only [Nat.cast_mul, Nat.cast_pow] using hc'\n  change Module23.normalizedOrder (w (p : E)) (w (n : E)) = _\n  rw [hcast,Module24.normalized_mul w p _ _ (pow_ne_zero _ (Nat.cast_ne_zero.mpr (Fact.out : Nat.Prime p).ne_zero)) (Nat.cast_ne_zero.mpr hm0)]\n  have hpow := Module27.prime_power_order w p (padicValNat p n) (completion_prime_log L p v)\n  unfold Module25.vnorm at hpow\n  rw [hpow,Module24.normalized_unit w p (completion_coprime_nat L p v m hc),add_zero]\n",
+     "theorem completion_nat_order (n : ℕ) (hn : n ≠ 0) :\n    Module25.vnorm w p (n : E) = (multiplicity p n : ℚ) := by\n  obtain ⟨m,hm⟩ := (multiplicity_dvd_iff_le (p := p) (n := multiplicity p n) hn).2 le_rfl\n  have hc : ¬ p ∣ m := by\n    rintro ⟨t,ht⟩\n    apply pow_succ_multiplicity_not_dvd (p := p) hn\n    refine ⟨t,?_⟩\n    calc\n      n = p ^ multiplicity p n * m := hm\n      _ = p ^ (multiplicity p n + 1) * t := by\n        rw [ht, pow_succ]\n        ring\n  have hm0 : m ≠ 0 := by\n    intro h\n    rw [h] at hc\n    exact hc (dvd_zero p)\n  have hcast : (n : E) = (p : E)^(multiplicity p n)*(m : E) := by\n    have hc' := congrArg (fun k : ℕ => (k : E)) hm\n    simpa only [Nat.cast_mul, Nat.cast_pow] using hc'\n  change Module23.normalizedOrder (w (p : E)) (w (n : E)) = _\n  rw [hcast,Module24.normalized_mul w p _ _ (pow_ne_zero _ (Nat.cast_ne_zero.mpr (Fact.out : Nat.Prime p).ne_zero)) (Nat.cast_ne_zero.mpr hm0)]\n  have hpow := Module27.prime_power_order w p (multiplicity p n) (completion_prime_log L p v)\n  unfold Module25.vnorm at hpow\n  rw [hpow,Module24.normalized_unit w p (completion_coprime_nat L p v m hc),add_zero]\n"),
     ("PaperIIClean/ActualEulerScheme.lean",
      "  Polynomial.natDegree_X_pow_sub_C\n",
      "  Polynomial.natDegree_X_pow_sub_C _\n"),
@@ -96,4 +100,4 @@ P("paperii-reuse-evidence.json").write_text(json.dumps({
     "roots": target_modules, "source_files": {str(path): oid for path, _, oid in seen.values()},
     "audit_names": sorted(audit_names)}, indent=2) + "\n")
 P("paperii-reuse-targets.txt").write_text("\n".join("+"+m for m in target_modules)+"\n")
-print(group, len(seen), "unchanged dependency files;", len(audit_names), "audit declarations")
+print(group, len(seen), "source-verified dependency files;", len(compatibility), "locally patched files;", len(audit_names), "audit declarations")

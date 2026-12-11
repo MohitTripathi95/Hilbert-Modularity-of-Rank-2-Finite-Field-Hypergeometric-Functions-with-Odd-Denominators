@@ -39,7 +39,7 @@ theorem local_field_rank_two_lattice
     (hc : ∀ x, Continuous (fun g : G => rho g x))
     (hs : Submodule.span E (S : Set (Fin 2 → E)) = ⊤) :
     ∃ M : Subrepresentation (ArchiveCoefficientLattices.restrictRep (R := 𝒪[E]) rho),
-      Submodule.IsLattice E M.toSubmodule ∧
+      Submodule.IsSpanningLattice E M.toSubmodule ∧
       Nonempty (Module.Basis (Fin 2) (𝒪[E]) M.toSubmodule) := by
   let r := ArchiveCoefficientLattices.restrictRep (R := 𝒪[E]) rho
   have h := actual_local_field_stable_lattice E 2 r S hc hs
@@ -48,7 +48,7 @@ theorem local_field_rank_two_lattice
       apply_mem_toSubmodule := by
         intro g x hx
         exact h.2.2 g x hx }
-  have hM : Submodule.IsLattice E M.toSubmodule := ⟨h.1,h.2.1⟩
+  have hM : Submodule.IsSpanningLattice E M.toSubmodule := ⟨h.1,h.2.1⟩
   letI := hM
   exact ⟨M,hM,⟨Manuscript20LatticeCompletion.integralBasis M.toSubmodule⟩⟩
 
