@@ -12,18 +12,18 @@ variable (X : Scheme.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
 
 def ellAdicCohomologyAutRepresentation (n : ℕ) :
     Representation ℤ_[ℓ] (Aut X)ᵐᵒᵖ (X.EllAdicCohomology ℓ n) where
-  toFun g := (ellAdicCohomologyLinearEquiv g.unop ℓ n).toLinearMap
+  toFun g := (ellAdicCohomologyLinearEquiv g.unop.asIso ℓ n).toLinearMap
   map_one' := by
     ext x
     exact ellAdicCohomologyEquiv_refl X ℓ n x
   map_mul' g h := by
     ext x
-    exact ellAdicCohomologyEquiv_trans ℓ g.unop h.unop n x
+    exact ellAdicCohomologyEquiv_trans ℓ g.unop.asIso h.unop.asIso n x
 
 theorem ellAdicCohomologyAutRepresentation_apply (n : ℕ) (g : (Aut X)ᵐᵒᵖ)
     (x : X.EllAdicCohomology ℓ n) :
     ellAdicCohomologyAutRepresentation X ℓ n g x =
-      ellAdicCohomologyEquiv g.unop ℓ n x := rfl
+      ellAdicCohomologyEquiv g.unop.asIso ℓ n x := rfl
 
 /-- Coefficient tensor extension, using the archive ScalarExtension proof
 directly on the integral action to avoid another global API declaration. -/
@@ -36,7 +36,7 @@ def rationalEllAdicCohomologyAutRepresentation (n : ℕ) :
 @[simp] theorem rationalEllAdicCohomologyAutRepresentation_tmul (n : ℕ)
     (g : (Aut X)ᵐᵒᵖ) (a : ℚ_[ℓ]) (x : X.EllAdicCohomology ℓ n) :
     rationalEllAdicCohomologyAutRepresentation X ℓ n g (a ⊗ₜ[ℤ_[ℓ]] x) =
-      a ⊗ₜ[ℤ_[ℓ]] ellAdicCohomologyEquiv g.unop ℓ n x := rfl
+      a ⊗ₜ[ℤ_[ℓ]] ellAdicCohomologyEquiv g.unop.asIso ℓ n x := rfl
 
 section Galois
 open GroupScheme
@@ -53,7 +53,7 @@ theorem ellAdicCohomologyGaloisRepresentation_apply (n : ℕ)
     (σ : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K)
     (x : (pullback (fieldPoint K (AlgebraicClosure K)).hom p).EllAdicCohomology ℓ n) :
     ellAdicCohomologyGaloisRepresentation ℓ K p n σ x =
-      ellAdicCohomologyEquiv (fieldBaseChangeGaloisAut K (AlgebraicClosure K) p σ).unop ℓ n x := rfl
+      ellAdicCohomologyEquiv (fieldBaseChangeGaloisAut K (AlgebraicClosure K) p σ).unop.asIso ℓ n x := rfl
 
 def rationalEllAdicCohomologyGaloisRepresentation (n : ℕ) :
     Representation ℚ_[ℓ] (AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K)
@@ -79,12 +79,12 @@ theorem ellAdicCohomologyEquiv_baseChangedIso_comm_galois
     (x : (pullback (fieldPoint K E).hom p).EllAdicCohomology ℓ n) :
     ellAdicCohomologyEquiv (baseChangedIso p (fieldPoint K E).hom f hf) ℓ n
         (ellAdicCohomologyEquiv
-          (fieldBaseChangeGaloisAut K E p σ).unop ℓ n x) =
+          (fieldBaseChangeGaloisAut K E p σ).unop.asIso ℓ n x) =
       ellAdicCohomologyEquiv
-        (fieldBaseChangeGaloisAut K E p σ).unop ℓ n
+        (fieldBaseChangeGaloisAut K E p σ).unop.asIso ℓ n
         (ellAdicCohomologyEquiv (baseChangedIso p (fieldPoint K E).hom f hf) ℓ n x) := by
   let d := baseChangedIso p (fieldPoint K E).hom f hf
-  let g := (fieldBaseChangeGaloisAut K E p σ).unop
+  let g := (fieldBaseChangeGaloisAut K E p σ).unop.asIso
   have h : d ≪≫ g = g ≪≫ d := by
     apply Iso.ext
     exact baseChangedIso_comm_fieldBaseChangeGaloisAut K E p f hf σ

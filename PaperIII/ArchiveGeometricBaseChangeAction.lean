@@ -51,21 +51,23 @@ variable (K E : Type u) [Field K] [Field E] [Algebra K E]
 
 def fieldPointGaloisAut : (E ≃ₐ[K] E) →* (Aut (fieldPoint K E))ᵐᵒᵖ where
   toFun σ := MulOpposite.op
-    { hom := fieldPointMap K E σ
+    (CategoryTheory.Aut.of { hom := fieldPointMap K E σ
       inv := fieldPointMap K E σ⁻¹
       hom_inv_id := by rw [← fieldPointMap_mul]; simp
-      inv_hom_id := by rw [← fieldPointMap_mul]; simp }
+      inv_hom_id := by rw [← fieldPointMap_mul]; simp })
   map_one' := by
     apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
     apply Iso.ext
     exact fieldPointMap_one K E
   map_mul' σ τ := by
     apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
     apply Iso.ext
     exact fieldPointMap_mul K E σ τ
 
 theorem fieldPointGaloisAut_hom (σ : E ≃ₐ[K] E) :
-    (fieldPointGaloisAut K E σ).unop.hom = fieldPointMap K E σ := rfl
+    (fieldPointGaloisAut K E σ).unop.asIso.hom = fieldPointMap K E σ := rfl
 
 variable {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of K))
 
@@ -75,7 +77,7 @@ def fieldBaseChangeGaloisAut :
     (fieldPointGaloisAut K E)
 
 @[simp] theorem fieldBaseChangeGaloisAut_fst (σ : E ≃ₐ[K] E) :
-    (fieldBaseChangeGaloisAut K E p σ).unop.hom ≫ pullback.fst (fieldPoint K E).hom p =
+    (fieldBaseChangeGaloisAut K E p σ).unop.asIso.hom ≫ pullback.fst (fieldPoint K E).hom p =
       pullback.fst (fieldPoint K E).hom p ≫ Spec.map (CommRingCat.ofHom σ.toRingHom) := by
   change ((Over.pullback p).map (fieldPointMap K E σ)).left ≫
     pullback.fst (fieldPoint K E).hom p = _
@@ -83,7 +85,7 @@ def fieldBaseChangeGaloisAut :
   rfl
 
 @[simp] theorem fieldBaseChangeGaloisAut_snd (σ : E ≃ₐ[K] E) :
-    (fieldBaseChangeGaloisAut K E p σ).unop.hom ≫ pullback.snd (fieldPoint K E).hom p =
+    (fieldBaseChangeGaloisAut K E p σ).unop.asIso.hom ≫ pullback.snd (fieldPoint K E).hom p =
       pullback.snd (fieldPoint K E).hom p := by
   change ((Over.pullback p).map (fieldPointMap K E σ)).left ≫
     pullback.snd (fieldPoint K E).hom p = _
@@ -132,8 +134,8 @@ variable (K E : Type u) [Field K] [Field E] [Algebra K E]
 theorem baseChangedIso_comm_fieldBaseChangeGaloisAut
     (f : X ≅ X) (hf : f.hom ≫ p = p) (σ : E ≃ₐ[K] E) :
     (baseChangedIso p (fieldPoint K E).hom f hf).hom ≫
-        (fieldBaseChangeGaloisAut K E p σ).unop.hom =
-      (fieldBaseChangeGaloisAut K E p σ).unop.hom ≫
+        (fieldBaseChangeGaloisAut K E p σ).unop.asIso.hom =
+      (fieldBaseChangeGaloisAut K E p σ).unop.asIso.hom ≫
         (baseChangedIso p (fieldPoint K E).hom f hf).hom := by
   apply pullback.hom_ext
   · simp only [Category.assoc, fieldBaseChangeGaloisAut_fst,

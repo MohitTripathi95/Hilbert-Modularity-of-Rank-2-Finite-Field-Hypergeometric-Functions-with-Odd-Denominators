@@ -29,7 +29,7 @@ theorem euler_monic (N : ℕ) (t : K) (hN : N ≠ 0) :
 
 theorem euler_eisenstein (N : ℕ) (t : K) (hN : N ≠ 0) :
     (eulerPolynomial N t).IsEisensteinAt (Ideal.span {(X : K[X])}) := by
-  have hdeg : (eulerPolynomial N t).natDegree = N := natDegree_X_pow_sub_C
+  have hdeg : (eulerPolynomial N t).natDegree = N := natDegree_X_pow_sub_C (branchPolynomial N t)
   have hc0 : (eulerPolynomial N t).coeff 0 = -branchPolynomial N t := by
     simp [eulerPolynomial,coeff_X_pow,Ne.symm hN]
   refine ⟨?_,?_,?_⟩
@@ -59,7 +59,7 @@ theorem euler_irreducible (N : ℕ) (t : K) (hN : N ≠ 0) :
     (Ideal.span_singleton_prime (Polynomial.X_ne_zero : (X:K[X]) ≠ 0)).mpr
       Polynomial.irreducible_X.prime
   exact (euler_eisenstein N t hN).irreducible hp (euler_monic N t hN).isPrimitive
-    (by rw [show (eulerPolynomial N t).natDegree = N from natDegree_X_pow_sub_C]; omega)
+    (by rw [show (eulerPolynomial N t).natDegree = N from natDegree_X_pow_sub_C (branchPolynomial N t)]; omega)
 
 abbrev RootRing (N : ℕ) (t : K) := AdjoinRoot (eulerPolynomial N t)
 

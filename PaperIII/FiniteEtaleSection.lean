@@ -41,14 +41,16 @@ theorem fibreEnd_mul (σ τ : Ω ≃ₐ[K] Ω) :
 of the geometric fibre functor on finite étale covers. -/
 def sectionHom : (Ω ≃ₐ[K] Ω) →* Aut (fibre U K Ω ξ) where
   toFun σ :=
-    { hom := fibreEnd U K Ω ξ σ
+    (CategoryTheory.Aut.of { hom := fibreEnd U K Ω ξ σ
       inv := fibreEnd U K Ω ξ σ⁻¹
       hom_inv_id := by rw [← fibreEnd_mul,inv_mul_cancel,fibreEnd_one]
-      inv_hom_id := by rw [← fibreEnd_mul,mul_inv_cancel,fibreEnd_one] }
+      inv_hom_id := by rw [← fibreEnd_mul,mul_inv_cancel,fibreEnd_one] })
   map_one' := by
+    apply CategoryTheory.Aut.ext
     apply Iso.ext
     exact fibreEnd_one U K Ω ξ
   map_mul' σ τ := by
+    apply CategoryTheory.Aut.ext
     apply Iso.ext
     exact fibreEnd_mul U K Ω ξ σ τ
 

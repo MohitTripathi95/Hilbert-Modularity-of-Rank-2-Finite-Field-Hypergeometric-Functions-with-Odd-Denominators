@@ -99,7 +99,7 @@ jobs:
       - name: Fetch Paper III Mathlib cache
         run: |
           lake exe cache get
-          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
       - name: Replay repaired external components independently
         run: |
           set -o pipefail
