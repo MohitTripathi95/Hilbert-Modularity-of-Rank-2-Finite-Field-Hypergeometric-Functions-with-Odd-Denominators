@@ -1027,3 +1027,22 @@ import PaperIII
 #print axioms PaperIII.EtaleStalkReduction.stalkReduction_quotient
 #print axioms PaperIII.EtaleStalkReduction.sectionGeometricPoint
 #print axioms PaperIII.EtaleStalkReduction.specializationReduction
+
+#print axioms PaperIII.SectionStalkAction.specAutomorphism
+#print axioms PaperIII.SectionStalkAction.specAutomorphism_over
+#print axioms PaperIII.SectionStalkAction.sectionPointEnd
+#print axioms PaperIII.SectionStalkAction.sectionStalkEnd
+#print axioms PaperIII.SectionStalkAction.sectionStalkEnd_naturality
+#print axioms PaperIII.SectionStalkAction.sectionStalkEnd_reduction
+#print axioms PaperIII.LevelFiveQuotientCoordinates.wCoord
+#print axioms PaperIII.LevelFiveQuotientCoordinates.uCoord
+#print axioms PaperIII.LevelFiveQuotientCoordinates.vCoord
+#print axioms PaperIII.LevelFiveQuotientCoordinates.fifthPower_quadratic
+#print axioms PaperIII.LevelFiveQuotientCoordinates.wCoord_square
+#print axioms PaperIII.LevelFiveQuotientCoordinates.uCoord_inversion
+#print axioms PaperIII.LevelFiveQuotientCoordinates.wCoord_inversion
+#print axioms PaperIII.LevelFiveQuotientCoordinates.vCoord_inversion
+#print axioms PaperIII.LevelFiveQuotientCoordinates.chebyshev_five
+#print axioms PaperIII.LevelFiveQuotientCoordinates.quotient_sextic
+#print axioms PaperIII.LevelFiveQuotientCoordinates.recover_y_quadratic
+#print axioms PaperIII.LevelFiveQuotientCoordinates.recover_w

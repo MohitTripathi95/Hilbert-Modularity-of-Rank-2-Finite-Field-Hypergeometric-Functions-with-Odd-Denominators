@@ -291,6 +291,10 @@ jobs:
             module: LevelFiveTraceGeneratedField
           - component: integrated-EtaleStalkReduction
             module: EtaleStalkReduction
+          - component: integrated-SectionStalkAction
+            module: SectionStalkAction
+          - component: integrated-LevelFiveQuotientCoordinates
+            module: LevelFiveQuotientCoordinates
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
