@@ -62,7 +62,7 @@ theorem one_sub_x_ne_zero : 1-xCoord t ≠ 0 := by
     intro h
     have hh := congrArg (fun p : K[X] => p.coeff 0) h
     simpa using hh
-  have hn : baseHom t _ ≠ 0 := by
+  have hn : baseHom t (1-X : K[X]) ≠ 0 := by
     intro hz
     apply h
     exact baseHom_injective t (hz.trans (map_zero (baseHom t)).symm)
@@ -73,7 +73,7 @@ theorem other_branch_ne_zero : 1-algebraMap K (EulerField t) t*xCoord t ≠ 0 :=
     intro h
     have hh := congrArg (fun p : K[X] => p.coeff 0) h
     simpa using hh
-  have hn : baseHom t _ ≠ 0 := by
+  have hn : baseHom t (1-C t*X : K[X]) ≠ 0 := by
     intro hz
     apply h
     exact baseHom_injective t (hz.trans (map_zero (baseHom t)).symm)
@@ -87,11 +87,13 @@ theorem raw_equation :
   have he : equation t =
       X^5-C (algebraMap K[X] (RatFunc K) (ArchiveEulerScheme.branchPolynomial 5 t)) := by
     simp [equation,ArchiveEulerScheme.eulerPolynomial]
-  rw [he] at h
+  have hh := (congrArg (fun p : (RatFunc K)[X] =>
+    p.eval₂ (algebraMap (RatFunc K) (EulerField t)) (rawY t)) he).symm.trans h
+  clear h
   change (aeval (rawY t)) (X^5-C (algebraMap K[X] (RatFunc K)
-    (ArchiveEulerScheme.branchPolynomial 5 t))) = 0 at h
-  rw [map_sub,map_pow,aeval_X,aeval_C] at h
-  have h' := sub_eq_zero.mp h
+    (ArchiveEulerScheme.branchPolynomial 5 t))) = 0 at hh
+  rw [map_sub,map_pow,aeval_X,aeval_C] at hh
+  have h' := sub_eq_zero.mp hh
   change rawY t^5 = baseHom t (ArchiveEulerScheme.branchPolynomial 5 t) at h'
   simpa [ArchiveEulerScheme.branchPolynomial,xCoord,mul_assoc] using h'
 
@@ -209,7 +211,8 @@ theorem inverseRoot_equation (ht : t ≠ 0) :
   have he : equation t =
       X^5-C (algebraMap K[X] (RatFunc K) (ArchiveEulerScheme.branchPolynomial 5 t)) := by
     simp [equation,ArchiveEulerScheme.eulerPolynomial]
-  rw [he]
+  refine (congrArg (fun p : (RatFunc K)[X] =>
+    p.eval₂ (inverseBase t ht).toRingHom ((1-(a*x)⁻¹)*z⁻¹)) he).trans ?_
   change (Polynomial.eval₂RingHom (inverseBase t ht).toRingHom
     ((1-(a*x)⁻¹)*z⁻¹)) (X^5-C (algebraMap K[X] (RatFunc K)
       (ArchiveEulerScheme.branchPolynomial 5 t))) = 0
@@ -232,7 +235,7 @@ theorem inversion_x (ht : t ≠ 0) :
   calc
     inversionHom t ht (AdjoinRoot.of (equation t) (algebraMap K[X] (RatFunc K) X)) =
         inverseBase t ht (algebraMap K[X] (RatFunc K) X) :=
-      AdjoinRoot.liftAlgHom_of _ _ _ _
+      by unfold inversionHom; apply AdjoinRoot.liftAlgHom_of
     _ = _ := by rw [inverseBase_polynomial,aeval_X]
 
 theorem inversion_y (ht : t ≠ 0) :
@@ -245,7 +248,8 @@ theorem inversion_y (ht : t ≠ 0) :
     exact other_branch_ne_zero t (sub_eq_zero.mpr hh.symm)
   have hr : inversionHom t ht (rawY t) =
       (1-(algebraMap K (EulerField t) t*xCoord t)⁻¹)*(normalizedY t)⁻¹ := by
-    exact AdjoinRoot.liftAlgHom_root _ _ _
+    unfold inversionHom rawY
+    apply AdjoinRoot.liftAlgHom_root
   conv_lhs => unfold normalizedY
   rw [map_div₀,map_sub,map_one,inversion_x,hr]
   rw [mul_comm (1-(algebraMap K (EulerField t) t*xCoord t)⁻¹),mul_div_cancel_right₀ _ h1]
