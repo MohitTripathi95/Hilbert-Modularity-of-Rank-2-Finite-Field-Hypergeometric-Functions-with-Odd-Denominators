@@ -94,6 +94,12 @@ jobs:
               s=p.read_text()
               assert s.count(old)==1, f'Unexpected upstream source: {name}'
               p.write_text(s.replace(old,new))
+          round436=[["CebotarevDensity/ForMathlib/NormLeOneLipschitz.lean","contDiff_apply ℝ ℝ","contDiff_apply ℝ (fun _ => ℝ)",4],["CebotarevDensity/NumberFieldEulerProduct.lean","    Set.Finite.to_subtype <| Set.Finite.of_finite_image (f := fun I : NonzeroIdeal L => I.1)\n      ((Ideal.finite_setOf_absNorm_eq (S := 𝓞 L) n).subset (by rintro _ ⟨⟨I, _⟩, rfl, rfl⟩; rfl))\n      (fun _ _ _ _ => Subtype.ext)","    Set.Finite.to_subtype <| Set.Finite.preimage (f := fun I : NonzeroIdeal L => I.1)\n      (fun _ _ _ _ => Subtype.ext) (Ideal.finite_setOf_absNorm_eq (S := 𝓞 L) n)",1]]
+          for name,old,new,count in round436:
+              p=Path(name)
+              s=p.read_text()
+              assert s.count(old)==count, f'Unexpected source: {name}'
+              p.write_text(s.replace(old,new))
           PY
           diff -ru upstream-chebotarev/CebotarevDensity CebotarevDensity > port-source.diff || test "$?" = 1
       - name: Fetch Paper III Mathlib cache
