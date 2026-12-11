@@ -1,0 +1,29 @@
+import PaperIII.LevelFiveEulerFunctionField
+
+#print axioms PaperIII.LevelFiveEulerFunctionField.equation
+#print axioms PaperIII.LevelFiveEulerFunctionField.equation_irreducible
+#print axioms PaperIII.LevelFiveEulerFunctionField.equationFact
+#print axioms PaperIII.LevelFiveEulerFunctionField.baseHom
+#print axioms PaperIII.LevelFiveEulerFunctionField.baseHom_injective
+#print axioms PaperIII.LevelFiveEulerFunctionField.xCoord
+#print axioms PaperIII.LevelFiveEulerFunctionField.rawY
+#print axioms PaperIII.LevelFiveEulerFunctionField.normalizedY
+#print axioms PaperIII.LevelFiveEulerFunctionField.coordinate_eval
+#print axioms PaperIII.LevelFiveEulerFunctionField.x_transcendental
+#print axioms PaperIII.LevelFiveEulerFunctionField.x_ne_zero
+#print axioms PaperIII.LevelFiveEulerFunctionField.one_sub_x_ne_zero
+#print axioms PaperIII.LevelFiveEulerFunctionField.other_branch_ne_zero
+#print axioms PaperIII.LevelFiveEulerFunctionField.raw_equation
+#print axioms PaperIII.LevelFiveEulerFunctionField.normalized_equation
+#print axioms PaperIII.LevelFiveEulerFunctionField.normalized_ne_zero
+#print axioms PaperIII.LevelFiveEulerFunctionField.raw_recover
+#print axioms PaperIII.LevelFiveEulerFunctionField.normalized_generates
+#print axioms PaperIII.LevelFiveEulerFunctionField.inverse_x_transcendental
+#print axioms PaperIII.LevelFiveEulerFunctionField.inverseBase
+#print axioms PaperIII.LevelFiveEulerFunctionField.inverseBase_polynomial
+#print axioms PaperIII.LevelFiveEulerFunctionField.inverseRoot_equation
+#print axioms PaperIII.LevelFiveEulerFunctionField.inversionHom
+#print axioms PaperIII.LevelFiveEulerFunctionField.inversion_x
+#print axioms PaperIII.LevelFiveEulerFunctionField.inversion_y
+#print axioms PaperIII.LevelFiveEulerFunctionField.inversion_square
+#print axioms PaperIII.LevelFiveEulerFunctionField.inversion

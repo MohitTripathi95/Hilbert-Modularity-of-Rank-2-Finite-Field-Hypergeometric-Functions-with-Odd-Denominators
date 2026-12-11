@@ -1,0 +1,11 @@
+# Actual correspondence campaign for Lemmas 22, 32, 48
+
+Source reopened in the active container, SHA256 ecee68996255484d7fb65b89b7dc3dbc55193e22020e6269f089e03e804f51ee. Exact lines 1067–1102, 1796–1813, 2461–2491 and appendix 3590–3610. No source changes. At inspection main Run 139 (48727214458) and six-track Run 37 (48727214239) were queued; no new compiler diagnostics. Main Run 138 passed 145/145 with 964 strict audits; seven independently verified real operator declarations integrated, next main audit target 971.
+
+New LevelFiveEulerFunctionField: actual AdjoinRoot extension over RatFunc K using verified monic Eisenstein polynomial and Gauss lemma, actual normalized generators, nonvanishing, field generation and proposed involution as an algebra equivalence. All are unverified candidates pending CI. Once the repaired LevelFiveInvariantField and this construction compile, instantiate the fixed-field equality on this specific field, prove nontriviality on normalizedY and transport arbitrary coprime numerator using Bezout. Proper smooth genus-two scheme, quotient morphism and cohomology/trace comparison are not established in this commit. The prior operator theorem is not actual geometric real multiplication.
+
+New FiniteEtaleSection: actual finite-etale full subcategory, geometric fibre functor and section homomorphism to its automorphism group. Depends on repaired SectionStalkGroup. This is an algebraic model of the fundamental group; continuity, profinite fibre functor theory, and equivalence with finite locally constant sheaves remain open, as does the complete stable-lattice specialization statement.
+
+New FiniteAlgebraicCharacter: actual factorization of a continuous algebraic character with discrete value group through a finite normal quotient using the verified Krull neighborhood basis; removes supplied factorization input after successful verification. The existing conditional promotion theorem passed strict replay. The manuscript's eigenform attachment as a semisimple compatible system and any Hecke-to-Galois character identification are still external mathematical dependencies under strict policy; this commit does not prove them.
+
+35 declaration candidates staged for separate replay. No new certificate is registered. All actual new constructions require successful compile and axiom audit. Register remains 22/82.
