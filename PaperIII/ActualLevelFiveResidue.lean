@@ -36,7 +36,7 @@ theorem actual_residue_card_three_or_nine {E : Type*} [Field E] [NumberField E]
   have hcases : P.inertiaDeg ℤ = 1 ∨ P.inertiaDeg ℤ = 2 := by omega
   have hnorm := Ideal.absNorm_pow_inertiaDeg primeThree P
   rw [primeThree_norm] at hnorm
-  change Ideal.absNorm P = 3 ∨ Ideal.absNorm P = 9
+  rw [← Ideal.absNorm_eq_natCard P]
   rw [← hnorm]
   rcases hcases with h | h <;> simp [h]
 

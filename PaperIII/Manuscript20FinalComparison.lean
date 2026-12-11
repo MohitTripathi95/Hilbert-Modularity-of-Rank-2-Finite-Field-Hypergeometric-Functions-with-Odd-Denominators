@@ -14,7 +14,7 @@ variable {R E G : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
   [Field E] [Algebra R E] [IsFractionRing R E] [Module.IsTorsionFree R E] [Group G]
   (r : Representation E G (Fin 2 → E))
   (M : Subrepresentation (ArchiveCoefficientLattices.restrictRep (R := R) r))
-  [Submodule.IsLattice E M.toSubmodule]
+  [Submodule.IsSpanningLattice E M.toSubmodule]
 
 /-- The original action in the extended integral basis. -/
 def latticeCoordinates :
@@ -37,7 +37,7 @@ def latticeCoordinates :
 theorem arbitrary_lattices_charpoly
     (s : Representation E G (Fin 2 → E))
     (T : Subrepresentation (ArchiveCoefficientLattices.restrictRep (R := R) s))
-    [Submodule.IsLattice E T.toSubmodule]
+    [Submodule.IsSpanningLattice E T.toSubmodule]
     (e : Representation.Equiv r s) (g : G) :
     (stableIntegralMatrix r M g).charpoly = (stableIntegralMatrix s T g).charpoly :=
   common_integral_charpoly_of_equiv (algebraMap R E)

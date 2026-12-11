@@ -1,5 +1,8 @@
 import PaperIII.ArchiveCoefficientLattices
 
+#print axioms Submodule.IsSpanningLattice
+#print axioms Submodule.IsSpanningLattice.toFullLattice
+
 #print axioms PaperIII.ArchiveCoefficientLattices.full_lattice_image
 #print axioms PaperIII.ArchiveCoefficientLattices.restrictRep
 #print axioms PaperIII.ArchiveCoefficientLattices.restrictIntertwiner

@@ -9,6 +9,28 @@ LinearAlgebra/LatticeImage.lean, LinearAlgebra/IntegralBaseChange.lean,
 RepresentationTheory/CoefficientLattice.lean and ScalarRestriction.lean.
 Actual stable full image lattices and integral base change; no hypothesis
 that a rational character idempotent preserves an integral lattice. -/
+/-! Retain the exact v4.34 finite-generation and spanning predicate.
+The v4.36 independence property is proved over fraction fields. -/
+namespace Submodule
+
+class IsSpanningLattice {R : Type*} [CommRing R] (A : outParam Type*)
+    [CommRing A] [Algebra R A] {V : Type*} [AddCommMonoid V]
+    [Module R V] [Module A V] [IsScalarTower R A V] (M : Submodule R V) : Prop where
+  fg : M.FG
+  span_eq_top : Submodule.span A (M : Set V) = ⊤
+
+namespace IsSpanningLattice
+variable {R K V : Type*} [CommRing R] [Field K] [Algebra R K]
+    [IsFractionRing R K] [AddCommGroup V] [Module R V] [Module K V]
+    [IsScalarTower R K V] (M : Submodule R V)
+
+instance toFullLattice [IsSpanningLattice K M] : IsFullLattice K M where
+  toIsLattice := IsLattice.of_fg K (IsSpanningLattice.fg (M := M))
+  span_eq_top := IsSpanningLattice.span_eq_top
+
+end IsSpanningLattice
+end Submodule
+
 namespace PaperIII.ArchiveCoefficientLattices
 noncomputable section
 open scoped TensorProduct
@@ -18,14 +40,14 @@ variable {R K V W : Type*} [CommRing R] [CommRing K] [Algebra R K]
   [AddCommMonoid V] [Module R V] [Module K V] [IsScalarTower R K V]
   [AddCommMonoid W] [Module R W] [Module K W] [IsScalarTower R K W]
 
-theorem full_lattice_image (M : Submodule R V) [Submodule.IsLattice K M]
+theorem full_lattice_image (M : Submodule R V) [Submodule.IsSpanningLattice K M]
     (f : V →ₗ[K] W) (hf : Function.Surjective f) :
-    Submodule.IsLattice K (M.map (f.restrictScalars R)) where
-  fg := Submodule.IsLattice.fg.map (f.restrictScalars R)
+    Submodule.IsSpanningLattice K (M.map (f.restrictScalars R)) where
+  fg := Submodule.IsSpanningLattice.fg.map (f.restrictScalars R)
   span_eq_top := by
     rw [Submodule.map_coe]
     change Submodule.span K (f '' (M : Set V)) = ⊤
-    rw [← Submodule.map_span,Submodule.IsLattice.span_eq_top,Submodule.map_top,
+    rw [← Submodule.map_span,Submodule.IsSpanningLattice.span_eq_top,Submodule.map_top,
       LinearMap.range_eq_top.mpr hf]
 
 variable {G : Type*} [Monoid G]
@@ -54,8 +76,8 @@ def mapStable {ρ : Representation R G V} {τ : Representation R G W}
 theorem stable_image_full_lattice {ρ : Representation K G V} {τ : Representation K G W}
     (f : ρ.IntertwiningMap τ) (hf : Function.Surjective f)
     (S : Subrepresentation (restrictRep (R := R) ρ))
-    [Submodule.IsLattice K S.toSubmodule] :
-    Submodule.IsLattice K (mapStable (restrictIntertwiner f) S).toSubmodule :=
+    [Submodule.IsSpanningLattice K S.toSubmodule] :
+    Submodule.IsSpanningLattice K (mapStable (restrictIntertwiner f) S).toSubmodule :=
   full_lattice_image S.toSubmodule f.toLinearMap hf
 
 end Images
@@ -76,7 +98,7 @@ def integralBaseChangeLattice : Submodule R (L ⊗[R₀] M) :=
   LinearMap.range (integralBaseChangeMap R₀ R L M)
 
 theorem integral_base_change_full_lattice [Module.Finite R₀ M] :
-    Submodule.IsLattice L (integralBaseChangeLattice R₀ R L M) where
+    Submodule.IsSpanningLattice L (integralBaseChangeLattice R₀ R L M) where
   fg := Submodule.fg_range _
   span_eq_top := by
     apply top_unique

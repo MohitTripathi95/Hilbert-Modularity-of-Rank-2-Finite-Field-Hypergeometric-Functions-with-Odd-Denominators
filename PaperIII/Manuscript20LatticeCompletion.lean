@@ -14,25 +14,27 @@ section Lattice
 variable {R E : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
   [Field E] [Algebra R E] [IsFractionRing R E] [Module.IsTorsionFree R E]
 
-def integralBasis (M : Submodule R (Fin 2 → E)) [Submodule.IsLattice E M] :
+def integralBasis (M : Submodule R (Fin 2 → E)) [Submodule.IsSpanningLattice E M] :
     Module.Basis (Fin 2) R M :=
+  haveI : Module.Finite R M := Submodule.IsLattice.finite E M
+  haveI : Module.Free R M := Submodule.IsLattice.free E M
   Module.finBasisOfFinrankEq R M (by
-    rw [Submodule.IsLattice.finrank_of_pi E M]
+    rw [Submodule.IsFullLattice.finrank_eq E M]
     simp)
 
-def rationalBasis (M : Submodule R (Fin 2 → E)) [Submodule.IsLattice E M] :
+def rationalBasis (M : Submodule R (Fin 2 → E)) [Submodule.IsSpanningLattice E M] :
     Module.Basis (Fin 2) E (Fin 2 → E) :=
-  (integralBasis M).extendOfIsLattice E
+  (integralBasis M).extendOfIsFullLattice E
 
 theorem rationalBasis_value (M : Submodule R (Fin 2 → E))
-    [Submodule.IsLattice E M] (i : Fin 2) :
+    [Submodule.IsSpanningLattice E M] (i : Fin 2) :
     rationalBasis M i = (integralBasis M i : Fin 2 → E) :=
-  Module.Basis.extendOfIsLattice_apply E (integralBasis M) i
+  Module.Basis.extendOfIsFullLattice_apply E (integralBasis M) i
 
 variable {G : Type*} [Group G]
     (r : Representation E G (Fin 2 → E))
     (M : Subrepresentation (ArchiveCoefficientLattices.restrictRep (R := R) r))
-    [Submodule.IsLattice E M.toSubmodule]
+    [Submodule.IsSpanningLattice E M.toSubmodule]
 
 def stableIntegralMatrix : G →* Matrix (Fin 2) (Fin 2) R :=
   stableSubmoduleMatrix (ArchiveCoefficientLattices.restrictRep (R := R) r)
