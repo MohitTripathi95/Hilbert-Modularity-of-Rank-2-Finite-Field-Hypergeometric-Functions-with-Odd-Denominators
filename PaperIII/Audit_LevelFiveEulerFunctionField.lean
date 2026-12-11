@@ -9,6 +9,7 @@ import PaperIII.LevelFiveEulerFunctionField
 #print axioms PaperIII.LevelFiveEulerFunctionField.rawY
 #print axioms PaperIII.LevelFiveEulerFunctionField.normalizedY
 #print axioms PaperIII.LevelFiveEulerFunctionField.coordinate_eval
+#print axioms PaperIII.LevelFiveEulerFunctionField.baseHom_C
 #print axioms PaperIII.LevelFiveEulerFunctionField.x_transcendental
 #print axioms PaperIII.LevelFiveEulerFunctionField.x_ne_zero
 #print axioms PaperIII.LevelFiveEulerFunctionField.one_sub_x_ne_zero
