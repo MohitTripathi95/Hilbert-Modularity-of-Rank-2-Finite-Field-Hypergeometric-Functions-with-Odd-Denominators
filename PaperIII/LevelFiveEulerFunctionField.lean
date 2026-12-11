@@ -46,6 +46,10 @@ theorem coordinate_eval : (aeval (xCoord t) : K[X] →ₐ[K] EulerField t) = bas
   rw [aeval_X]
   rfl
 
+@[simp] theorem baseHom_C (a : K) :
+    baseHom t (C a) = algebraMap K (EulerField t) a := by
+  rw [← coordinate_eval,aeval_C]
+
 theorem x_transcendental : Transcendental K (xCoord t) := by
   apply transcendental_iff_injective.mpr
   rw [coordinate_eval]
