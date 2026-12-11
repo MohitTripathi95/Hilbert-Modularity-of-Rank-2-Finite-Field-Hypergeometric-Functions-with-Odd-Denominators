@@ -1054,3 +1054,17 @@ import PaperIII
 #print axioms PaperIII.LevelFiveRealOperator.invariantSpace
 #print axioms PaperIII.LevelFiveRealOperator.realOperator_preserves
 #print axioms PaperIII.LevelFiveRealOperator.invariantRealOperator
+
+#print axioms PaperIII.LevelFiveInvariantField.quotientField
+#print axioms PaperIII.LevelFiveInvariantField.u_mem
+#print axioms PaperIII.LevelFiveInvariantField.v_mem
+#print axioms PaperIII.LevelFiveInvariantField.recover_x
+#print axioms PaperIII.LevelFiveInvariantField.adjoin_y_eq_top
+#print axioms PaperIII.LevelFiveInvariantField.yPolynomial
+#print axioms PaperIII.LevelFiveInvariantField.yPolynomial_degree
+#print axioms PaperIII.LevelFiveInvariantField.yPolynomial_monic
+#print axioms PaperIII.LevelFiveInvariantField.yPolynomial_root
+#print axioms PaperIII.LevelFiveInvariantField.y_integral
+#print axioms PaperIII.LevelFiveInvariantField.quotient_degree_le_two
+#print axioms PaperIII.LevelFiveInvariantField.quotient_le_fixed
+#print axioms PaperIII.LevelFiveInvariantField.quotient_eq_fixed

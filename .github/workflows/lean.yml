@@ -297,6 +297,8 @@ jobs:
             module: LevelFiveQuotientCoordinates
           - component: integrated-LevelFiveRealOperator
             module: LevelFiveRealOperator
+          - component: integrated-LevelFiveInvariantField
+            module: LevelFiveInvariantField
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

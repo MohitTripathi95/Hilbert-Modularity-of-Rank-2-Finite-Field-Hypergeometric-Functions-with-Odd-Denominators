@@ -23,7 +23,7 @@ theorem finite_character_factors
       rw [map_mul,map_inv,h,inv_mul_cancel,map_one]
     have hm : ν (a⁻¹*b) = 1 := hj _ hk
     rw [map_mul,map_inv] at hm
-    exact (inv_mul_eq_one.mp hm).symm
+    exact inv_mul_eq_one.mp hm
   let lift : (extension K j ≃ₐ[K] extension K j) → AbsGal K :=
     fun a => Classical.choose (restriction_surjective K j a)
   have hl (a) : restriction K j (lift a) = a :=
@@ -38,7 +38,8 @@ theorem finite_character_factors
         calc ν (lift (a*b)) = ν (lift a*lift b) := hfib _ _ (by rw [hl,map_mul,hl,hl])
              _ = ν (lift a)*ν (lift b) := map_mul ν _ _ }
   refine ⟨j,χ,?_⟩
-  ext g
+  apply MonoidHom.ext
+  intro g
   change ν g = ν (lift (restriction K j g))
   exact hfib _ _ (by rw [hl])
 end

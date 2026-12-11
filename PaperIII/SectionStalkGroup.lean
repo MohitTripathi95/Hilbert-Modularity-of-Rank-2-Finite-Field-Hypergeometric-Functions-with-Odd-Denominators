@@ -48,8 +48,6 @@ theorem specAutomorphism_mul (σ τ : Ω ≃ₐ[K] Ω) :
   unfold specAutomorphism
   rw [← Spec.map_comp]
   congr 1
-  ext a
-  rfl
 
 set_option backward.isDefEq.respectTransparency false in
 theorem sectionPointEnd_one :

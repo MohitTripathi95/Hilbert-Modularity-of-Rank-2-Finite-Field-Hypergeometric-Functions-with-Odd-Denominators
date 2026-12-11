@@ -12,14 +12,15 @@ and fixed field are instantiated in the next part of this module. -/
 namespace PaperIII.LevelFiveEulerFunctionField
 open Polynomial IntermediateField
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 variable {K : Type*} [Field K] (t : K)
 
 def equation : (RatFunc K)[X] :=
   (ArchiveEulerScheme.eulerPolynomial 5 t).map (algebraMap K[X] (RatFunc K))
 
 theorem equation_irreducible : Irreducible (equation t) :=
-  ((ArchiveEulerScheme.euler_monic 5 t (by decide)).isPrimitive
-    .irreducible_iff_irreducible_map_fraction_map (K := RatFunc K)).mp
+  (Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map
+    (K := RatFunc K) (ArchiveEulerScheme.euler_monic 5 t (by decide)).isPrimitive).mp
     (ArchiveEulerScheme.euler_irreducible 5 t (by decide))
 
 instance equationFact : Fact (Irreducible (equation t)) := ⟨equation_irreducible t⟩
@@ -61,7 +62,10 @@ theorem one_sub_x_ne_zero : 1-xCoord t ≠ 0 := by
     intro h
     have hh := congrArg (fun p : K[X] => p.coeff 0) h
     simpa using hh
-  have hn := map_ne_zero_of_injective (baseHom_injective t) h
+  have hn : baseHom t _ ≠ 0 := by
+    intro hz
+    apply h
+    exact baseHom_injective t (hz.trans (map_zero (baseHom t)).symm)
   simpa [xCoord] using hn
 
 theorem other_branch_ne_zero : 1-algebraMap K (EulerField t) t*xCoord t ≠ 0 := by
@@ -69,7 +73,10 @@ theorem other_branch_ne_zero : 1-algebraMap K (EulerField t) t*xCoord t ≠ 0 :=
     intro h
     have hh := congrArg (fun p : K[X] => p.coeff 0) h
     simpa using hh
-  have hn := map_ne_zero_of_injective (baseHom_injective t) h
+  have hn : baseHom t _ ≠ 0 := by
+    intro hz
+    apply h
+    exact baseHom_injective t (hz.trans (map_zero (baseHom t)).symm)
   simpa [xCoord] using hn
 
 theorem raw_equation :
@@ -77,9 +84,13 @@ theorem raw_equation :
       (1-algebraMap K (EulerField t) t*xCoord t) := by
   have h := AdjoinRoot.eval₂_root (equation t)
   change (equation t).eval₂ (algebraMap (RatFunc K) (EulerField t)) (rawY t) = 0 at h
-  unfold equation ArchiveEulerScheme.eulerPolynomial at h
-  simp only [Polynomial.map_sub,Polynomial.map_pow,Polynomial.map_X,Polynomial.map_C,
-    Polynomial.eval₂_sub,Polynomial.eval₂_pow,Polynomial.eval₂_X,Polynomial.eval₂_C] at h
+  have he : equation t =
+      X^5-C (algebraMap K[X] (RatFunc K) (ArchiveEulerScheme.branchPolynomial 5 t)) := by
+    simp [equation,ArchiveEulerScheme.eulerPolynomial]
+  rw [he] at h
+  change (aeval (rawY t)) (X^5-C (algebraMap K[X] (RatFunc K)
+    (ArchiveEulerScheme.branchPolynomial 5 t))) = 0 at h
+  rw [map_sub,map_pow,aeval_X,aeval_C] at h
   have h' := sub_eq_zero.mp h
   change rawY t^5 = baseHom t (ArchiveEulerScheme.branchPolynomial 5 t) at h'
   simpa [ArchiveEulerScheme.branchPolynomial,xCoord,mul_assoc] using h'
@@ -132,7 +143,8 @@ theorem normalized_generates :
     exact Q.div_mem (hpoly p) (hpoly q)
   change Q = ⊤
   apply top_unique
-  intro a _
+  intro a ha
+  clear ha
   induction a using AdjoinRoot.induction_on with
   | ih p =>
     induction p using Polynomial.induction_on' with
@@ -147,7 +159,7 @@ theorem inverse_x_transcendental (ht : t ≠ 0) :
   have ha : IsAlgebraic K (algebraMap K (EulerField t) t) := isAlgebraic_algebraMap t
   have hm := (ha.isIntegral.mul h.isIntegral).isAlgebraic
   have hi := (IsAlgebraic.inv_iff (R := K)).mpr hm
-  have ht' : algebraMap K (EulerField t) t ≠ 0 := map_ne_zero ht
+  have ht' : algebraMap K (EulerField t) t ≠ 0 := ((map_ne_zero (algebraMap K (EulerField t))).mpr ht)
   have he : (algebraMap K (EulerField t) t*
       (algebraMap K (EulerField t) t*xCoord t)⁻¹)⁻¹ = xCoord t := by
     field_simp [ht',x_ne_zero t]
@@ -164,6 +176,7 @@ theorem inverseBase_polynomial (ht : t ≠ 0) (p : K[X]) :
       aeval ((algebraMap K (EulerField t) t*xCoord t)⁻¹) p := by
   unfold inverseBase
   rw [IsFractionRing.liftAlgHom_apply,IsFractionRing.lift_algebraMap]
+  rfl
 
 /-- Extend inversion of the rational parameter to the actual
 algebraic Euler field. The original root variable is recovered
@@ -174,7 +187,7 @@ theorem inverseRoot_equation (ht : t ≠ 0) :
   let a := algebraMap K (EulerField t) t
   let x := xCoord t
   let z := normalizedY t
-  have ha : a ≠ 0 := map_ne_zero ht
+  have ha : a ≠ 0 := ((map_ne_zero (algebraMap K (EulerField t))).mpr ht)
   have hx : x ≠ 0 := x_ne_zero t
   have h1 : 1-x ≠ 0 := one_sub_x_ne_zero t
   have h2 : 1-a*x ≠ 0 := other_branch_ne_zero t
@@ -193,10 +206,16 @@ theorem inverseRoot_equation (ht : t ≠ 0) :
     exact hi
   have hraw := (GPRVInversionChart.normalized_euler_equation 5 1 (by decide)
     a (a*x)⁻¹ ((1-(a*x)⁻¹)*z⁻¹) hinv).mpr hnorm
-  unfold equation ArchiveEulerScheme.eulerPolynomial
-  simp only [Polynomial.map_sub,Polynomial.map_pow,Polynomial.map_X,Polynomial.map_C,
-    Polynomial.eval₂_sub,Polynomial.eval₂_pow,Polynomial.eval₂_X,Polynomial.eval₂_C,
-    AlgHom.toRingHom_eq_coe]
+  have he : equation t =
+      X^5-C (algebraMap K[X] (RatFunc K) (ArchiveEulerScheme.branchPolynomial 5 t)) := by
+    simp [equation,ArchiveEulerScheme.eulerPolynomial]
+  rw [he]
+  change (Polynomial.eval₂RingHom (inverseBase t ht).toRingHom
+    ((1-(a*x)⁻¹)*z⁻¹)) (X^5-C (algebraMap K[X] (RatFunc K)
+      (ArchiveEulerScheme.branchPolynomial 5 t))) = 0
+  rw [map_sub,map_pow,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X,Polynomial.eval₂_C]
+  change ((1-(a*x)⁻¹)*z⁻¹)^5 -
+    inverseBase t ht (algebraMap K[X] (RatFunc K) (ArchiveEulerScheme.branchPolynomial 5 t)) = 0
   rw [inverseBase_polynomial]
   apply sub_eq_zero.mpr
   simpa [ArchiveEulerScheme.branchPolynomial,a,x,z,mul_assoc] using hraw
@@ -210,22 +229,26 @@ theorem inversion_x (ht : t ≠ 0) :
     inversionHom t ht (xCoord t) = (algebraMap K (EulerField t) t*xCoord t)⁻¹ := by
   change inversionHom t ht (AdjoinRoot.of (equation t)
     (algebraMap K[X] (RatFunc K) X)) = _
-  rw [inversionHom,AdjoinRoot.liftAlgHom_of,inverseBase_polynomial,aeval_X]
+  calc
+    inversionHom t ht (AdjoinRoot.of (equation t) (algebraMap K[X] (RatFunc K) X)) =
+        inverseBase t ht (algebraMap K[X] (RatFunc K) X) :=
+      AdjoinRoot.liftAlgHom_of _ _ _ _
+    _ = _ := by rw [inverseBase_polynomial,aeval_X]
 
 theorem inversion_y (ht : t ≠ 0) :
     inversionHom t ht (normalizedY t) = (normalizedY t)⁻¹ := by
-  have ha : algebraMap K (EulerField t) t ≠ 0 := map_ne_zero ht
+  have ha : algebraMap K (EulerField t) t ≠ 0 := ((map_ne_zero (algebraMap K (EulerField t))).mpr ht)
   have h1 : 1-(algebraMap K (EulerField t) t*xCoord t)⁻¹ ≠ 0 := by
     intro h
     have hh := congrArg Inv.inv ((sub_eq_zero.mp h).symm)
     simp only [inv_inv,inv_one] at hh
     exact other_branch_ne_zero t (sub_eq_zero.mpr hh.symm)
-  unfold normalizedY
-  rw [map_div₀,map_sub,map_one,inversion_x]
-  change ((1-(algebraMap K (EulerField t) t*xCoord t)⁻¹)*(normalizedY t)⁻¹)/
-    (1-(algebraMap K (EulerField t) t*xCoord t)⁻¹) = _
+  have hr : inversionHom t ht (rawY t) =
+      (1-(algebraMap K (EulerField t) t*xCoord t)⁻¹)*(normalizedY t)⁻¹ := by
+    exact AdjoinRoot.liftAlgHom_root _ _ _
+  conv_lhs => unfold normalizedY
+  rw [map_div₀,map_sub,map_one,inversion_x,hr]
   rw [mul_comm (1-(algebraMap K (EulerField t) t*xCoord t)⁻¹),mul_div_cancel_right₀ _ h1]
-  rfl
 
 /-- The actual endomorphism is an involution because its square
 fixes the generators of the whole Euler field. -/
@@ -238,7 +261,6 @@ theorem inversion_square (ht : t ≠ 0) :
       one_mem' := map_one g
       add_mem' := by intro a b ha hb; change g a = a at ha; change g b = b at hb; simp [ha,hb]
       mul_mem' := by intro a b ha hb; change g a = a at ha; change g b = b at hb; simp [ha,hb]
-      neg_mem' := by intro a ha; change g a = a at ha; simp [ha]
       inv_mem' := by intro a ha; change g a = a at ha; simp [ha]
       algebraMap_mem' := g.commutes }
   have hx : xCoord t ∈ H := by
@@ -246,7 +268,7 @@ theorem inversion_square (ht : t ≠ 0) :
     rw [inversion_x,map_inv₀,map_mul,AlgHom.commutes,inversion_x]
     exact congrArg Prod.fst
       (GPRVInversionChart.inversion_twice (algebraMap K (EulerField t) t)
-        (xCoord t) (normalizedY t) (map_ne_zero ht) (x_ne_zero t))
+        (xCoord t) (normalizedY t) (((map_ne_zero (algebraMap K (EulerField t))).mpr ht)) (x_ne_zero t))
   have hy : normalizedY t ∈ H := by
     change inversionHom t ht (inversionHom t ht (normalizedY t)) = normalizedY t
     rw [inversion_y,map_inv₀,inversion_y,inv_inv]
@@ -259,7 +281,8 @@ theorem inversion_square (ht : t ≠ 0) :
       subst a
       exact hy
   rw [normalized_generates] at hle
-  ext a
+  apply AlgHom.ext
+  intro a
   have hmem : a ∈ H := hle (by trivial)
   exact hmem
 
