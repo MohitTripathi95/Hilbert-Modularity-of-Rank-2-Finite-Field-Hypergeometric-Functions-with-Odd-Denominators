@@ -2,6 +2,9 @@ name: Paper II exact-source reuse
 on:
   push:
     paths:
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
       - 'docs/paperii-reuse-manifest.json'
       - 'scripts/stage-paperii-reuse.py'
       - 'PaperIII/ReusePaperII/**'
@@ -43,7 +46,7 @@ jobs:
         run: |
           lean --version
           lake exe cache get
-          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
       - name: Compile exact reused proofs and manuscript bridges
         run: |
           set -o pipefail

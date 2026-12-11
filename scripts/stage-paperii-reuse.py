@@ -15,9 +15,9 @@ def checked_text(*args):
     return git(*args).decode().strip()
 assert checked_text("rev-parse", "HEAD") == manifest["commit"]
 assert checked_text("rev-parse", "HEAD^{tree}") == manifest["tree"]
-assert P("lean-toolchain").read_text().strip() == manifest["lean"]
+assert P("lean-toolchain").read_text().strip() == manifest["target_lean"]
 assert checked_text("show", "HEAD:lean-toolchain") == manifest["lean"]
-assert next(x["rev"] for x in json.loads(P("lake-manifest.json").read_text())["packages"] if x["name"]=="mathlib") == manifest["mathlib"]
+assert next(x["rev"] for x in json.loads(P("lake-manifest.json").read_text())["packages"] if x["name"]=="mathlib") == manifest["target_mathlib"]
 source_manifest = json.loads(git("show", "HEAD:lake-manifest.json"))
 assert next(x["rev"] for x in source_manifest["packages"] if x["name"]=="mathlib") == manifest["mathlib"]
 roots = ["PaperIIClean." + x for x in track["roots"]]

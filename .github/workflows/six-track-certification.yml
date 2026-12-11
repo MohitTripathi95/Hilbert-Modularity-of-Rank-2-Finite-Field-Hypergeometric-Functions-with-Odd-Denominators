@@ -2,6 +2,9 @@ name: Six-track manuscript certification
 on:
   push:
     paths:
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
       - 'PaperIII/ActualIntegralLevelt.lean'
       - 'PaperIII/ActualLevelFiveField.lean'
       - 'PaperIII/ActualEllipticCertificates.lean'

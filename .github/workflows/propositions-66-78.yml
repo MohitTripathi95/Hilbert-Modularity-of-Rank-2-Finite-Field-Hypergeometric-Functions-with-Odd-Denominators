@@ -2,6 +2,9 @@ name: Propositions 66 and 78 independent certification replay
 on:
   push:
     paths:
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
       - 'PaperIII/ManuscriptPropositions66And78.lean'
       - 'PaperIII/Audit_ManuscriptPropositions66And78.lean'
       - 'PaperIII/ParallelElementary.lean'

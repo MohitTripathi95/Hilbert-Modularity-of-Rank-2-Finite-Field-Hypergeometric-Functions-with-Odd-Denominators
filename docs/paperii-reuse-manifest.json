@@ -95,5 +95,7 @@
         48
       ]
     }
-  }
+  },
+  "target_lean": "leanprover/lean4:v4.36.0",
+  "target_mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 }

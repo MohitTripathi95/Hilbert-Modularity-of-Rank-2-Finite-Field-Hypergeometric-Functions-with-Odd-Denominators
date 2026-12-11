@@ -4,6 +4,9 @@ name: Chebotarev Paper III integration
 on:
   push:
     paths:
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
       - '.github/workflows/chebotarev-port.yml'
       - 'PaperIII/ExternalChebotarevBridge.lean'
       - 'PaperIII/Audit_ExternalChebotarevBridge.lean'
