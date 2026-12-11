@@ -76,6 +76,7 @@ jobs:
           name: paperii-reuse-${{ matrix.track }}-${{ matrix.replay }}
           path: |
             paperii-reuse-evidence.json
+            paperii-compatibility-evidence.json
             PaperIIReuseAudit.lean
             reuse-build.txt
             reuse-audit.txt

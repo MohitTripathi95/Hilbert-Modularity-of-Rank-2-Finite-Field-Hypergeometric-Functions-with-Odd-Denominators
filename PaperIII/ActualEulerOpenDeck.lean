@@ -124,10 +124,11 @@ theorem openDeckMap_mul (z w : rootsOfUnity N K) :
 def openDeckAut :
     rootsOfUnity N K →* (Aut (branchFreeScheme N t))ᵐᵒᵖ where
   toFun z := MulOpposite.op
-    (CategoryTheory.Aut.of { hom := openDeckMap N t z
-      inv := openDeckMap N t z⁻¹
-      hom_inv_id := by rw [← openDeckMap_mul]; simp [openDeckMap_one]
-      inv_hom_id := by rw [← openDeckMap_mul]; simp [openDeckMap_one] })
+    (CategoryTheory.Aut.of
+      { hom := openDeckMap N t z
+        inv := openDeckMap N t z⁻¹
+        hom_inv_id := by rw [← openDeckMap_mul]; simp [openDeckMap_one]
+        inv_hom_id := by rw [← openDeckMap_mul]; simp [openDeckMap_one] })
   map_one' := by
     apply MulOpposite.unop_injective
     apply CategoryTheory.Aut.ext

@@ -51,10 +51,11 @@ variable (K E : Type u) [Field K] [Field E] [Algebra K E]
 
 def fieldPointGaloisAut : (E ≃ₐ[K] E) →* (Aut (fieldPoint K E))ᵐᵒᵖ where
   toFun σ := MulOpposite.op
-    (CategoryTheory.Aut.of { hom := fieldPointMap K E σ
-      inv := fieldPointMap K E σ⁻¹
-      hom_inv_id := by rw [← fieldPointMap_mul]; simp
-      inv_hom_id := by rw [← fieldPointMap_mul]; simp })
+    (CategoryTheory.Aut.of
+      { hom := fieldPointMap K E σ
+        inv := fieldPointMap K E σ⁻¹
+        hom_inv_id := by rw [← fieldPointMap_mul]; simp
+        inv_hom_id := by rw [← fieldPointMap_mul]; simp })
   map_one' := by
     apply MulOpposite.unop_injective
     apply CategoryTheory.Aut.ext

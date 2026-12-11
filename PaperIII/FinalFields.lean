@@ -20,7 +20,7 @@ theorem cyclic_tower_aux (A : Type u) [Field A] (n : ℕ) :
     ∀ (B : Type u) [Field B] [Algebra A B] [FiniteDimensional A B]
       [IsAbelianGalois A B], Module.finrank A B = n → CyclicTower A B := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro B _ _ _ _ hn
     by_cases h : n = 1
     · exact CyclicTower.base B (hn.trans h)

@@ -47,6 +47,34 @@ for path, blob, _ in seen.values():
     assert not path.exists(), "Refusing overwrite: " + str(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(blob)
+# Local v4.36 compatibility edits AFTER exact source verification.
+# The original blob hashes above remain the provenance record.
+compat_edits = [
+    ("PaperIIClean/ActualEulerScheme.lean",
+     "  Polynomial.natDegree_X_pow_sub_C\n",
+     "  Polynomial.natDegree_X_pow_sub_C _\n"),
+    ("PaperIIClean/PadicLattice24.lean",
+     "    rw [norm_mul, Padic.norm_p_pow, zpow_neg, zpow_natCast]",
+     "    rw [PadicInt.mem_subring_iff, norm_mul, Padic.norm_p_pow, zpow_neg, zpow_natCast]"),
+    ("PaperIIClean/AlgebraicClosureClusters.lean",
+     "  Valuation.map (scaleValues c) (scaleValues_strictMono c hc).monotone w",
+     "  Valuation.map { toMonoidWithZeroHom := scaleValues c, monotone' := (scaleValues_strictMono c hc).monotone } w"),
+]
+compatibility = {}
+for name, old, new in compat_edits:
+    path = P(name)
+    if not path.exists():
+        continue
+    original = path.read_text()
+    assert original.count(old) == 1, ("Unexpected exact source", name)
+    revised = original.replace(old, new)
+    path.write_text(revised)
+    compatibility[name] = {"original_sha256": hashlib.sha256(original.encode()).hexdigest(),
+                           "patched_sha256": hashlib.sha256(revised.encode()).hexdigest(),
+                           "old": old, "new": new}
+# Preserve explicit patch evidence alongside the exact source closure.
+P("paperii-compatibility-evidence.json").write_text(json.dumps(compatibility, indent=2) + "\n")
+
 # Preserve the upstream library's original autoImplicit option.
 with P("lakefile.toml").open("a") as f:
     f.write('\n[[lean_lib]]\nname = "PaperIIClean"\nleanOptions = { autoImplicit = false }\n')
