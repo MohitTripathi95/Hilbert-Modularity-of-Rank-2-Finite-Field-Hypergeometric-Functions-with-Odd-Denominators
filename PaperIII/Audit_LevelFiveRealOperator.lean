@@ -1,0 +1,9 @@
+import PaperIII.LevelFiveRealOperator
+
+#print axioms PaperIII.LevelFiveRealOperator.realOperator
+#print axioms PaperIII.LevelFiveRealOperator.realOperator_quadratic
+#print axioms PaperIII.LevelFiveRealOperator.involution_commute_realOperator
+#print axioms PaperIII.LevelFiveRealOperator.commuting_frobenius_realOperator
+#print axioms PaperIII.LevelFiveRealOperator.invariantSpace
+#print axioms PaperIII.LevelFiveRealOperator.realOperator_preserves
+#print axioms PaperIII.LevelFiveRealOperator.invariantRealOperator

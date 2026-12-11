@@ -1,0 +1,13 @@
+import PaperIII.SectionStalkGroup
+
+#print axioms PaperIII.SectionStalkGroup.specAutomorphism_one
+#print axioms PaperIII.SectionStalkGroup.specAutomorphism_mul
+#print axioms PaperIII.SectionStalkGroup.sectionPointEnd_one
+#print axioms PaperIII.SectionStalkGroup.sectionPointEnd_mul
+#print axioms PaperIII.SectionStalkGroup.sectionStalkEnd_one
+#print axioms PaperIII.SectionStalkGroup.sectionStalkEnd_mul
+#print axioms PaperIII.SectionStalkGroup.sectionStalkRepresentation
+#print axioms PaperIII.SectionStalkGroup.smallEtaleFiber
+#print axioms PaperIII.SectionStalkGroup.smallEtaleFiberEnd
+#print axioms PaperIII.SectionStalkGroup.smallEtaleFiberEnd_one
+#print axioms PaperIII.SectionStalkGroup.smallEtaleFiberEnd_mul
