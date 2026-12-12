@@ -1,3 +1,8 @@
+import PaperIII.SectionQuotientEquivariance
+import PaperIII.LatticeEnlargementAssembly
+import PaperIII.EdgeCoefficientTower
+import PaperIII.LevelFiveActualFixedField
+import PaperIII.EulerWeightedTrace
 import PaperIII.EulerPrimitiveFrobenius
 import PaperIII.LevelFiveEulerFunctionField
 import PaperIII.AbsoluteFrobeniusCompactness
@@ -1110,3 +1115,25 @@ import PaperIII
 #print axioms PaperIII.EulerPrimitiveFrobenius.characterSpace_rank_two
 #print axioms PaperIII.EulerPrimitiveFrobenius.deck_aut_comm
 #print axioms PaperIII.EulerPrimitiveFrobenius.characterProjector_aut_comm
+
+#print axioms PaperIII.EulerWeightedTrace.weighted_trace
+
+#print axioms PaperIII.LevelFiveActualFixedField.normalized_square_ne_one
+#print axioms PaperIII.LevelFiveActualFixedField.normalized_sub_one_ne_zero
+#print axioms PaperIII.LevelFiveActualFixedField.inversion_moves_normalized
+#print axioms PaperIII.LevelFiveActualFixedField.actualQuotientField
+#print axioms PaperIII.LevelFiveActualFixedField.actual_quotient_eq_fixed
+#print axioms PaperIII.LevelFiveActualFixedField.actual_quotient_sextic
+
+#print axioms PaperIII.EdgeCoefficientTower.commonField
+#print axioms PaperIII.EdgeCoefficientTower.sourceEmbedding
+#print axioms PaperIII.EdgeCoefficientTower.targetEmbedding
+#print axioms PaperIII.EdgeCoefficientTower.common_field_finite
+#print axioms PaperIII.EdgeCoefficientTower.common_prime_exists
+#print axioms PaperIII.EdgeCoefficientTower.common_prime_over_source
+
+#print axioms PaperIII.LatticeEnlargementAssembly.arbitrary_lattice_enlargement
+
+#print axioms PaperIII.SectionQuotientEquivariance.quotientAction
+#print axioms PaperIII.SectionQuotientEquivariance.quotientAction_commutes
+#print axioms PaperIII.SectionQuotientEquivariance.actual_section_reduction

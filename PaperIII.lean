@@ -167,3 +167,8 @@ import PaperIII.LevelFiveRealOperator
 import PaperIII.LevelFiveInvariantField
 import PaperIII.LevelFiveEulerFunctionField
 import PaperIII.EulerPrimitiveFrobenius
+import PaperIII.EulerWeightedTrace
+import PaperIII.LevelFiveActualFixedField
+import PaperIII.EdgeCoefficientTower
+import PaperIII.LatticeEnlargementAssembly
+import PaperIII.SectionQuotientEquivariance

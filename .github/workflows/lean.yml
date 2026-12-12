@@ -303,6 +303,16 @@ jobs:
             module: LevelFiveEulerFunctionField
           - component: integrated-EulerPrimitiveFrobenius
             module: EulerPrimitiveFrobenius
+          - component: integrated-EulerWeightedTrace
+            module: EulerWeightedTrace
+          - component: integrated-LevelFiveActualFixedField
+            module: LevelFiveActualFixedField
+          - component: integrated-EdgeCoefficientTower
+            module: EdgeCoefficientTower
+          - component: integrated-LatticeEnlargementAssembly
+            module: LatticeEnlargementAssembly
+          - component: integrated-SectionQuotientEquivariance
+            module: SectionQuotientEquivariance
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
