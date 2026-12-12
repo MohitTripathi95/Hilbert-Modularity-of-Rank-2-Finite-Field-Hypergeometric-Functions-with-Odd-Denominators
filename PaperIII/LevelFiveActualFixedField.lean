@@ -49,13 +49,16 @@ def actualQuotientField : IntermediateField K (EulerField t) :=
 
 theorem actual_quotient_eq_fixed (ht : t ≠ 0) :
     actualQuotientField t = FixedBy.intermediateField K (EulerField t) (inversion t ht) := by
-  have ha : algebraMap K (EulerField t) t ≠ 0 := (map_ne_zero _).mpr ht
+  have ha : algebraMap K (EulerField t) t ≠ 0 := (_root_.map_ne_zero _).mpr ht
   apply quotient_eq_fixed K t (xCoord t) (normalizedY t) (inversion t ht)
   · exact inversion_x t ht
   · exact inversion_y t ht
   · exact inversion_moves_normalized t ht
   · exact ha
-  · exact mul_ne_zero (by norm_num) ha
+  · have htwo : (2 : EulerField t) ≠ 0 := by
+      have h := (_root_.map_ne_zero (algebraMap K (EulerField t))).mpr (show (2 : K) ≠ 0 by norm_num)
+      simpa only [map_ofNat] using h
+    exact mul_ne_zero htwo ha
   · exact x_ne_zero t
   · exact normalized_ne_zero t
   · exact normalized_sub_one_ne_zero t
