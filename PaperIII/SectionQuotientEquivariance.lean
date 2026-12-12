@@ -31,8 +31,8 @@ local notation "F" => stalk U Ω R (sectionGeometricPoint U K Ω ξ)
 
 def quotientAction (σ : Ω ≃ₐ[K] Ω)
     {T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)}
-    (μ : T ⟶ T) : cokernel (F.map μ) ⟶ cokernel (F.map μ) :=
-  cokernel.desc (F.map μ) ((sectionStalkEnd U K Ω ξ R σ).app T ≫ cokernel.π (F.map μ)) (by
+    (μ : T ⟶ T) : cokernel ((F).map μ) ⟶ cokernel ((F).map μ) :=
+  cokernel.desc ((F).map μ) ((sectionStalkEnd U K Ω ξ R σ).app T ≫ cokernel.π ((F).map μ)) (by
     rw [← Category.assoc, sectionStalkEnd_naturality, Category.assoc,
       cokernel.condition, comp_zero])
 
@@ -43,10 +43,10 @@ theorem quotientAction_commutes (σ : Ω ≃ₐ[K] Ω)
       (specializationReduction U K Ω R ξ μ).hom =
     (specializationReduction U K Ω R ξ μ).hom ≫
       quotientAction U K Ω ξ R σ μ := by
-  apply (cancel_epi (F.map (cokernel.π μ))).mp
+  apply (cancel_epi ((F).map (cokernel.π μ))).mp
   rw [← Category.assoc,sectionStalkEnd_reduction,← Category.assoc]
-  rw [show F.map (cokernel.π μ) ≫ (specializationReduction U K Ω R ξ μ).hom =
-    cokernel.π (F.map μ) from stalkReduction_quotient U Ω R _ μ]
+  rw [show (F).map (cokernel.π μ) ≫ (specializationReduction U K Ω R ξ μ).hom =
+    cokernel.π ((F).map μ) from stalkReduction_quotient U Ω R _ μ]
   exact (cokernel.π_desc _ _ _).symm
 
 theorem actual_section_reduction {A k : Type*} [CommRing A] [Field k]
