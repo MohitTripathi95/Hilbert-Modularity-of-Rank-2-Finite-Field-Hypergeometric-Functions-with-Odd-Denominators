@@ -51,7 +51,7 @@ for path, blob, _ in seen.values():
 # Local v4.36 compatibility edits AFTER exact source verification.
 # The original blob hashes above remain the provenance record.
 compat_edits = [
-    ("PaperIIClean/CompletedCuspParity.lean", "  Sheaf.Hom.mk\n    { app := fun U => by", "  CategoryTheory.ObjectProperty.FullSubcategory.homMk\n    { app := fun U => by"),
+    ("PaperIIClean/CompletedCuspParity.lean", "  Sheaf.Hom.mk\n    { app := fun U => by", "  CategoryTheory.ObjectProperty.homMk\n    { app := fun U => by"),
     ("PaperIIClean/CompletedCuspParity.lean", "  apply e.commRingCatIsoToRingEquiv.injective\n  change e.hom (scalarSectionAt (Xc) (structuralCoefficient sC c) U01) =", "  have hinj : Function.Injective (fun x : Γ(Xc,U01) => e.hom x) := by\n    intro x y hxy\n    simpa only [Iso.hom_inv_id_apply] using congrArg (fun z => e.inv z) hxy\n  apply hinj\n  change e.hom (scalarSectionAt (Xc) (structuralCoefficient sC c) U01) ="),
     ("PaperIIClean/CompletionDegreeBound.lean",
      "      ({algebraMap F (w.adicCompletion F)\n        (IsCyclotomicExtension.zeta (p.1^(a+1)) ℚ F)} :",

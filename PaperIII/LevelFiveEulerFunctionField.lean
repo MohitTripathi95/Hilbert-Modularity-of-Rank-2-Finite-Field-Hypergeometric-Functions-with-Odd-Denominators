@@ -124,6 +124,8 @@ theorem raw_recover : rawY t = normalizedY t*(1-xCoord t) := by
   unfold normalizedY
   exact (div_mul_cancel₀ _ (one_sub_x_ne_zero t)).symm
 
+set_option maxHeartbeats 2000000 in
+set_option backward.isDefEq.respectTransparency true in
 /-- Polynomial closure is proved with abstract rings, before specializing
 to the deeply nested rational-function quotient. -/
 private theorem polynomial_image_mem {R S : Type*} [CommRing R] [CommRing S]
@@ -135,11 +137,14 @@ private theorem polynomial_image_mem {R S : Type*} [CommRing R] [CommRing S]
     P (f p) := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
-    rw [map_add]
-    exact hadd _ _ hp hq
+    exact Eq.mpr (congrArg P (f.map_add p q)) (hadd _ _ hp hq)
   | monomial n b =>
-    rw [← C_mul_X_pow_eq_monomial, map_mul, map_pow]
-    exact hmul _ _ (hc b) (hpow _ hx n)
+    have he : f (monomial n b) = f (C b) * (f X)^n :=
+      (congrArg (fun q : R[X] => f q)
+        (show monomial n b = C b * X^n from C_mul_X_pow_eq_monomial.symm)).trans
+        ((f.map_mul (C b) (X^n)).trans
+          (congrArg (fun z : S => f (C b) * z) (f.map_pow X n)))
+    exact Eq.mpr (congrArg P he) (hmul _ _ (hc b) (hpow _ hx n))
 
 set_option maxHeartbeats 2000000 in
 /-- The actual Euler field is generated over the constant field by
