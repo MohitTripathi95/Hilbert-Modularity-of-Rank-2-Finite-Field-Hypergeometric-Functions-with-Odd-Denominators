@@ -1,0 +1,77 @@
+name: Seven-target mathematical continuation
+on:
+  push:
+    paths:
+      - '.github/workflows/seven-target-campaign.yml'
+      - 'PaperIII/EulerWeightedTrace.lean'
+      - 'PaperIII/Audit_EulerWeightedTrace.lean'
+      - 'PaperIII/LevelFiveActualFixedField.lean'
+      - 'PaperIII/Audit_LevelFiveActualFixedField.lean'
+      - 'PaperIII/EdgeCoefficientTower.lean'
+      - 'PaperIII/Audit_EdgeCoefficientTower.lean'
+      - 'PaperIII/LatticeEnlargementAssembly.lean'
+      - 'PaperIII/Audit_LatticeEnlargementAssembly.lean'
+      - 'PaperIII/SectionQuotientEquivariance.lean'
+      - 'PaperIII/Audit_SectionQuotientEquivariance.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-component:
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [EulerWeightedTrace, LevelFiveActualFixedField, EdgeCoefficientTower, LatticeEnlargementAssembly, SectionQuotientEquivariance, Manuscript20FinalComparison, PairwisePromotionFromIso, FiniteAlgebraicCharacter]
+        replay: [1, 2]
+    name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if curl --retry 3 --retry-delay 5 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        run: |
+          for attempt in 1 2 3; do
+            if lake exe cache get; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+      - name: Verify component
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          for attempt in 1 2 3; do
+            if lean --version; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+          lake build "+PaperIII.$MODULE"
+          set -o pipefail
+          lake env lean "PaperIII/Audit_$MODULE.lean" | tee audit.txt
+          python3 - <<'PY'
+          import os,re
+          s=open('audit.txt').read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          expected=sum(l.startswith('#print axioms ') for l in open('PaperIII/Audit_'+os.environ['MODULE']+'.lean'))
+          if len(entries)+s.count('does not depend on any axioms') != expected:
+              raise SystemExit('Incomplete audit')
+          for entry in entries:
+              bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
+              if bad: raise SystemExit(f'Unapproved axioms: {bad}')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-${{ matrix.module }}-${{ matrix.replay }}
+          path: |
+            audit.txt
+            lake-manifest.json

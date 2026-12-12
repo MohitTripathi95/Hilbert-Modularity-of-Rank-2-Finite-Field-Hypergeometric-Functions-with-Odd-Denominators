@@ -1,0 +1,8 @@
+import PaperIII.LevelFiveActualFixedField
+
+#print axioms PaperIII.LevelFiveActualFixedField.normalized_square_ne_one
+#print axioms PaperIII.LevelFiveActualFixedField.normalized_sub_one_ne_zero
+#print axioms PaperIII.LevelFiveActualFixedField.inversion_moves_normalized
+#print axioms PaperIII.LevelFiveActualFixedField.actualQuotientField
+#print axioms PaperIII.LevelFiveActualFixedField.actual_quotient_eq_fixed
+#print axioms PaperIII.LevelFiveActualFixedField.actual_quotient_sextic

@@ -58,3 +58,4 @@ import PaperIII.ExternalChebotarevBridge
 #print axioms PaperIII.ExternalChebotarevBridge.finiteCharacterRealization_value
 #print axioms PaperIII.ExternalChebotarevBridge.finiteCharacterRealization_continuous
 #print axioms PaperIII.ExternalChebotarevBridge.manuscript32_common_finite_character
+#print axioms PaperIII.ExternalChebotarevBridge.unramified_trace_unique

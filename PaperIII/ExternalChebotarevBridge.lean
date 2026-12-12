@@ -1149,5 +1149,16 @@ theorem manuscript32_common_finite_character {E I : Type*} [Field E] [NumberFiel
   exact ⟨(hs i p hp hpr).1,(hs i p hp hpr).2,
     finiteCharacterRealization_value j nu (iota i) (chosenArithmeticFrobenius p)⟩
 
+/-- The trace assigned at a prime by any finite unramified quotient is
+unique, even when the two choices of finite normal extension differ. -/
+theorem unramified_trace_unique
+    (r : AbsoluteGaloisQuotients.AbsGal K →* Matrix (Fin 2) (Fin 2) k)
+    (p : Ideal (𝓞 K)) (hp : p.IsPrime) (a b : k)
+    (ha : HasUnramifiedTrace r p a) (hb : HasUnramifiedTrace r p b) :
+    a = b :=
+  (unramified_trace_eq_arithmetic r p hp a ha).symm.trans
+    (unramified_trace_eq_arithmetic r p hp b hb)
+
+
 end
 end PaperIII.ExternalChebotarevBridge

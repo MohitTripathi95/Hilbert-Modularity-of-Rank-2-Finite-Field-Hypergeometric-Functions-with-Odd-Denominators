@@ -1,0 +1,5 @@
+import PaperIII.SectionQuotientEquivariance
+
+#print axioms PaperIII.SectionQuotientEquivariance.quotientAction
+#print axioms PaperIII.SectionQuotientEquivariance.quotientAction_commutes
+#print axioms PaperIII.SectionQuotientEquivariance.actual_section_reduction
