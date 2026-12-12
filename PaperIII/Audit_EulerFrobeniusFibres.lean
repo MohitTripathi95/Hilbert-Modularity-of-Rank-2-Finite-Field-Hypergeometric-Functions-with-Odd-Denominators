@@ -1,0 +1,7 @@
+import PaperIII.EulerFrobeniusFibres
+
+#print axioms PaperIII.EulerFrobeniusFibres.residueDeck
+#print axioms PaperIII.EulerFrobeniusFibres.residueDeck_power
+#print axioms PaperIII.EulerFrobeniusFibres.fibre_arithmetic_frobenius
+#print axioms PaperIII.EulerFrobeniusFibres.twisted_fixed_iff
+#print axioms PaperIII.EulerFrobeniusFibres.normalized_euler_frobenius

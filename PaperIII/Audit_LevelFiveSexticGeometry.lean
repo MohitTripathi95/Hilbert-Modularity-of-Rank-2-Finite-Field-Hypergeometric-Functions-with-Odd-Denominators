@@ -1,0 +1,18 @@
+import PaperIII.LevelFiveSexticGeometry
+
+#print axioms PaperIII.LevelFiveSexticGeometry.dicksonFive
+#print axioms PaperIII.LevelFiveSexticGeometry.sextic
+#print axioms PaperIII.LevelFiveSexticGeometry.sextic_degree
+#print axioms PaperIII.LevelFiveSexticGeometry.sextic_eval
+#print axioms PaperIII.LevelFiveSexticGeometry.sextic_derivative_eval
+#print axioms PaperIII.LevelFiveSexticGeometry.no_multiple_root
+#print axioms PaperIII.LevelFiveSexticGeometry.sextic_separable
+#print axioms PaperIII.LevelFiveSexticGeometry.doubleEquation
+#print axioms PaperIII.LevelFiveSexticGeometry.affineChart
+#print axioms PaperIII.LevelFiveSexticGeometry.chartToLine
+#print axioms PaperIII.LevelFiveSexticGeometry.doubleEquation_monic
+#print axioms PaperIII.LevelFiveSexticGeometry.chart_finite
+#print axioms PaperIII.LevelFiveSexticGeometry.infinityPolynomial
+#print axioms PaperIII.LevelFiveSexticGeometry.chart_overlap_equation
+#print axioms PaperIII.LevelFiveSexticGeometry.infinity_value
+#print axioms PaperIII.LevelFiveSexticGeometry.infinity_nonzero_y_derivative
