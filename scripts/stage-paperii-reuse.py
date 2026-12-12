@@ -51,6 +51,9 @@ for path, blob, _ in seen.values():
 # Local v4.36 compatibility edits AFTER exact source verification.
 # The original blob hashes above remain the provenance record.
 compat_edits = [
+    ("PaperIIClean/CompletionDegreeBound.lean",
+     "      ({algebraMap F (w.adicCompletion F)\n        (IsCyclotomicExtension.zeta (p.1^(a+1)) ℚ F)} :",
+     "      ({(algebraMap F (w.adicCompletion F)\n        (IsCyclotomicExtension.zeta (p.1^(a+1)) ℚ F))} :"),
     ("PaperIIClean/LocalCyclotomicCompletion.lean",
      "  exact (HeightOneSpectrum.valuation_liesOver L v w x).symm",
      "  rw [Ideal.ramificationIdx'_eq_ramificationIdx v.asIdeal w.asIdeal v.ne_bot]\n  exact (HeightOneSpectrum.valuation_liesOver L v w x).symm"),

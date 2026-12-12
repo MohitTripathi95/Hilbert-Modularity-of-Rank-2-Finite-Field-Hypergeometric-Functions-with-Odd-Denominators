@@ -124,9 +124,9 @@ theorem raw_recover : rawY t = normalizedY t*(1-xCoord t) := by
   unfold normalizedY
   exact (div_mul_cancel₀ _ (one_sub_x_ne_zero t)).symm
 
+set_option maxHeartbeats 2000000 in
 /-- The actual Euler field is generated over the constant field by
 the two normalized coordinates. -/
-set_option maxHeartbeats 2000000 in
 theorem normalized_generates :
     IntermediateField.adjoin K ({xCoord t,normalizedY t} : Set (EulerField t)) = ⊤ := by
   let Q := IntermediateField.adjoin K ({xCoord t,normalizedY t} : Set (EulerField t))
@@ -152,13 +152,21 @@ theorem normalized_generates :
   apply top_unique
   intro a ha
   clear ha
-  induction a using AdjoinRoot.induction_on with
-  | ih p =>
+  let mk : (RatFunc K)[X] →+* EulerField t := AdjoinRoot.mk (equation t)
+  have hm (p : (RatFunc K)[X]) : mk p ∈ Q := by
     induction p using Polynomial.induction_on' with
-    | add p q hp hq => rw [map_add]; exact Q.add_mem hp hq
+    | add p q hp hq =>
+      rw [map_add mk]
+      exact Q.add_mem hp hq
     | monomial n b =>
-      rw [← C_mul_X_pow_eq_monomial,map_mul,map_pow,AdjoinRoot.mk_C,AdjoinRoot.mk_X]
+      rw [← C_mul_X_pow_eq_monomial, map_mul mk, map_pow mk]
+      have hc : mk (C b) = algebraMap (RatFunc K) (EulerField t) b := by
+        exact AdjoinRoot.mk_C (equation t) b
+      have hx' : mk X = rawY t := rfl
+      rw [hc,hx']
       exact Q.mul_mem (hrat b) (pow_mem hr n)
+  induction a using AdjoinRoot.induction_on with
+  | ih p => exact hm p
 
 theorem inverse_x_transcendental (ht : t ≠ 0) :
     Transcendental K ((algebraMap K (EulerField t) t*xCoord t)⁻¹) := by
@@ -185,10 +193,10 @@ theorem inverseBase_polynomial (ht : t ≠ 0) (p : K[X]) :
   rw [IsFractionRing.liftAlgHom_apply,IsFractionRing.lift_algebraMap]
   rfl
 
+set_option maxHeartbeats 2000000 in
 /-- Extend inversion of the rational parameter to the actual
 algebraic Euler field. The original root variable is recovered
 from the inverted normalized coordinate. -/
-set_option maxHeartbeats 2000000 in
 theorem inverseRoot_equation (ht : t ≠ 0) :
     (equation t).eval₂ (inverseBase t ht).toRingHom
       ((1-(algebraMap K (EulerField t) t*xCoord t)⁻¹)*(normalizedY t)⁻¹) = 0 := by
@@ -219,10 +227,7 @@ theorem inverseRoot_equation (ht : t ≠ 0) :
     simp [equation,ArchiveEulerScheme.eulerPolynomial]
   refine (congrArg (fun p : (RatFunc K)[X] =>
     p.eval₂ (inverseBase t ht).toRingHom ((1-(a*x)⁻¹)*z⁻¹)) he).trans ?_
-  change (Polynomial.eval₂RingHom (inverseBase t ht).toRingHom
-    ((1-(a*x)⁻¹)*z⁻¹)) (X^5-C (algebraMap K[X] (RatFunc K)
-      (ArchiveEulerScheme.branchPolynomial 5 t))) = 0
-  rw [map_sub,map_pow,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X,Polynomial.eval₂_C]
+  rw [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C]
   change ((1-(a*x)⁻¹)*z⁻¹)^5 -
     inverseBase t ht (algebraMap K[X] (RatFunc K) (ArchiveEulerScheme.branchPolynomial 5 t)) = 0
   rw [inverseBase_polynomial]
