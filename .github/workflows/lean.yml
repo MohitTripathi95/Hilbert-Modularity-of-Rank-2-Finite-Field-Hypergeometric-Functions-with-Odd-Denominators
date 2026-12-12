@@ -299,6 +299,10 @@ jobs:
             module: LevelFiveRealOperator
           - component: integrated-LevelFiveInvariantField
             module: LevelFiveInvariantField
+          - component: integrated-LevelFiveEulerFunctionField
+            module: LevelFiveEulerFunctionField
+          - component: integrated-EulerPrimitiveFrobenius
+            module: EulerPrimitiveFrobenius
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

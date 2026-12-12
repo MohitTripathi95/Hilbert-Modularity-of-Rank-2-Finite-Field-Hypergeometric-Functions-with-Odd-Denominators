@@ -1,3 +1,5 @@
+import PaperIII.EulerPrimitiveFrobenius
+import PaperIII.LevelFiveEulerFunctionField
 import PaperIII.AbsoluteFrobeniusCompactness
 import PaperIII.GPRVNormalizationExtension
 import PaperIII.ArithmeticFrobeniusRestriction
@@ -1068,3 +1070,43 @@ import PaperIII
 #print axioms PaperIII.LevelFiveInvariantField.quotient_degree_le_two
 #print axioms PaperIII.LevelFiveInvariantField.quotient_le_fixed
 #print axioms PaperIII.LevelFiveInvariantField.quotient_eq_fixed
+
+#print axioms PaperIII.LevelFiveEulerFunctionField.equation
+#print axioms PaperIII.LevelFiveEulerFunctionField.equation_irreducible
+#print axioms PaperIII.LevelFiveEulerFunctionField.equationFact
+#print axioms PaperIII.LevelFiveEulerFunctionField.baseHom
+#print axioms PaperIII.LevelFiveEulerFunctionField.baseHom_injective
+#print axioms PaperIII.LevelFiveEulerFunctionField.xCoord
+#print axioms PaperIII.LevelFiveEulerFunctionField.rawY
+#print axioms PaperIII.LevelFiveEulerFunctionField.normalizedY
+#print axioms PaperIII.LevelFiveEulerFunctionField.coordinate_eval
+#print axioms PaperIII.LevelFiveEulerFunctionField.baseHom_C
+#print axioms PaperIII.LevelFiveEulerFunctionField.x_transcendental
+#print axioms PaperIII.LevelFiveEulerFunctionField.x_ne_zero
+#print axioms PaperIII.LevelFiveEulerFunctionField.one_sub_x_ne_zero
+#print axioms PaperIII.LevelFiveEulerFunctionField.other_branch_ne_zero
+#print axioms PaperIII.LevelFiveEulerFunctionField.raw_equation
+#print axioms PaperIII.LevelFiveEulerFunctionField.normalized_equation
+#print axioms PaperIII.LevelFiveEulerFunctionField.normalized_ne_zero
+#print axioms PaperIII.LevelFiveEulerFunctionField.raw_recover
+#print axioms PaperIII.LevelFiveEulerFunctionField.normalized_generates
+#print axioms PaperIII.LevelFiveEulerFunctionField.inverse_x_transcendental
+#print axioms PaperIII.LevelFiveEulerFunctionField.inverseBase
+#print axioms PaperIII.LevelFiveEulerFunctionField.inverseBase_polynomial
+#print axioms PaperIII.LevelFiveEulerFunctionField.inverseRoot_equation
+#print axioms PaperIII.LevelFiveEulerFunctionField.inversionHom
+#print axioms PaperIII.LevelFiveEulerFunctionField.inversion_x
+#print axioms PaperIII.LevelFiveEulerFunctionField.inversion_y
+#print axioms PaperIII.LevelFiveEulerFunctionField.inversion_square
+#print axioms PaperIII.LevelFiveEulerFunctionField.inversion
+
+#print axioms PaperIII.EulerPrimitiveFrobenius.projectedOperator
+#print axioms PaperIII.EulerPrimitiveFrobenius.projectedOperator_coe
+#print axioms PaperIII.EulerPrimitiveFrobenius.projectedOperator_trace
+#print axioms PaperIII.EulerPrimitiveFrobenius.coefficientAutH1
+#print axioms PaperIII.EulerPrimitiveFrobenius.deckH1
+#print axioms PaperIII.EulerPrimitiveFrobenius.characterSpace
+#print axioms PaperIII.EulerPrimitiveFrobenius.mem_characterSpace
+#print axioms PaperIII.EulerPrimitiveFrobenius.characterSpace_rank_two
+#print axioms PaperIII.EulerPrimitiveFrobenius.deck_aut_comm
+#print axioms PaperIII.EulerPrimitiveFrobenius.characterProjector_aut_comm

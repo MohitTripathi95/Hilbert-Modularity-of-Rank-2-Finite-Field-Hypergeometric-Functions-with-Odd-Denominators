@@ -165,3 +165,5 @@ import PaperIII.SectionStalkAction
 import PaperIII.LevelFiveQuotientCoordinates
 import PaperIII.LevelFiveRealOperator
 import PaperIII.LevelFiveInvariantField
+import PaperIII.LevelFiveEulerFunctionField
+import PaperIII.EulerPrimitiveFrobenius
