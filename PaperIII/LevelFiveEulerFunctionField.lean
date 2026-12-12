@@ -161,7 +161,7 @@ theorem normalized_generates :
     | monomial n b =>
       rw [← C_mul_X_pow_eq_monomial, map_mul mk, map_pow mk]
       have hc : mk (C b) = algebraMap (RatFunc K) (EulerField t) b := by
-        exact AdjoinRoot.mk_C (equation t) b
+        exact AdjoinRoot.mk_C (f := equation t) b
       have hx' : mk X = rawY t := rfl
       rw [hc,hx']
       exact Q.mul_mem (hrat b) (pow_mem hr n)
