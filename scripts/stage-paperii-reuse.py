@@ -51,6 +51,8 @@ for path, blob, _ in seen.values():
 # Local v4.36 compatibility edits AFTER exact source verification.
 # The original blob hashes above remain the provenance record.
 compat_edits = [
+    ("PaperIIClean/CompletedCuspParity.lean", "  Sheaf.Hom.mk\n    { app := fun U => by", "  CategoryTheory.ObjectProperty.FullSubcategory.homMk\n    { app := fun U => by"),
+    ("PaperIIClean/CompletedCuspParity.lean", "  apply e.commRingCatIsoToRingEquiv.injective\n  change e.hom (scalarSectionAt (Xc) (structuralCoefficient sC c) U01) =", "  have hinj : Function.Injective (fun x : Γ(Xc,U01) => e.hom x) := by\n    intro x y hxy\n    simpa only [Iso.hom_inv_id_apply] using congrArg (fun z => e.inv z) hxy\n  apply hinj\n  change e.hom (scalarSectionAt (Xc) (structuralCoefficient sC c) U01) ="),
     ("PaperIIClean/CompletionDegreeBound.lean",
      "      ({algebraMap F (w.adicCompletion F)\n        (IsCyclotomicExtension.zeta (p.1^(a+1)) ℚ F)} :",
      "      ({(algebraMap F (w.adicCompletion F)\n        (IsCyclotomicExtension.zeta (p.1^(a+1)) ℚ F))} :"),
@@ -79,9 +81,9 @@ for name, old, new in compat_edits:
     assert original.count(old) == 1, ("Unexpected exact source", name)
     revised = original.replace(old, new)
     path.write_text(revised)
-    compatibility[name] = {"original_sha256": hashlib.sha256(original.encode()).hexdigest(),
-                           "patched_sha256": hashlib.sha256(revised.encode()).hexdigest(),
-                           "old": old, "new": new}
+    entry = compatibility.setdefault(name, {"original_sha256": hashlib.sha256(original.encode()).hexdigest(), "edits": []})
+    entry["patched_sha256"] = hashlib.sha256(revised.encode()).hexdigest()
+    entry["edits"].append({"old": old, "new": new})
 # Preserve explicit patch evidence alongside the exact source closure.
 P("paperii-compatibility-evidence.json").write_text(json.dumps(compatibility, indent=2) + "\n")
 

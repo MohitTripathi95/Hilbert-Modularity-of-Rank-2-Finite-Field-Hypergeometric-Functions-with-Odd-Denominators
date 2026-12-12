@@ -124,6 +124,23 @@ theorem raw_recover : rawY t = normalizedY t*(1-xCoord t) := by
   unfold normalizedY
   exact (div_mul_cancel₀ _ (one_sub_x_ne_zero t)).symm
 
+/-- Polynomial closure is proved with abstract rings, before specializing
+to the deeply nested rational-function quotient. -/
+private theorem polynomial_image_mem {R S : Type*} [CommRing R] [CommRing S]
+    (f : R[X] →+* S) (P : S → Prop)
+    (hadd : ∀ x y, P x → P y → P (x+y))
+    (hmul : ∀ x y, P x → P y → P (x*y))
+    (hpow : ∀ x, P x → ∀ n : ℕ, P (x^n))
+    (hc : ∀ b : R, P (f (C b))) (hx : P (f X)) (p : R[X]) :
+    P (f p) := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq =>
+    rw [map_add]
+    exact hadd _ _ hp hq
+  | monomial n b =>
+    rw [← C_mul_X_pow_eq_monomial, map_mul, map_pow]
+    exact hmul _ _ (hc b) (hpow _ hx n)
+
 set_option maxHeartbeats 2000000 in
 /-- The actual Euler field is generated over the constant field by
 the two normalized coordinates. -/
@@ -153,18 +170,15 @@ theorem normalized_generates :
   intro a ha
   clear ha
   let mk : (RatFunc K)[X] →+* EulerField t := AdjoinRoot.mk (equation t)
-  have hm (p : (RatFunc K)[X]) : mk p ∈ Q := by
-    induction p using Polynomial.induction_on' with
-    | add p q hp hq =>
-      rw [map_add mk]
-      exact Q.add_mem hp hq
-    | monomial n b =>
-      rw [← C_mul_X_pow_eq_monomial, map_mul mk, map_pow mk]
-      have hc : mk (C b) = algebraMap (RatFunc K) (EulerField t) b := by
-        exact AdjoinRoot.mk_C (f := equation t) b
-      have hx' : mk X = rawY t := rfl
-      rw [hc,hx']
-      exact Q.mul_mem (hrat b) (pow_mem hr n)
+  have hc (b : RatFunc K) : mk (C b) ∈ Q := by
+    change algebraMap (RatFunc K) (EulerField t) b ∈ Q
+    exact hrat b
+  have hx' : mk X ∈ Q := hr
+  have hm (p : (RatFunc K)[X]) : mk p ∈ Q :=
+    polynomial_image_mem mk (fun x : EulerField t => x ∈ Q)
+      (fun _ _ hx hy => Q.add_mem hx hy)
+      (fun _ _ hx hy => Q.mul_mem hx hy)
+      (fun _ hx n => pow_mem hx n) hc hx' p
   induction a using AdjoinRoot.induction_on with
   | ih p => exact hm p
 
