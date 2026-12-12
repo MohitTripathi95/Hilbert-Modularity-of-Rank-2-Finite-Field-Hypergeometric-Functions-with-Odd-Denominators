@@ -126,6 +126,7 @@ theorem raw_recover : rawY t = normalizedY t*(1-xCoord t) := by
 
 /-- The actual Euler field is generated over the constant field by
 the two normalized coordinates. -/
+set_option maxHeartbeats 2000000 in
 theorem normalized_generates :
     IntermediateField.adjoin K ({xCoord t,normalizedY t} : Set (EulerField t)) = ⊤ := by
   let Q := IntermediateField.adjoin K ({xCoord t,normalizedY t} : Set (EulerField t))
@@ -187,6 +188,7 @@ theorem inverseBase_polynomial (ht : t ≠ 0) (p : K[X]) :
 /-- Extend inversion of the rational parameter to the actual
 algebraic Euler field. The original root variable is recovered
 from the inverted normalized coordinate. -/
+set_option maxHeartbeats 2000000 in
 theorem inverseRoot_equation (ht : t ≠ 0) :
     (equation t).eval₂ (inverseBase t ht).toRingHom
       ((1-(algebraMap K (EulerField t) t*xCoord t)⁻¹)*(normalizedY t)⁻¹) = 0 := by
