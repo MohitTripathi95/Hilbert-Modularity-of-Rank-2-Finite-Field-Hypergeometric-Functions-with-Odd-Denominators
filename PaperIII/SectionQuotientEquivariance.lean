@@ -44,7 +44,7 @@ theorem quotientAction_commutes (σ : Ω ≃ₐ[K] Ω)
     (specializationReduction U K Ω R ξ μ).hom ≫
       quotientAction U K Ω ξ R σ μ := by
   apply (cancel_epi ((F).map (cokernel.π μ))).mp
-  rw [← Category.assoc,sectionStalkEnd_reduction,← Category.assoc]
+  rw [sectionStalkEnd_reduction U K Ω ξ R σ μ, ← Category.assoc]
   rw [show (F).map (cokernel.π μ) ≫ (specializationReduction U K Ω R ξ μ).hom =
     cokernel.π ((F).map μ) from stalkReduction_quotient U Ω R _ μ]
   exact (cokernel.π_desc _ _ _).symm
