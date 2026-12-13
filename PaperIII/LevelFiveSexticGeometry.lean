@@ -22,7 +22,8 @@ theorem sextic_degree (t : K) : (sextic t).natDegree = 6 := by
 
 theorem sextic_eval (t x : K) :
     (sextic t).eval x = (x-2)*(x^5-5*x^3+5*x+2-4*t) := by
-  simp [sextic,dicksonFive] <;> ring
+  simp only [sextic, dicksonFive, eval_mul, eval_sub, eval_add, eval_pow, eval_X, eval_C]
+  ring
 
 theorem sextic_derivative_eval (t x : K) :
     (sextic t).derivative.eval x =
@@ -61,7 +62,7 @@ theorem no_multiple_root (t x : K) (ht : t ≠ 0) (ht1 : t ≠ 1)
 
 theorem sextic_separable (t : K) (ht : t ≠ 0) (ht1 : t ≠ 1) :
     (sextic t).Separable := by
-  apply (Polynomial.isCoprime_iff_aeval_ne_zero_of_isAlgClosed (AlgebraicClosure K)
+  apply (Polynomial.isCoprime_iff_aeval_ne_zero_of_isAlgClosed K (AlgebraicClosure K)
     (sextic t) (sextic t).derivative).mpr
   intro x
   have h0 : algebraMap K (AlgebraicClosure K) t ≠ 0 := (_root_.map_ne_zero _).mpr ht
@@ -70,15 +71,21 @@ theorem sextic_separable (t : K) (ht : t ≠ 0) (ht1 : t ≠ 1) :
     apply ht1
     apply (algebraMap K (AlgebraicClosure K)).injective
     simpa only [map_one] using h
+  have hm : (sextic t).map (algebraMap K (AlgebraicClosure K)) =
+      sextic (algebraMap K (AlgebraicClosure K) t) := by
+    simp only [sextic, dicksonFive, Polynomial.map_mul, Polynomial.map_sub,
+      Polynomial.map_add, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C,
+      map_sub, map_mul, map_ofNat]
   by_cases hx : aeval x (sextic t) = 0
   · right
     have hx' : (sextic (algebraMap K (AlgebraicClosure K) t)).eval x = 0 := by
-      simpa [sextic,dicksonFive,map_sub,map_mul,map_add,map_ofNat,aeval_X,aeval_C] using hx
+      rw [← hm, eval_map_algebraMap]
+      exact hx
     have hd := no_multiple_root (algebraMap K (AlgebraicClosure K) t) x h0 h1 hx'
     intro hz
     apply hd
-    simpa [sextic,dicksonFive,Polynomial.derivative_mul,Polynomial.derivative_X_pow,
-      map_sub,map_mul,map_add,map_ofNat,aeval_X,aeval_C] using hz
+    rw [← hm, derivative_map, eval_map_algebraMap]
+    exact hz
   · exact Or.inl hx
 
 def doubleEquation (t : K) : (K[X])[X] := X^2-C (sextic t)
@@ -94,8 +101,8 @@ theorem doubleEquation_monic (t : K) : (doubleEquation t).Monic :=
   monic_X_pow_sub_C _ (by decide)
 
 theorem chart_finite (t : K) : IsFinite (chartToLine t) := by
-  unfold chartToLine
-  rw [IsFinite.SpecMap_iff]
+  change IsFinite (Spec.map (CommRingCat.ofHom (algebraMap K[X] (affineRing t))))
+  apply (IsFinite.SpecMap_iff (CommRingCat.ofHom (algebraMap K[X] (affineRing t)))).mpr
   change (algebraMap K[X] (affineRing t)).Finite
   rw [RingHom.finite_algebraMap]
   exact (doubleEquation_monic t).finite_adjoinRoot

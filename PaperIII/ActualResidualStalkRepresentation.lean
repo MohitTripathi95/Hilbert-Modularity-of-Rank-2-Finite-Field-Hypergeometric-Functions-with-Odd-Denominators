@@ -49,7 +49,8 @@ theorem quotientAction_mul (σ τ : Ω ≃ₐ[K] Ω) :
     quotientAction_commutes U K Ω ξ R τ μ, Category.assoc]
 
 def quotientRepresentation :
-    Representation R (Ω ≃ₐ[K] Ω) (cokernel ((F).map μ)) where
+    Representation R (Ω ≃ₐ[K] Ω)
+      (cokernel (C := ModuleCat.{u+1} R) ((F).map μ)) where
   toFun σ := (quotientAction U K Ω ξ R σ μ).hom
   map_one' := by rw [quotientAction_one]; rfl
   map_mul' σ τ := by rw [quotientAction_mul]; rfl
