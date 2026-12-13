@@ -59,6 +59,22 @@ theorem reversal_identity {S : Type*} [CommRing S] (t a b : S)
     _ = (b*(a-2))*(b^5*(a^5-5*a^3+5*a+2-4*t)) := by ring
     _ = _ := by rw [h1,h2]
 
+/-- Evaluate in an arbitrary coefficient algebra before instantiating the
+localized quotient rings. Keep polynomial and coefficient rewrites separate. -/
+private theorem aeval_sextic {S : Type*} [CommRing S] [Algebra K S]
+    (t : K) (x : S) :
+    aeval x (sextic t) =
+      (x-2)*(x^5-5*x^3+5*x+2-4*algebraMap K S t) := by
+  simp only [sextic,dicksonFive,aeval_mul,aeval_sub,aeval_add,aeval_X_pow,aeval_X,aeval_C]
+  simp only [map_sub,map_mul,map_ofNat]
+
+private theorem aeval_infinitySextic {S : Type*} [CommRing S] [Algebra K S]
+    (t : K) (x : S) :
+    aeval x (infinitySextic t) =
+      (1-2*x)*(1-5*x^2+5*x^4+(2-4*algebraMap K S t)*x^5) := by
+  simp only [infinitySextic,aeval_mul,aeval_sub,aeval_add,aeval_X_pow,aeval_X,aeval_C,aeval_one]
+  simp only [map_sub,map_mul,map_ofNat]
+
 theorem reverse_at_infinity (t : K) :
     aeval (invCoord (infinitySextic t)) (sextic t) =
       invCoord (infinitySextic t)^6 *
@@ -70,15 +86,14 @@ theorem reverse_at_infinity (t : K) :
     rw [← mul_pow,mul_comm,coord_inv,one_pow]
   have he := congrArg (fun z : Overlap p => invCoord p^6*z) h
   rw [← mul_assoc,hp,one_mul] at he
-  simpa only [p,sextic,dicksonFive,infinitySextic,map_mul,map_sub,map_add,map_pow,
-    map_one,map_ofNat,aeval_mul,aeval_add,aeval_sub,aeval_X_pow,aeval_one,aeval_X,aeval_C] using he
+  rw [aeval_sextic,aeval_infinitySextic]
+  exact he
 
 theorem reverse_at_affine (t : K) :
     aeval (invCoord (sextic t)) (infinitySextic t) =
       invCoord (sextic t)^6 * aeval (coord (sextic t)) (sextic t) := by
-  simpa only [sextic,dicksonFive,infinitySextic,map_mul,map_sub,map_add,map_pow,
-    map_one,map_ofNat,aeval_mul,aeval_add,aeval_sub,aeval_X_pow,aeval_one,aeval_X,aeval_C] using
-    (reversal_identity (algebraMap K (Overlap (sextic t)) t)
+  rw [aeval_infinitySextic,aeval_sextic]
+  exact (reversal_identity (algebraMap K (Overlap (sextic t)) t)
       (coord (sextic t)) (invCoord (sextic t)) (coord_inv (sextic t))).symm
 
 variable (p q : K[X])
@@ -100,7 +115,10 @@ def flipChart : ChartRing p →ₐ[K] Overlap q :=
     (flip_root_relation p q h)
 
 theorem flipChart_horizontal : flipChart p q h (horizontal p) = invCoord q := by
-  rw [horizontal,flipChart,AdjoinRoot.liftAlgHom_of,aeval_X]
+  change AdjoinRoot.liftAlgHom (eqn p) (aeval (invCoord q))
+    (invCoord q^3*ordinate q) (flip_root_relation p q h)
+      (AdjoinRoot.of (eqn p) X) = invCoord q
+  rw [AdjoinRoot.liftAlgHom_of,aeval_X]
 
 theorem flipChart_unit : IsUnit (flipChart p q h (horizontal p)) := by
   rw [flipChart_horizontal]
@@ -112,12 +130,18 @@ def flip : Overlap p →ₐ[K] Overlap q :=
 theorem flip_coord : flip p q h (coord p) = invCoord q := by
   change IsLocalization.Away.lift (horizontal p) (flipChart_unit p q h)
     (algebraMap (ChartRing p) (Overlap p) (horizontal p)) = _
-  rw [IsLocalization.Away.lift_eq,flipChart_horizontal]
+  rw [IsLocalization.Away.lift_eq]
+  change flipChart p q h (horizontal p) = invCoord q
+  exact flipChart_horizontal p q h
 
 theorem flip_ordinate : flip p q h (ordinate p) = invCoord q^3*ordinate q := by
   change IsLocalization.Away.lift (horizontal p) (flipChart_unit p q h)
     (algebraMap (ChartRing p) (Overlap p) (AdjoinRoot.root (eqn p))) = _
-  rw [IsLocalization.Away.lift_eq,flipChart,AdjoinRoot.liftAlgHom_root]
+  rw [IsLocalization.Away.lift_eq]
+  change AdjoinRoot.liftAlgHom (eqn p) (aeval (invCoord q))
+    (invCoord q^3*ordinate q) (flip_root_relation p q h)
+      (AdjoinRoot.root (eqn p)) = _
+  exact AdjoinRoot.liftAlgHom_root _ _ _ _
 
 theorem flip_inverse_coord : flip p q h (invCoord p) = coord q := by
   have he := congrArg (flip p q h) (coord_inv p)
@@ -126,9 +150,10 @@ theorem flip_inverse_coord : flip p q h (invCoord p) = coord q := by
     _ = (coord q * invCoord q) * flip p q h (invCoord p) := by rw [coord_inv,one_mul]
     _ = coord q := by rw [mul_assoc,he,mul_one]
 
+omit h
+
 /-- A homomorphism of a localized chart is determined by the two chart
 coordinates. -/
-omit h in
 theorem overlap_ext {T : Type*} [CommRing T] [Algebra K T]
     (f g : Overlap p →ₐ[K] T) (hx : f (coord p) = g (coord p))
     (hy : f (ordinate p) = g (ordinate p)) : f = g := by
@@ -145,6 +170,8 @@ theorem overlap_ext {T : Type*} [CommRing T] [Algebra K T]
     rw [polynomial_map]
     exact AlgHom.congr_fun he r
   · exact hy
+
+include h
 
 theorem flip_comp_flip
     (h' : aeval (invCoord p) q = invCoord p^6 * aeval (coord p) p) :

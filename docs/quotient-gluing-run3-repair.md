@@ -1,0 +1,3 @@
+# Quotient gluing Run 3 repair
+
+At 5de8678865b055a8547d56df6761396581922729, Run 49068794849 passed 2/6 jobs, both EulerTwistedFibreCount replays. Remaining failures in overlap: polynomial simplifier normalizes coefficients into polynomial expressions before evaluation; explicit coercions for AdjoinRoot and localization lifts; misplaced omit after docstring. Separate generic algebra evaluation from localized ring instantiation, evaluate polynomial structure before coefficient rewrites, explicitly change coerced ring-hom applications back to the typed algebra hom, and omit/reinclude the reversal hypothesis around the independent extensionality lemma. Both glued-curve jobs blocked upstream. New proof changes require replay. No manuscript certification change.
