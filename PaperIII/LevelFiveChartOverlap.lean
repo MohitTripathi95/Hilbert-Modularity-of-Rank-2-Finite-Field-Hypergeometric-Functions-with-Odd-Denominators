@@ -71,25 +71,28 @@ theorem reverse_at_infinity (t : K) :
   have he := congrArg (fun z : Overlap p => invCoord p^6*z) h
   rw [← mul_assoc,hp,one_mul] at he
   simpa only [p,sextic,dicksonFive,infinitySextic,map_mul,map_sub,map_add,map_pow,
-    map_one,map_ofNat,aeval_X,aeval_C] using he
+    map_one,map_ofNat,aeval_mul,aeval_add,aeval_sub,aeval_X_pow,aeval_one,aeval_X,aeval_C] using he
 
 theorem reverse_at_affine (t : K) :
     aeval (invCoord (sextic t)) (infinitySextic t) =
       invCoord (sextic t)^6 * aeval (coord (sextic t)) (sextic t) := by
   simpa only [sextic,dicksonFive,infinitySextic,map_mul,map_sub,map_add,map_pow,
-    map_one,map_ofNat,aeval_X,aeval_C] using
+    map_one,map_ofNat,aeval_mul,aeval_add,aeval_sub,aeval_X_pow,aeval_one,aeval_X,aeval_C] using
     (reversal_identity (algebraMap K (Overlap (sextic t)) t)
       (coord (sextic t)) (invCoord (sextic t)) (coord_inv (sextic t))).symm
 
 variable (p q : K[X])
 variable (h : aeval (invCoord q) p = invCoord q^6 * aeval (coord q) q)
+include h
 
 theorem flip_root_relation :
     (eqn p).eval₂ (aeval (invCoord q) : K[X] →ₐ[K] Overlap q)
       (invCoord q^3*ordinate q) = 0 := by
   change Polynomial.eval₂ (aeval (invCoord q)).toRingHom _ (X^2-C p) = 0
   rw [Polynomial.eval₂_sub,Polynomial.eval₂_pow,Polynomial.eval₂_X,Polynomial.eval₂_C,
-    mul_pow,← pow_mul,ordinate_square,h]
+    mul_pow,← pow_mul,ordinate_square]
+  change invCoord q ^ (3*2) * aeval (coord q) q - aeval (invCoord q) p = 0
+  rw [h]
   norm_num
 
 def flipChart : ChartRing p →ₐ[K] Overlap q :=
@@ -125,6 +128,7 @@ theorem flip_inverse_coord : flip p q h (invCoord p) = coord q := by
 
 /-- A homomorphism of a localized chart is determined by the two chart
 coordinates. -/
+omit h in
 theorem overlap_ext {T : Type*} [CommRing T] [Algebra K T]
     (f g : Overlap p →ₐ[K] T) (hx : f (coord p) = g (coord p))
     (hy : f (ordinate p) = g (ordinate p)) : f = g := by
@@ -134,7 +138,8 @@ theorem overlap_ext {T : Type*} [CommRing T] [Algebra K T]
   · have he : f.comp (aeval (coord p)) = g.comp (aeval (coord p)) := by
       apply Polynomial.algHom_ext
       simpa only [AlgHom.comp_apply,aeval_X] using hx
-    ext r
+    apply RingHom.ext
+    intro r
     change f (algebraMap (ChartRing p) (Overlap p) (AdjoinRoot.of (eqn p) r)) =
       g (algebraMap (ChartRing p) (Overlap p) (AdjoinRoot.of (eqn p) r))
     rw [polynomial_map]
