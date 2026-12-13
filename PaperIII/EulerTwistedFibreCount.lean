@@ -8,6 +8,7 @@ namespace PaperIII.EulerTwistedFibreCount
 open Polynomial EulerFrobeniusFibres
 noncomputable section
 variable {F : Type*} [Field F] [Fintype F]
+open scoped Classical
 
 def fibrePolynomial (N : ℕ) (a : F) : F[X] := X^N-C a
 
@@ -51,7 +52,7 @@ theorem twisted_count (N d : ℕ) (a z : F)
       (y : AlgebraicClosure F)^Fintype.card F =
         algebraMap F (AlgebraicClosure F) z*(y : AlgebraicClosure F) ↔
       z = residueDeck d a :=
-    twisted_fixed_iff N d a z y hq (fibre_equation N a y) (fibre_nonzero N a hn0 ha y)
+    twisted_fixed_iff N d a z (y : AlgebraicClosure F) hq (fibre_equation N a y) (fibre_nonzero N a hn0 ha y)
   simp_rw [hiff]
   by_cases hz : z = residueDeck d a
   · simp [hz,fibre_card N a hn ha]
