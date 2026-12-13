@@ -76,6 +76,8 @@ theorem sextic_separable (t : K) (ht : t ≠ 0) (ht1 : t ≠ 1) :
     simp only [sextic, dicksonFive, Polynomial.map_mul, Polynomial.map_sub,
       Polynomial.map_add, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C,
       map_sub, map_mul, map_ofNat]
+    -- The remaining numerals are polynomial numerals, not field coefficients.
+    simp only [Polynomial.map_ofNat]
   by_cases hx : aeval x (sextic t) = 0
   · right
     have hx' : (sextic (algebraMap K (AlgebraicClosure K) t)).eval x = 0 := by
