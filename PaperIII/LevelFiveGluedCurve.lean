@@ -68,8 +68,8 @@ instance gluingDiagram_open {i j : WidePushoutShape Bool}
     (f : i ⟶ j) : IsOpenImmersion ((gluingDiagram t).map f) := by
   change WidePushoutShape.Hom i j at f
   cases f with
-  | id obj =>
-    change IsOpenImmersion (𝟙 ((gluingDiagram t).obj obj))
+  | id =>
+    change IsOpenImmersion (𝟙 ((gluingDiagram t).obj i))
     infer_instance
   | init b =>
     change IsOpenImmersion (overlapToChart t b)
