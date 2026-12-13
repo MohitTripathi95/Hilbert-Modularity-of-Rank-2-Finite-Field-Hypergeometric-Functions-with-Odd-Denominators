@@ -313,6 +313,14 @@ jobs:
             module: LatticeEnlargementAssembly
           - component: integrated-SectionQuotientEquivariance
             module: SectionQuotientEquivariance
+          - component: integrated-EulerFrobeniusFibres
+            module: EulerFrobeniusFibres
+          - component: integrated-EdgeActualCommonPrime
+            module: EdgeActualCommonPrime
+          - component: integrated-LevelFiveSexticGeometry
+            module: LevelFiveSexticGeometry
+          - component: integrated-ActualResidualStalkRepresentation
+            module: ActualResidualStalkRepresentation
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

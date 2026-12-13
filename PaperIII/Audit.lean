@@ -1,3 +1,7 @@
+import PaperIII.ActualResidualStalkRepresentation
+import PaperIII.LevelFiveSexticGeometry
+import PaperIII.EdgeActualCommonPrime
+import PaperIII.EulerFrobeniusFibres
 import PaperIII.SectionQuotientEquivariance
 import PaperIII.LatticeEnlargementAssembly
 import PaperIII.EdgeCoefficientTower
@@ -1137,3 +1141,34 @@ import PaperIII
 #print axioms PaperIII.SectionQuotientEquivariance.quotientAction
 #print axioms PaperIII.SectionQuotientEquivariance.quotientAction_commutes
 #print axioms PaperIII.SectionQuotientEquivariance.actual_section_reduction
+
+#print axioms PaperIII.EulerFrobeniusFibres.residueDeck
+#print axioms PaperIII.EulerFrobeniusFibres.residueDeck_power
+#print axioms PaperIII.EulerFrobeniusFibres.fibre_arithmetic_frobenius
+#print axioms PaperIII.EulerFrobeniusFibres.twisted_fixed_iff
+#print axioms PaperIII.EulerFrobeniusFibres.normalized_euler_frobenius
+
+#print axioms PaperIII.EdgeActualCommonPrime.actual_compositum_prime
+#print axioms PaperIII.EdgeActualCommonPrime.simultaneous_contractions
+
+#print axioms PaperIII.LevelFiveSexticGeometry.dicksonFive
+#print axioms PaperIII.LevelFiveSexticGeometry.sextic
+#print axioms PaperIII.LevelFiveSexticGeometry.sextic_degree
+#print axioms PaperIII.LevelFiveSexticGeometry.sextic_eval
+#print axioms PaperIII.LevelFiveSexticGeometry.sextic_derivative_eval
+#print axioms PaperIII.LevelFiveSexticGeometry.no_multiple_root
+#print axioms PaperIII.LevelFiveSexticGeometry.sextic_separable
+#print axioms PaperIII.LevelFiveSexticGeometry.doubleEquation
+#print axioms PaperIII.LevelFiveSexticGeometry.affineChart
+#print axioms PaperIII.LevelFiveSexticGeometry.chartToLine
+#print axioms PaperIII.LevelFiveSexticGeometry.doubleEquation_monic
+#print axioms PaperIII.LevelFiveSexticGeometry.chart_finite
+#print axioms PaperIII.LevelFiveSexticGeometry.infinityPolynomial
+#print axioms PaperIII.LevelFiveSexticGeometry.chart_overlap_equation
+#print axioms PaperIII.LevelFiveSexticGeometry.infinity_value
+#print axioms PaperIII.LevelFiveSexticGeometry.infinity_nonzero_y_derivative
+
+#print axioms PaperIII.ActualResidualStalkRepresentation.quotientAction_one
+#print axioms PaperIII.ActualResidualStalkRepresentation.quotientAction_mul
+#print axioms PaperIII.ActualResidualStalkRepresentation.quotientRepresentation
+#print axioms PaperIII.ActualResidualStalkRepresentation.equivariantSpecialization

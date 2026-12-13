@@ -172,3 +172,7 @@ import PaperIII.LevelFiveActualFixedField
 import PaperIII.EdgeCoefficientTower
 import PaperIII.LatticeEnlargementAssembly
 import PaperIII.SectionQuotientEquivariance
+import PaperIII.EulerFrobeniusFibres
+import PaperIII.EdgeActualCommonPrime
+import PaperIII.LevelFiveSexticGeometry
+import PaperIII.ActualResidualStalkRepresentation
