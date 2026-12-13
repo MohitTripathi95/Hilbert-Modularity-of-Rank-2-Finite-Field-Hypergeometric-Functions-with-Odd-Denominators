@@ -67,6 +67,7 @@ private theorem aeval_sextic {S : Type*} [CommRing S] [Algebra K S]
       (x-2)*(x^5-5*x^3+5*x+2-4*algebraMap K S t) := by
   simp only [sextic,dicksonFive,aeval_mul,aeval_sub,aeval_add,aeval_X_pow,aeval_X,aeval_C]
   simp only [map_sub,map_mul,map_ofNat]
+  ring
 
 private theorem aeval_infinitySextic {S : Type*} [CommRing S] [Algebra K S]
     (t : K) (x : S) :
