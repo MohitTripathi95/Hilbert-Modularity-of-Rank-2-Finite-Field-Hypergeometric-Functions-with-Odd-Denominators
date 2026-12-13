@@ -69,8 +69,11 @@ instance gluingDiagram_open {i j : WidePushoutShape Bool}
   change WidePushoutShape.Hom i j at f
   cases f with
   | id X =>
-    rw [Functor.map_id]
-    infer_instance
+    cases X with
+    | none =>
+      exact inferInstanceAs (IsOpenImmersion (𝟙 (overlapSpec (sextic t))))
+    | some b =>
+      exact inferInstanceAs (IsOpenImmersion (𝟙 (chartAt t b)))
   | init b =>
     change IsOpenImmersion (overlapToChart t b)
     exact overlapToChart_open t b
