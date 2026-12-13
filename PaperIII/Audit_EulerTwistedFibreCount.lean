@@ -1,0 +1,8 @@
+import PaperIII.EulerTwistedFibreCount
+
+#print axioms PaperIII.EulerTwistedFibreCount.fibrePolynomial
+#print axioms PaperIII.EulerTwistedFibreCount.fibre_equation
+#print axioms PaperIII.EulerTwistedFibreCount.fibre_nonzero
+#print axioms PaperIII.EulerTwistedFibreCount.fibre_card
+#print axioms PaperIII.EulerTwistedFibreCount.twistedCount
+#print axioms PaperIII.EulerTwistedFibreCount.twisted_count
