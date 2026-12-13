@@ -13,8 +13,8 @@ universe u
 set_option maxHeartbeats 2000000
 variable {K : Type u} [Field K] [CharZero K] (t : K)
 
-def chartSpec (p : K[X]) : Scheme.{u} := Spec (CommRingCat.of (ChartRing p))
-def overlapSpec (p : K[X]) : Scheme.{u} := Spec (CommRingCat.of (Overlap p))
+abbrev chartSpec (p : K[X]) : Scheme.{u} := Spec (CommRingCat.of (ChartRing p))
+abbrev overlapSpec (p : K[X]) : Scheme.{u} := Spec (CommRingCat.of (Overlap p))
 
 def openInclusion (p : K[X]) : overlapSpec p ⟶ chartSpec p :=
   Spec.map (CommRingCat.ofHom (algebraMap (ChartRing p) (Overlap p)))
@@ -30,7 +30,9 @@ def transitionIso : overlapSpec (sextic t) ≅ overlapSpec (infinitySextic t) wh
     rw [← Spec.map_comp]
     have h : CommRingCat.ofHom (overlapEquiv t).toRingHom ≫
         CommRingCat.ofHom (overlapEquiv t).symm.toRingHom = 𝟙 _ := by
-      ext a
+      apply CommRingCat.hom_ext
+      apply RingHom.ext
+      intro a
       exact (overlapEquiv t).symm_apply_apply a
     -- Spec reverses ring maps.
     rw [h,Spec.map_id]
@@ -38,7 +40,9 @@ def transitionIso : overlapSpec (sextic t) ≅ overlapSpec (infinitySextic t) wh
     rw [← Spec.map_comp]
     have h : CommRingCat.ofHom (overlapEquiv t).symm.toRingHom ≫
         CommRingCat.ofHom (overlapEquiv t).toRingHom = 𝟙 _ := by
-      ext a
+      apply CommRingCat.hom_ext
+      apply RingHom.ext
+      intro a
       exact (overlapEquiv t).apply_symm_apply a
     rw [h,Spec.map_id]
 
@@ -57,14 +61,19 @@ instance overlapToChart_open (b : Bool) : IsOpenImmersion (overlapToChart t b) :
   · change IsOpenImmersion ((transitionIso t).hom ≫ openInclusion (infinitySextic t))
     infer_instance
 
-def gluingDiagram : WidePushoutShape Bool ⥤ Scheme.{u} :=
+abbrev gluingDiagram : WidePushoutShape Bool ⥤ Scheme.{u} :=
   WidePushoutShape.wideSpan (overlapSpec (sextic t)) (chartAt t) (overlapToChart t)
 
 instance gluingDiagram_open {i j : WidePushoutShape Bool}
     (f : i ⟶ j) : IsOpenImmersion ((gluingDiagram t).map f) := by
-  cases f
-  · exact inferInstanceAs (IsOpenImmersion (𝟙 _))
-  · exact overlapToChart_open t _
+  change WidePushoutShape.Hom i j at f
+  cases f with
+  | id X =>
+    change IsOpenImmersion (𝟙 ((gluingDiagram t).obj X))
+    infer_instance
+  | init b =>
+    change IsOpenImmersion (overlapToChart t b)
+    exact overlapToChart_open t b
 
 def gluedCurve : Scheme.{u} := colimit (gluingDiagram t)
 
@@ -72,8 +81,13 @@ def chartInclusion (b : Bool) : chartAt t b ⟶ gluedCurve t :=
   colimit.ι (gluingDiagram t) (some b)
 
 theorem chartInclusion_open (b : Bool) : IsOpenImmersion (chartInclusion t b) := by
-  unfold chartInclusion
-  infer_instance
+  change IsOpenImmersion (colimit.ι (gluingDiagram t) (some b))
+  letI : ∀ {i j : WidePushoutShape Bool} (f : i ⟶ j),
+      IsOpenImmersion ((gluingDiagram t).map f) := fun f => gluingDiagram_open t f
+  letI : ((gluingDiagram t) ⋙ Scheme.forget).IsLocallyDirected := by
+    unfold gluingDiagram
+    infer_instance
+  exact inferInstanceAs (IsOpenImmersion (colimit.ι (gluingDiagram t) (some b)))
 
 theorem glued_overlap :
     overlapToChart t false ≫ chartInclusion t false =
