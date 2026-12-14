@@ -1,3 +1,5 @@
+import PaperIII.LevelFiveProjectiveBase
+import PaperIII.LevelFiveBranchGeometry
 import PaperIII.EulerTwistedFibreCount
 import PaperIII.LevelFiveGluedCurve
 import PaperIII.LevelFiveChartOverlap
@@ -1221,3 +1223,50 @@ import PaperIII
 #print axioms PaperIII.EulerTwistedFibreCount.fibre_card
 #print axioms PaperIII.EulerTwistedFibreCount.twistedCount
 #print axioms PaperIII.EulerTwistedFibreCount.twisted_count
+
+#print axioms PaperIII.LevelFiveProjectiveBase.baseCoord
+#print axioms PaperIII.LevelFiveProjectiveBase.baseInv
+#print axioms PaperIII.LevelFiveProjectiveBase.base_coord_inv
+#print axioms PaperIII.LevelFiveProjectiveBase.invertPolynomial
+#print axioms PaperIII.LevelFiveProjectiveBase.invertPolynomial_unit
+#print axioms PaperIII.LevelFiveProjectiveBase.baseFlip
+#print axioms PaperIII.LevelFiveProjectiveBase.baseFlip_coord
+#print axioms PaperIII.LevelFiveProjectiveBase.baseFlip_inv
+#print axioms PaperIII.LevelFiveProjectiveBase.baseFlip_involutive
+#print axioms PaperIII.LevelFiveProjectiveBase.baseInversion
+#print axioms PaperIII.LevelFiveProjectiveBase.affineLine
+#print axioms PaperIII.LevelFiveProjectiveBase.puncturedLine
+#print axioms PaperIII.LevelFiveProjectiveBase.baseOpen
+#print axioms PaperIII.LevelFiveProjectiveBase.baseOpen_isOpen
+#print axioms PaperIII.LevelFiveProjectiveBase.baseTransition
+#print axioms PaperIII.LevelFiveProjectiveBase.baseLeg
+#print axioms PaperIII.LevelFiveProjectiveBase.baseLeg_open
+#print axioms PaperIII.LevelFiveProjectiveBase.baseDiagram
+#print axioms PaperIII.LevelFiveProjectiveBase.baseDiagram_open
+#print axioms PaperIII.LevelFiveProjectiveBase.gluedLine
+#print axioms PaperIII.LevelFiveProjectiveBase.baseChartInclusion
+#print axioms PaperIII.LevelFiveProjectiveBase.baseChartInclusion_open
+#print axioms PaperIII.LevelFiveProjectiveBase.chartProjection
+#print axioms PaperIII.LevelFiveProjectiveBase.chart_projection_finite
+#print axioms PaperIII.LevelFiveProjectiveBase.chart_projection_proper
+#print axioms PaperIII.LevelFiveProjectiveBase.overlapPolynomial
+#print axioms PaperIII.LevelFiveProjectiveBase.overlapPolynomial_unit
+#print axioms PaperIII.LevelFiveProjectiveBase.overlapProjectionRing
+#print axioms PaperIII.LevelFiveProjectiveBase.overlapProjection_coord
+#print axioms PaperIII.LevelFiveProjectiveBase.overlapProjection_inv
+#print axioms PaperIII.LevelFiveProjectiveBase.overlapProjection
+#print axioms PaperIII.LevelFiveProjectiveBase.projection_left_square
+#print axioms PaperIII.LevelFiveProjectiveBase.projection_transition
+#print axioms PaperIII.LevelFiveProjectiveBase.chartProjectionAt
+#print axioms PaperIII.LevelFiveProjectiveBase.projection_leg
+#print axioms PaperIII.LevelFiveProjectiveBase.projectionNatTrans
+#print axioms PaperIII.LevelFiveProjectiveBase.gluedProjection
+#print axioms PaperIII.LevelFiveProjectiveBase.glued_projection_chart
+#print axioms PaperIII.LevelFiveBranchGeometry.infinity_eval
+#print axioms PaperIII.LevelFiveBranchGeometry.infinity_derivative_eval
+#print axioms PaperIII.LevelFiveBranchGeometry.inverse_derivative_identity
+#print axioms PaperIII.LevelFiveBranchGeometry.infinity_no_multiple_root
+#print axioms PaperIII.LevelFiveBranchGeometry.affine_jacobian_nonvanishing
+#print axioms PaperIII.LevelFiveBranchGeometry.infinity_jacobian_nonvanishing
+#print axioms PaperIII.LevelFiveBranchGeometry.six_geometric_branch_coordinates
+#print axioms PaperIII.LevelFiveBranchGeometry.infinity_points

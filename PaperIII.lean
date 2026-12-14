@@ -179,3 +179,5 @@ import PaperIII.ActualResidualStalkRepresentation
 import PaperIII.LevelFiveChartOverlap
 import PaperIII.LevelFiveGluedCurve
 import PaperIII.EulerTwistedFibreCount
+import PaperIII.LevelFiveProjectiveBase
+import PaperIII.LevelFiveBranchGeometry
