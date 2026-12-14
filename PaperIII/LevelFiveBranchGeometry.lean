@@ -14,13 +14,12 @@ set_option maxHeartbeats 2000000
 theorem infinity_eval (t s : K) :
     (infinitySextic t).eval s = infinityPolynomial t s := by
   simp only [infinitySextic,infinityPolynomial,eval_mul,eval_sub,eval_add,eval_pow,eval_X,eval_C,eval_one]
-  ring
 
 theorem infinity_derivative_eval (t s : K) :
     (infinitySextic t).derivative.eval s =
       -2*(1-5*s^2+5*s^4+(2-4*t)*s^5) +
       (1-2*s)*(-10*s+20*s^3+5*(2-4*t)*s^4) := by
-  simp [infinitySextic,Polynomial.derivative_mul,Polynomial.derivative_X_pow] <;> ring
+  simp [infinitySextic,Polynomial.derivative_mul,Polynomial.derivative_X_pow] <;> ring_nf <;> simp
 
 theorem inverse_derivative_identity (t s : K) (hs : s ≠ 0) :
     (infinitySextic t).derivative.eval s =
