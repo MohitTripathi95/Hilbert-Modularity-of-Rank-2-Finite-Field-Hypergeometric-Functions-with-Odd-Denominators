@@ -1,0 +1,10 @@
+import PaperIII.LevelFiveBranchGeometry
+
+#print axioms PaperIII.LevelFiveBranchGeometry.infinity_eval
+#print axioms PaperIII.LevelFiveBranchGeometry.infinity_derivative_eval
+#print axioms PaperIII.LevelFiveBranchGeometry.inverse_derivative_identity
+#print axioms PaperIII.LevelFiveBranchGeometry.infinity_no_multiple_root
+#print axioms PaperIII.LevelFiveBranchGeometry.affine_jacobian_nonvanishing
+#print axioms PaperIII.LevelFiveBranchGeometry.infinity_jacobian_nonvanishing
+#print axioms PaperIII.LevelFiveBranchGeometry.six_geometric_branch_coordinates
+#print axioms PaperIII.LevelFiveBranchGeometry.infinity_points
