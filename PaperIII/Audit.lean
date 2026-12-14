@@ -1,3 +1,6 @@
+import PaperIII.EulerTwistedFibreCount
+import PaperIII.LevelFiveGluedCurve
+import PaperIII.LevelFiveChartOverlap
 import PaperIII.ActualResidualStalkRepresentation
 import PaperIII.LevelFiveSexticGeometry
 import PaperIII.EdgeActualCommonPrime
@@ -1172,3 +1175,49 @@ import PaperIII
 #print axioms PaperIII.ActualResidualStalkRepresentation.quotientAction_mul
 #print axioms PaperIII.ActualResidualStalkRepresentation.quotientRepresentation
 #print axioms PaperIII.ActualResidualStalkRepresentation.equivariantSpecialization
+
+#print axioms PaperIII.LevelFiveChartOverlap.infinitySextic
+#print axioms PaperIII.LevelFiveChartOverlap.eqn
+#print axioms PaperIII.LevelFiveChartOverlap.horizontal
+#print axioms PaperIII.LevelFiveChartOverlap.coord
+#print axioms PaperIII.LevelFiveChartOverlap.invCoord
+#print axioms PaperIII.LevelFiveChartOverlap.ordinate
+#print axioms PaperIII.LevelFiveChartOverlap.coord_inv
+#print axioms PaperIII.LevelFiveChartOverlap.polynomial_map
+#print axioms PaperIII.LevelFiveChartOverlap.ordinate_square
+#print axioms PaperIII.LevelFiveChartOverlap.reversal_identity
+#print axioms PaperIII.LevelFiveChartOverlap.reverse_at_infinity
+#print axioms PaperIII.LevelFiveChartOverlap.reverse_at_affine
+#print axioms PaperIII.LevelFiveChartOverlap.flip_root_relation
+#print axioms PaperIII.LevelFiveChartOverlap.flipChart
+#print axioms PaperIII.LevelFiveChartOverlap.flipChart_horizontal
+#print axioms PaperIII.LevelFiveChartOverlap.flipChart_unit
+#print axioms PaperIII.LevelFiveChartOverlap.flip
+#print axioms PaperIII.LevelFiveChartOverlap.flip_coord
+#print axioms PaperIII.LevelFiveChartOverlap.flip_ordinate
+#print axioms PaperIII.LevelFiveChartOverlap.flip_inverse_coord
+#print axioms PaperIII.LevelFiveChartOverlap.overlap_ext
+#print axioms PaperIII.LevelFiveChartOverlap.flip_comp_flip
+#print axioms PaperIII.LevelFiveChartOverlap.overlapEquiv
+
+#print axioms PaperIII.LevelFiveGluedCurve.chartSpec
+#print axioms PaperIII.LevelFiveGluedCurve.overlapSpec
+#print axioms PaperIII.LevelFiveGluedCurve.openInclusion
+#print axioms PaperIII.LevelFiveGluedCurve.openInclusion_open
+#print axioms PaperIII.LevelFiveGluedCurve.transitionIso
+#print axioms PaperIII.LevelFiveGluedCurve.chartAt
+#print axioms PaperIII.LevelFiveGluedCurve.overlapToChart
+#print axioms PaperIII.LevelFiveGluedCurve.overlapToChart_open
+#print axioms PaperIII.LevelFiveGluedCurve.gluingDiagram
+#print axioms PaperIII.LevelFiveGluedCurve.gluingDiagram_open
+#print axioms PaperIII.LevelFiveGluedCurve.gluedCurve
+#print axioms PaperIII.LevelFiveGluedCurve.chartInclusion
+#print axioms PaperIII.LevelFiveGluedCurve.chartInclusion_open
+#print axioms PaperIII.LevelFiveGluedCurve.glued_overlap
+
+#print axioms PaperIII.EulerTwistedFibreCount.fibrePolynomial
+#print axioms PaperIII.EulerTwistedFibreCount.fibre_equation
+#print axioms PaperIII.EulerTwistedFibreCount.fibre_nonzero
+#print axioms PaperIII.EulerTwistedFibreCount.fibre_card
+#print axioms PaperIII.EulerTwistedFibreCount.twistedCount
+#print axioms PaperIII.EulerTwistedFibreCount.twisted_count

@@ -1,0 +1,3 @@
+# Quotient gluing Run 11 integration
+
+Source de7121bdbc8c1d22f74f2e4ef03fa7fed9bddf04. Run 49099242505 passed all six jobs. Both independent replays were audited directly: LevelFiveChartOverlap 151033316955/151033316990 (23 each), LevelFiveGluedCurve 151033316665/151033316908 (14 each), EulerTwistedFibreCount 151033316996/151033317018 (6 each). All 86 audit entries satisfied the strict whitelist (propext, Classical.choice, Quot.sound). Main 177 passed. Integrate 43 declarations: 1066 -> 1109. Expanded main replay pending. Register unchanged 22/82. Properness, smoothness, genus, Jacobian, geometric RM and motivic correspondence are separate obligations, not consequences of the gluing audit alone.

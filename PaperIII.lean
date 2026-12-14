@@ -176,3 +176,6 @@ import PaperIII.EulerFrobeniusFibres
 import PaperIII.EdgeActualCommonPrime
 import PaperIII.LevelFiveSexticGeometry
 import PaperIII.ActualResidualStalkRepresentation
+import PaperIII.LevelFiveChartOverlap
+import PaperIII.LevelFiveGluedCurve
+import PaperIII.EulerTwistedFibreCount

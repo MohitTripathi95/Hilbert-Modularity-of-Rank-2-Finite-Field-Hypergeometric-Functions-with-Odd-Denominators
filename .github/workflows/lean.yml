@@ -321,6 +321,12 @@ jobs:
             module: LevelFiveSexticGeometry
           - component: integrated-ActualResidualStalkRepresentation
             module: ActualResidualStalkRepresentation
+          - component: integrated-LevelFiveChartOverlap
+            module: LevelFiveChartOverlap
+          - component: integrated-LevelFiveGluedCurve
+            module: LevelFiveGluedCurve
+          - component: integrated-EulerTwistedFibreCount
+            module: EulerTwistedFibreCount
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
