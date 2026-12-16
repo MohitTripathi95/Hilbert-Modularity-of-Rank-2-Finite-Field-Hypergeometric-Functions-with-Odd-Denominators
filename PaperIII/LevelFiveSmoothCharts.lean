@@ -62,7 +62,7 @@ theorem chart_jacobian_bezout (p : K[X]) (hp : p.Separable) :
     AdjoinRoot.of (eqn p) b, ?_⟩
   have h' := congrArg (AdjoinRoot.of (eqn p)) h
   rw [map_add,map_mul,map_mul,map_one, ← chart_root_square p] at h'
-  rw [← mul_assoc, ← pow_two] at h' ⊢
+  rw [mul_assoc, ← pow_two]
   exact h'
 
 theorem infinity_separable (t : K) (ht : t ≠ 0) (ht1 : t ≠ 1) :

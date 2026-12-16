@@ -1,0 +1,4 @@
+import PaperIII.LevelFiveCurveSmoothness
+
+#print axioms PaperIII.LevelFiveCurveSmoothness.chart_structure_smooth
+#print axioms PaperIII.LevelFiveCurveSmoothness.curve_structure_smooth
