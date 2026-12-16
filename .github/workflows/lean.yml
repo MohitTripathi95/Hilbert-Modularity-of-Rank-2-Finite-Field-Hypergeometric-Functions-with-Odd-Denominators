@@ -333,6 +333,8 @@ jobs:
             module: LevelFiveBranchGeometry
           - component: integrated-LevelFiveChartRankTwo
             module: LevelFiveChartRankTwo
+          - component: integrated-LevelFiveCartesianProjection
+            module: LevelFiveCartesianProjection
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

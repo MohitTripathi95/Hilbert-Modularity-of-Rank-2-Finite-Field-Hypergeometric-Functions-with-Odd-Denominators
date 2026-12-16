@@ -182,3 +182,4 @@ import PaperIII.EulerTwistedFibreCount
 import PaperIII.LevelFiveProjectiveBase
 import PaperIII.LevelFiveBranchGeometry
 import PaperIII.LevelFiveChartRankTwo
+import PaperIII.LevelFiveCartesianProjection

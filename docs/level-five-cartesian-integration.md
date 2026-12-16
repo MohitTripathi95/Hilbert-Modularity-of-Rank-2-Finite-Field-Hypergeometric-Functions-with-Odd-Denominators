@@ -1,0 +1,3 @@
+# Cartesian projection integration
+
+Baseline 139a5206cadf3414a11be4af39a79eee3064a28e. Cartesian Run 2 (49722923644), jobs 153170530573 and 153170531087, independently passed all 19 declarations and 38 strict axiom audits. Both replays built 18431 jobs. Main Run 185 (49722923611) passed. Main audit target increases from 1163 to 1182; expanded integrated build and replay pending. The actual glued morphism is finite, flat, and proper relative to the glued base, with Cartesian chart squares. Explicit global rank comparison, projective-line identification, structural properness, smoothness, genus, Jacobian, RM and motivic correspondence remain. No register change or manuscript/source/toolchain edit. Continue 32,22,19,37 in parallel under existing campaign.

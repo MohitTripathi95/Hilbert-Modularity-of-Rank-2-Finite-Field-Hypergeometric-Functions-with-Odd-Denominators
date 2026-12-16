@@ -1,3 +1,4 @@
+import PaperIII.LevelFiveCartesianProjection
 import PaperIII.LevelFiveChartRankTwo
 import PaperIII.LevelFiveProjectiveBase
 import PaperIII.LevelFiveBranchGeometry
@@ -1280,3 +1281,23 @@ import PaperIII
 #print axioms PaperIII.LevelFiveChartRankTwo.chart_module_free
 #print axioms PaperIII.LevelFiveChartRankTwo.chart_module_finrank
 #print axioms PaperIII.LevelFiveChartRankTwo.both_chart_module_finrank
+
+#print axioms PaperIII.LevelFiveCartesianProjection.affine_overlap_range
+#print axioms PaperIII.LevelFiveCartesianProjection.affine_overlap_pullback
+#print axioms PaperIII.LevelFiveCartesianProjection.wide_chart_surjective
+#print axioms PaperIII.LevelFiveCartesianProjection.wide_distinct_chart_overlap
+#print axioms PaperIII.LevelFiveCartesianProjection.base_chart_surjective
+#print axioms PaperIII.LevelFiveCartesianProjection.curve_chart_surjective
+#print axioms PaperIII.LevelFiveCartesianProjection.base_distinct_chart_overlap
+#print axioms PaperIII.LevelFiveCartesianProjection.base_leg_mem_open
+#print axioms PaperIII.LevelFiveCartesianProjection.curve_overlap_of_base_open
+#print axioms PaperIII.LevelFiveCartesianProjection.overlap_gluing_all
+#print axioms PaperIII.LevelFiveCartesianProjection.global_chart_range
+#print axioms PaperIII.LevelFiveCartesianProjection.global_chart_pullback
+#print axioms PaperIII.LevelFiveCartesianProjection.baseTwoCover
+#print axioms PaperIII.LevelFiveCartesianProjection.chart_at_finite
+#print axioms PaperIII.LevelFiveCartesianProjection.chart_projection_flat
+#print axioms PaperIII.LevelFiveCartesianProjection.chart_at_flat
+#print axioms PaperIII.LevelFiveCartesianProjection.glued_projection_finite
+#print axioms PaperIII.LevelFiveCartesianProjection.glued_projection_flat
+#print axioms PaperIII.LevelFiveCartesianProjection.glued_projection_proper
