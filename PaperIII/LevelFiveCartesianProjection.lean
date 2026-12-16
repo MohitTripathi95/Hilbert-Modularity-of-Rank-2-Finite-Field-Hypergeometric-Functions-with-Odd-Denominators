@@ -21,12 +21,13 @@ variable {K : Type u} [Field K] [CharZero K]
 
 theorem affine_overlap_range (p : K[X]) :
     chartProjection p ⁻¹ᵁ (baseOpen K).opensRange = (openInclusion p).opensRange := by
-  change (Spec.map (CommRingCat.ofHom (algebraMap K[X] (ChartRing p)))) ⁻¹ᵁ
-    (Spec.map (CommRingCat.ofHom (algebraMap K[X] (Laurent K)))).opensRange =
-    (Spec.map (CommRingCat.ofHom (algebraMap (ChartRing p) (Overlap p)))).opensRange
-  rw [Scheme.Hom.opensRange_localizationAway, Scheme.Hom.opensRange_localizationAway,
-    SpecMap_preimage_basicOpen]
-  rfl
+  have hbase : (baseOpen K).opensRange = PrimeSpectrum.basicOpen (X : K[X]) :=
+    Scheme.Hom.opensRange_localizationAway (R := CommRingCat.of K[X]) (X : K[X])
+  have hcurve : (openInclusion p).opensRange = PrimeSpectrum.basicOpen (horizontal p) :=
+    Scheme.Hom.opensRange_localizationAway (R := CommRingCat.of (ChartRing p)) (horizontal p)
+  change chartProjection p ⁻¹ᵁ (baseOpen K).opensRange = (openInclusion p).opensRange
+  rw [hbase, hcurve]
+  exact SpecMap_preimage_basicOpen (CommRingCat.ofHom (algebraMap K[X] (ChartRing p))) (X : K[X])
 
 theorem affine_overlap_pullback (p : K[X]) :
     IsPullback (overlapProjection p) (openInclusion p) (baseOpen K) (chartProjection p) :=
@@ -37,7 +38,7 @@ variable (F : WidePushoutShape Bool ⥤ Scheme.{u})
 variable [∀ {i j : WidePushoutShape Bool} (f : i ⟶ j), IsOpenImmersion (F.map f)]
 variable [(F ⋙ Scheme.forget).IsLocallyDirected]
 
-theorem wide_chart_surjective (x : colimit F) :
+theorem wide_chart_surjective (x : ↥(colimit F)) :
     ∃ (b : Bool) (y : F.obj (some b)), colimit.ι F (some b) y = x := by
   obtain ⟨i,y,hy⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective F x
   cases i with
@@ -116,8 +117,14 @@ theorem curve_overlap_of_base_open (t : K) (b : Bool) (y : chartAt t b)
     refine ⟨(transitionIso t).inv z, ?_⟩
     change ((transitionIso t).hom ≫ openInclusion (infinitySextic t))
       ((transitionIso t).inv z) = y
-    rw [Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, Iso.inv_hom_id]
-    simpa using hz
+    have hzi : (transitionIso t).hom ((transitionIso t).inv z) = z := by
+      rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]
+      rfl
+    calc
+      _ = openInclusion (infinitySextic t) ((transitionIso t).hom ((transitionIso t).inv z)) :=
+        Scheme.Hom.comp_apply _ _ _
+      _ = openInclusion (infinitySextic t) z := congrArg (fun a => openInclusion (infinitySextic t) a) hzi
+      _ = y := hz
 
 theorem overlap_gluing_all (t : K) (b c : Bool) :
     overlapToChart t b ≫ chartInclusion t b =
@@ -127,6 +134,8 @@ theorem overlap_gluing_all (t : K) (b c : Bool) :
   · exact glued_overlap t
   · exact (glued_overlap t).symm
   · rfl
+
+attribute [local instance] chartInclusion_open baseChartInclusion_open
 
 theorem global_chart_range (t : K) (b : Bool) :
     gluedProjection t ⁻¹ᵁ (baseChartInclusion K b).opensRange =
@@ -178,10 +187,11 @@ theorem chart_at_finite (t : K) (b : Bool) : IsFinite (chartProjectionAt t b) :=
   · exact chart_projection_finite (infinitySextic t)
 
 theorem chart_projection_flat (p : K[X]) : Flat (chartProjection p) := by
-  letI := chart_module_free p
+  letI : Module.Free K[X] (ChartRing p) := chart_module_free p
+  have hf : Module.Flat K[X] (ChartRing p) := Module.Flat.of_free
   apply Flat.SpecMap_iff.mpr
   change (algebraMap K[X] (ChartRing p)).Flat
-  exact RingHom.flat_algebraMap_iff.mpr inferInstance
+  exact RingHom.flat_algebraMap_iff.mpr hf
 
 theorem chart_at_flat (t : K) (b : Bool) : Flat (chartProjectionAt t b) := by
   cases b
@@ -191,18 +201,22 @@ theorem chart_at_flat (t : K) (b : Bool) : Flat (chartProjectionAt t b) := by
 theorem glued_projection_finite (t : K) : IsFinite (gluedProjection t) := by
   apply (IsZariskiLocalAtTarget.iff_of_openCover (P := @IsFinite) (baseTwoCover (K := K))).mpr
   intro b
+  change Bool at b
   change IsFinite (pullback.snd (gluedProjection t) (baseChartInclusion K b))
   have h := (global_chart_pullback t b).flip
-  rw [← h.isoPullback_inv_snd, MorphismProperty.cancel_left_of_respectsIso]
-  exact chart_at_finite t b
+  rw [← h.isoPullback_inv_snd]
+  exact (MorphismProperty.cancel_left_of_respectsIso (@IsFinite) h.isoPullback.inv
+    (chartProjectionAt t b)).mpr (chart_at_finite t b)
 
 theorem glued_projection_flat (t : K) : Flat (gluedProjection t) := by
   apply (IsZariskiLocalAtTarget.iff_of_openCover (P := @Flat) (baseTwoCover (K := K))).mpr
   intro b
+  change Bool at b
   change Flat (pullback.snd (gluedProjection t) (baseChartInclusion K b))
   have h := (global_chart_pullback t b).flip
-  rw [← h.isoPullback_inv_snd, MorphismProperty.cancel_left_of_respectsIso]
-  exact chart_at_flat t b
+  rw [← h.isoPullback_inv_snd]
+  exact (MorphismProperty.cancel_left_of_respectsIso (@Flat) h.isoPullback.inv
+    (chartProjectionAt t b)).mpr (chart_at_flat t b)
 
 theorem glued_projection_proper (t : K) : IsProper (gluedProjection t) := by
   letI := glued_projection_finite t
