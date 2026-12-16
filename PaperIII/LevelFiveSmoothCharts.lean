@@ -54,6 +54,15 @@ theorem aeval_transport {B D : Type*} [CommRing B] [CommRing D] [Algebra K B] [A
     simp
   exact AlgHom.congr_fun h p
 
+private theorem ringHom_bezout_transport {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (a b c d : R) (h : a*b+c*d=1) :
+    f a * f b + f c * f d = 1 := by
+  calc
+    _ = f (a*b) + f (c*d) := congrArg₂ (· + ·) (f.map_mul a b).symm (f.map_mul c d).symm
+    _ = f (a*b+c*d) := (f.map_add _ _).symm
+    _ = f 1 := congrArg f h
+    _ = 1 := f.map_one
+
 theorem chart_jacobian_bezout (p : K[X]) (hp : p.Separable) :
     ∃ a b : ChartRing p,
       a * AdjoinRoot.root (eqn p) + b * AdjoinRoot.of (eqn p) p.derivative = 1 := by
@@ -61,12 +70,8 @@ theorem chart_jacobian_bezout (p : K[X]) (hp : p.Separable) :
   refine ⟨AdjoinRoot.of (eqn p) a * AdjoinRoot.root (eqn p),
     AdjoinRoot.of (eqn p) b, ?_⟩
   let φ : K[X] →+* ChartRing p := AdjoinRoot.of (eqn p)
-  have h' : φ a * φ p + φ b * φ p.derivative = 1 := by
-    calc
-      _ = φ (a * p + b * p.derivative) := by
-        rw [map_add φ, map_mul φ, map_mul φ]
-      _ = φ 1 := congrArg φ h
-      _ = 1 := map_one φ
+  have h' : φ a * φ p + φ b * φ p.derivative = 1 :=
+    ringHom_bezout_transport φ a p b p.derivative h
   change (φ a * AdjoinRoot.root (eqn p)) * AdjoinRoot.root (eqn p) +
     φ b * φ p.derivative = 1
   rw [mul_assoc, ← pow_two, chart_root_square p]

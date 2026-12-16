@@ -1,3 +1,4 @@
+import PaperIII.LevelFiveStructuralMap
 import PaperIII.LevelFiveGlobalDegree
 import PaperIII.LevelFiveCartesianProjection
 import PaperIII.LevelFiveChartRankTwo
@@ -1310,3 +1311,19 @@ import PaperIII
 #print axioms PaperIII.LevelFiveGlobalDegree.glued_projection_rank_constant
 #print axioms PaperIII.LevelFiveGlobalDegree.glued_projection_surjective
 #print axioms PaperIII.LevelFiveGlobalDegree.actual_finite_flat_degree_two
+
+#print axioms PaperIII.LevelFiveStructuralMap.affineStructure
+#print axioms PaperIII.LevelFiveStructuralMap.puncturedStructure
+#print axioms PaperIII.LevelFiveStructuralMap.base_open_structure
+#print axioms PaperIII.LevelFiveStructuralMap.base_transition_structure
+#print axioms PaperIII.LevelFiveStructuralMap.base_leg_structure
+#print axioms PaperIII.LevelFiveStructuralMap.baseStructureCocone
+#print axioms PaperIII.LevelFiveStructuralMap.baseStructure
+#print axioms PaperIII.LevelFiveStructuralMap.base_structure_chart
+#print axioms PaperIII.LevelFiveStructuralMap.curveStructure
+#print axioms PaperIII.LevelFiveStructuralMap.curve_structure_chart
+#print axioms PaperIII.LevelFiveStructuralMap.chart_structure_algebraMap
+#print axioms PaperIII.LevelFiveStructuralMap.curveTwoCover
+#print axioms PaperIII.LevelFiveStructuralMap.affine_structure_smooth
+#print axioms PaperIII.LevelFiveStructuralMap.base_structure_smooth
+#print axioms PaperIII.LevelFiveStructuralMap.curve_structure_proper_of_base

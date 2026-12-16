@@ -56,6 +56,13 @@ theorem quadratic_eisenstein_at_simple_root (p : K[X]) (z : K)
     intro h
     exact hpn (by simpa using (I^2).neg_mem h)
 
+/-- Isolate the generic UFD-to-prime step from the concrete chart algebra.
+The proof does not need to unfold the nested polynomial quotient. -/
+private theorem domain_of_irreducible_polynomial
+    {R : Type*} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R[X]]
+    (f : R[X]) (hf : Irreducible f) : IsDomain (AdjoinRoot f) :=
+  AdjoinRoot.isDomain_of_prime (f := f) hf.prime
+
 theorem chart_domain_of_simple_root (p : K[X]) (z : K)
     (hz : p.eval z=0) (hd : p.derivative.eval z ≠ 0) :
     IsDomain (ChartRing p) := by
@@ -63,7 +70,9 @@ theorem chart_domain_of_simple_root (p : K[X]) (z : K)
   have hirr : Irreducible (eqn p) :=
     h.irreducible (simple_root_ideal_prime z) (equation_monic p).isPrimitive
       (by rw [equation_degree]; decide)
-  exact AdjoinRoot.isDomain_of_prime hirr.prime
+  change IsDomain (AdjoinRoot (eqn p))
+  haveI : UniqueFactorizationMonoid ((K[X])[X]) := inferInstance
+  exact domain_of_irreducible_polynomial (R := K[X]) (eqn p) hirr
 
 theorem sextic_chart_domain (t : K) (ht : t ≠ 0) (ht1 : t ≠ 1) :
     IsDomain (ChartRing (sextic t)) := by
