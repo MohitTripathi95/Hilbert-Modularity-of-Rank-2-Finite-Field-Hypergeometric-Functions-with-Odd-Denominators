@@ -1,0 +1,10 @@
+import PaperIII.LevelFiveChartRankTwo
+
+#print axioms PaperIII.LevelFiveChartRankTwo.equation_monic
+#print axioms PaperIII.LevelFiveChartRankTwo.equation_degree
+#print axioms PaperIII.LevelFiveChartRankTwo.chartPowerBasis
+#print axioms PaperIII.LevelFiveChartRankTwo.chartPowerBasis_dim
+#print axioms PaperIII.LevelFiveChartRankTwo.chartPowerBasis_gen
+#print axioms PaperIII.LevelFiveChartRankTwo.chart_module_free
+#print axioms PaperIII.LevelFiveChartRankTwo.chart_module_finrank
+#print axioms PaperIII.LevelFiveChartRankTwo.both_chart_module_finrank
