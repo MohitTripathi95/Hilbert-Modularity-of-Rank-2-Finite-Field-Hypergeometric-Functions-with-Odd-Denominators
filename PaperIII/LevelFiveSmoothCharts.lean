@@ -60,9 +60,16 @@ theorem chart_jacobian_bezout (p : K[X]) (hp : p.Separable) :
   obtain ⟨a,b,h⟩ := (Polynomial.separable_def' p).mp hp
   refine ⟨AdjoinRoot.of (eqn p) a * AdjoinRoot.root (eqn p),
     AdjoinRoot.of (eqn p) b, ?_⟩
-  have h' := congrArg (AdjoinRoot.of (eqn p)) h
-  rw [map_add,map_mul,map_mul,map_one, ← chart_root_square p] at h'
-  rw [mul_assoc, ← pow_two]
+  let φ : K[X] →+* ChartRing p := AdjoinRoot.of (eqn p)
+  have h' : φ a * φ p + φ b * φ p.derivative = 1 := by
+    calc
+      _ = φ (a * p + b * p.derivative) := by
+        rw [map_add φ, map_mul φ, map_mul φ]
+      _ = φ 1 := congrArg φ h
+      _ = 1 := map_one φ
+  change (φ a * AdjoinRoot.root (eqn p)) * AdjoinRoot.root (eqn p) +
+    φ b * φ p.derivative = 1
+  rw [mul_assoc, ← pow_two, chart_root_square p]
   exact h'
 
 theorem infinity_separable (t : K) (ht : t ≠ 0) (ht1 : t ≠ 1) :
@@ -142,7 +149,7 @@ theorem chart_formally_smooth (p : K[X]) (hp : p.Separable) :
   have he2 : e^2=0 := by
     have h := Ideal.mul_mem_mul heI heI
     rw [← pow_two, hI, Ideal.mem_bot] at h
-    exact h
+    simpa only [pow_two] using h
   obtain ⟨a,b,hab⟩ := (Polynomial.separable_def' p).mp hp
   let x' := x + aeval x b * e
   let y' := y - aeval x a * y * algebraMap K B (1/2 : K) * e
@@ -150,8 +157,8 @@ theorem chart_formally_smooth (p : K[X]) (hp : p.Separable) :
     simp only [x',map_add,map_mul,hqe,mul_zero,add_zero,hx]
   have hy' : q y' = f (AdjoinRoot.root (eqn p)) := by
     simp only [y',map_sub,map_mul,hqe,mul_zero,sub_zero,hy]
-  have hrel : (eqn p).eval₂ (aeval x') y'=0 := by
-    change Polynomial.eval₂ (aeval x').toRingHom y' (X^2-C p)=0
+  have hrel : (eqn p).eval₂ (aeval x' : K[X] →ₐ[K] B).toRingHom y' = 0 := by
+    change Polynomial.eval₂ (aeval x' : K[X] →ₐ[K] B).toRingHom y' (X^2-C p)=0
     rw [Polynomial.eval₂_sub,Polynomial.eval₂_pow,Polynomial.eval₂_X,Polynomial.eval₂_C]
     exact sub_eq_zero.mpr (square_zero_correction p a b hab x y he2)
   let g : ChartRing p →ₐ[K] B := AdjoinRoot.liftAlgHom (eqn p) (aeval x') y' hrel
@@ -187,7 +194,7 @@ theorem sextic_not_polynomial_square (t : K) (ht : t ≠ 0) (ht1 : t ≠ 1) :
   have hz : (sextic t).eval 2 = 0 := by rw [sextic_eval]; ring
   have hqz : q.eval 2 = 0 := by
     rw [hq,eval_pow] at hz
-    exact pow_eq_zero hz
+    exact (mul_eq_zero.mp (by simpa only [pow_two] using hz)).elim id id
   apply no_multiple_root t 2 ht ht1 hz
   rw [hq,pow_two,derivative_mul,eval_add,eval_mul,eval_mul,hqz,zero_mul,mul_zero,zero_add]
 

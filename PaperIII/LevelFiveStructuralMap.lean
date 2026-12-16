@@ -25,10 +25,6 @@ theorem base_open_structure : baseOpen K ≫ affineStructure K = puncturedStruct
   unfold baseOpen affineStructure puncturedStructure
   rw [← Spec.map_comp]
   congr 1
-  apply CommRingCat.hom_ext
-  apply RingHom.ext
-  intro x
-  exact (IsScalarTower.algebraMap_apply K K[X] (Laurent K) x).symm
 
 theorem base_transition_structure :
     (baseTransition K).hom ≫ puncturedStructure K = puncturedStructure K := by
@@ -59,7 +55,9 @@ def baseStructureCocone : Cocone (baseDiagram K) where
         intro i j f
         change WidePushoutShape.Hom i j at f
         cases f with
-        | id => simp
+        | id =>
+          change 𝟙 _ ≫ _ = _ ≫ 𝟙 _
+          simp
         | init b =>
           change baseLeg K b ≫ affineStructure K = puncturedStructure K ≫ 𝟙 _
           rw [Category.comp_id, base_leg_structure] }
@@ -87,10 +85,6 @@ theorem chart_structure_algebraMap (p : K[X]) :
   unfold chartProjection affineStructure
   rw [← Spec.map_comp]
   congr 1
-  apply CommRingCat.hom_ext
-  apply RingHom.ext
-  intro x
-  exact (IsScalarTower.algebraMap_apply K K[X] (ChartRing p) x).symm
 
 def curveTwoCover (t : K) : (gluedCurve t).OpenCover where
   I₀ := Bool
