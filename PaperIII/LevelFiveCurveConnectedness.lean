@@ -49,7 +49,7 @@ theorem overlap_image_dense (t : K) (ht : t ≠ 0) (ht1 : t ≠ 1) (b : Bool) :
   letI : IsDomain (Overlap (sextic t)) := affine_overlap_domain t ht ht1
   letI : Nonempty (overlapSpec (sextic t)) := inferInstance
   letI : IrreducibleSpace (chartAt t b) := chart_at_irreducible t ht ht1 b
-  exact (IsOpenImmersion.isOpenEmbedding (overlapToChart t b)).isOpenMap.denseRange_of_isPreirreducibleSpace
+  exact (Scheme.Hom.isOpenEmbedding (overlapToChart t b)).isOpenMap.denseRange_of_isPreirreducibleSpace
 
 theorem glued_curve_irreducible (t : K) (ht : t ≠ 0) (ht1 : t ≠ 1) :
     IrreducibleSpace (gluedCurve t) := by
@@ -75,6 +75,7 @@ theorem glued_curve_irreducible (t : K) (ht : t ≠ 0) (ht1 : t ≠ 1) :
     rw [← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ _).image _ j.continuous.continuousOn
   apply (irreducibleSpace_def _).mpr
+  change IsIrreducible (Set.univ : Set (gluedCurve t))
   rw [← hj.closure_eq]
   exact hI.closure
 

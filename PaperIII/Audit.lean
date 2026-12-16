@@ -1,3 +1,6 @@
+import PaperIII.LevelFiveSmoothCharts
+import PaperIII.LevelFiveIntegralCharts
+import PaperIII.LevelFiveCurveSmoothness
 import PaperIII.LevelFiveStructuralMap
 import PaperIII.LevelFiveGlobalDegree
 import PaperIII.LevelFiveCartesianProjection
@@ -1327,3 +1330,25 @@ import PaperIII
 #print axioms PaperIII.LevelFiveStructuralMap.affine_structure_smooth
 #print axioms PaperIII.LevelFiveStructuralMap.base_structure_smooth
 #print axioms PaperIII.LevelFiveStructuralMap.curve_structure_proper_of_base
+
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_root_square
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_hom_polynomial
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_hom_ext
+#print axioms PaperIII.LevelFiveSmoothCharts.aeval_transport
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_jacobian_bezout
+#print axioms PaperIII.LevelFiveSmoothCharts.infinity_separable
+#print axioms PaperIII.LevelFiveSmoothCharts.square_zero_correction
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_formally_smooth
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_algebra_smooth
+#print axioms PaperIII.LevelFiveSmoothCharts.affine_chart_smooth
+#print axioms PaperIII.LevelFiveSmoothCharts.infinity_chart_smooth
+#print axioms PaperIII.LevelFiveSmoothCharts.sextic_not_polynomial_square
+#print axioms PaperIII.LevelFiveIntegralCharts.simple_root_ideal_prime
+#print axioms PaperIII.LevelFiveIntegralCharts.simple_root_not_square_dvd
+#print axioms PaperIII.LevelFiveIntegralCharts.quadratic_eisenstein_at_simple_root
+#print axioms PaperIII.LevelFiveIntegralCharts.chart_domain_of_simple_root
+#print axioms PaperIII.LevelFiveIntegralCharts.sextic_chart_domain
+#print axioms PaperIII.LevelFiveIntegralCharts.infinity_chart_domain
+#print axioms PaperIII.LevelFiveIntegralCharts.both_chart_domains
+#print axioms PaperIII.LevelFiveCurveSmoothness.chart_structure_smooth
+#print axioms PaperIII.LevelFiveCurveSmoothness.curve_structure_smooth

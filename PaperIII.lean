@@ -185,3 +185,6 @@ import PaperIII.LevelFiveChartRankTwo
 import PaperIII.LevelFiveCartesianProjection
 import PaperIII.LevelFiveGlobalDegree
 import PaperIII.LevelFiveStructuralMap
+import PaperIII.LevelFiveSmoothCharts
+import PaperIII.LevelFiveIntegralCharts
+import PaperIII.LevelFiveCurveSmoothness
