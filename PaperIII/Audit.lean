@@ -1,3 +1,4 @@
+import PaperIII.LevelFiveGlobalDegree
 import PaperIII.LevelFiveCartesianProjection
 import PaperIII.LevelFiveChartRankTwo
 import PaperIII.LevelFiveProjectiveBase
@@ -1301,3 +1302,11 @@ import PaperIII
 #print axioms PaperIII.LevelFiveCartesianProjection.glued_projection_finite
 #print axioms PaperIII.LevelFiveCartesianProjection.glued_projection_flat
 #print axioms PaperIII.LevelFiveCartesianProjection.glued_projection_proper
+
+#print axioms PaperIII.LevelFiveGlobalDegree.chart_stalk_rank_two
+#print axioms PaperIII.LevelFiveGlobalDegree.chart_scheme_rank_two
+#print axioms PaperIII.LevelFiveGlobalDegree.chart_at_rank_two
+#print axioms PaperIII.LevelFiveGlobalDegree.glued_projection_rank_two
+#print axioms PaperIII.LevelFiveGlobalDegree.glued_projection_rank_constant
+#print axioms PaperIII.LevelFiveGlobalDegree.glued_projection_surjective
+#print axioms PaperIII.LevelFiveGlobalDegree.actual_finite_flat_degree_two

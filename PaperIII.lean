@@ -183,3 +183,4 @@ import PaperIII.LevelFiveProjectiveBase
 import PaperIII.LevelFiveBranchGeometry
 import PaperIII.LevelFiveChartRankTwo
 import PaperIII.LevelFiveCartesianProjection
+import PaperIII.LevelFiveGlobalDegree
