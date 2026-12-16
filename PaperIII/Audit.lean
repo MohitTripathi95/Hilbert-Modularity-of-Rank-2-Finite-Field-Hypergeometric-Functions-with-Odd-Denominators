@@ -1,3 +1,4 @@
+import PaperIII.LevelFiveChartRankTwo
 import PaperIII.LevelFiveProjectiveBase
 import PaperIII.LevelFiveBranchGeometry
 import PaperIII.EulerTwistedFibreCount
@@ -1270,3 +1271,12 @@ import PaperIII
 #print axioms PaperIII.LevelFiveBranchGeometry.infinity_jacobian_nonvanishing
 #print axioms PaperIII.LevelFiveBranchGeometry.six_geometric_branch_coordinates
 #print axioms PaperIII.LevelFiveBranchGeometry.infinity_points
+
+#print axioms PaperIII.LevelFiveChartRankTwo.equation_monic
+#print axioms PaperIII.LevelFiveChartRankTwo.equation_degree
+#print axioms PaperIII.LevelFiveChartRankTwo.chartPowerBasis
+#print axioms PaperIII.LevelFiveChartRankTwo.chartPowerBasis_dim
+#print axioms PaperIII.LevelFiveChartRankTwo.chartPowerBasis_gen
+#print axioms PaperIII.LevelFiveChartRankTwo.chart_module_free
+#print axioms PaperIII.LevelFiveChartRankTwo.chart_module_finrank
+#print axioms PaperIII.LevelFiveChartRankTwo.both_chart_module_finrank

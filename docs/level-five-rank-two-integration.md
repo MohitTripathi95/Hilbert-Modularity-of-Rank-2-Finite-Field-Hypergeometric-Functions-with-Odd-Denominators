@@ -1,0 +1,3 @@
+# Affine rank-two integration
+
+Baseline 9b42321bdc6bcda4a28e84b2176002506a1ec78d. Rank-two Run 1 (49683248557), jobs 153037829103 and 153037829601, independently passed all eight declarations and 16 strict axiom audits. Both replays built 18429 jobs. Main Run 182 (49683248624) passed all 163 jobs; six-track Run 57 (49683248563) passed all 114 jobs. Main audit target increases from 1155 to 1163; expanded integrated build and replay pending. Register unchanged 22/82 and 13/31 lemmas. Actual chart pullbacks and global finite locally free map remain separate, as do properness, smoothness, genus, Jacobian and RM. No manuscript or toolchain edits.

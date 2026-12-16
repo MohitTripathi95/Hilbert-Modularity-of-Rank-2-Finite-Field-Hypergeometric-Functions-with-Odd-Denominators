@@ -181,3 +181,4 @@ import PaperIII.LevelFiveGluedCurve
 import PaperIII.EulerTwistedFibreCount
 import PaperIII.LevelFiveProjectiveBase
 import PaperIII.LevelFiveBranchGeometry
+import PaperIII.LevelFiveChartRankTwo
