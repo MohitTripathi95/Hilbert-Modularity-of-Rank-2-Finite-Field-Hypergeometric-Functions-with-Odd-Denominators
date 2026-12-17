@@ -83,12 +83,18 @@ theorem dehom_polynomial_leftInverse (i j : Fin 2) (h : j ≠ i) :
     · apply RingHom.ext
       intro a
       change dehomMap K i (chartPolynomialMap K i j (C a)) = C a
-      unfold chartPolynomialMap
-      simp only [Polynomial.eval₂RingHom_apply, Polynomial.eval₂_C, RingHom.comp_apply]
+      change dehomMap K i (Polynomial.eval₂
+        ((HomogeneousLocalization.fromZeroRingHom (grade K)
+          (Submonoid.powers (MvPolynomial.X i))).comp (constantHom K))
+        (coordinateRatio K i j) (C a)) = C a
+      simp only [Polynomial.eval₂_C, RingHom.comp_apply]
       exact dehom_constant K i a
     · change dehomMap K i (chartPolynomialMap K i j X) = X
-      unfold chartPolynomialMap
-      simp only [Polynomial.eval₂RingHom_apply, Polynomial.eval₂_X]
+      change dehomMap K i (Polynomial.eval₂
+        ((HomogeneousLocalization.fromZeroRingHom (grade K)
+          (Submonoid.powers (MvPolynomial.X i))).comp (constantHom K))
+        (coordinateRatio K i j) X) = X
+      simp only [Polynomial.eval₂_X]
       exact dehom_ratio K i j h
   intro p
   exact congrArg (fun f : K[X] →+* K[X] => f p) he
