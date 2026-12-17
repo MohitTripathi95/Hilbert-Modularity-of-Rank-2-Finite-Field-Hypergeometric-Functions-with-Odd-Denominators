@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/level-five-affine-base-change.yml'
       - 'PaperIII/LevelFiveAffineSchemeBaseChange.lean'
+      - 'PaperIII/LevelFiveChartScalarExtension.lean'
       - 'PaperIII/Audit_LevelFiveAffineSchemeBaseChange.lean'
   workflow_dispatch:
 permissions:
