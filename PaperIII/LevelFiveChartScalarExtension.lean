@@ -46,18 +46,31 @@ private theorem polynomialTensor_X :
 
 theorem polynomialTensor_one (p : K[X]) :
     polynomialTensor K L (1 ⊗ₜ[K] p) = p.map (algebraMap K L) := by
-  let f : K[X] →ₐ[K] L[X] :=
-    ((polynomialTensor K L).toAlgHom.restrictScalars K).comp
-      (Algebra.TensorProduct.includeRight : K[X] →ₐ[K] L ⊗[K] K[X])
-  let g : K[X] →ₐ[K] L[X] :=
-    Polynomial.mapAlgHom (R := K) (Algebra.ofId K L)
-  have h : f = g := by
-    apply Polynomial.algHom_ext
+  let inc : K[X] →ₐ[K] L ⊗[K] K[X] := Algebra.TensorProduct.includeRight
+  let f : K[X] →+* L[X] := (polynomialTensor K L).toRingHom.comp inc.toRingHom
+  let g : K[X] →+* L[X] := Polynomial.mapRingHom (algebraMap K L)
+  have hc (a : K) : f (C a) = g (C a) := by
+    have he := congrArg
+      (fun h : K →+* L ⊗[K] K[X] => h a)
+      (Algebra.TensorProduct.includeLeftRingHom_comp_algebraMap
+        (R := K) (A := L) (B := K[X]))
+    change algebraMap L (L ⊗[K] K[X]) (algebraMap K L a) =
+      (1 ⊗ₜ[K] (C a : K[X])) at he
+    change polynomialTensor K L (1 ⊗ₜ[K] (C a : K[X])) =
+      Polynomial.map (algebraMap K L) (C a)
+    rw [← he, Polynomial.map_C]
+    exact (polynomialTensor K L).commutes (algebraMap K L a)
+  have hx : f X = g X := by
     change polynomialTensor K L (1 ⊗ₜ[K] (X : K[X])) =
       Polynomial.map (algebraMap K L) X
     rw [Polynomial.map_X]
     exact polynomialTensor_X K L
-  exact AlgHom.congr_fun h p
+  have h : f = g := by
+    apply Polynomial.ringHom_ext'
+    · apply RingHom.ext
+      exact hc
+    · exact hx
+  exact congrArg (fun e : K[X] →+* L[X] => e p) h
 
 theorem equation_map (p : K[X]) :
     (eqn p).map (Polynomial.mapRingHom (algebraMap K L)) =

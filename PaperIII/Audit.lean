@@ -1,3 +1,4 @@
+import PaperIII.LevelFiveProjStandardCharts
 import PaperIII.ResidualStalkNaturality
 import PaperIII.LevelFiveCurveConnectedness
 import PaperIII.LevelFiveSmoothCharts
@@ -1365,3 +1366,16 @@ import PaperIII
 #print axioms PaperIII.ResidualStalkNaturality.residualStalkMap
 #print axioms PaperIII.ResidualStalkNaturality.residualStalkMap_π
 #print axioms PaperIII.ResidualStalkNaturality.residualStalkMap_equivariant
+
+#print axioms PaperIII.LevelFiveProjStandardCharts.projectiveLine
+#print axioms PaperIII.LevelFiveProjStandardCharts.coordinate_homogeneous
+#print axioms PaperIII.LevelFiveProjStandardCharts.constantHom
+#print axioms PaperIII.LevelFiveProjStandardCharts.constantHom_bijective
+#print axioms PaperIII.LevelFiveProjStandardCharts.constantEquiv
+#print axioms PaperIII.LevelFiveProjStandardCharts.standardChart
+#print axioms PaperIII.LevelFiveProjStandardCharts.standard_chart_open
+#print axioms PaperIII.LevelFiveProjStandardCharts.standard_chart_range
+#print axioms PaperIII.LevelFiveProjStandardCharts.coordinateRatio
+#print axioms PaperIII.LevelFiveProjStandardCharts.projStructure
+#print axioms PaperIII.LevelFiveProjStandardCharts.proj_structure_proper
+#print axioms PaperIII.LevelFiveProjStandardCharts.projective_chart_cover

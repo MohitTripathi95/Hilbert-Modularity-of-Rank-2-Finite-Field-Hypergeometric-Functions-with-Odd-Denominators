@@ -349,6 +349,8 @@ jobs:
             module: LevelFiveCurveConnectedness
           - component: integrated-ResidualStalkNaturality
             module: ResidualStalkNaturality
+          - component: integrated-LevelFiveProjStandardCharts
+            module: LevelFiveProjStandardCharts
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
