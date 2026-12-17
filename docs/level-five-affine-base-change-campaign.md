@@ -1,0 +1,3 @@
+# Actual affine scheme base change
+
+Parent bddefa9f99884f4f97318bede2c0f322d1557a68. Six proof candidates, 12 planned strict audits. Use actual pullbackSpecIso and the affine chart tensor equivalence to identify both affine chart pullbacks over a field extension, including structural compatibility to Spec L. Depends on scalar-extension repair. Global base change still requires comparison of localized overlaps and gluing; no geometric connectedness assertion yet. The 12 projective candidates and 10 tensor candidates remain under verification (44 audits). Lemma 22 and Lemma 32 manuscript certifications remain open. No new axioms, no register change.

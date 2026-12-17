@@ -1,0 +1,8 @@
+import PaperIII.LevelFiveAffineSchemeBaseChange
+
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.fieldExtension
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.chartGroundMap
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.chartPullbackIso
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.affinePullbackIso
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.infinityPullbackIso
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.chartPullback_over_extension
