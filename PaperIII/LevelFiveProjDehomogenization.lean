@@ -53,9 +53,12 @@ theorem dehom_ratio (i j : Fin 2) (h : j ≠ i) :
     dehomMap K i (coordinateRatio K i j) = X := by
   have ha : (MvPolynomial.X j : BinaryRing K) ∈ grade K (1 • (1 : ℕ)) := by
     simpa using coordinate_homogeneous K j
-  change dehomMap K i (HomogeneousLocalization.Away.mk (grade K)
-      (coordinate_homogeneous K i) 1 (MvPolynomial.X j) ha) = X
-  rw [dehom_fraction,binary_dehom_other K i j h]
+  have hr : coordinateRatio K i j = HomogeneousLocalization.Away.mk (grade K)
+      (coordinate_homogeneous K i) 1 (MvPolynomial.X j) ha := by
+    unfold coordinateRatio HomogeneousLocalization.Away.mk
+    congr 1
+    <;> simp
+  rw [hr, dehom_fraction, binary_dehom_other K i j h]
 
 def chartPolynomialMap (i j : Fin 2) : K[X] →+* AwayChart K i :=
   Polynomial.eval₂RingHom
@@ -81,11 +84,11 @@ theorem dehom_polynomial_leftInverse (i j : Fin 2) (h : j ≠ i) :
       intro a
       change dehomMap K i (chartPolynomialMap K i j (C a)) = C a
       unfold chartPolynomialMap
-      rw [Polynomial.eval₂RingHom_C]
+      simp only [Polynomial.eval₂RingHom_apply, Polynomial.eval₂_C, RingHom.comp_apply]
       exact dehom_constant K i a
     · change dehomMap K i (chartPolynomialMap K i j X) = X
       unfold chartPolynomialMap
-      rw [Polynomial.eval₂RingHom_X]
+      simp only [Polynomial.eval₂RingHom_apply, Polynomial.eval₂_X]
       exact dehom_ratio K i j h
   intro p
   exact congrArg (fun f : K[X] →+* K[X] => f p) he
