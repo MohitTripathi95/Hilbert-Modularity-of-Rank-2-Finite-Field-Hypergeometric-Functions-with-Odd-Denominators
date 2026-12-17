@@ -29,20 +29,20 @@ local notation "F" => stalk U Ω R (sectionGeometricPoint U K Ω ξ)
 variable {T S : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)}
     (μ : T ⟶ T) (ν : S ⟶ S) (f : T ⟶ S) (h : μ ≫ f = f ≫ ν)
 
-def residualStalkMap : cokernel (F.map μ) ⟶ cokernel (F.map ν) :=
-  cokernel.desc (F.map μ) (F.map f ≫ cokernel.π (F.map ν)) (by
-    rw [← Category.assoc, ← F.map_comp, h, F.map_comp, Category.assoc,
+def residualStalkMap : cokernel ((F).map μ) ⟶ cokernel ((F).map ν) :=
+  cokernel.desc ((F).map μ) ((F).map f ≫ cokernel.π ((F).map ν)) (by
+    rw [← Category.assoc, ← (F).map_comp, h, (F).map_comp, Category.assoc,
       cokernel.condition, comp_zero])
 
 theorem residualStalkMap_π :
-    cokernel.π (F.map μ) ≫ residualStalkMap U K Ω ξ R μ ν f h =
-      F.map f ≫ cokernel.π (F.map ν) :=
+    cokernel.π ((F).map μ) ≫ residualStalkMap U K Ω ξ R μ ν f h =
+      (F).map f ≫ cokernel.π ((F).map ν) :=
   cokernel.π_desc _ _ _
 
 theorem residualStalkMap_equivariant (σ : Ω ≃ₐ[K] Ω) :
     quotientAction U K Ω ξ R σ μ ≫ residualStalkMap U K Ω ξ R μ ν f h =
       residualStalkMap U K Ω ξ R μ ν f h ≫ quotientAction U K Ω ξ R σ ν := by
-  apply (cancel_epi (cokernel.π (F.map μ))).mp
+  apply (cancel_epi (cokernel.π ((F).map μ))).mp
   rw [← Category.assoc, ← Category.assoc]
   unfold quotientAction
   rw [cokernel.π_desc, residualStalkMap_π, Category.assoc, residualStalkMap_π,
