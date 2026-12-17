@@ -47,7 +47,7 @@ theorem residualStalkMap_equivariant (σ : Ω ≃ₐ[K] Ω) :
   unfold quotientAction
   rw [cokernel.π_desc, residualStalkMap_π, Category.assoc, residualStalkMap_π,
     ← Category.assoc, ← sectionStalkEnd_naturality, Category.assoc,
-    cokernel.π_desc]
+    Category.assoc, cokernel.π_desc]
 
 end
 end PaperIII.ResidualStalkNaturality
