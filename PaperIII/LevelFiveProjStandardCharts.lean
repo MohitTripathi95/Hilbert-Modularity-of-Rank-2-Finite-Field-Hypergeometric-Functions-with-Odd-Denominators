@@ -42,13 +42,16 @@ theorem constantHom_bijective : Function.Bijective (constantHom K) := by
   · intro a b h
     have h' : (MvPolynomial.C a : BinaryRing K) = MvPolynomial.C b :=
       congrArg Subtype.val h
-    exact MvPolynomial.C_injective h'
+    exact MvPolynomial.C_injective (Fin 2) K h'
   · intro a
-    have h : (a : BinaryRing K).totalDegree = 0 :=
-      MvPolynomial.totalDegree_zero_iff_isHomogeneous.mpr a.property
-    refine ⟨(a : BinaryRing K).coeff 0, ?_⟩
+    have h : (a : BinaryRing K) ∈ (1 : Submodule K (BinaryRing K)) := by
+      simpa only [MvPolynomial.homogeneousSubmodule_zero] using a.property
+    rw [Submodule.mem_one] at h
+    obtain ⟨c,hc⟩ := h
+    refine ⟨c, ?_⟩
     apply Subtype.ext
-    exact (MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp h).symm
+    change (MvPolynomial.C c : BinaryRing K) = (a : BinaryRing K)
+    exact hc
 
 def constantEquiv : K ≃+* grade K 0 :=
   RingEquiv.ofBijective (constantHom K) (constantHom_bijective K)
