@@ -1,3 +1,4 @@
+import PaperIII.ResidualStalkNaturality
 import PaperIII.LevelFiveCurveConnectedness
 import PaperIII.LevelFiveSmoothCharts
 import PaperIII.LevelFiveIntegralCharts
@@ -1360,3 +1361,7 @@ import PaperIII
 #print axioms PaperIII.LevelFiveCurveConnectedness.overlap_image_dense
 #print axioms PaperIII.LevelFiveCurveConnectedness.glued_curve_irreducible
 #print axioms PaperIII.LevelFiveCurveConnectedness.glued_curve_connected
+
+#print axioms PaperIII.ResidualStalkNaturality.residualStalkMap
+#print axioms PaperIII.ResidualStalkNaturality.residualStalkMap_π
+#print axioms PaperIII.ResidualStalkNaturality.residualStalkMap_equivariant

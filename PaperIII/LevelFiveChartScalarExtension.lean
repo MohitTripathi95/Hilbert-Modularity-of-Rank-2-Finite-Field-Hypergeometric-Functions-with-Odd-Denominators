@@ -17,9 +17,9 @@ variable (K : Type u) (L : Type v) [Field K] [Field L] [Algebra K L]
 
 def polynomialTensor : L ⊗[K] K[X] ≃ₐ[L] L[X] :=
   (Algebra.TensorProduct.congr (.refl : L ≃ₐ[L] L)
-    (MvPolynomial.uniqueAlgEquiv K PUnit).symm).trans
-    ((MvPolynomial.algebraTensorAlgEquiv (σ := PUnit) K L).trans
-      (MvPolynomial.uniqueAlgEquiv L PUnit))
+    (MvPolynomial.uniqueAlgEquiv K (PUnit : Type)).symm).trans
+    ((MvPolynomial.algebraTensorAlgEquiv (σ := (PUnit : Type)) K L).trans
+      (MvPolynomial.uniqueAlgEquiv L (PUnit : Type)))
 
 theorem polynomialTensor_one (p : K[X]) :
     polynomialTensor K L (1 ⊗ₜ[K] p) = p.map (algebraMap K L) := by
@@ -27,7 +27,28 @@ theorem polynomialTensor_one (p : K[X]) :
       (Algebra.TensorProduct.includeRight : K[X] →ₐ[K] L ⊗[K] K[X]) =
       (aeval (X : L[X]) : K[X] →ₐ[K] L[X]) := by
     apply Polynomial.algHom_ext
-    simp [polynomialTensor, MvPolynomial.uniqueAlgEquiv]
+    change polynomialTensor K L (1 ⊗ₜ[K] (X : K[X])) = aeval (X : L[X]) X
+    rw [aeval_X]
+    have hk : (MvPolynomial.uniqueAlgEquiv K (PUnit : Type)).symm (X : K[X]) =
+        MvPolynomial.X (R := K) PUnit.unit := by
+      change Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X PUnit.unit) X = _
+      rw [Polynomial.eval₂_X]
+    have hl : (MvPolynomial.uniqueAlgEquiv L (PUnit : Type))
+        (MvPolynomial.X (R := L) PUnit.unit) = X := by
+      change MvPolynomial.eval₂ Polynomial.C (fun _ => (X : L[X])) (MvPolynomial.X PUnit.unit) = _
+      rw [MvPolynomial.eval₂_X]
+    have ht : MvPolynomial.algebraTensorAlgEquiv (σ := (PUnit : Type)) K L
+        (1 ⊗ₜ[K] MvPolynomial.X (R := K) PUnit.unit) =
+          MvPolynomial.X (R := L) PUnit.unit := by
+      apply (MvPolynomial.algebraTensorAlgEquiv (σ := (PUnit : Type)) K L).symm.injective
+      rw [AlgEquiv.symm_apply_apply, MvPolynomial.algebraTensorAlgEquiv_symm_X]
+    unfold polynomialTensor
+    rw [AlgEquiv.trans_apply, Algebra.TensorProduct.congr_apply,
+      Algebra.TensorProduct.map_tmul, AlgEquiv.trans_apply]
+    change (MvPolynomial.uniqueAlgEquiv L (PUnit : Type))
+      (MvPolynomial.algebraTensorAlgEquiv (σ := (PUnit : Type)) K L
+        (1 ⊗ₜ[K] (MvPolynomial.uniqueAlgEquiv K (PUnit : Type)).symm X)) = X
+    rw [hk, ht, hl]
   have hp := AlgHom.congr_fun h p
   change polynomialTensor K L (1 ⊗ₜ[K] p) = aeval (X : L[X]) p at hp
   rw [hp, aeval_def, eval₂_eq_eval_map, eval_X_left]
@@ -57,7 +78,10 @@ def chartTensorEquiv (p : K[X]) :
     L ⊗[K] ChartRing p ≃ₐ[L] ChartRing (p.map (algebraMap K L)) :=
   (AdjoinRoot.tensorAlgEquiv (eqn p) (tensorEquation K L p) rfl).trans
     (AdjoinRoot.mapAlgEquiv (polynomialTensor K L) (tensorEquation K L p)
-      (eqn (p.map (algebraMap K L))) (by rw [tensor_equation_map]))
+      (eqn (p.map (algebraMap K L))) (by
+        change Associated ((tensorEquation K L p).map (polynomialTensor K L).toRingHom)
+          (eqn (p.map (algebraMap K L)))
+        rw [tensor_equation_map]))
 
 theorem sextic_map (t : K) :
     (sextic t).map (algebraMap K L) = sextic (algebraMap K L t) := by

@@ -189,3 +189,4 @@ import PaperIII.LevelFiveSmoothCharts
 import PaperIII.LevelFiveIntegralCharts
 import PaperIII.LevelFiveCurveSmoothness
 import PaperIII.LevelFiveCurveConnectedness
+import PaperIII.ResidualStalkNaturality

@@ -28,8 +28,14 @@ def constantHom : K →+* grade K 0 where
   toFun a := ⟨MvPolynomial.C a, MvPolynomial.isHomogeneous_C _ a⟩
   map_zero' := by apply Subtype.ext; simp
   map_one' := by apply Subtype.ext; simp
-  map_add' a b := by apply Subtype.ext; exact map_add MvPolynomial.C a b
-  map_mul' a b := by apply Subtype.ext; exact map_mul MvPolynomial.C a b
+  map_add' a b := by
+    apply Subtype.ext
+    change (MvPolynomial.C (a+b) : BinaryRing K) = MvPolynomial.C a + MvPolynomial.C b
+    exact (MvPolynomial.C : K →+* BinaryRing K).map_add a b
+  map_mul' a b := by
+    apply Subtype.ext
+    change (MvPolynomial.C (a*b) : BinaryRing K) = MvPolynomial.C a * MvPolynomial.C b
+    exact (MvPolynomial.C : K →+* BinaryRing K).map_mul a b
 
 theorem constantHom_bijective : Function.Bijective (constantHom K) := by
   constructor
@@ -54,7 +60,7 @@ def standardChart (i : Fin 2) :
     Spec (CommRingCat.of (AwayChart K i)) ⟶ projectiveLine K :=
   Proj.awayι (grade K) _ (coordinate_homogeneous K i) (by decide : 0 < (1 : ℕ))
 
-theorem standard_chart_open (i : Fin 2) : IsOpenImmersion (standardChart K i) := by
+instance standard_chart_open (i : Fin 2) : IsOpenImmersion (standardChart K i) := by
   unfold standardChart
   infer_instance
 
@@ -73,9 +79,11 @@ def projStructure : projectiveLine K ⟶ Spec (CommRingCat.of K) :=
   Proj.toSpecZero (grade K) ≫ Spec.map (CommRingCat.ofHom (constantEquiv K).toRingHom)
 
 theorem proj_structure_proper : IsProper (projStructure K) := by
-  letI : Algebra K (grade K 0) := (constantHom K).toAlgebra
-  letI : IsScalarTower K (grade K 0) (BinaryRing K) :=
-    IsScalarTower.of_algebraMap_eq' rfl
+  letI : IsScalarTower K (grade K 0) (BinaryRing K) := by
+    constructor
+    intro a b c
+    change (a • (b : BinaryRing K)) * c = a • ((b : BinaryRing K) * c)
+    exact smul_mul_assoc a (b : BinaryRing K) c
   letI : Algebra.FiniteType (grade K 0) (BinaryRing K) :=
     Algebra.FiniteType.of_restrictScalars_finiteType K (grade K 0) (BinaryRing K)
   letI : IsIso (CommRingCat.ofHom (constantEquiv K).toRingHom) := by
@@ -86,9 +94,11 @@ theorem proj_structure_proper : IsProper (projStructure K) := by
 
 theorem projective_chart_cover :
     (⨆ i : Fin 2, Proj.basicOpen (grade K) (MvPolynomial.X i)) = ⊤ := by
-  letI : Algebra K (grade K 0) := (constantHom K).toAlgebra
-  letI : IsScalarTower K (grade K 0) (BinaryRing K) :=
-    IsScalarTower.of_algebraMap_eq' rfl
+  letI : IsScalarTower K (grade K 0) (BinaryRing K) := by
+    constructor
+    intro a b c
+    change (a • (b : BinaryRing K)) * c = a • ((b : BinaryRing K) * c)
+    exact smul_mul_assoc a (b : BinaryRing K) c
   apply Proj.iSup_basicOpen_eq_top' (grade K)
   · intro i
     exact ⟨1,coordinate_homogeneous K i⟩

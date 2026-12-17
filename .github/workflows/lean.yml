@@ -347,6 +347,8 @@ jobs:
             module: LevelFiveCurveSmoothness
           - component: integrated-LevelFiveCurveConnectedness
             module: LevelFiveCurveConnectedness
+          - component: integrated-ResidualStalkNaturality
+            module: ResidualStalkNaturality
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
