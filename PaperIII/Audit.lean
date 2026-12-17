@@ -1,3 +1,4 @@
+import PaperIII.LevelFiveCurveConnectedness
 import PaperIII.LevelFiveSmoothCharts
 import PaperIII.LevelFiveIntegralCharts
 import PaperIII.LevelFiveCurveSmoothness
@@ -1352,3 +1353,10 @@ import PaperIII
 #print axioms PaperIII.LevelFiveIntegralCharts.both_chart_domains
 #print axioms PaperIII.LevelFiveCurveSmoothness.chart_structure_smooth
 #print axioms PaperIII.LevelFiveCurveSmoothness.curve_structure_smooth
+
+#print axioms PaperIII.LevelFiveCurveConnectedness.chart_horizontal_ne_zero
+#print axioms PaperIII.LevelFiveCurveConnectedness.affine_overlap_domain
+#print axioms PaperIII.LevelFiveCurveConnectedness.chart_at_irreducible
+#print axioms PaperIII.LevelFiveCurveConnectedness.overlap_image_dense
+#print axioms PaperIII.LevelFiveCurveConnectedness.glued_curve_irreducible
+#print axioms PaperIII.LevelFiveCurveConnectedness.glued_curve_connected

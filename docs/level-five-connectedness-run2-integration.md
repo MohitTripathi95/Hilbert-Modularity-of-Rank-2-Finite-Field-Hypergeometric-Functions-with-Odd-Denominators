@@ -1,0 +1,3 @@
+# Connectedness integration
+
+Baseline e6f89671a42f372524d49e5ddc2d73b54d6514f7. Connectedness Run 2 (49905318103), jobs 153803389303 and 153803390007, each verified all six declarations and strict axiom audits (12/12), 18441 build jobs each, only propext, Classical.choice, Quot.sound. Main Run 194 (49905318192) passed. Integrate six, increasing audit target 1225 to 1231. Full expanded replay pending. Actual glued curve smooth, irreducible, connected over K; geometric base change, projective-line comparison, absolute properness, ramification, genus, Jacobian, RM and motivic identification remain open. No register change. Original manuscript hash not rechecked.
