@@ -37,7 +37,7 @@ theorem homogeneous_dehom_zero (i j : Fin 2) (h : j ≠ i)
       apply RingHom.ext
       intro x
       change Polynomial.eval₂ g (f (MvPolynomial.X j) / c) (C x) = g x
-      exact Polynomial.eval₂_C _ _ _
+      exact Polynomial.eval₂_C _ _
     rw [hcoeff]
     congr 1
     funext k
