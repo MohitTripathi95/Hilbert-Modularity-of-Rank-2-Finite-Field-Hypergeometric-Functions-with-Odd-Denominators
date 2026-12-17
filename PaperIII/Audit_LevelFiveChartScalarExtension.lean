@@ -1,0 +1,12 @@
+import PaperIII.LevelFiveChartScalarExtension
+
+#print axioms PaperIII.LevelFiveChartScalarExtension.polynomialTensor
+#print axioms PaperIII.LevelFiveChartScalarExtension.polynomialTensor_one
+#print axioms PaperIII.LevelFiveChartScalarExtension.equation_map
+#print axioms PaperIII.LevelFiveChartScalarExtension.tensorEquation
+#print axioms PaperIII.LevelFiveChartScalarExtension.tensor_equation_map
+#print axioms PaperIII.LevelFiveChartScalarExtension.chartTensorEquiv
+#print axioms PaperIII.LevelFiveChartScalarExtension.sextic_map
+#print axioms PaperIII.LevelFiveChartScalarExtension.infinity_sextic_map
+#print axioms PaperIII.LevelFiveChartScalarExtension.affine_chart_scalar_extension
+#print axioms PaperIII.LevelFiveChartScalarExtension.infinity_chart_scalar_extension
