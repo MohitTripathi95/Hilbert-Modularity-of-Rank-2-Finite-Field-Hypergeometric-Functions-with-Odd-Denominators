@@ -1,0 +1,14 @@
+import PaperIII.LevelFiveProjDehomogenization
+
+#print axioms PaperIII.LevelFiveProjDehomogenization.binaryDehom
+#print axioms PaperIII.LevelFiveProjDehomogenization.binary_dehom_denominator
+#print axioms PaperIII.LevelFiveProjDehomogenization.binary_dehom_other
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehomUnit
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehomMap
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehom_fraction
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehom_ratio
+#print axioms PaperIII.LevelFiveProjDehomogenization.chartPolynomialMap
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehom_constant
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehom_polynomial_leftInverse
+#print axioms PaperIII.LevelFiveProjDehomogenization.chart_polynomial_injective
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehom_surjective
