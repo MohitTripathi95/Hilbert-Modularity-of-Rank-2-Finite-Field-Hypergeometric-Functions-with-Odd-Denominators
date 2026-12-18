@@ -1,3 +1,6 @@
+import PaperIII.ActualSectionFiniteEtaleMonodromy
+import PaperIII.EulerCharacterCohomologyAction
+import PaperIII.EdgePrescribedPrime
 import PaperIII.LevelFiveProjLaurent
 import PaperIII.LevelFiveProjChartComparison
 import PaperIII.LevelFiveChartScalarExtension
@@ -1443,3 +1446,20 @@ import PaperIII
 #print axioms PaperIII.LevelFiveProjChartComparison.projective_overlap_first
 #print axioms PaperIII.LevelFiveProjChartComparison.projective_overlap_second
 #print axioms PaperIII.LevelFiveProjChartComparison.standard_chart_structure
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleObjects
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.FiniteEtale
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleFiber
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleFiberEnd
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleFiberEnd_one
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleFiberEnd_mul
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleFiberIso
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.sectionFiniteEtaleMonodromy
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.monodromy_on_finite_object
+#print axioms PaperIII.EulerCharacterCohomologyAction.DeckCentralizer
+#print axioms PaperIII.EulerCharacterCohomologyAction.centralizer_comm
+#print axioms PaperIII.EulerCharacterCohomologyAction.characterOperator
+#print axioms PaperIII.EulerCharacterCohomologyAction.character_operator_coe
+#print axioms PaperIII.EulerCharacterCohomologyAction.characterRepresentation
+#print axioms PaperIII.EulerCharacterCohomologyAction.character_representation_trace
+#print axioms PaperIII.EdgePrescribedPrime.prescribed_source_prime
+#print axioms PaperIII.EdgePrescribedPrime.prescribed_source_prime_characteristic

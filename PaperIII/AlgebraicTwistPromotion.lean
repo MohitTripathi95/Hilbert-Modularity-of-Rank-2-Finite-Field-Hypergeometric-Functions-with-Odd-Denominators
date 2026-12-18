@@ -31,9 +31,8 @@ theorem compatible_algebraic_twist
       (fun i => TrackCTwists.twist (chi i) (r i)) S
       (fun g => twistedPolynomial (eta g : E) (T g) (D g)) := by
   intro i g hg
-  rw [ArithmeticContinuityAndTwists.scalar_twist_charpoly, twisted_polynomial_map,
-    hchi i g, hT i g hg, hD i g hg]
-  rfl
+  rw [Matrix.charpoly_fin_two, TrackCTwists.twist_det, TrackCTwists.twist_trace,
+    twisted_polynomial_map, hchi i g, hT i g hg, hD i g hg] <;> rfl
 
 end
 end PaperIII.AlgebraicTwistPromotion

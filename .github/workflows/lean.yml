@@ -365,6 +365,12 @@ jobs:
             module: LevelFiveProjLaurent
           - component: integrated-LevelFiveProjChartComparison
             module: LevelFiveProjChartComparison
+          - component: integrated-ActualSectionFiniteEtaleMonodromy
+            module: ActualSectionFiniteEtaleMonodromy
+          - component: integrated-EulerCharacterCohomologyAction
+            module: EulerCharacterCohomologyAction
+          - component: integrated-EdgePrescribedPrime
+            module: EdgePrescribedPrime
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

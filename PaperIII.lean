@@ -198,3 +198,6 @@ import PaperIII.LevelFiveProjInverse
 import PaperIII.LevelFiveProjOverlap
 import PaperIII.LevelFiveProjLaurent
 import PaperIII.LevelFiveProjChartComparison
+import PaperIII.ActualSectionFiniteEtaleMonodromy
+import PaperIII.EulerCharacterCohomologyAction
+import PaperIII.EdgePrescribedPrime

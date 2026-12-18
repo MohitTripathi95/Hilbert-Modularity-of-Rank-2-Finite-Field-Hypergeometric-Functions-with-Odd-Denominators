@@ -45,7 +45,7 @@ def overlapComparison : productChartSpec K 0 1 ≅ puncturedLine K where
       apply RingHom.ext
       intro r
       exact (overlapRingEquiv K 0 1 (by decide)).apply_symm_apply r
-    rw [h, Spec.map_id]
+    rw [h, Spec.map_id] <;> rfl
   inv_hom_id := by
     rw [← Spec.map_comp]
     have h : CommRingCat.ofHom (overlapRingEquiv K 0 1 (by decide)).toRingHom ≫
