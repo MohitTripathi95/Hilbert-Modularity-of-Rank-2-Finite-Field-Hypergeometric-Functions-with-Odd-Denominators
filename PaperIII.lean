@@ -196,3 +196,5 @@ import PaperIII.LevelFiveAffineSchemeBaseChange
 import PaperIII.LevelFiveProjDehomogenization
 import PaperIII.LevelFiveProjInverse
 import PaperIII.LevelFiveProjOverlap
+import PaperIII.LevelFiveProjLaurent
+import PaperIII.LevelFiveProjChartComparison

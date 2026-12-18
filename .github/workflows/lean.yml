@@ -361,6 +361,10 @@ jobs:
             module: LevelFiveProjInverse
           - component: integrated-LevelFiveProjOverlap
             module: LevelFiveProjOverlap
+          - component: integrated-LevelFiveProjLaurent
+            module: LevelFiveProjLaurent
+          - component: integrated-LevelFiveProjChartComparison
+            module: LevelFiveProjChartComparison
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

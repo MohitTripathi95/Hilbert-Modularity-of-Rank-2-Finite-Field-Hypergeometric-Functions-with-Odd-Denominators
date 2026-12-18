@@ -1,3 +1,5 @@
+import PaperIII.LevelFiveProjLaurent
+import PaperIII.LevelFiveProjChartComparison
 import PaperIII.LevelFiveChartScalarExtension
 import PaperIII.LevelFiveAffineSchemeBaseChange
 import PaperIII.LevelFiveProjDehomogenization
@@ -1427,3 +1429,17 @@ import PaperIII
 #print axioms PaperIII.LevelFiveProjOverlap.overlap_ratios_inverse
 #print axioms PaperIII.LevelFiveProjOverlap.first_overlap_ratio_unit
 #print axioms PaperIII.LevelFiveProjOverlap.second_overlap_ratio_unit
+#print axioms PaperIII.LevelFiveProjLaurent.chart_symm_X
+#print axioms PaperIII.LevelFiveProjLaurent.chart_powers
+#print axioms PaperIII.LevelFiveProjLaurent.overlapRingEquiv
+#print axioms PaperIII.LevelFiveProjLaurent.overlap_equiv_polynomial
+#print axioms PaperIII.LevelFiveProjLaurent.overlap_equiv_coord
+#print axioms PaperIII.LevelFiveProjLaurent.overlap_equiv_inv
+#print axioms PaperIII.LevelFiveProjLaurent.overlap_first_ring
+#print axioms PaperIII.LevelFiveProjLaurent.overlap_second_ring
+#print axioms PaperIII.LevelFiveProjChartComparison.chartAffineIso
+#print axioms PaperIII.LevelFiveProjChartComparison.productChartSpec
+#print axioms PaperIII.LevelFiveProjChartComparison.projectiveOverlapIso
+#print axioms PaperIII.LevelFiveProjChartComparison.projective_overlap_first
+#print axioms PaperIII.LevelFiveProjChartComparison.projective_overlap_second
+#print axioms PaperIII.LevelFiveProjChartComparison.standard_chart_structure
