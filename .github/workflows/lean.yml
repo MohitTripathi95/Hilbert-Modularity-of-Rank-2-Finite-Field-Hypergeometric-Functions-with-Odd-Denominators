@@ -371,6 +371,10 @@ jobs:
             module: EulerCharacterCohomologyAction
           - component: integrated-EdgePrescribedPrime
             module: EdgePrescribedPrime
+          - component: integrated-AlgebraicTwistPromotion
+            module: AlgebraicTwistPromotion
+          - component: integrated-LevelFiveProjDiagramComparison
+            module: LevelFiveProjDiagramComparison
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

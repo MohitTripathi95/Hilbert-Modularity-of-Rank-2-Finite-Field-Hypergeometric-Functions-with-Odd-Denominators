@@ -201,3 +201,5 @@ import PaperIII.LevelFiveProjChartComparison
 import PaperIII.ActualSectionFiniteEtaleMonodromy
 import PaperIII.EulerCharacterCohomologyAction
 import PaperIII.EdgePrescribedPrime
+import PaperIII.AlgebraicTwistPromotion
+import PaperIII.LevelFiveProjDiagramComparison

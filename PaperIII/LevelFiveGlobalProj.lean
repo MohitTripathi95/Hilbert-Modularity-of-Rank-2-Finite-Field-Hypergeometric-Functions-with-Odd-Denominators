@@ -16,7 +16,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 variable (K : Type u) [Field K] [CharZero K]
 
 theorem proj_charts_surjective (x : projectiveLine K) :
-    ∃ b (y : projSpecAt K b), projInc K b y = x := by
+    ∃ (b : Bool) (y : projSpecAt K b), projInc K b y = x := by
   have hm : x ∈ (⨆ i : Fin 2, Proj.basicOpen (grade K) (MvPolynomial.X i)) := by
     rw [projective_chart_cover K]
     trivial

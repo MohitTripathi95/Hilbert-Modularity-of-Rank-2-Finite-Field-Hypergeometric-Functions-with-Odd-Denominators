@@ -1,3 +1,5 @@
+import PaperIII.AlgebraicTwistPromotion
+import PaperIII.LevelFiveProjDiagramComparison
 import PaperIII.ActualSectionFiniteEtaleMonodromy
 import PaperIII.EulerCharacterCohomologyAction
 import PaperIII.EdgePrescribedPrime
@@ -1463,3 +1465,20 @@ import PaperIII
 #print axioms PaperIII.EulerCharacterCohomologyAction.character_representation_trace
 #print axioms PaperIII.EdgePrescribedPrime.prescribed_source_prime
 #print axioms PaperIII.EdgePrescribedPrime.prescribed_source_prime_characteristic
+
+#print axioms PaperIII.AlgebraicTwistPromotion.twistedPolynomial
+#print axioms PaperIII.AlgebraicTwistPromotion.twisted_polynomial_map
+#print axioms PaperIII.AlgebraicTwistPromotion.compatible_algebraic_twist
+#print axioms PaperIII.LevelFiveProjDiagramComparison.chartIndex
+#print axioms PaperIII.LevelFiveProjDiagramComparison.projSpecAt
+#print axioms PaperIII.LevelFiveProjDiagramComparison.projInc
+#print axioms PaperIII.LevelFiveProjDiagramComparison.affineComparison
+#print axioms PaperIII.LevelFiveProjDiagramComparison.overlapComparison
+#print axioms PaperIII.LevelFiveProjDiagramComparison.projLeg
+#print axioms PaperIII.LevelFiveProjDiagramComparison.chart_leg_comparison
+#print axioms PaperIII.LevelFiveProjDiagramComparison.proj_overlap_gluing
+#print axioms PaperIII.LevelFiveProjDiagramComparison.affineToProj
+#print axioms PaperIII.LevelFiveProjDiagramComparison.base_legs_to_proj
+#print axioms PaperIII.LevelFiveProjDiagramComparison.projCocone
+#print axioms PaperIII.LevelFiveProjDiagramComparison.gluedToProj
+#print axioms PaperIII.LevelFiveProjDiagramComparison.glued_to_proj_chart

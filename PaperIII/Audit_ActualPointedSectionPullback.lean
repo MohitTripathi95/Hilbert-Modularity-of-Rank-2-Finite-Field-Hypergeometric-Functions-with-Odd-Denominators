@@ -1,0 +1,12 @@
+import PaperIII.ActualPointedSectionPullback
+
+#print axioms PaperIII.ActualPointedSectionPullback.fieldPoint
+#print axioms PaperIII.ActualPointedSectionPullback.fieldPoint_fixed
+#print axioms PaperIII.ActualPointedSectionPullback.SectionLift
+#print axioms PaperIII.ActualPointedSectionPullback.PulledLift
+#print axioms PaperIII.ActualPointedSectionPullback.sectionPullbackEquiv
+#print axioms PaperIII.ActualPointedSectionPullback.sectionAction
+#print axioms PaperIII.ActualPointedSectionPullback.pulledAction
+#print axioms PaperIII.ActualPointedSectionPullback.sectionPullback_equivariant
+#print axioms PaperIII.ActualPointedSectionPullback.sectionPullback_finite
+#print axioms PaperIII.ActualPointedSectionPullback.sectionPullback_etale
