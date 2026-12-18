@@ -1,0 +1,5 @@
+import PaperIII.AlgebraicTwistPromotion
+
+#print axioms PaperIII.AlgebraicTwistPromotion.twistedPolynomial
+#print axioms PaperIII.AlgebraicTwistPromotion.twisted_polynomial_map
+#print axioms PaperIII.AlgebraicTwistPromotion.compatible_algebraic_twist

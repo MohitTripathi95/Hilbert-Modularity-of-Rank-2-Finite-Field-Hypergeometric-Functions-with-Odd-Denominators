@@ -1,0 +1,8 @@
+import PaperIII.EulerCharacterCohomologyAction
+
+#print axioms PaperIII.EulerCharacterCohomologyAction.DeckCentralizer
+#print axioms PaperIII.EulerCharacterCohomologyAction.centralizer_comm
+#print axioms PaperIII.EulerCharacterCohomologyAction.characterOperator
+#print axioms PaperIII.EulerCharacterCohomologyAction.character_operator_coe
+#print axioms PaperIII.EulerCharacterCohomologyAction.characterRepresentation
+#print axioms PaperIII.EulerCharacterCohomologyAction.character_representation_trace

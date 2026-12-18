@@ -1,0 +1,11 @@
+import PaperIII.ActualSectionFiniteEtaleMonodromy
+
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleObjects
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.FiniteEtale
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleFiber
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleFiberEnd
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleFiberEnd_one
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleFiberEnd_mul
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.finiteEtaleFiberIso
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.sectionFiniteEtaleMonodromy
+#print axioms PaperIII.ActualSectionFiniteEtaleMonodromy.monodromy_on_finite_object
