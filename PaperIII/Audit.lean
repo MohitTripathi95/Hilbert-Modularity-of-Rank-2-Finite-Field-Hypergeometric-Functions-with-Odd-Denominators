@@ -1,3 +1,8 @@
+import PaperIII.LevelFiveChartScalarExtension
+import PaperIII.LevelFiveAffineSchemeBaseChange
+import PaperIII.LevelFiveProjDehomogenization
+import PaperIII.LevelFiveProjInverse
+import PaperIII.LevelFiveProjOverlap
 import PaperIII.LevelFiveProjStandardCharts
 import PaperIII.ResidualStalkNaturality
 import PaperIII.LevelFiveCurveConnectedness
@@ -1379,3 +1384,46 @@ import PaperIII
 #print axioms PaperIII.LevelFiveProjStandardCharts.projStructure
 #print axioms PaperIII.LevelFiveProjStandardCharts.proj_structure_proper
 #print axioms PaperIII.LevelFiveProjStandardCharts.projective_chart_cover
+#print axioms PaperIII.LevelFiveChartScalarExtension.polynomialTensor
+#print axioms PaperIII.LevelFiveChartScalarExtension.polynomialTensor_one
+#print axioms PaperIII.LevelFiveChartScalarExtension.equation_map
+#print axioms PaperIII.LevelFiveChartScalarExtension.tensorEquation
+#print axioms PaperIII.LevelFiveChartScalarExtension.tensor_equation_map
+#print axioms PaperIII.LevelFiveChartScalarExtension.chartTensorEquiv
+#print axioms PaperIII.LevelFiveChartScalarExtension.sextic_map
+#print axioms PaperIII.LevelFiveChartScalarExtension.infinity_sextic_map
+#print axioms PaperIII.LevelFiveChartScalarExtension.affine_chart_scalar_extension
+#print axioms PaperIII.LevelFiveChartScalarExtension.infinity_chart_scalar_extension
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.fieldExtension
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.chartGroundMap
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.chartPullbackIso
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.affinePullbackIso
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.infinityPullbackIso
+#print axioms PaperIII.LevelFiveAffineSchemeBaseChange.chartPullback_over_extension
+#print axioms PaperIII.LevelFiveProjDehomogenization.binaryDehom
+#print axioms PaperIII.LevelFiveProjDehomogenization.binary_dehom_denominator
+#print axioms PaperIII.LevelFiveProjDehomogenization.binary_dehom_other
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehomUnit
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehomMap
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehom_fraction
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehom_ratio
+#print axioms PaperIII.LevelFiveProjDehomogenization.chartPolynomialMap
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehom_constant
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehom_polynomial_leftInverse
+#print axioms PaperIII.LevelFiveProjDehomogenization.chart_polynomial_injective
+#print axioms PaperIII.LevelFiveProjDehomogenization.dehom_surjective
+#print axioms PaperIII.LevelFiveProjInverse.homogeneous_dehom_zero
+#print axioms PaperIII.LevelFiveProjInverse.dehom_zero
+#print axioms PaperIII.LevelFiveProjInverse.dehom_injective
+#print axioms PaperIII.LevelFiveProjInverse.dehom_polynomial_rightInverse
+#print axioms PaperIII.LevelFiveProjInverse.chartRingEquiv
+#print axioms PaperIII.LevelFiveProjInverse.chartRingEquiv_symm_apply
+#print axioms PaperIII.LevelFiveProjOverlap.ProductChart
+#print axioms PaperIII.LevelFiveProjOverlap.firstOverlapMap
+#print axioms PaperIII.LevelFiveProjOverlap.secondOverlapMap
+#print axioms PaperIII.LevelFiveProjOverlap.ratio_fraction
+#print axioms PaperIII.LevelFiveProjOverlap.first_ratio_value
+#print axioms PaperIII.LevelFiveProjOverlap.second_ratio_value
+#print axioms PaperIII.LevelFiveProjOverlap.overlap_ratios_inverse
+#print axioms PaperIII.LevelFiveProjOverlap.first_overlap_ratio_unit
+#print axioms PaperIII.LevelFiveProjOverlap.second_overlap_ratio_unit

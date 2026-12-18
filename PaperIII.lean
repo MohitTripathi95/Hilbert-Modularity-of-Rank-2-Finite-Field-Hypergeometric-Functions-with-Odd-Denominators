@@ -191,3 +191,8 @@ import PaperIII.LevelFiveCurveSmoothness
 import PaperIII.LevelFiveCurveConnectedness
 import PaperIII.ResidualStalkNaturality
 import PaperIII.LevelFiveProjStandardCharts
+import PaperIII.LevelFiveChartScalarExtension
+import PaperIII.LevelFiveAffineSchemeBaseChange
+import PaperIII.LevelFiveProjDehomogenization
+import PaperIII.LevelFiveProjInverse
+import PaperIII.LevelFiveProjOverlap

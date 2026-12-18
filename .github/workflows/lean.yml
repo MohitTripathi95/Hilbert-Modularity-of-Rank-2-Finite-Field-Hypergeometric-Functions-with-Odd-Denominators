@@ -351,6 +351,16 @@ jobs:
             module: ResidualStalkNaturality
           - component: integrated-LevelFiveProjStandardCharts
             module: LevelFiveProjStandardCharts
+          - component: integrated-LevelFiveChartScalarExtension
+            module: LevelFiveChartScalarExtension
+          - component: integrated-LevelFiveAffineSchemeBaseChange
+            module: LevelFiveAffineSchemeBaseChange
+          - component: integrated-LevelFiveProjDehomogenization
+            module: LevelFiveProjDehomogenization
+          - component: integrated-LevelFiveProjInverse
+            module: LevelFiveProjInverse
+          - component: integrated-LevelFiveProjOverlap
+            module: LevelFiveProjOverlap
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
