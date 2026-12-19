@@ -21,6 +21,8 @@ on:
       - 'PaperIII/Audit_EulerOpenFrobenius.lean'
       - 'PaperIII/SectionTowerPullback.lean'
       - 'PaperIII/Audit_SectionTowerPullback.lean'
+      - 'PaperIII/LevelFiveLaurentGenus.lean'
+      - 'PaperIII/Audit_LevelFiveLaurentGenus.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,7 +33,7 @@ jobs:
       max-parallel: 9
       matrix:
         replay: [1, 2]
-        module: [AlgebraicTracePromotion, SectionIntegralRealization, LevelFiveGeometricConnectedness, LevelFiveCoefficientRealization, DenseEulerResidualComparison, CyclotomicEulerEdge, PointwisePlacePropagation, EulerOpenFrobenius, SectionTowerPullback]
+        module: [AlgebraicTracePromotion, SectionIntegralRealization, LevelFiveGeometricConnectedness, LevelFiveCoefficientRealization, DenseEulerResidualComparison, CyclotomicEulerEdge, PointwisePlacePropagation, EulerOpenFrobenius, SectionTowerPullback, LevelFiveLaurentGenus]
     name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
     runs-on: ubuntu-latest
     timeout-minutes: 90

@@ -47,3 +47,26 @@ and its reference-place comparison. It promotes this comparison to every
 place. No manuscript certificate has been registered on the basis of
 a conditional interface.
 
+
+## First candidate replay follow-up
+
+[Manuscript realization replay](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/50453241607)
+first replays of AlgebraicTracePromotion (5), SectionIntegralRealization (7),
+SectionTowerPullback (8), DenseEulerResidualComparison (3), and
+PointwisePlacePropagation (1) all passed with strict named audits.
+Second replays remain necessary. Fix the explicit residual unit coercion in
+CyclotomicEulerEdge and the generic ring-of-integers numeral conversion in
+LevelFiveCoefficientRealization from the corresponding compiler errors.
+
+Add LevelFiveLaurentGenus for the two surviving Laurent coefficient classes
+of the odd summand. It is an algebraic quotient computation; actual
+scheme-cohomological identification remains to be established.
+
+The separate, pinned Chebotarev proof in ExternalChebotarevBridge already
+constructs actual arithmetic Frobenius and proves conjugacy density.
+ExternalContinuousPromotion uses that proof and the existing finite-character
+factorization to compare all places without a supplied finite normal quotient.
+ExternalEulerSemisimplification combines arithmetic density with the actual
+residual inputs before semisimplification. Both remain candidates pending
+the external port workflow. They do not establish the actual Hilbert
+eigenform attachment or the geometric Euler trace realization.

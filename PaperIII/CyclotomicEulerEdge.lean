@@ -57,7 +57,7 @@ theorem common_prime_twist
       (η = 1 ∨ η = quadraticIntegralCharacter N hN) ∧
       (∀ g, η g * η g = 1) ∧
       ∀ g v, FinalOddness.matrixRep r g (e v) =
-        (↑(Units.map (Int.castRingHom (ResidueClosure P)) (η g)) : ResidueClosure P) •
+        ((Units.map (Int.castRingHom (ResidueClosure P)) (η g) : (ResidueClosure P)ˣ).val) •
           e (FinalOddness.matrixRep s g v) := by
   let q := quadraticQuotient N
   letI := edge_source_irreducible N ell P hd hodd r hirr

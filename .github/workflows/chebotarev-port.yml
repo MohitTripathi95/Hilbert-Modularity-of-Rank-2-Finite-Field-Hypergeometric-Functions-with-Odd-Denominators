@@ -10,6 +10,11 @@ on:
       - '.github/workflows/chebotarev-port.yml'
       - 'PaperIII/ExternalChebotarevBridge.lean'
       - 'PaperIII/Audit_ExternalChebotarevBridge.lean'
+      - 'PaperIII/ExternalContinuousPromotion.lean'
+      - 'PaperIII/Audit_ExternalContinuousPromotion.lean'
+      - 'PaperIII/ExternalEulerSemisimplification.lean'
+      - 'PaperIII/Audit_ExternalEulerSemisimplification.lean'
+      - 'PaperIII/DenseEulerResidualComparison.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -146,6 +151,31 @@ jobs:
               bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
               if bad: raise SystemExit(f'Unapproved axioms: {bad}')
           PY
+      - name: Verify further manuscript arithmetic comparisons independently
+        run: |
+          set -o pipefail
+          failed=0
+          for MODULE in ExternalContinuousPromotion ExternalEulerSemisimplification; do
+            if lake build "+PaperIII.$MODULE" 2>&1 | tee "$MODULE-build.txt" && lake env lean "PaperIII/Audit_$MODULE.lean" | tee "$MODULE-audit.txt"; then
+              export MODULE
+              if ! python3 - <<'PY'
+          import os,re
+          m=os.environ['MODULE']
+          s=open(m+'-audit.txt').read()
+          names=[l.split()[2] for l in open('PaperIII/Audit_'+m+'.lean') if l.startswith('#print axioms ')]
+          actual=re.findall(r"'([^']+)'\s+(?:depends on axioms:|does not depend on any axioms)",s)
+          entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert names and actual==names
+          assert len(entries)+s.count('does not depend on any axioms')==len(names)
+          assert all(set(x.strip() for x in e.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'} for e in entries)
+          print('Checked',len(names),'named declarations in',m)
+          PY
+              then failed=1; fi
+            else
+              failed=1
+            fi
+          done
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -158,5 +188,9 @@ jobs:
             port-audit.txt
             standalone-port-audit.txt
             upstream-chebotarev-LICENSE
+            ExternalContinuousPromotion-build.txt
+            ExternalContinuousPromotion-audit.txt
+            ExternalEulerSemisimplification-build.txt
+            ExternalEulerSemisimplification-audit.txt
             lake-manifest.json
             lean-toolchain

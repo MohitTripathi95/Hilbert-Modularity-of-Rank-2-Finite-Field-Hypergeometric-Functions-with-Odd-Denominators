@@ -81,9 +81,10 @@ theorem level_five_residue_realization {E : Type*} [Field E] [NumberField E]
   letI : Finite ((𝓞 E) ⧸ P) := Ideal.finiteQuotientOfFreeOfNeBot P hp
   letI : Fintype ((𝓞 E) ⧸ P) := Fintype.ofFinite _
   have h3 : (3 : (𝓞 E) ⧸ P) = 0 := by
-    change Ideal.Quotient.mk P (algebraMap ℤ (𝓞 E) (3:ℤ)) = 0
-    exact Ideal.Quotient.eq_zero_iff_mem.mpr
-      ((P.mem_of_liesOver primeThree (3:ℤ)).mp (Ideal.mem_span_singleton_self _))
+    have h : Ideal.Quotient.mk P (algebraMap ℤ (𝓞 E) (3:ℤ)) = 0 :=
+      Ideal.Quotient.eq_zero_iff_mem.mpr
+        ((P.mem_of_liesOver primeThree (3:ℤ)).mp (Ideal.mem_span_singleton_self _))
+    simpa only [map_ofNat] using h
   have h2 : (2 : (𝓞 E) ⧸ P) ≠ 0 := by
     intro hz
     have h : (1 : (𝓞 E) ⧸ P) = 0 := by linear_combination h3 - hz

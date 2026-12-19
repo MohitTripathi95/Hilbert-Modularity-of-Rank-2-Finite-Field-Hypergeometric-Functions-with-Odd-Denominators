@@ -1,0 +1,9 @@
+import PaperIII.LevelFiveLaurentGenus
+
+#print axioms PaperIII.LevelFiveLaurentGenus.positivePart
+#print axioms PaperIII.LevelFiveLaurentGenus.negativeTail
+#print axioms PaperIII.LevelFiveLaurentGenus.twoCoefficients
+#print axioms PaperIII.LevelFiveLaurentGenus.twoCoefficients_surjective
+#print axioms PaperIII.LevelFiveLaurentGenus.kernel_is_two_chart_sum
+#print axioms PaperIII.LevelFiveLaurentGenus.oddCechQuotientEquiv
+#print axioms PaperIII.LevelFiveLaurentGenus.oddCechQuotient_finrank
