@@ -44,8 +44,8 @@ theorem affine_structure_identity :
 
 include ht ht1 in
 theorem extended_chart_irreducible :
-    IrreducibleSpace (pullback (chartInclusion t false)
-      (pullback.fst (curveStructure t) (fieldExtension K L))) := by
+    IrreducibleSpace ↥(pullback (chartInclusion t false)
+      (pullback.fst (curveStructure t) (fieldExtension K L)) : Scheme.{u}) := by
   letI : CharZero L := charZero_of_injective_algebraMap (algebraMap K L).injective
   have h0 : algebraMap K L t ≠ 0 := by
     intro h
@@ -62,14 +62,14 @@ theorem extended_chart_irreducible :
 
 include ht ht1 in
 theorem extended_curve_irreducible :
-    IrreducibleSpace (pullback (curveStructure t) (fieldExtension K L)) := by
+    IrreducibleSpace ↥(pullback (curveStructure t) (fieldExtension K L) : Scheme.{u}) := by
   letI : IrreducibleSpace (gluedCurve t) := glued_curve_irreducible t ht ht1
   letI : IrreducibleSpace (chartAt t false) := chart_at_irreducible t ht ht1 false
   letI : IsOpenImmersion (chartInclusion t false) := chartInclusion_open t false
   let p := pullback.fst (curveStructure t) (fieldExtension K L)
   letI : Flat (fieldExtension K L) := inferInstance
   letI : Flat p := by unfold p; infer_instance
-  letI : IrreducibleSpace (pullback (chartInclusion t false) p) :=
+  letI : IrreducibleSpace ↥(pullback (chartInclusion t false) p : Scheme.{u}) :=
     extended_chart_irreducible t ht ht1 L
   let j := pullback.snd (chartInclusion t false) p
   have hd : Dense (Set.range j) := dense_open_flat_pullback (chartInclusion t false) p
@@ -77,7 +77,7 @@ theorem extended_curve_irreducible :
     rw [← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ _).image _ j.continuous.continuousOn
   apply (irreducibleSpace_def _).mpr
-  change IsIrreducible (Set.univ : Set (pullback (curveStructure t) (fieldExtension K L)))
+  change IsIrreducible (Set.univ : Set ↥(pullback (curveStructure t) (fieldExtension K L) : Scheme.{u}))
   rw [← hd.closure_eq]
   exact hi.closure
 
@@ -92,7 +92,7 @@ theorem geometrically_connected_curve : GeometricallyConnected (curveStructure t
   refine ⟨geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms.mpr ?_⟩
   intro L _ _
   letI := extended_curve_irreducible t ht ht1 L
-  exact inferInstanceAs (ConnectedSpace (pullback (curveStructure t) (fieldExtension K L)))
+  exact inferInstanceAs (ConnectedSpace ↥(pullback (curveStructure t) (fieldExtension K L) : Scheme.{u}))
 
 include ht ht1 in
 theorem smooth_proper_geometrically_connected :

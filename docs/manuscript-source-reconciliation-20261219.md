@@ -72,3 +72,5 @@ the external port workflow. They do not establish the actual Hilbert
 eigenform attachment or the geometric Euler trace realization.
 
 The first EulerOpenFrobenius replay identified a scheme identity type mismatch in the proof of the inverse morphism. Explicitly unfold branchFreeScheme at that equality. The genus candidate now includes the images of both polynomial charts in the Laurent coefficient spaces. Full scheme Cech comparison remains open.
+
+The first LevelFiveGeometricConnectedness job reached Lean and exposed category inference failures in the inner and outer scheme pullback statements. Explicitly annotate the pullbacks as Scheme and use their underlying topological spaces in the irreducibility and connectedness types. The repaired proof is still a candidate until both replays pass. All four first-replay proof failures now have proposed source repairs on main.
