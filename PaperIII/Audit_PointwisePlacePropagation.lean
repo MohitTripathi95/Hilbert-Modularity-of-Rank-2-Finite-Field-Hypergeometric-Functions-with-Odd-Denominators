@@ -1,0 +1,3 @@
+import PaperIII.PointwisePlacePropagation
+
+#print axioms PaperIII.PointwisePlacePropagation.all_vertices_all_places

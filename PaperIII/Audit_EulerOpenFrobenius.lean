@@ -1,0 +1,16 @@
+import PaperIII.EulerOpenFrobenius
+
+#print axioms PaperIII.EulerOpenFrobenius.coefficient_inverse
+#print axioms PaperIII.EulerOpenFrobenius.denominator_fixed
+#print axioms PaperIII.EulerOpenFrobenius.openCoefficientMap
+#print axioms PaperIII.EulerOpenFrobenius.openCoefficient_base
+#print axioms PaperIII.EulerOpenFrobenius.openCoefficient_inverse
+#print axioms PaperIII.EulerOpenFrobenius.openCoefficient_deck
+#print axioms PaperIII.EulerOpenFrobenius.spec_comp
+#print axioms PaperIII.EulerOpenFrobenius.spec_inverse
+#print axioms PaperIII.EulerOpenFrobenius.openCoefficientAut
+#print axioms PaperIII.EulerOpenFrobenius.centralizingAut
+#print axioms PaperIII.EulerOpenFrobenius.geometricCoefficient
+#print axioms PaperIII.EulerOpenFrobenius.geometricCoefficient_fixed
+#print axioms PaperIII.EulerOpenFrobenius.geometricOpenFrobenius
+#print axioms PaperIII.EulerOpenFrobenius.open_frobenius_character_trace

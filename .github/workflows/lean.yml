@@ -383,6 +383,8 @@ jobs:
             module: ActualPointedSectionPullback
           - component: integrated-ActualQuadraticCharacterQuotient
             module: ActualQuadraticCharacterQuotient
+          - component: integrated-EulerArithmeticFrobeniusRoot
+            module: EulerArithmeticFrobeniusRoot
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

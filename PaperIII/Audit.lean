@@ -1,3 +1,4 @@
+import PaperIII.EulerArithmeticFrobeniusRoot
 import PaperIII.LevelFiveGlobalProj
 import PaperIII.LevelFiveAbsoluteProperness
 import PaperIII.ActualPointedSectionPullback
@@ -1514,3 +1515,11 @@ import PaperIII
 #print axioms PaperIII.ActualPointedSectionPullback.sectionPullback_etale
 #print axioms PaperIII.ActualQuadraticCharacterQuotient.quadratic_character_factors
 #print axioms PaperIII.ActualQuadraticCharacterQuotient.quadratic_finite_lift_independent
+#print axioms PaperIII.EulerArithmeticFrobeniusRoot.radicand_fixed
+#print axioms PaperIII.EulerArithmeticFrobeniusRoot.equation_fixed
+#print axioms PaperIII.EulerArithmeticFrobeniusRoot.rootCoefficientMap
+#print axioms PaperIII.EulerArithmeticFrobeniusRoot.rootCoefficient_of
+#print axioms PaperIII.EulerArithmeticFrobeniusRoot.rootCoefficient_root
+#print axioms PaperIII.EulerArithmeticFrobeniusRoot.rootCoefficient_deck
+#print axioms PaperIII.EulerArithmeticFrobeniusRoot.arithmeticRootFrobenius
+#print axioms PaperIII.EulerArithmeticFrobeniusRoot.arithmeticRootFrobenius_root

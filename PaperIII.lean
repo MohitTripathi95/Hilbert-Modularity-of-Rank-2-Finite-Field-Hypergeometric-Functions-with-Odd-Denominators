@@ -207,3 +207,4 @@ import PaperIII.LevelFiveGlobalProj
 import PaperIII.LevelFiveAbsoluteProperness
 import PaperIII.ActualPointedSectionPullback
 import PaperIII.ActualQuadraticCharacterQuotient
+import PaperIII.EulerArithmeticFrobeniusRoot
