@@ -30,6 +30,8 @@ theorem chart_coordinates_reconstruct (p : K[X]) (z : ChartRing p) :
       AdjoinRoot.of (eqn p) (chartCoordinates p z 1) * AdjoinRoot.root (eqn p) = z := by
   have h := (chartBasis p).sum_repr z
   rw [Fin.sum_univ_two, chartBasis_zero, chartBasis_one] at h
+  change algebraMap K[X] (ChartRing p) (chartCoordinates p z 0) +
+    algebraMap K[X] (ChartRing p) (chartCoordinates p z 1) * AdjoinRoot.root (eqn p) = z
   simpa only [chartCoordinates, Module.Basis.equivFun_apply, Algebra.smul_def, mul_one] using h
 
 theorem chart_image_coordinates (p : K[X]) (z : ChartRing p) :
