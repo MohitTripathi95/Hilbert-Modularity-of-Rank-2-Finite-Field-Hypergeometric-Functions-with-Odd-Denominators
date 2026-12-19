@@ -95,7 +95,7 @@ def openCoefficientAut (σ : Ω ≃ₐ[F] Ω) :
       inv := Spec.map (CommRingCat.ofHom (openCoefficientMap F Ω N m t σ.symm))
       hom_inv_id := by
         have h := spec_inverse F Ω N m t σ.symm
-        simpa only [AlgEquiv.symm_symm] using h
+        simpa only [AlgEquiv.symm_symm, branchFreeScheme] using h
       inv_hom_id := spec_inverse F Ω N m t σ })
 
 def centralizingAut (σ : Ω ≃ₐ[F] Ω)

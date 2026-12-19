@@ -70,3 +70,5 @@ ExternalEulerSemisimplification combines arithmetic density with the actual
 residual inputs before semisimplification. Both remain candidates pending
 the external port workflow. They do not establish the actual Hilbert
 eigenform attachment or the geometric Euler trace realization.
+
+The first EulerOpenFrobenius replay identified a scheme identity type mismatch in the proof of the inverse morphism. Explicitly unfold branchFreeScheme at that equality. The genus candidate now includes the images of both polynomial charts in the Laurent coefficient spaces. Full scheme Cech comparison remains open.

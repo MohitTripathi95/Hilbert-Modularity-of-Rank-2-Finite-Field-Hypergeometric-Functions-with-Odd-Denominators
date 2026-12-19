@@ -39,6 +39,50 @@ def negativeTail : Submodule K (LaurentPolynomial K) where
     change a • b.coeff n = 0
     rw [hb n hn,smul_zero]
 
+theorem affine_polynomial_image (f : LaurentPolynomial K) :
+    f ∈ positivePart K ↔ ∃ p : Polynomial K, p.toLaurent = f := by
+  constructor
+  · intro hf
+    refine ⟨trunc f,?_⟩
+    apply AddMonoidAlgebra.coeff_injective
+    have hs : (↑f.coeff.support : Set ℤ) ⊆ Set.range (Int.ofNat : ℕ → ℤ) := by
+      intro n hn
+      have hne : f.coeff n ≠ 0 := Finsupp.mem_support_iff.mp hn
+      have hp : 0 ≤ n := by
+        by_contra h
+        exact hne (hf n (by omega))
+      exact ⟨n.toNat, Int.toNat_of_nonneg hp⟩
+    change Finsupp.mapDomain (Int.ofNat : ℕ → ℤ)
+      (Finsupp.comapDomain Int.ofNat f.coeff Nat.cast_injective.injOn) = f.coeff
+    exact Finsupp.mapDomain_comapDomain Nat.cast_injective f.coeff hs
+  · rintro ⟨p,rfl⟩ n hn
+    by_contra he
+    have hm : n ∈ p.toLaurent.coeff.support := Finsupp.mem_support_iff.mpr he
+    rw [support_coeff_toLaurent] at hm
+    obtain ⟨k,_,hk⟩ := Finset.mem_map.mp hm
+    change (k:ℤ) = n at hk
+    omega
+
+theorem infinity_polynomial_image (f : LaurentPolynomial K) :
+    f ∈ negativeTail K ↔ ∃ p : Polynomial K, invert p.toLaurent * T (-3) = f := by
+  constructor
+  · intro hf
+    let a : LaurentPolynomial K := invert (f * T 3)
+    have ha : a ∈ positivePart K := by
+      intro n hn
+      change (invert (f * T 3)).coeff n = 0
+      simp only [invert_apply,T,AddMonoidAlgebra.coeff_mul_single_apply,mul_one]
+      exact hf _ (by omega)
+    obtain ⟨p,hp⟩ := (affine_polynomial_image K a).mp ha
+    refine ⟨p,?_⟩
+    rw [hp]
+    change invert (invert (f * T 3)) * T (-3) = f
+    rw [involutive_invert (f * T 3),mul_T_assoc,
+      show (3:ℤ) + (-3) = 0 by decide,T_zero,mul_one]
+  · rintro ⟨p,rfl⟩ n hn
+    simp only [T,AddMonoidAlgebra.coeff_mul_single_apply,mul_one,invert_apply]
+    exact (affine_polynomial_image K p.toLaurent).mpr ⟨p,rfl⟩ _ (by omega)
+
 def twoCoefficients : LaurentPolynomial K →ₗ[K] (K × K) where
   toFun f := (f.coeff (-1),f.coeff (-2))
   map_add' := by intros; rfl
@@ -62,11 +106,11 @@ theorem kernel_is_two_chart_sum :
     have ha : a ∈ positivePart K := by
       intro n hn
       change (f.coeff.filter (fun n : ℤ => 0 ≤ n)) n = 0
-      rw [Finsupp.filter_apply_neg _ (by omega : ¬ 0 ≤ n)]
+      simp [Finsupp.filter_apply,show ¬ 0 ≤ n by omega]
     have hb : b ∈ negativeTail K := by
       intro n hn
       change (f.coeff.filter (fun n : ℤ => n ≤ -3)) n = 0
-      rw [Finsupp.filter_apply_neg _ (by omega : ¬ n ≤ -3)]
+      simp [Finsupp.filter_apply,show ¬ n ≤ -3 by omega]
     refine Submodule.mem_sup.mpr ⟨a,ha,b,hb,?_⟩
     apply LaurentPolynomial.ext
     intro n

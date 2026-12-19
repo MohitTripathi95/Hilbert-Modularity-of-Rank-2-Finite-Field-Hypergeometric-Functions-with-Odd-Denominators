@@ -2,6 +2,8 @@ import PaperIII.LevelFiveLaurentGenus
 
 #print axioms PaperIII.LevelFiveLaurentGenus.positivePart
 #print axioms PaperIII.LevelFiveLaurentGenus.negativeTail
+#print axioms PaperIII.LevelFiveLaurentGenus.affine_polynomial_image
+#print axioms PaperIII.LevelFiveLaurentGenus.infinity_polynomial_image
 #print axioms PaperIII.LevelFiveLaurentGenus.twoCoefficients
 #print axioms PaperIII.LevelFiveLaurentGenus.twoCoefficients_surjective
 #print axioms PaperIII.LevelFiveLaurentGenus.kernel_is_two_chart_sum
