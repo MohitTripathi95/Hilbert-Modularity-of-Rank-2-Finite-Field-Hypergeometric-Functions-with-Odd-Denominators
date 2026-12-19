@@ -3,26 +3,14 @@ on:
   push:
     paths:
       - '.github/workflows/manuscript-realization-replays.yml'
-      - 'PaperIII/AlgebraicTracePromotion.lean'
-      - 'PaperIII/Audit_AlgebraicTracePromotion.lean'
-      - 'PaperIII/SectionIntegralRealization.lean'
-      - 'PaperIII/Audit_SectionIntegralRealization.lean'
       - 'PaperIII/LevelFiveGeometricConnectedness.lean'
       - 'PaperIII/Audit_LevelFiveGeometricConnectedness.lean'
-      - 'PaperIII/LevelFiveCoefficientRealization.lean'
-      - 'PaperIII/Audit_LevelFiveCoefficientRealization.lean'
-      - 'PaperIII/DenseEulerResidualComparison.lean'
-      - 'PaperIII/Audit_DenseEulerResidualComparison.lean'
-      - 'PaperIII/CyclotomicEulerEdge.lean'
-      - 'PaperIII/Audit_CyclotomicEulerEdge.lean'
-      - 'PaperIII/PointwisePlacePropagation.lean'
-      - 'PaperIII/Audit_PointwisePlacePropagation.lean'
-      - 'PaperIII/EulerOpenFrobenius.lean'
-      - 'PaperIII/Audit_EulerOpenFrobenius.lean'
-      - 'PaperIII/SectionTowerPullback.lean'
-      - 'PaperIII/Audit_SectionTowerPullback.lean'
       - 'PaperIII/LevelFiveLaurentGenus.lean'
       - 'PaperIII/Audit_LevelFiveLaurentGenus.lean'
+      - 'PaperIII/SectionTowerMonodromy.lean'
+      - 'PaperIII/Audit_SectionTowerMonodromy.lean'
+      - 'PaperIII/LevelFiveChartCoordinates.lean'
+      - 'PaperIII/Audit_LevelFiveChartCoordinates.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,7 +21,7 @@ jobs:
       max-parallel: 9
       matrix:
         replay: [1, 2]
-        module: [AlgebraicTracePromotion, SectionIntegralRealization, LevelFiveGeometricConnectedness, LevelFiveCoefficientRealization, DenseEulerResidualComparison, CyclotomicEulerEdge, PointwisePlacePropagation, EulerOpenFrobenius, SectionTowerPullback, LevelFiveLaurentGenus]
+        module: [LevelFiveGeometricConnectedness, LevelFiveLaurentGenus, SectionTowerMonodromy, LevelFiveChartCoordinates]
     name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
     runs-on: ubuntu-latest
     timeout-minutes: 90

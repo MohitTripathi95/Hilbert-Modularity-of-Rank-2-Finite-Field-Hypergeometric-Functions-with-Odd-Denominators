@@ -385,6 +385,22 @@ jobs:
             module: ActualQuadraticCharacterQuotient
           - component: integrated-EulerArithmeticFrobeniusRoot
             module: EulerArithmeticFrobeniusRoot
+          - component: integrated-AlgebraicTracePromotion
+            module: AlgebraicTracePromotion
+          - component: integrated-SectionIntegralRealization
+            module: SectionIntegralRealization
+          - component: integrated-SectionTowerPullback
+            module: SectionTowerPullback
+          - component: integrated-LevelFiveCoefficientRealization
+            module: LevelFiveCoefficientRealization
+          - component: integrated-CyclotomicEulerEdge
+            module: CyclotomicEulerEdge
+          - component: integrated-DenseEulerResidualComparison
+            module: DenseEulerResidualComparison
+          - component: integrated-EulerOpenFrobenius
+            module: EulerOpenFrobenius
+          - component: integrated-PointwisePlacePropagation
+            module: PointwisePlacePropagation
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

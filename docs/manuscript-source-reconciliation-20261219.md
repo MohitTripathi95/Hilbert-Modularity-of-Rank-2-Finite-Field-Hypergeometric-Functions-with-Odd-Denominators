@@ -74,3 +74,42 @@ eigenform attachment or the geometric Euler trace realization.
 The first EulerOpenFrobenius replay identified a scheme identity type mismatch in the proof of the inverse morphism. Explicitly unfold branchFreeScheme at that equality. The genus candidate now includes the images of both polynomial charts in the Laurent coefficient spaces. Full scheme Cech comparison remains open.
 
 The first LevelFiveGeometricConnectedness job reached Lean and exposed category inference failures in the inner and outer scheme pullback statements. Explicitly annotate the pullbacks as Scheme and use their underlying topological spaces in the irreducibility and connectedness types. The repaired proof is still a candidate until both replays pass. All four first-replay proof failures now have proposed source repairs on main.
+
+## Double-replay integration and next targeted repairs
+
+The expanded 1,371-declaration aggregate and its independent replay
+completed successfully in run [50454228093](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/50454228093).
+The targeted [run 50454228123](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/50454228123)
+passed 16/20 jobs. Both named strict audits passed for each of eight
+unchanged modules (46 declarations): AlgebraicTracePromotion (5),
+SectionIntegralRealization (7), SectionTowerPullback (8),
+LevelFiveCoefficientRealization (6), CyclotomicEulerEdge (2),
+DenseEulerResidualComparison (3), EulerOpenFrobenius (14),
+PointwisePlacePropagation (1). Integrate these unchanged into the main
+library, with individual proof-component checks and 1,417 unique named
+aggregate declarations. The new aggregate is a target until both
+aggregate checks finish.
+
+The separately staged external Chebotarev [run 50453954900](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/50453954900)
+also passed the two named ExternalContinuousPromotion and the three
+named ExternalEulerSemisimplification declarations.
+
+Fix the remaining dependent pullback rewrite via the canonical
+pullback.congrHom isomorphism, and correct the Finsupp.mapDomain_comapDomain
+argument list and explicit coefficient goals in LevelFiveLaurentGenus.
+Their sixteen named declarations still require both clean replays.
+Add seven tower group-law/monodromy declarations for actual compatible
+geometric lifts and six actual affine chart-coordinate declarations.
+Neither module is in the main aggregate until both replays pass.
+The external candidate ExternalPrimeTracePromotion uses actual
+cofinite arithmetic Frobenius density and common algebraic traces
+without requiring determinant data or finite-image characteristic-zero
+representations. It is not an eigenform attachment theorem.
+
+The remaining four candidate modules have two independent replays each.
+The external candidate has its own pinned-port audit. Certification
+remains 22/82, including 13/31 lemmas. Actual Hilbert eigenform-system
+attachment, the lisse adic realization correspondence, scheme Cech
+cohomology and geometric RM, actual geometric Euler trace evaluation,
+and automorphic edge lifts remain unclosed. No new certificate is
+registered on the strength of these component proofs.

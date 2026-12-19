@@ -55,7 +55,8 @@ theorem extended_chart_irreducible :
     exact ht1 ((algebraMap K L).injective (h.trans (map_one _).symm))
   rw [(pullbackRightPullbackFstIso (curveStructure t) (fieldExtension K L)
     (chartInclusion t false)).hom.homeomorph.irreducibleSpace_iff]
-  rw [affine_structure_identity t]
+  rw [(pullback.congrHom (affine_structure_identity t)
+    (rfl : fieldExtension K L = fieldExtension K L)).hom.homeomorph.irreducibleSpace_iff]
   rw [(pullbackSymmetry (chartGroundMap K (sextic t)) (fieldExtension K L)).hom.homeomorph.irreducibleSpace_iff]
   rw [(affinePullbackIso K L t).hom.homeomorph.irreducibleSpace_iff]
   exact chart_at_irreducible (algebraMap K L t) h0 h1 false

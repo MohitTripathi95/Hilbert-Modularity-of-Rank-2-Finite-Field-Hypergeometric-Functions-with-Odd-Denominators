@@ -15,6 +15,9 @@ on:
       - 'PaperIII/ExternalEulerSemisimplification.lean'
       - 'PaperIII/Audit_ExternalEulerSemisimplification.lean'
       - 'PaperIII/DenseEulerResidualComparison.lean'
+      - 'PaperIII/ExternalPrimeTracePromotion.lean'
+      - 'PaperIII/Audit_ExternalPrimeTracePromotion.lean'
+      - 'PaperIII/AlgebraicTracePromotion.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -155,7 +158,7 @@ jobs:
         run: |
           set -o pipefail
           failed=0
-          for MODULE in ExternalContinuousPromotion ExternalEulerSemisimplification; do
+          for MODULE in ExternalContinuousPromotion ExternalEulerSemisimplification ExternalPrimeTracePromotion; do
             if lake build "+PaperIII.$MODULE" 2>&1 | tee "$MODULE-build.txt" && lake env lean "PaperIII/Audit_$MODULE.lean" | tee "$MODULE-audit.txt"; then
               export MODULE
               if ! python3 - <<'PY'
@@ -192,5 +195,7 @@ jobs:
             ExternalContinuousPromotion-audit.txt
             ExternalEulerSemisimplification-build.txt
             ExternalEulerSemisimplification-audit.txt
+            ExternalPrimeTracePromotion-build.txt
+            ExternalPrimeTracePromotion-audit.txt
             lake-manifest.json
             lean-toolchain

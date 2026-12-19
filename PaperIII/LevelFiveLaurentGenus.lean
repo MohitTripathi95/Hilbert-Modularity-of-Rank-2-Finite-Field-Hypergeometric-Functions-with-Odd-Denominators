@@ -54,7 +54,7 @@ theorem affine_polynomial_image (f : LaurentPolynomial K) :
       exact ⟨n.toNat, Int.toNat_of_nonneg hp⟩
     change Finsupp.mapDomain (Int.ofNat : ℕ → ℤ)
       (Finsupp.comapDomain Int.ofNat f.coeff Nat.cast_injective.injOn) = f.coeff
-    exact Finsupp.mapDomain_comapDomain Nat.cast_injective f.coeff hs
+    exact Finsupp.mapDomain_comapDomain (Int.ofNat : ℕ → ℤ) Nat.cast_injective f.coeff hs
   · rintro ⟨p,rfl⟩ n hn
     by_contra he
     have hm : n ∈ p.toLaurent.coeff.support := Finsupp.mem_support_iff.mpr he
@@ -91,7 +91,11 @@ def twoCoefficients : LaurentPolynomial K →ₗ[K] (K × K) where
 theorem twoCoefficients_surjective : Function.Surjective (twoCoefficients K) := by
   rintro ⟨a,b⟩
   refine ⟨AddMonoidAlgebra.ofCoeff (Finsupp.single (-1:ℤ) a + Finsupp.single (-2:ℤ) b),?_⟩
-  apply Prod.ext <;> simp [twoCoefficients,Finsupp.single_apply]
+  apply Prod.ext
+  · change (Finsupp.single (-1:ℤ) a + Finsupp.single (-2:ℤ) b) (-1) = a
+    simp [Finsupp.single_apply]
+  · change (Finsupp.single (-1:ℤ) a + Finsupp.single (-2:ℤ) b) (-2) = b
+    simp [Finsupp.single_apply]
 
 theorem kernel_is_two_chart_sum :
     LinearMap.ker (twoCoefficients K) = positivePart K ⊔ negativeTail K := by
