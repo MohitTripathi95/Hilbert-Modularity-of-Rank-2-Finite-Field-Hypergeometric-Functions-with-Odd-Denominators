@@ -16,13 +16,16 @@ jobs:
   independent-component:
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         module: [ActualPointedSectionPullback, EulerArithmeticFrobeniusRoot, ActualQuadraticCharacterQuotient]
         replay: [1, 2]
     name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
+      - name: Configure reliable Git transport
+        run: git config --global http.version HTTP/1.1
       - uses: actions/checkout@v4
       - name: Install pinned Lean
         run: |
@@ -35,10 +38,10 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Mathlib cache
         run: |
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
             if lake exe cache get; then break; fi
-            if [ "$attempt" -eq 3 ]; then exit 1; fi
-            sleep $((15 * attempt))
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((20 * attempt))
           done
       - name: Verify component
         env:

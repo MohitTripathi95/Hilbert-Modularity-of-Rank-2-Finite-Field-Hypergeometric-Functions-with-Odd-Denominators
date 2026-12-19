@@ -20,9 +20,8 @@ theorem proj_charts_surjective (x : projectiveLine K) :
   have hm : x ∈ (⨆ i : Fin 2, Proj.basicOpen (grade K) (MvPolynomial.X i)) := by
     rw [projective_chart_cover K]
     trivial
-  have hu : x ∈ ⋃ i : Fin 2, (Proj.basicOpen (grade K) (MvPolynomial.X i) : Set (projectiveLine K)) := by
-    simpa only [TopologicalSpace.Opens.coe_iSup] using hm
-  obtain ⟨i,hi⟩ := Set.mem_iUnion.mp hu
+  -- Work directly in the lattice of opens; no coercion to a set is needed.
+  obtain ⟨i,hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hm
   have hr : x ∈ Set.range (standardChart K i) := by
     change x ∈ (standardChart K i).opensRange
     rw [standard_chart_range]
