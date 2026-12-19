@@ -203,3 +203,7 @@ import PaperIII.EulerCharacterCohomologyAction
 import PaperIII.EdgePrescribedPrime
 import PaperIII.AlgebraicTwistPromotion
 import PaperIII.LevelFiveProjDiagramComparison
+import PaperIII.LevelFiveGlobalProj
+import PaperIII.LevelFiveAbsoluteProperness
+import PaperIII.ActualPointedSectionPullback
+import PaperIII.ActualQuadraticCharacterQuotient

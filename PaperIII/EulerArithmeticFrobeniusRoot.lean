@@ -20,22 +20,24 @@ theorem equation_fixed (σ : Ω ≃ₐ[F] Ω) :
       eulerPolynomial N m (algebraMap F Ω t) := by
   change (Polynomial.X^N - Polynomial.C (radicand N m (algebraMap F Ω t))).map
     (Polynomial.mapRingHom σ.toRingHom) = _
-  simp only [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C,
-    Polynomial.mapRingHom_apply, radicand_fixed]
-  <;> rfl
+  rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C]
+  have h : (Polynomial.mapRingHom σ.toRingHom) (radicand N m (algebraMap F Ω t)) =
+      radicand N m (algebraMap F Ω t) := radicand_fixed F Ω N m t σ
+  rw [h] <;> rfl
 
 def rootCoefficientMap (σ : Ω ≃ₐ[F] Ω) :
     RootRing N m (algebraMap F Ω t) →+* RootRing N m (algebraMap F Ω t) :=
   AdjoinRoot.map (Polynomial.mapRingHom σ.toRingHom)
     (eulerPolynomial N m (algebraMap F Ω t))
     (eulerPolynomial N m (algebraMap F Ω t))
-    (by rw [equation_fixed] <;> exact dvd_refl _)
+    (by rw [equation_fixed])
 
-theorem rootCoefficient_of (σ : Ω ≃ₐ[F] Ω) (a : Ω[X]) :
+theorem rootCoefficient_of (σ : Ω ≃ₐ[F] Ω) (a : Polynomial Ω) :
     rootCoefficientMap F Ω N m t σ
       (AdjoinRoot.of (eulerPolynomial N m (algebraMap F Ω t)) a) =
     AdjoinRoot.of (eulerPolynomial N m (algebraMap F Ω t)) (a.map σ.toRingHom) := by
-  simp [rootCoefficientMap]
+  unfold rootCoefficientMap
+  rw [AdjoinRoot.map_of] <;> rfl
 
 theorem rootCoefficient_root (σ : Ω ≃ₐ[F] Ω) :
     rootCoefficientMap F Ω N m t σ
@@ -51,10 +53,9 @@ theorem rootCoefficient_deck (σ : Ω ≃ₐ[F] Ω) (z : rootsOfUnity N Ω)
   · apply RingHom.ext
     intro a
     simp only [RingHom.comp_apply, rootDeck_of, rootCoefficient_of]
-  · simp only [RingHom.comp_apply, rootDeck_root, rootCoefficient_root, map_mul, scale,
-      rootCoefficient_of, Polynomial.map_C, rootDeck_of]
-    change AdjoinRoot.of _ (C (σ ((z : Ωˣ) : Ω))) * _ = _
-    rw [hz]
+  · have hfix : σ.toRingHom ((z : Ωˣ) : Ω) = ((z : Ωˣ) : Ω) := hz
+    simp only [RingHom.comp_apply, rootDeck_root, rootCoefficient_root, map_mul, scale,
+      rootCoefficient_of, Polynomial.map_C, hfix]
 
 variable [Fintype F]
 

@@ -1,3 +1,7 @@
+import PaperIII.LevelFiveGlobalProj
+import PaperIII.LevelFiveAbsoluteProperness
+import PaperIII.ActualPointedSectionPullback
+import PaperIII.ActualQuadraticCharacterQuotient
 import PaperIII.AlgebraicTwistPromotion
 import PaperIII.LevelFiveProjDiagramComparison
 import PaperIII.ActualSectionFiniteEtaleMonodromy
@@ -1482,3 +1486,31 @@ import PaperIII
 #print axioms PaperIII.LevelFiveProjDiagramComparison.projCocone
 #print axioms PaperIII.LevelFiveProjDiagramComparison.gluedToProj
 #print axioms PaperIII.LevelFiveProjDiagramComparison.glued_to_proj_chart
+
+#print axioms PaperIII.LevelFiveGlobalProj.proj_charts_surjective
+#print axioms PaperIII.LevelFiveGlobalProj.projTwoCover
+#print axioms PaperIII.LevelFiveGlobalProj.projChartToGlued
+#print axioms PaperIII.LevelFiveGlobalProj.base_overlap_gluing
+#print axioms PaperIII.LevelFiveGlobalProj.proj_to_glued_compat_cross
+#print axioms PaperIII.LevelFiveGlobalProj.proj_to_glued_compat
+#print axioms PaperIII.LevelFiveGlobalProj.projToGlued
+#print axioms PaperIII.LevelFiveGlobalProj.proj_to_glued_chart
+#print axioms PaperIII.LevelFiveGlobalProj.glued_proj_hom_inv
+#print axioms PaperIII.LevelFiveGlobalProj.glued_proj_inv_hom
+#print axioms PaperIII.LevelFiveGlobalProj.gluedProjIso
+#print axioms PaperIII.LevelFiveAbsoluteProperness.affine_to_proj_structure
+#print axioms PaperIII.LevelFiveAbsoluteProperness.glued_to_proj_structure
+#print axioms PaperIII.LevelFiveAbsoluteProperness.actual_base_proper
+#print axioms PaperIII.LevelFiveAbsoluteProperness.actual_curve_proper
+#print axioms PaperIII.ActualPointedSectionPullback.fieldPoint
+#print axioms PaperIII.ActualPointedSectionPullback.fieldPoint_fixed
+#print axioms PaperIII.ActualPointedSectionPullback.SectionLift
+#print axioms PaperIII.ActualPointedSectionPullback.PulledLift
+#print axioms PaperIII.ActualPointedSectionPullback.sectionPullbackEquiv
+#print axioms PaperIII.ActualPointedSectionPullback.sectionAction
+#print axioms PaperIII.ActualPointedSectionPullback.pulledAction
+#print axioms PaperIII.ActualPointedSectionPullback.sectionPullback_equivariant
+#print axioms PaperIII.ActualPointedSectionPullback.sectionPullback_finite
+#print axioms PaperIII.ActualPointedSectionPullback.sectionPullback_etale
+#print axioms PaperIII.ActualQuadraticCharacterQuotient.quadratic_character_factors
+#print axioms PaperIII.ActualQuadraticCharacterQuotient.quadratic_finite_lift_independent
