@@ -1,0 +1,17 @@
+import PaperIII.EulerOpenPointRealization
+
+#print axioms PaperIII.EulerOpenPointRealization.PointData
+#print axioms PaperIII.EulerOpenPointRealization.rootPoint
+#print axioms PaperIII.EulerOpenPointRealization.root_point_of
+#print axioms PaperIII.EulerOpenPointRealization.root_point_root
+#print axioms PaperIII.EulerOpenPointRealization.openPoint
+#print axioms PaperIII.EulerOpenPointRealization.open_point_base
+#print axioms PaperIII.EulerOpenPointRealization.xCoordinate
+#print axioms PaperIII.EulerOpenPointRealization.yCoordinate
+#print axioms PaperIII.EulerOpenPointRealization.open_point_x
+#print axioms PaperIII.EulerOpenPointRealization.open_point_y
+#print axioms PaperIII.EulerOpenPointRealization.openPoint_injective
+#print axioms PaperIII.EulerOpenPointRealization.point_polynomial
+#print axioms PaperIII.EulerOpenPointRealization.pointDataOf
+#print axioms PaperIII.EulerOpenPointRealization.open_point_surjective
+#print axioms PaperIII.EulerOpenPointRealization.pointEquiv

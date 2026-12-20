@@ -1,0 +1,17 @@
+import PaperIII.LevelFiveLocalizedBasis
+
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlap_localizes_base
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlapLaurentAlgebra
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlapPolynomialTower
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlapConstantTower
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlapBasis
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlapBasis_zero
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlapBasis_one
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlapCoordinates
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlapCoordinatesK
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlap_coordinates_localization
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlap_coordinates_reconstruct
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlap_coordinates_inverse
+#print axioms PaperIII.LevelFiveLocalizedBasis.laurent_coord
+#print axioms PaperIII.LevelFiveLocalizedBasis.laurent_inv_coord
+#print axioms PaperIII.LevelFiveLocalizedBasis.laurent_inv_cube

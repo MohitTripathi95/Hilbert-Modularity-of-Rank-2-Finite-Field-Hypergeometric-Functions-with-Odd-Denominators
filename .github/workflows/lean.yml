@@ -401,6 +401,14 @@ jobs:
             module: EulerOpenFrobenius
           - component: integrated-PointwisePlacePropagation
             module: PointwisePlacePropagation
+          - component: integrated-LevelFiveGeometricConnectedness
+            module: LevelFiveGeometricConnectedness
+          - component: integrated-LevelFiveLaurentGenus
+            module: LevelFiveLaurentGenus
+          - component: integrated-LevelFiveChartCoordinates
+            module: LevelFiveChartCoordinates
+          - component: integrated-SectionTowerMonodromy
+            module: SectionTowerMonodromy
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

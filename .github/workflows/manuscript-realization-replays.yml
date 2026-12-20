@@ -3,14 +3,18 @@ on:
   push:
     paths:
       - '.github/workflows/manuscript-realization-replays.yml'
-      - 'PaperIII/LevelFiveGeometricConnectedness.lean'
-      - 'PaperIII/Audit_LevelFiveGeometricConnectedness.lean'
-      - 'PaperIII/LevelFiveLaurentGenus.lean'
-      - 'PaperIII/Audit_LevelFiveLaurentGenus.lean'
-      - 'PaperIII/SectionTowerMonodromy.lean'
-      - 'PaperIII/Audit_SectionTowerMonodromy.lean'
-      - 'PaperIII/LevelFiveChartCoordinates.lean'
-      - 'PaperIII/Audit_LevelFiveChartCoordinates.lean'
+      - 'PaperIII/LevelFiveLocalizedBasis.lean'
+      - 'PaperIII/Audit_LevelFiveLocalizedBasis.lean'
+      - 'PaperIII/LevelFiveOverlapCoordinates.lean'
+      - 'PaperIII/Audit_LevelFiveOverlapCoordinates.lean'
+      - 'PaperIII/LevelFiveActualCechQuotient.lean'
+      - 'PaperIII/Audit_LevelFiveActualCechQuotient.lean'
+      - 'PaperIII/LevelFiveFunctionFieldDihedral.lean'
+      - 'PaperIII/Audit_LevelFiveFunctionFieldDihedral.lean'
+      - 'PaperIII/SectionStalkTower.lean'
+      - 'PaperIII/Audit_SectionStalkTower.lean'
+      - 'PaperIII/EulerOpenPointRealization.lean'
+      - 'PaperIII/Audit_EulerOpenPointRealization.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,7 +25,7 @@ jobs:
       max-parallel: 9
       matrix:
         replay: [1, 2]
-        module: [LevelFiveGeometricConnectedness, LevelFiveLaurentGenus, SectionTowerMonodromy, LevelFiveChartCoordinates]
+        module: [LevelFiveLocalizedBasis, LevelFiveOverlapCoordinates, LevelFiveActualCechQuotient, LevelFiveFunctionFieldDihedral, SectionStalkTower, EulerOpenPointRealization]
     name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
     runs-on: ubuntu-latest
     timeout-minutes: 90

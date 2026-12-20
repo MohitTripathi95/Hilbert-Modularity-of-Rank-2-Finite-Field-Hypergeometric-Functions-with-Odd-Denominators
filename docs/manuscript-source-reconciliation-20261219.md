@@ -113,3 +113,51 @@ attachment, the lisse adic realization correspondence, scheme Cech
 cohomology and geometric RM, actual geometric Euler trace evaluation,
 and automorphic edge lifts remain unclosed. No new certificate is
 registered on the strength of these component proofs.
+
+
+## Integrate the second completed replay batch
+
+At commit 7ec449ec1af8a28cae412b370a8a218523b6ea1f the full
+1,417-declaration aggregate and independent replay passed
+[50542027505](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/50542027505).
+All eight independent jobs in
+[50542027503](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/50542027503)
+passed exact named audits with only the approved Lean axioms:
+LevelFiveGeometricConnectedness (7), LevelFiveLaurentGenus (9),
+LevelFiveChartCoordinates (6), SectionTowerMonodromy (7).
+Integrate those 29 unchanged declarations and add their isolated jobs.
+The new aggregate audit target is 1,446 distinct names; wait for both
+aggregate checks before calling it a completed replay.
+
+The external port run
+[50533051590](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/50533051590)
+passed six named independent arithmetic declarations, including
+ExternalPrimeTracePromotion.promote_actual_prime_traces.
+
+New candidate components (excluded from the main imports and audit):
+- LevelFiveLocalizedBasis (15).
+- LevelFiveOverlapCoordinates (3).
+- LevelFiveActualCechQuotient (11).
+- LevelFiveFunctionFieldDihedral (14).
+- SectionStalkTower (9).
+- EulerOpenPointRealization (15).
+The localized basis and transition identify the genuine overlap ring
+and its chart restriction maps as Laurent coefficient maps. The
+actual Cech cokernel candidate computes the resulting two-chart quotient;
+derived structure-sheaf cohomology and the genus theorem remain to be proved.
+The dihedral function-field maps and symmetric deck identity are a precursor
+to the actual geometric correspondence and Jacobian, not a Jacobian/RM
+certificate. The inverse stalk-limit representation uses actual sheaf
+transition maps but does not supply the lisse adic equivalence and topology.
+The Euler open point equivalence connects actual ring-valued points to
+the branch-free fibre equations; the proper-model and Lefschetz comparison
+still remain.
+
+External candidates ExternalQuadraticPrimeValues (3), ExternalActualPrimePath (1) are
+tested in the pinned external port. They establish candidate arithmetic
+prime values and backward propagation using actual arithmetic density,
+retaining the automorphic edge premise. They do not assert Hecke
+reciprocity or construct attached Hilbert eigenform representations.
+
+The register remains unchanged: 22/82 manuscript statements, including
+13/31 lemmas. None of the six outstanding full correspondences is registered.

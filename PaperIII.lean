@@ -216,3 +216,7 @@ import PaperIII.CyclotomicEulerEdge
 import PaperIII.DenseEulerResidualComparison
 import PaperIII.EulerOpenFrobenius
 import PaperIII.PointwisePlacePropagation
+import PaperIII.LevelFiveGeometricConnectedness
+import PaperIII.LevelFiveLaurentGenus
+import PaperIII.LevelFiveChartCoordinates
+import PaperIII.SectionTowerMonodromy

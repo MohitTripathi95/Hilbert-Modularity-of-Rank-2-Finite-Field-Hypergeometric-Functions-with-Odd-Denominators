@@ -1,0 +1,13 @@
+import PaperIII.LevelFiveActualCechQuotient
+
+#print axioms PaperIII.LevelFiveActualCechQuotient.even_polynomial_sum
+#print axioms PaperIII.LevelFiveActualCechQuotient.affineRestriction
+#print axioms PaperIII.LevelFiveActualCechQuotient.infinityRestriction
+#print axioms PaperIII.LevelFiveActualCechQuotient.affine_restriction_coordinates
+#print axioms PaperIII.LevelFiveActualCechQuotient.infinity_restriction_coordinates
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualClassMap
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualClassMap_apply
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualClassMap_surjective
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualClassMap_kernel
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualCechQuotientEquiv
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualCechQuotient_finrank
