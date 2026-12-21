@@ -1,8 +1,8 @@
-# Hilbert Modularity of Rank-2 Finite-Field Hypergeometric Functions with Odd Denominators
+# Hilbert Modularity of Finite-Field Hypergeometric Functions with Odd Denominators
 
 Lean 4 formalization of the research manuscript by Mohit Tripathi, Department of Mathematics and Statistics, Texas Tech University.
 
-**Development status:** 22 of 82 manuscript entries are certified (13 of 31 lemmas, 7 of 21 propositions and 2 definitions); full manuscript certification is not yet achieved. See the [statement register](docs/statement-register.csv), the [Lemma 20 certificate](docs/certificates/lem-integralcomparison.md), and the independent replay certificates for [Proposition 66](docs/certificates/prop-matrix-certificate.md) and [Proposition 78](docs/certificates/prop-restored-blocks.md). The original LaTeX is retained separately; the public repository contains formalization materials, not the unpublished manuscript.
+**Development status (December 20, 2026 revision):** 7 of 64 mathematical entries are covered by carried-forward certificates (5 of 34 lemmas, 1 proposition and 1 definition). Two additional revised entries have narrower legacy certificates that need generalization. The [active revised statement register](docs/statement-register-revised-20261220.csv) and [migration audit](docs/manuscript-revision-20261220.md) define the current manuscript targets. The [November 1 register](docs/statement-register.csv), with 22/82 historical certificates, is preserved unchanged. The full manuscript is not included in this repository.
 
 ## Reproduce the build
 
@@ -16,11 +16,11 @@ lake build
 lake env lean PaperIII/Audit.lean
 ```
 
-Open `PaperIII/Arithmetic.lean` to inspect the declarations and Lean Infoview. Lean and Mathlib are pinned to matching v4.34.0 releases, with Mathlib at commit `5ed2965256430c3649e86755f9576b54eca72435` and all transitive dependencies locked in `lake-manifest.json`. The dependency baseline matches the author's supplied prime-denominator Lean archive. The migrated build and independent replay passed at proof commit 83f71cc (run 47586093937).
+Open `PaperIII/Arithmetic.lean` to inspect the declarations and Lean Infoview. Lean and Mathlib are pinned to v4.36.0, with Mathlib at commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and transitive dependencies locked in `lake-manifest.json`. The latest successful aggregate audit covers 1,446 declarations (run 50560344116); it is not a full manuscript certificate.
 
 ## Mathematical correspondence
 
-The [statement register](docs/statement-register.csv) lists 82 source environments, including introductory restatements and examples. It records the source labels and line numbers in the supplied November 1, 2026 manuscript. These are inventory entries, not 82 independent theorems. The [verification policy](docs/verification.md) distinguishes elementary proof components, conditional results and full manuscript certification.
+The [revised statement register](docs/statement-register-revised-20261220.csv) records the 64 mathematical environments in the December 20 revision (three numbered remarks are excluded, but their numbering is preserved). Introductory restatements and definitions are inventory entries, not independent theorems. Legacy Lean identifiers remain stable; use source labels and the crosswalk rather than legacy register IDs as theorem numbers. The November 1 register and correspondence documents remain historical evidence. The [verification policy](docs/verification.md) distinguishes elementary proof components, conditional results and full manuscript certification.
 
 The [active statement](docs/active-statement.md) records the original Euler-congruence obligation and the later parallel campaign.
 
