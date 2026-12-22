@@ -46,6 +46,7 @@ theorem open_point_base (x : PointData N m t) (a : RootRing N m t) :
       rootPoint N m t x a := by
   unfold openPoint
   rw [IsLocalization.Away.liftAlgHom_apply,IsLocalization.Away.lift_eq]
+  rfl
 
 def xCoordinate : openRootRing N m t :=
   algebraMap (RootRing N m t) (openRootRing N m t)

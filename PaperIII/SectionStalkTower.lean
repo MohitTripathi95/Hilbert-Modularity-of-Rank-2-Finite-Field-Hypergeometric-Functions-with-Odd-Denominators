@@ -31,10 +31,10 @@ local notation "F" => stalk U Ω R (sectionGeometricPoint U K Ω ξ)
 variable (S : ℕ → Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R))
     (r : ∀ n, S (n+1) ⟶ S n)
 
-abbrev Fiber (n : ℕ) := ↥(F.obj (S n))
+abbrev Fiber (n : ℕ) := ↥((F).obj (S n))
 
 def stalkTransition (n : ℕ) : Fiber U K Ω ξ R S (n+1) →ₗ[R] Fiber U K Ω ξ R S n :=
-  (F.map (r n)).hom
+  ((F).map (r n)).hom
 
 def stalkLimit : Submodule R (∀ n, Fiber U K Ω ξ R S n) where
   carrier := {x | ∀ n, stalkTransition U K Ω ξ R S r n (x (n+1)) = x n}
@@ -54,7 +54,7 @@ theorem transition_equivariant (σ : Ω ≃ₐ[K] Ω) (n : ℕ)
       sectionStalkRepresentation U K Ω ξ R (S n) σ
         (stalkTransition U K Ω ξ R S r n x) := by
   have h := sectionStalkEnd_naturality U K Ω ξ R σ (r n)
-  have hx := congrArg (fun a : F.obj (S (n+1)) ⟶ F.obj (S n) => a.hom x) h
+  have hx := congrArg (fun a : (F).obj (S (n+1)) ⟶ (F).obj (S n) => a.hom x) h
   exact hx.symm
 
 def limitOperator (σ : Ω ≃ₐ[K] Ω) :
