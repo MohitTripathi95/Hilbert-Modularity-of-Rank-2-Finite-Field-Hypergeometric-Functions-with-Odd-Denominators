@@ -1,0 +1,5 @@
+import PaperIII.ArbitraryRankLatticeComparison
+#print axioms PaperIII.ArbitraryRankLatticeComparison.stableIntegralMatrix_realizes
+#print axioms PaperIII.ArbitraryRankLatticeComparison.stable_integral_charpoly_realizes
+#print axioms PaperIII.ArbitraryRankLatticeComparison.same_rep_lattices_charpoly
+#print axioms PaperIII.ArbitraryRankLatticeComparison.same_rep_lattices_reduction_charpoly
