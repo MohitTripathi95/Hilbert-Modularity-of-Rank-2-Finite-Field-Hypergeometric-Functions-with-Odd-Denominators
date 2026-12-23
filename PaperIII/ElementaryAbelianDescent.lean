@@ -237,7 +237,9 @@ theorem exists_twisted_equiv [Fintype Q]
       ∀ g v, s g (T v) = χ (q g) • T (r g v) := by
   letI : IsSimpleModule (MonoidAlgebra K G) r.asModule :=
     inferInstance
-  letI : Nontrivial V := r.asModuleEquiv.symm.injective.nontrivial
+  letI : Nontrivial r.asModule :=
+    IsSimpleModule.nontrivial (MonoidAlgebra K G) r.asModule
+  letI : Nontrivial V := r.asModuleEquiv.injective.nontrivial
   have hne : ∃ f : restrictedHom q r s, f ≠ 0 := by
     refine ⟨⟨e.toLinearMap, he⟩, ?_⟩
     intro hz
