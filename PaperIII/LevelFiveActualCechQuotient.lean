@@ -15,6 +15,12 @@ set_option maxHeartbeats 7000000
 set_option synthInstance.maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 
+-- Select the canonical multiplication module, as in the independently
+-- replayed localized basis and overlap-coordinate modules.
+local instance (priority := 3000) chartSelfDistribMulAction (p : K[X]) :
+    DistribMulAction (ChartRing p) (ChartRing p) :=
+  @Module.toDistribMulAction (ChartRing p) (ChartRing p) _ _ Semiring.toModule
+
 theorem even_polynomial_sum (f : LaurentPolynomial K) :
     ∃ a b : K[X], a.toLaurent + invert b.toLaurent = f := by
   let u : LaurentPolynomial K := AddMonoidAlgebra.ofCoeff (f.coeff.filter (fun n : ℤ => 0 ≤ n))
@@ -27,7 +33,7 @@ theorem even_polynomial_sum (f : LaurentPolynomial K) :
     intro n hn
     rw [show (invert v).coeff n = v.coeff (-n) from invert_apply v n]
     change (f.coeff.filter (fun n : ℤ => n < 0)) (-n) = 0
-    simp [Finsupp.filter_apply, show ¬ -n < 0 by omega]
+    simp [show ¬ 0 < n by omega]
   obtain ⟨a,ha⟩ := (affine_polynomial_image K u).mp hu
   obtain ⟨b,hb⟩ := (affine_polynomial_image K (invert v)).mp hv
   refine ⟨a,b,?_⟩
