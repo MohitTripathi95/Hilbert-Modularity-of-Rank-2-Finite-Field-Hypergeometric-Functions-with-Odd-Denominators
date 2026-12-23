@@ -1646,3 +1646,14 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedArbitraryRankLattices.residual_charpoly_arbitrary_enlarged
 #print axioms PaperIII.RevisedArbitraryRankLattices.jointResidualAction
 #print axioms PaperIII.RevisedArbitraryRankLattices.finite_joint_residual_action
+
+#print axioms PaperIII.RevisedElementaryDescent.simultaneous_sign_vector
+#print axioms PaperIII.RevisedElementaryDescent.elementary_abelian_sign_vector
+#print axioms PaperIII.RevisedElementaryDescent.elementary_abelian_sign_character
+#print axioms PaperIII.RevisedInertFibreCount.inert_fibre_power
+#print axioms PaperIII.RevisedInertFibreCount.inert_fibre_fixed_iff
+#print axioms PaperIII.RevisedInertFibreCount.inertCount
+#print axioms PaperIII.RevisedInertFibreCount.inert_count
+#print axioms PaperIII.RevisedInertFibreCount.inert_weighted_fibre
+#print axioms PaperIII.RevisedInertFibreCount.norm_fibre_frobenius
+#print axioms PaperIII.RevisedInertFibreCount.norm_fibre_ratio_frobenius

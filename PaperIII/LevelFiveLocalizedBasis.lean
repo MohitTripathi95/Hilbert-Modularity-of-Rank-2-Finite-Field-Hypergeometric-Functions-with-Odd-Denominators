@@ -32,20 +32,25 @@ instance (priority := 2000) overlapLaurentSMul (p : K[X]) :
     SMul (LaurentPolynomial K) (Overlap p) :=
   (overlapLaurentAlgebra p).toSMul
 
-instance (priority := 2000) overlapLaurentModule (p : K[X]) :
-    Module (LaurentPolynomial K) (Overlap p) :=
-  by
-    letI : Algebra (LaurentPolynomial K) (Overlap p) := overlapLaurentAlgebra p
-    exact Algebra.toModule
-
--- Use the canonical self-module action directly, avoiding recursive searches
--- through the reducible localized chart and the Laurent algebra instances.
+-- Elaborate the canonical self action before the Laurent module, and keep
+-- the generic algebra-to-module construction away from the reducible chart.
+set_option backward.isDefEq.respectTransparency true in
 local instance (priority := 3000) chartRingSelfModule (p : K[X]) :
     Module (ChartRing p) (ChartRing p) := Semiring.toModule
 
+set_option backward.isDefEq.respectTransparency true in
 local instance (priority := 3000) chartRingSelfDistribMulAction (p : K[X]) :
     DistribMulAction (ChartRing p) (ChartRing p) :=
   (chartRingSelfModule p).toDistribMulAction
+
+private def canonicalAlgebraModule {R S : Type*} [CommSemiring R] [Semiring S]
+    (a : Algebra R S) : Module R S :=
+  @Algebra.toModule R S _ _ a
+
+set_option backward.isDefEq.respectTransparency true in
+instance (priority := 2000) overlapLaurentModule (p : K[X]) :
+    Module (LaurentPolynomial K) (Overlap p) :=
+  canonicalAlgebraModule (overlapLaurentAlgebra p)
 
 instance overlapPolynomialTower (p : K[X]) :
     IsScalarTower K[X] (LaurentPolynomial K) (Overlap p) :=

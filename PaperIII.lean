@@ -224,3 +224,5 @@ import PaperIII.EulerOpenPointRealization
 import PaperIII.LevelFiveFunctionFieldDihedral
 import PaperIII.SectionStalkTower
 import PaperIII.RevisedArbitraryRankLattices
+import PaperIII.RevisedElementaryDescent
+import PaperIII.RevisedInertFibreCount
