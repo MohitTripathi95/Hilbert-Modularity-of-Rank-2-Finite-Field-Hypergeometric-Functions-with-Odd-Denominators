@@ -26,6 +26,9 @@ noncomputable instance overlapLaurentAlgebra (p : K[X]) :
     Algebra (LaurentPolynomial K) (Overlap p) :=
   localizationAlgebra (Submonoid.powers (X : K[X])) (ChartRing p)
 
+-- Avoid searching through unrelated scalar-action towers on the localized quotient.
+attribute [local instance 2000] overlapLaurentAlgebra Algebra.toSMul Algebra.toModule
+
 instance overlapPolynomialTower (p : K[X]) :
     IsScalarTower K[X] (LaurentPolynomial K) (Overlap p) :=
   isScalarTower_localizationAlgebra (Submonoid.powers (X : K[X])) (ChartRing p)

@@ -12,6 +12,12 @@ open AbsoluteGaloisQuotients ExternalChebotarevBridge AlgebraicTracePromotion
 open ExternalPrimeTracePromotion
 noncomputable section
 attribute [local instance] Ideal.Quotient.field
+
+-- The real cyclotomic subfield already has finite degree over Q.
+-- Supply the NumberField structure locally rather than assume it on each vertex.
+local instance realNumberField (N : ℕ) [NeZero N] : NumberField (real N) where
+  to_charZero := inferInstance
+  to_finiteDimensional := ManuscriptFields.real_finite N
 set_option maxHeartbeats 7000000
 set_option synthInstance.maxHeartbeats 1000000
 variable {E I : Type*} [Field E] [TopologicalSpace Eˣ] [DiscreteTopology Eˣ]

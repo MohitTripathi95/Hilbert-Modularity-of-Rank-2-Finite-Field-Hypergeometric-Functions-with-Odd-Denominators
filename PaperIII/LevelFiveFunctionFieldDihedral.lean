@@ -125,7 +125,8 @@ theorem symmetric_deck_preserves_invariants (ht : t ≠ 0) (z : K) (hz : z^5 = 1
   have h' := AlgHom.congr_fun (inversion_deck t ht z⁻¹ (deck_inv_root z hz)) a
   simp only [AlgHom.comp_apply, ha] at h h'
   rw [map_add,h,h']
-  simp only [inv_inv,add_comm]
+  simp only [inv_inv]
+  exact add_comm _ _
 
 end
 end PaperIII.LevelFiveFunctionFieldDihedral
