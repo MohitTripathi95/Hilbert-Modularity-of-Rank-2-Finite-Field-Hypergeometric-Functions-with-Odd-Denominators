@@ -107,7 +107,7 @@ theorem finiteAdjacentChain (A : Submodule S M) (k : ℕ)
       exact Submodule.map_mono ih
   refine ⟨fun i => A ⊔ uniformizerPowerImage pi i, ?_, ?_, ?_⟩
   · change A ⊔ ⊤ = ⊤
-    exact sup_top_eq
+    exact sup_top_eq A
   · exact sup_eq_left.mpr hbound
   · intro i
     constructor
