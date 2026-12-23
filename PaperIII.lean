@@ -226,3 +226,4 @@ import PaperIII.SectionStalkTower
 import PaperIII.RevisedArbitraryRankLattices
 import PaperIII.RevisedElementaryDescent
 import PaperIII.RevisedInertFibreCount
+import PaperIII.LevelFiveLocalizedBasis

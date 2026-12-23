@@ -13,6 +13,17 @@ set_option maxHeartbeats 6000000
 set_option synthInstance.maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 
+-- The chart self-action instances in LevelFiveLocalizedBasis are local to
+-- that module. Reintroduce the same canonical actions here for gluing.
+set_option backward.isDefEq.respectTransparency true in
+local instance (priority := 3000) chartRingSelfModule (p : K[X]) :
+    Module (ChartRing p) (ChartRing p) := Semiring.toModule
+
+set_option backward.isDefEq.respectTransparency true in
+local instance (priority := 3000) chartRingSelfDistribMulAction (p : K[X]) :
+    DistribMulAction (ChartRing p) (ChartRing p) :=
+  (chartRingSelfModule p).toDistribMulAction
+
 theorem flip_laurent (a : LaurentPolynomial K) :
     flip p q h (algebraMap (LaurentPolynomial K) (Overlap p) a) =
       algebraMap (LaurentPolynomial K) (Overlap q) (invert a) := by
