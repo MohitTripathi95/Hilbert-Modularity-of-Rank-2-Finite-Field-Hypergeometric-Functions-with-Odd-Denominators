@@ -1,0 +1,3 @@
+import PaperIII.ElementaryAbelianDescent
+#print axioms PaperIII.ElementaryAbelianDescent.common_sign_vector_finset
+#print axioms PaperIII.ElementaryAbelianDescent.elementary_abelian_sign_character

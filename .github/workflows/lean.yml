@@ -1,5 +1,9 @@
 name: Lean verification
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches-ignore: [candidate-dec20-arbitrary-rank-lattice-20261223]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

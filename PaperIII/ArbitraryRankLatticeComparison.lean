@@ -34,17 +34,20 @@ variable {G : Type*} [Group G]
     (M : Subrepresentation (ArchiveCoefficientLattices.restrictRep (R := R) r))
     [Submodule.IsSpanningLattice E M.toSubmodule]
 
-def stableIntegralMatrix : G → Matrix (Fin n) (Fin n) R :=
-  fun g => LinearMap.toMatrix (integralBasis M.toSubmodule)
+def stableIntegralMatrix : G →* Matrix (Fin n) (Fin n) R where
+  toFun g := LinearMap.toMatrix (integralBasis M.toSubmodule)
     (integralBasis M.toSubmodule) (M.toRepresentation g)
+  map_one' := by simp
+  map_mul' g h := by rw [map_mul, LinearMap.toMatrix_mul]
 
 theorem stableIntegralMatrix_realizes (g : G) :
     (stableIntegralMatrix r M g).map (algebraMap R E) =
       LinearMap.toMatrix (rationalBasis M.toSubmodule) (rationalBasis M.toSubmodule) (r g) := by
   apply Matrix.ext
   intro i j
-  rw [Matrix.map_apply,stableIntegralMatrix,LinearMap.toMatrix_apply,
-    LinearMap.toMatrix_apply]
+  change algebraMap R E (LinearMap.toMatrix (integralBasis M.toSubmodule)
+    (integralBasis M.toSubmodule) (M.toRepresentation g) i j) = _
+  rw [LinearMap.toMatrix_apply, LinearMap.toMatrix_apply]
   let b := integralBasis M.toSubmodule
   let c := rationalBasis M.toSubmodule
   have hsum := b.sum_repr (M.toRepresentation g (b j))
