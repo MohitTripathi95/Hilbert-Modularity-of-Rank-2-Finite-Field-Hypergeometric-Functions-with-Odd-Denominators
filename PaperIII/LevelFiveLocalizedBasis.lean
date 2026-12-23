@@ -38,6 +38,15 @@ instance (priority := 2000) overlapLaurentModule (p : K[X]) :
     letI : Algebra (LaurentPolynomial K) (Overlap p) := overlapLaurentAlgebra p
     exact Algebra.toModule
 
+-- Use the canonical self-module action directly, avoiding recursive searches
+-- through the reducible localized chart and the Laurent algebra instances.
+local instance (priority := 3000) chartRingSelfModule (p : K[X]) :
+    Module (ChartRing p) (ChartRing p) := Semiring.toModule
+
+local instance (priority := 3000) chartRingSelfDistribMulAction (p : K[X]) :
+    DistribMulAction (ChartRing p) (ChartRing p) :=
+  (chartRingSelfModule p).toDistribMulAction
+
 instance overlapPolynomialTower (p : K[X]) :
     IsScalarTower K[X] (LaurentPolynomial K) (Overlap p) :=
   isScalarTower_localizationAlgebra (Rₘ := LaurentPolynomial K) (Sₘ := Overlap p)

@@ -25,7 +25,7 @@ theorem simultaneous_sign_vector (A : I → Module.End k V)
       rcases Finset.mem_insert.mp hi with rfl | hi
       · right
         calc
-          A a x = (x + A a x) - x := by abel
+          A i x = (x + A i x) - x := by abel
           _ = -x := by rw [hz,zero_sub]
       · exact hvec i hi
     · refine ⟨x + A a x,hz,?_⟩
@@ -73,19 +73,22 @@ theorem elementary_abelian_sign_character (r : Representation k Q V)
     · simp [e,h]
     · by_cases h' : r q x = x
       · simp [e,h']
-      · simp [e,h',h]
+      · rw [show e q = -1 by simp only [e, if_neg h']]
+        simpa using h
   let η : Q →* kˣ :=
     { toFun := e
       map_one' := by
         apply Units.ext
         apply smul_left_injective (R := k) hx
-        rw [← he]
+        change (e 1 : k) • x = (1 : k) • x
+        rw [← he 1]
         simp
       map_mul' := by
         intro a b
         apply Units.ext
         apply smul_left_injective (R := k) hx
-        rw [← he, map_mul]
+        change (e (a*b) : k) • x = ((e a : k) * (e b : k)) • x
+        rw [← he (a*b), map_mul]
         change r a (r b x) = ((e a : k) * (e b : k)) • x
         rw [he b,map_smul,he a,smul_smul,mul_comm] }
   refine ⟨x,η,hx,?_,he⟩

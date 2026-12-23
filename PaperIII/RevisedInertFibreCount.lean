@@ -10,6 +10,9 @@ open Polynomial EulerTwistedFibreCount
 noncomputable section
 variable {F : Type*} [Field F] [Fintype F]
 
+-- Provide the decision procedure at statement elaboration, not only in the proof.
+local instance : DecidableEq F := Classical.decEq F
+
 theorem inert_fibre_power (N Q d : ℕ) (a : F) (hQ : Q+1 = N*d)
     (y : Fibre N a) :
     (y : AlgebraicClosure F)^(Q+1) = algebraMap F (AlgebraicClosure F) (a^d) := by
