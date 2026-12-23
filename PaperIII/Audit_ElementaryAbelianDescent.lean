@@ -3,3 +3,4 @@ import PaperIII.ElementaryAbelianDescent
 #print axioms PaperIII.ElementaryAbelianDescent.elementary_abelian_sign_character
 #print axioms PaperIII.ElementaryAbelianDescent.restrictedHomQuotientAction_apply
 #print axioms PaperIII.ElementaryAbelianDescent.exists_twisted_intertwiner
+#print axioms PaperIII.ElementaryAbelianDescent.exists_twisted_equiv

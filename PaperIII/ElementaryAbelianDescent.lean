@@ -212,6 +212,64 @@ theorem exists_twisted_intertwiner [Fintype Q]
     change s g (f.val (r g⁻¹ (r g v))) = χ (q g) • f.val (r g v) at h'
     rw [← rep_mul_apply r, inv_mul_cancel, map_one] at h'
     exact h'
+
+/-- A character twist of the actual target representation. -/
+def signTwist (χ : Q →* K) : Representation K G W where
+  toFun g := χ (q g) • s g
+  map_one' := by simp
+  map_mul' g h := by
+    apply LinearMap.ext
+    intro v
+    change χ (q (g*h)) • s (g*h) v =
+      χ (q g) • s g (χ (q h) • s h v)
+    rw [map_mul q, map_mul χ, rep_mul_apply s, map_smul, smul_smul]
+
+/-- From an isomorphism on the kernel and upstairs irreducibility, obtain
+an actual twisted isomorphism in arbitrary finite dimension. -/
+theorem exists_twisted_equiv [Fintype Q]
+    [FiniteDimensional K V] [FiniteDimensional K W]
+    [Representation.IsIrreducible r]
+    (hq : Function.Surjective q) (hsq : ∀ a : Q, a*a = 1)
+    (e : V ≃ₗ[K] W)
+    (he : ∀ h : q.ker, ∀ v, e (r h v) = s h (e v)) :
+    ∃ (χ : Q →* K) (T : V ≃ₗ[K] W),
+      (∀ a, χ a = 1 ∨ χ a = -1) ∧
+      ∀ g v, s g (T v) = χ (q g) • T (r g v) := by
+  letI : IsSimpleModule (MonoidAlgebra K G) r.asModule :=
+    inferInstance
+  letI : Nontrivial V := r.asModuleEquiv.symm.injective.nontrivial
+  have hne : ∃ f : restrictedHom q r s, f ≠ 0 := by
+    refine ⟨⟨e.toLinearMap, he⟩, ?_⟩
+    intro hz
+    obtain ⟨v, hv⟩ := exists_ne (0 : V)
+    have hz' := congrArg (fun z : restrictedHom q r s => z.val v) hz
+    exact hv (e.injective (by simpa using hz'))
+  obtain ⟨f, χ, hf, hχ, htw⟩ :=
+    exists_twisted_intertwiner q r s hq hsq hne
+  have hsign (a : Q) : χ a * χ a = 1 := by
+    rw [← map_mul, hsq, map_one]
+  have hcomm (g : G) (v : V) :
+      f (r g v) = signTwist q s χ g (f v) := by
+    change f (r g v) = χ (q g) • s g (f v)
+    rw [htw, smul_smul, hsign, one_smul]
+  let I : r.IntertwiningMap (signTwist q s χ) :=
+    ⟨f, by
+      intro g
+      apply LinearMap.ext
+      exact hcomm g⟩
+  have hi : Function.Injective f := by
+    rcases Representation.IsIrreducible.injective_or_eq_zero I with h | h
+    · exact h
+    · exact False.elim (hf (congrArg (fun z : r.IntertwiningMap
+        (signTwist q s χ) => z.toLinearMap) h))
+  have hd : Module.finrank K V = Module.finrank K W := e.finrank_eq
+  have hs : Function.Surjective f := by
+    have hr : Module.finrank K (LinearMap.range f) = Module.finrank K W :=
+      (LinearMap.finrank_range_of_inj hi).trans hd
+    exact LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq hr)
+  let T := LinearEquiv.ofBijective f ⟨hi, hs⟩
+  exact ⟨χ, T, hχ, htw⟩
+
 end RestrictedHom
 
 end
