@@ -13,6 +13,12 @@ set_option maxHeartbeats 6000000
 set_option synthInstance.maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 
+-- The canonical chart self-action is local to the basis module; select it
+-- here too so the gluing proof does not search unrelated scalar towers.
+local instance (priority := 3000) chartSelfDistribMulAction (p : K[X]) :
+    DistribMulAction (ChartRing p) (ChartRing p) :=
+  @Module.toDistribMulAction (ChartRing p) (ChartRing p) _ _ Semiring.toModule
+
 theorem flip_laurent (a : LaurentPolynomial K) :
     flip p q h (algebraMap (LaurentPolynomial K) (Overlap p) a) =
       algebraMap (LaurentPolynomial K) (Overlap q) (invert a) := by
