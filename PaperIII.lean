@@ -220,3 +220,9 @@ import PaperIII.LevelFiveGeometricConnectedness
 import PaperIII.LevelFiveLaurentGenus
 import PaperIII.LevelFiveChartCoordinates
 import PaperIII.SectionTowerMonodromy
+import PaperIII.EulerOpenPointRealization
+import PaperIII.SectionStalkTower
+import PaperIII.LevelFiveFunctionFieldDihedral
+import PaperIII.LevelFiveLocalizedBasis
+import PaperIII.LevelFiveOverlapCoordinates
+import PaperIII.LevelFiveActualCechQuotient
