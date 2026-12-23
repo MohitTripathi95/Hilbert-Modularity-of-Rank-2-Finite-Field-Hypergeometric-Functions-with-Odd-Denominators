@@ -42,6 +42,13 @@ instance overlapConstantTower (p : K[X]) :
     ← IsScalarTower.algebraMap_apply K[X] (LaurentPolynomial K) (Overlap p)]
   exact IsScalarTower.algebraMap_apply K K[X] (Overlap p) a
 
+-- The replay diagnostic is specifically the self-action on the quotient chart.
+-- Select the canonical multiplication module directly, rather than searching
+-- through possible algebra towers. This is the existing self-action, not new data.
+local instance (priority := 3000) chartSelfDistribMulAction (p : K[X]) :
+    DistribMulAction (ChartRing p) (ChartRing p) :=
+  @Module.toDistribMulAction (ChartRing p) (ChartRing p) _ _ Semiring.toModule
+
 def overlapBasis (p : K[X]) :
     Module.Basis (Fin 2) (LaurentPolynomial K) (Overlap p) :=
   (chartBasis p).localizationLocalization (LaurentPolynomial K)
