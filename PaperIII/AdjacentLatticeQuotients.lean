@@ -75,6 +75,48 @@ def uniformizerQuotientEquiv
     apply Subtype.ext
     simpa only [LinearEquiv.coe_coe, e, LinearEquiv.ofInjective_apply] using hyx
 
+/-- Iterated image pi^n M, kept as an actual S-submodule. -/
+def uniformizerPowerImage : ℕ → Submodule S M
+  | 0 => ⊤
+  | n + 1 => (uniformizerPowerImage n).map
+      (uniformizerAction (S := S) (M := M) pi)
+
+/-- A finite commensurability bound gives a chain from M to A
+whose successive terms contain the uniformizer multiple of the preceding
+term. In particular the adjacent quotient argument applies at every edge.
+The bound is the usual pi^k M ≤ A, not an assumption of factor equality. -/
+theorem finiteAdjacentChain (A : Submodule S M) (k : ℕ)
+    (hbound : uniformizerPowerImage (S := S) (M := M) pi k ≤ A) :
+    ∃ C : ℕ → Submodule S M,
+      C 0 = ⊤ ∧ C k = A ∧
+      ∀ i : ℕ, C (i + 1) ≤ C i ∧
+        (C i).map (uniformizerAction (S := S) (M := M) pi) ≤ C (i + 1) := by
+  let f := uniformizerAction (S := S) (M := M) pi
+  have hstable : A.map f ≤ A := by
+    intro x hx
+    obtain ⟨y, hy, rfl⟩ := Submodule.mem_map.mp hx
+    exact A.smul_mem (algebraMap R S pi) hy
+  have hstep : ∀ i : ℕ,
+      uniformizerPowerImage (S := S) (M := M) pi (i + 1) ≤
+        uniformizerPowerImage (S := S) (M := M) pi i := by
+    intro i
+    induction i with
+    | zero =>
+      exact le_top
+    | succ i ih =>
+      exact Submodule.map_mono ih
+  refine ⟨fun i => A ⊔ uniformizerPowerImage pi i, ?_, ?_, ?_⟩
+  · change A ⊔ ⊤ = ⊤
+    exact sup_top_eq
+  · exact sup_eq_left.mpr hbound
+  · intro i
+    constructor
+    · exact sup_le_sup_left (hstep i) A
+    · change (A ⊔ uniformizerPowerImage pi i).map f ≤
+        A ⊔ (uniformizerPowerImage pi i).map f
+      rw [Submodule.map_sup]
+      exact sup_le_sup_right hstable _
+
 end CentralScalar
 end
 end PaperIII.AdjacentLatticeQuotients
