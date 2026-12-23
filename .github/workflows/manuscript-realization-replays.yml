@@ -64,8 +64,14 @@ jobs:
             if [ "$attempt" -eq 3 ]; then exit 1; fi
             sleep $((15 * attempt))
           done
-          lake build "+PaperIII.$MODULE"
           set -o pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.36.0'
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+          git diff --exit-code -- lean-toolchain lake-manifest.json
+          git rev-parse HEAD | tee replay-head.txt
+          lean --version | tee lean-version.txt
+          git -C .lake/packages/mathlib rev-parse HEAD | tee mathlib-head.txt
+          lake build "+PaperIII.$MODULE" 2>&1 | tee build.txt
           lake env lean "PaperIII/Audit_$MODULE.lean" | tee audit.txt
           python3 - <<'PY'
           import os,re
@@ -91,4 +97,8 @@ jobs:
           name: proof-${{ matrix.module }}-${{ matrix.replay }}
           path: |
             audit.txt
+            build.txt
+            replay-head.txt
+            lean-version.txt
+            mathlib-head.txt
             lake-manifest.json
