@@ -99,5 +99,61 @@ theorem same_rep_lattices_reduction_charpoly
       ((stableIntegralMatrix r T g).map red).charpoly := by
   rw [Matrix.charpoly_map, Matrix.charpoly_map, same_rep_lattices_charpoly r M T g]
 
+/-- Actual commensurability bound: clear all rational change-of-basis
+coefficients simultaneously and then remove the unit in the DVR denominator.
+This applies to the underlying lattices of the existing stable subrepresentations.
+No commensurability bound is assumed. Candidate for revised Lemma 6.2. -/
+theorem uniformizer_bound_of_full_lattices
+    [IsDiscreteValuationRing R] (pi : R) (hpi : Irreducible pi)
+    (L T : Submodule R (Fin n → E))
+    [Submodule.IsSpanningLattice E L] [Submodule.IsSpanningLattice E T] :
+    ∃ k : ℕ, ∀ x ∈ L, (pi ^ k) • x ∈ L ⊓ T := by
+  classical
+  let b := integralBasis L
+  let c := rationalBasis T
+  obtain ⟨d, hd⟩ := IsLocalization.exist_integer_multiples_of_finite
+    (nonZeroDivisors R) (fun p : Fin n × Fin n =>
+      c.repr (b p.1 : Fin n → E) p.2)
+  change ∀ p : Fin n × Fin n, ∃ a : R,
+    algebraMap R E a = (d : R) • c.repr (b p.1 : Fin n → E) p.2 at hd
+  choose a ha using hd
+  have hb : ∀ i : Fin n, (d : R) • (b i : Fin n → E) ∈ T := by
+    intro i
+    have hsum := c.sum_repr (b i : Fin n → E)
+    have hvec : (d : R) • (b i : Fin n → E) =
+        ∑ j : Fin n, a (i,j) • (integralBasis T j : Fin n → E) := by
+      calc
+        _ = (d : R) • (∑ j : Fin n, c.repr (b i : Fin n → E) j • c j) :=
+          congrArg (fun v : Fin n → E => (d : R) • v) hsum.symm
+        _ = _ := by
+          rw [Finset.smul_sum]
+          apply Finset.sum_congr rfl
+          intro j _
+          rw [← smul_assoc, ← ha (i,j)]
+          change (algebraMap R E (a (i,j))) • rationalBasis T j = _
+          rw [rationalBasis_value, IsScalarTower.algebraMap_smul]
+    rw [hvec]
+    exact T.sum_mem (fun j _ => T.smul_mem _ (integralBasis T j).property)
+  have hall : ∀ x ∈ L, (d : R) • x ∈ T := by
+    intro x hx
+    have hrepr : (∑ i : Fin n, b.repr ⟨x,hx⟩ i • (b i : Fin n → E)) = x := by
+      have h := congrArg (fun y : L => (y : Fin n → E))
+        (b.sum_repr ⟨x,hx⟩)
+      simpa only [Submodule.coe_sum, Submodule.coe_smul] using h
+    rw [← hrepr, Finset.smul_sum]
+    apply T.sum_mem
+    intro i _
+    rw [smul_comm (d : R) (b.repr ⟨x,hx⟩ i)]
+    exact T.smul_mem _ (hb i)
+  obtain ⟨k, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
+    (nonZeroDivisors.ne_zero d.property) hpi
+  refine ⟨k, ?_⟩
+  intro x hx
+  refine ⟨L.smul_mem _ hx, ?_⟩
+  have h := hall x hx
+  rw [hu, mul_smul] at h
+  have h' := T.smul_mem (↑u⁻¹ : R) h
+  simpa [← mul_smul] using h'
+
 end
 end PaperIII.ArbitraryRankLatticeComparison
