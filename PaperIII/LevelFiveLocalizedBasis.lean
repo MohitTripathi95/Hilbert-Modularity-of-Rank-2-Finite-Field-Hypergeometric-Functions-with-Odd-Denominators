@@ -22,13 +22,26 @@ instance overlap_localizes_base (p : K[X]) :
   rw [Submonoid.map_powers]
   exact inferInstanceAs (IsLocalization.Away (horizontal p) (Overlap p))
 
-noncomputable instance overlapLaurentAlgebra (p : K[X]) :
+noncomputable instance (priority := 2000) overlapLaurentAlgebra (p : K[X]) :
     Algebra (LaurentPolynomial K) (Overlap p) :=
-  localizationAlgebra (Submonoid.powers (X : K[X])) (ChartRing p)
+  localizationAlgebra (Rₘ := LaurentPolynomial K) (Sₘ := Overlap p)
+    (Submonoid.powers (X : K[X])) (ChartRing p)
+
+-- Expose the scalar action directly to avoid expensive generic searches through localization instances.
+instance (priority := 2000) overlapLaurentSMul (p : K[X]) :
+    SMul (LaurentPolynomial K) (Overlap p) :=
+  (overlapLaurentAlgebra p).toSMul
+
+instance (priority := 2000) overlapLaurentModule (p : K[X]) :
+    Module (LaurentPolynomial K) (Overlap p) :=
+  by
+    letI : Algebra (LaurentPolynomial K) (Overlap p) := overlapLaurentAlgebra p
+    exact Algebra.toModule
 
 instance overlapPolynomialTower (p : K[X]) :
     IsScalarTower K[X] (LaurentPolynomial K) (Overlap p) :=
-  isScalarTower_localizationAlgebra (Submonoid.powers (X : K[X])) (ChartRing p)
+  isScalarTower_localizationAlgebra (Rₘ := LaurentPolynomial K) (Sₘ := Overlap p)
+    (Submonoid.powers (X : K[X])) (ChartRing p)
 
 instance overlapConstantTower (p : K[X]) :
     IsScalarTower K (LaurentPolynomial K) (Overlap p) := by

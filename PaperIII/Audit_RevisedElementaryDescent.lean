@@ -1,0 +1,5 @@
+import PaperIII.RevisedElementaryDescent
+
+#print axioms PaperIII.RevisedElementaryDescent.simultaneous_sign_vector
+#print axioms PaperIII.RevisedElementaryDescent.elementary_abelian_sign_vector
+#print axioms PaperIII.RevisedElementaryDescent.elementary_abelian_sign_character

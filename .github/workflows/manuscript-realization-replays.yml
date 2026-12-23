@@ -15,6 +15,12 @@ on:
       - 'PaperIII/Audit_SectionStalkTower.lean'
       - 'PaperIII/EulerOpenPointRealization.lean'
       - 'PaperIII/Audit_EulerOpenPointRealization.lean'
+      - 'PaperIII/RevisedElementaryDescent.lean'
+      - 'PaperIII/Audit_RevisedElementaryDescent.lean'
+      - 'PaperIII/RevisedArbitraryRankLattices.lean'
+      - 'PaperIII/Audit_RevisedArbitraryRankLattices.lean'
+      - 'PaperIII/RevisedInertFibreCount.lean'
+      - 'PaperIII/Audit_RevisedInertFibreCount.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +31,7 @@ jobs:
       max-parallel: 9
       matrix:
         replay: [1, 2]
-        module: [LevelFiveLocalizedBasis, LevelFiveOverlapCoordinates, LevelFiveActualCechQuotient, LevelFiveFunctionFieldDihedral, SectionStalkTower, EulerOpenPointRealization]
+        module: [LevelFiveLocalizedBasis, LevelFiveOverlapCoordinates, LevelFiveActualCechQuotient, LevelFiveFunctionFieldDihedral, SectionStalkTower, EulerOpenPointRealization, RevisedElementaryDescent, RevisedArbitraryRankLattices, RevisedInertFibreCount]
     name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
     runs-on: ubuntu-latest
     timeout-minutes: 90

@@ -43,7 +43,10 @@ theorem deck_root_equation (z : K) (hz : z^5 = 1) :
   have he : equation t =
       X^5-C (algebraMap K[X] (RatFunc K) (ArchiveEulerScheme.branchPolynomial 5 t)) := by
     simp [equation, ArchiveEulerScheme.eulerPolynomial]
-  rw [he,Polynomial.eval₂_sub,Polynomial.eval₂_X_pow,Polynomial.eval₂_C,mul_pow,← map_pow,hz,map_one,one_mul]
+  have hev := congrArg (fun p : (RatFunc K)[X] =>
+    p.eval₂ (IsScalarTower.toAlgHom K (RatFunc K) (EulerField t)).toRingHom
+      (algebraMap K (EulerField t) z * rawY t)) he
+  rw [hev,Polynomial.eval₂_sub,Polynomial.eval₂_X_pow,Polynomial.eval₂_C,mul_pow,← map_pow,hz,map_one,one_mul]
   apply sub_eq_zero.mpr
   change rawY t^5 = baseHom t (ArchiveEulerScheme.branchPolynomial 5 t)
   simpa [ArchiveEulerScheme.branchPolynomial,xCoord,mul_assoc] using raw_equation t
@@ -121,7 +124,9 @@ theorem symmetric_deck_preserves_invariants (ht : t ≠ 0) (z : K) (hz : z^5 = 1
   have h' := AlgHom.congr_fun (inversion_deck t ht z⁻¹ (deck_inv_root z hz)) a
   simp only [AlgHom.comp_apply, ha] at h h'
   rw [map_add,h]
-  simpa only [inv_inv,add_comm] using congrArg (fun v => deckHom t z⁻¹ (deck_inv_root z hz) a + v) h'
+  rw [h']
+  simp only [inv_inv]
+  exact add_comm _ _
 
 end
 end PaperIII.LevelFiveFunctionFieldDihedral

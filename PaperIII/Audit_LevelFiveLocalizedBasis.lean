@@ -2,6 +2,8 @@ import PaperIII.LevelFiveLocalizedBasis
 
 #print axioms PaperIII.LevelFiveLocalizedBasis.overlap_localizes_base
 #print axioms PaperIII.LevelFiveLocalizedBasis.overlapLaurentAlgebra
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlapLaurentSMul
+#print axioms PaperIII.LevelFiveLocalizedBasis.overlapLaurentModule
 #print axioms PaperIII.LevelFiveLocalizedBasis.overlapPolynomialTower
 #print axioms PaperIII.LevelFiveLocalizedBasis.overlapConstantTower
 #print axioms PaperIII.LevelFiveLocalizedBasis.overlapBasis

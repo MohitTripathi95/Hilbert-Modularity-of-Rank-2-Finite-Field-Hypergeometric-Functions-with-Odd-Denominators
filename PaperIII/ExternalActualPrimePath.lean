@@ -12,6 +12,8 @@ open AbsoluteGaloisQuotients ExternalChebotarevBridge AlgebraicTracePromotion
 open ExternalPrimeTracePromotion
 noncomputable section
 attribute [local instance] Ideal.Quotient.field
+
+local instance realNumberField (N : ℕ) [NeZero N] : NumberField (real N) := ⟨⟩
 set_option maxHeartbeats 7000000
 set_option synthInstance.maxHeartbeats 1000000
 variable {E I : Type*} [Field E] [TopologicalSpace Eˣ] [DiscreteTopology Eˣ]

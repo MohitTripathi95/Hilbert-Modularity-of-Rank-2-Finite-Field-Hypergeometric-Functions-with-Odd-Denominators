@@ -22,11 +22,22 @@ on:
       - 'PaperIII/Audit_ExternalQuadraticPrimeValues.lean'
       - 'PaperIII/ExternalActualPrimePath.lean'
       - 'PaperIII/Audit_ExternalActualPrimePath.lean'
+      - 'PaperIII/ExternalRevisedPromotion.lean'
+      - 'PaperIII/Audit_ExternalRevisedPromotion.lean'
+      - 'PaperIII/ExternalRevisedLevelFive.lean'
+      - 'PaperIII/Audit_ExternalRevisedLevelFive.lean'
+      - 'PaperIII/ExternalRevisedCyclotomicEdge.lean'
+      - 'PaperIII/Audit_ExternalRevisedCyclotomicEdge.lean'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   port-and-integrate:
+    strategy:
+      fail-fast: false
+      matrix:
+        replay: [1, 2]
+    name: "External arithmetic replay ${{ matrix.replay }}"
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -162,7 +173,7 @@ jobs:
         run: |
           set -o pipefail
           failed=0
-          for MODULE in ExternalContinuousPromotion ExternalEulerSemisimplification ExternalPrimeTracePromotion ExternalQuadraticPrimeValues ExternalActualPrimePath; do
+          for MODULE in ExternalContinuousPromotion ExternalEulerSemisimplification ExternalPrimeTracePromotion ExternalQuadraticPrimeValues ExternalActualPrimePath ExternalRevisedPromotion ExternalRevisedLevelFive ExternalRevisedCyclotomicEdge; do
             if lake build "+PaperIII.$MODULE" 2>&1 | tee "$MODULE-build.txt" && lake env lean "PaperIII/Audit_$MODULE.lean" | tee "$MODULE-audit.txt"; then
               export MODULE
               if ! python3 - <<'PY'
@@ -186,7 +197,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: chebotarev-port-evidence
+          name: chebotarev-port-evidence-${{ matrix.replay }}
           path: |
             port-build.txt
             port-source.diff
@@ -205,5 +216,11 @@ jobs:
             ExternalQuadraticPrimeValues-audit.txt
             ExternalActualPrimePath-build.txt
             ExternalActualPrimePath-audit.txt
+            ExternalRevisedPromotion-build.txt
+            ExternalRevisedPromotion-audit.txt
+            ExternalRevisedLevelFive-build.txt
+            ExternalRevisedLevelFive-audit.txt
+            ExternalRevisedCyclotomicEdge-build.txt
+            ExternalRevisedCyclotomicEdge-audit.txt
             lake-manifest.json
             lean-toolchain
