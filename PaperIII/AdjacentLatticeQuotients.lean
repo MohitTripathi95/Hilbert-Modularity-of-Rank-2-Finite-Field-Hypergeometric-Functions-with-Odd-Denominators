@@ -118,5 +118,31 @@ theorem finiteAdjacentChain (A : Submodule S M) (k : ℕ)
       exact sup_le_sup_right hstable _
 
 end CentralScalar
+
+/-- The actual successive quotient of a composition series of S-submodules.
+For finite index sets the product of these factors is their direct sum. -/
+abbrev compositionFactor (s : CompositionSeries (Submodule S M))
+    (i : Fin s.length) :=
+  (s i.succ) ⧸ (s i.castSucc).comap (s i.succ).subtype
+
+/-- Jordan–Hölder yields an actual S-linear equivalence of the finite
+products of the successive quotients for two series with the same
+endpoints. In the application S = R[G] this is equivariant, including
+in positive characteristic; no character or trace comparison is used.
+The adjacent-lattice cancellation and existence of series are separate
+obligations. Candidate towards revised Lemma 6.2, not its certificate. -/
+theorem compositionSeries_factor_product_equiv
+    (s t : CompositionSeries (Submodule S M))
+    (hhead : s.head = t.head) (hlast : s.last = t.last) :
+    Nonempty ((∀ i : Fin s.length, compositionFactor s i) ≃ₗ[S]
+      (∀ j : Fin t.length, compositionFactor t j)) := by
+  classical
+  obtain ⟨e, he⟩ := CompositionSeries.jordan_holder s t hhead hlast
+  let f : ∀ i : Fin s.length,
+      compositionFactor s i ≃ₗ[S] compositionFactor t (e i) :=
+    fun i => JordanHolderLattice.Iso.linearEquiv (he i)
+  exact ⟨(LinearEquiv.piCongrRight f).trans
+    (LinearEquiv.piCongrLeft S (compositionFactor t) e)⟩
+
 end
 end PaperIII.AdjacentLatticeQuotients
