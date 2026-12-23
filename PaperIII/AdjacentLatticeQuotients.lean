@@ -42,7 +42,7 @@ def uniformizerAction : M →ₗ[S] M where
   map_smul' c x := by
     change (algebraMap R S pi) • (c • x) =
       c • ((algebraMap R S pi) • x)
-    rw [← mul_smul, ← mul_smul, (Algebra.commutes pi c).eq]
+    rw [← mul_smul, ← mul_smul, Algebra.commutes pi c]
 
 /-- The actual image pi A as a submodule of pi M. -/
 def scaledSubmodule (A : Submodule S M) :
