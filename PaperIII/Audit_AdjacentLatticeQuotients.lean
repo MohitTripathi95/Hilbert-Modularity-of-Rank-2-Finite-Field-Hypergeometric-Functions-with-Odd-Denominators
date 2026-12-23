@@ -1,0 +1,3 @@
+import PaperIII.AdjacentLatticeQuotients
+#print axioms PaperIII.AdjacentLatticeQuotients.intermediate_exact
+#print axioms PaperIII.AdjacentLatticeQuotients.uniformizerQuotientEquiv

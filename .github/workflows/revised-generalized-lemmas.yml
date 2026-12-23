@@ -8,6 +8,8 @@ on:
       - 'PaperIII/Audit_ArbitraryRankLatticeComparison.lean'
       - 'PaperIII/ElementaryAbelianDescent.lean'
       - 'PaperIII/Audit_ElementaryAbelianDescent.lean'
+      - 'PaperIII/AdjacentLatticeQuotients.lean'
+      - 'PaperIII/Audit_AdjacentLatticeQuotients.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,7 +20,7 @@ jobs:
       max-parallel: 9
       matrix:
         replay: [1, 2]
-        module: [ArbitraryRankLatticeComparison, ElementaryAbelianDescent]
+        module: [ArbitraryRankLatticeComparison, ElementaryAbelianDescent, AdjacentLatticeQuotients]
     name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
     runs-on: ubuntu-latest
     timeout-minutes: 90
