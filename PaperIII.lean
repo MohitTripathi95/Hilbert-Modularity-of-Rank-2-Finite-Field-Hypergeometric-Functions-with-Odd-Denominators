@@ -220,3 +220,7 @@ import PaperIII.LevelFiveGeometricConnectedness
 import PaperIII.LevelFiveLaurentGenus
 import PaperIII.LevelFiveChartCoordinates
 import PaperIII.SectionTowerMonodromy
+import PaperIII.EulerOpenPointRealization
+import PaperIII.LevelFiveFunctionFieldDihedral
+import PaperIII.SectionStalkTower
+import PaperIII.RevisedArbitraryRankLattices

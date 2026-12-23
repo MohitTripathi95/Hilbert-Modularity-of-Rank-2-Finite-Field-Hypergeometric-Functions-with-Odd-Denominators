@@ -71,6 +71,10 @@ import PaperIII.TrackCTwists
 import PaperIII.TrackBNormalization
 import PaperIII.TrackAMonodromy
 import PaperIII
+import PaperIII.EulerOpenPointRealization
+import PaperIII.LevelFiveFunctionFieldDihedral
+import PaperIII.SectionStalkTower
+import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.block_parameter_difference
 #print axioms PaperIII.trace_obstruction
 #print axioms PaperIII.frobenius_square_trace
@@ -1598,3 +1602,47 @@ import PaperIII
 #print axioms PaperIII.SectionTowerMonodromy.towerMonodromy
 #print axioms PaperIII.SectionTowerMonodromy.pullbackMonodromy
 #print axioms PaperIII.SectionTowerMonodromy.tower_monodromy_equivariant
+
+#print axioms PaperIII.EulerOpenPointRealization.PointData
+#print axioms PaperIII.EulerOpenPointRealization.rootPoint
+#print axioms PaperIII.EulerOpenPointRealization.root_point_of
+#print axioms PaperIII.EulerOpenPointRealization.root_point_root
+#print axioms PaperIII.EulerOpenPointRealization.openPoint
+#print axioms PaperIII.EulerOpenPointRealization.open_point_base
+#print axioms PaperIII.EulerOpenPointRealization.xCoordinate
+#print axioms PaperIII.EulerOpenPointRealization.yCoordinate
+#print axioms PaperIII.EulerOpenPointRealization.open_point_x
+#print axioms PaperIII.EulerOpenPointRealization.open_point_y
+#print axioms PaperIII.EulerOpenPointRealization.openPoint_injective
+#print axioms PaperIII.EulerOpenPointRealization.point_polynomial
+#print axioms PaperIII.EulerOpenPointRealization.pointDataOf
+#print axioms PaperIII.EulerOpenPointRealization.open_point_surjective
+#print axioms PaperIII.EulerOpenPointRealization.pointEquiv
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.euler_hom_ext
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_root_equation
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deckHom
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_x
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_raw
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_y
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_one
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_mul
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_inv_root
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_left_inverse
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_right_inverse
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deckAutomorphism
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.inversion_deck
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.symmetric_deck_preserves_invariants
+#print axioms PaperIII.SectionStalkTower.Fiber
+#print axioms PaperIII.SectionStalkTower.stalkTransition
+#print axioms PaperIII.SectionStalkTower.stalkLimit
+#print axioms PaperIII.SectionStalkTower.transition_equivariant
+#print axioms PaperIII.SectionStalkTower.limitOperator
+#print axioms PaperIII.SectionStalkTower.limitRepresentation
+#print axioms PaperIII.SectionStalkTower.limitProjection
+#print axioms PaperIII.SectionStalkTower.limit_projection_transition
+#print axioms PaperIII.SectionStalkTower.limit_projection_equivariant
+#print axioms PaperIII.RevisedArbitraryRankLattices.integral_charpoly_arbitrary
+#print axioms PaperIII.RevisedArbitraryRankLattices.residual_charpoly_arbitrary
+#print axioms PaperIII.RevisedArbitraryRankLattices.residual_charpoly_arbitrary_enlarged
+#print axioms PaperIII.RevisedArbitraryRankLattices.jointResidualAction
+#print axioms PaperIII.RevisedArbitraryRankLattices.finite_joint_residual_action

@@ -409,6 +409,14 @@ jobs:
             module: LevelFiveChartCoordinates
           - component: integrated-SectionTowerMonodromy
             module: SectionTowerMonodromy
+          - component: integrated-EulerOpenPointRealization
+            module: EulerOpenPointRealization
+          - component: integrated-LevelFiveFunctionFieldDihedral
+            module: LevelFiveFunctionFieldDihedral
+          - component: integrated-SectionStalkTower
+            module: SectionStalkTower
+          - component: integrated-RevisedArbitraryRankLattices
+            module: RevisedArbitraryRankLattices
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -496,7 +504,10 @@ jobs:
           s=open('audit.txt').read()
           allowed={'propext','Classical.choice','Quot.sound'}
           entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
-          expected=sum(line.startswith('#print axioms ') for line in open('PaperIII/Audit.lean'))
+          names=[line.split()[2] for line in open('PaperIII/Audit.lean') if line.startswith('#print axioms ')]
+          printed=re.findall(r"'([^']+)'\s+(?:depends on axioms:|does not depend on any axioms)",s)
+          assert printed==names and len(set(names))==len(names), 'Named audit mismatch or duplicate'
+          expected=len(names)
           if len(entries)+s.count('does not depend on any axioms') != expected:
               raise SystemExit('Incomplete audit')
           for entry in entries:
@@ -553,7 +564,10 @@ jobs:
           s=open('audit.txt').read()
           allowed={'propext','Classical.choice','Quot.sound'}
           entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
-          expected=sum(line.startswith('#print axioms ') for line in open('PaperIII/Audit.lean'))
+          names=[line.split()[2] for line in open('PaperIII/Audit.lean') if line.startswith('#print axioms ')]
+          printed=re.findall(r"'([^']+)'\s+(?:depends on axioms:|does not depend on any axioms)",s)
+          assert printed==names and len(set(names))==len(names), 'Named audit mismatch or duplicate'
+          expected=len(names)
           if len(entries)+s.count('does not depend on any axioms') != expected:
               raise SystemExit('Incomplete audit')
           for entry in entries:
