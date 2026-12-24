@@ -1,0 +1,5 @@
+import PaperIII.AdjacentLatticeQuotients
+#print axioms PaperIII.AdjacentLatticeQuotients.intermediate_exact
+#print axioms PaperIII.AdjacentLatticeQuotients.uniformizerQuotientEquiv
+#print axioms PaperIII.AdjacentLatticeQuotients.finiteAdjacentChain
+#print axioms PaperIII.AdjacentLatticeQuotients.compositionSeries_factor_product_equiv
