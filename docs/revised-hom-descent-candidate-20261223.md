@@ -18,3 +18,7 @@ Candidate: RevisedActualHomDescent.lean uses the actual invariant subspace of si
 Mathematical proof of the restriction step: choose a nonzero simple H-submodule of a finite-dimensional simple G-module. The sum of its G-translates is G-invariant and nonzero, hence the entire module. Normality makes each translate simple as an H-module, so the restriction is semisimple. Apply this to each simple G-summand. Common restriction semisimplification thus supplies a nonzero H-intertwiner. A nonzero eigenintertwiner on Hom_H(W,V) has G-stable image, so is surjective when V is irreducible; equal finite dimensions imply invertibility. This is a mathematical route, not a completed Lean proof.
 
 Lemma 7.11: actual Čech quotient checked separately; derived H^1 identification still requires Mayer–Vietoris and affine vanishing. Lemma 6.2: actual arbitrary-rank stable lattice bases and semisimplification remain outstanding.
+
+
+## Subsequent integration gate
+Run 51501313085 completed successfully. Independent replay job 159187532192 has exactly 1530 named audits in the same order as PaperIII/Audit.lean; no unapproved transitive axioms. Direct comparison against aa3907286fdb8d6c54b5a9ff370fb8c09b0b17a7 retains all 1446 baseline names. A focused two-replay workflow is staged for RevisedActualHomDescent only, using the existing pinned clean replay and strict name/axiom checks. No new candidate is an aggregate import or manuscript certificate.
