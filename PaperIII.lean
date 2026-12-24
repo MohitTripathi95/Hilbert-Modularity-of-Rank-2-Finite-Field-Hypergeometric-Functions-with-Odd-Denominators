@@ -230,3 +230,5 @@ import PaperIII.LevelFiveLocalizedBasis
 import PaperIII.LevelFiveOverlapCoordinates
 import PaperIII.LevelFiveActualCechQuotient
 import PaperIII.RevisedActualHomDescent
+import PaperIII.RevisedCommonConstituentHom
+import PaperIII.RevisedCliffordRestriction

@@ -1,3 +1,4 @@
+import PaperIII.RevisedCliffordRestriction
 import PaperIII.LevelFiveActualCechQuotient
 import PaperIII.LevelFiveOverlapCoordinates
 import PaperIII.EulerArithmeticFrobeniusRoot
@@ -1696,3 +1697,7 @@ import PaperIII.RevisedArbitraryRankLattices
 
 #print axioms PaperIII.RevisedElementaryDescent.actual_hom_quotient_eigenintertwiner
 #print axioms PaperIII.RevisedElementaryDescent.actual_hom_quotient_twist_equiv
+
+#print axioms PaperIII.RevisedElementaryDescent.actual_hom_from_common_quotient_subobject
+#print axioms PaperIII.RevisedElementaryDescent.normalSubgroupConjugationOrderIso
+#print axioms PaperIII.RevisedElementaryDescent.actual_normal_restriction_semisimple
