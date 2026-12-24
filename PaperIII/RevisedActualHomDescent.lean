@@ -15,7 +15,7 @@ theorem actual_hom_quotient_eigenintertwiner
     (H : Subgroup G) [H.Normal] [Fintype (G ⧸ H)]
     (rho : Representation k G V) (sigma : Representation k G W)
     (hQ : ∀ q : G ⧸ H, q * q = 1)
-    (v : ((sigma.linHom rho).comp H.subtype).invariants) (hv : v ≠ 0) :
+    (v : Representation.invariants ((sigma.linHom rho).comp H.subtype)) (hv : v ≠ 0) :
     ∃ (f : W →ₗ[k] V) (η : (G ⧸ H) →* kˣ),
       f ≠ 0 ∧ (∀ q, η q = 1 ∨ η q = -1) ∧
       ∀ g w, rho g (f w) = (η (QuotientGroup.mk' H g) : k) • f (sigma g w) := by
@@ -38,7 +38,9 @@ theorem actual_hom_quotient_eigenintertwiner
     apply hf
     exact Subtype.ext hz
   · intro g w
-    have hl := ((sigma.linHom rho).quotientToInvariants_lift H).isIntertwining g f
+    have hl := Representation.IntertwiningMap.isIntertwining
+      (r.comp (QuotientGroup.mk' H)) (sigma.linHom rho)
+      ((sigma.linHom rho).quotientToInvariants_lift H) g f
     change ((r (QuotientGroup.mk' H g) f) : W →ₗ[k] V) =
       (sigma.linHom rho) g (f : W →ₗ[k] V) at hl
     rw [he] at hl
