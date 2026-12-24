@@ -1,3 +1,5 @@
+import PaperIII.RevisedArbitraryQuotientDescent
+import PaperIII.AdjacentLatticeQuotients
 import PaperIII.RevisedArbitraryFamilySign
 import PaperIII.RevisedCliffordRestriction
 import PaperIII.LevelFiveActualCechQuotient
@@ -1704,3 +1706,11 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedElementaryDescent.actual_normal_restriction_semisimple
 
 #print axioms PaperIII.RevisedElementaryDescent.simultaneous_sign_vector_arbitrary_family
+
+#print axioms PaperIII.RevisedElementaryDescent.elementary_abelian_sign_character_arbitrary
+#print axioms PaperIII.RevisedElementaryDescent.actual_hom_quotient_eigenintertwiner_arbitrary
+#print axioms PaperIII.RevisedElementaryDescent.actual_hom_quotient_twist_equiv_arbitrary
+#print axioms PaperIII.AdjacentLatticeQuotients.intermediate_exact
+#print axioms PaperIII.AdjacentLatticeQuotients.uniformizerQuotientEquiv
+#print axioms PaperIII.AdjacentLatticeQuotients.finiteAdjacentChain
+#print axioms PaperIII.AdjacentLatticeQuotients.compositionSeries_factor_product_equiv

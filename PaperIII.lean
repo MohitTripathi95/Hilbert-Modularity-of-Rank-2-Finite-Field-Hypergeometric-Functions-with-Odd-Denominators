@@ -233,3 +233,5 @@ import PaperIII.RevisedActualHomDescent
 import PaperIII.RevisedCommonConstituentHom
 import PaperIII.RevisedCliffordRestriction
 import PaperIII.RevisedArbitraryFamilySign
+import PaperIII.RevisedArbitraryQuotientDescent
+import PaperIII.AdjacentLatticeQuotients
