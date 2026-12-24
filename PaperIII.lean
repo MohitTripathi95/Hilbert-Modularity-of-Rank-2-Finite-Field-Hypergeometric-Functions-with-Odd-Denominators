@@ -229,3 +229,4 @@ import PaperIII.RevisedInertFibreCount
 import PaperIII.LevelFiveLocalizedBasis
 import PaperIII.LevelFiveOverlapCoordinates
 import PaperIII.LevelFiveActualCechQuotient
+import PaperIII.RevisedActualHomDescent

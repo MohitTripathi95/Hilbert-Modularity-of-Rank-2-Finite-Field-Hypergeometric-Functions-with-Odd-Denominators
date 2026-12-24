@@ -1693,3 +1693,6 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.LevelFiveActualCechQuotient.actualClassMap_kernel
 #print axioms PaperIII.LevelFiveActualCechQuotient.actualCechQuotientEquiv
 #print axioms PaperIII.LevelFiveActualCechQuotient.actualCechQuotient_finrank
+
+#print axioms PaperIII.RevisedElementaryDescent.actual_hom_quotient_eigenintertwiner
+#print axioms PaperIII.RevisedElementaryDescent.actual_hom_quotient_twist_equiv
