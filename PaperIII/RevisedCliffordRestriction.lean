@@ -78,9 +78,9 @@ The proof uses the socle and the genuine normal-subgroup action. -/
 theorem actual_normal_restriction_semisimple (H : Subgroup G) [H.Normal]
     (rho : Representation k G V) [FiniteDimensional k V]
     [Representation.IsIrreducible rho] :
-    IsSemisimpleModule k[H] (rho.comp H.subtype).asModule := by
+    IsSemisimpleModule k[H] (Representation.asModule (rho.comp H.subtype)) := by
   classical
-  let r := rho.comp H.subtype
+  let r : Representation k H V := rho.comp H.subtype
   let E : Subrepresentation r ≃o Submodule k[H] r.asModule :=
     Subrepresentation.subrepresentationSubmoduleOrderIso
   let A : Set (Submodule k[H] r.asModule) := {P | IsAtom P}
@@ -110,8 +110,9 @@ theorem actual_normal_restriction_semisimple (H : Subgroup G) [H.Normal]
           rw [stable g]
           exact hx
         exact hx' }
-  haveI : Nontrivial r.asModule :=
-    IsSimpleModule.nontrivial k[G] rho.asModule
+  haveI : Nontrivial r.asModule := by
+    change Nontrivial V
+    exact IsSimpleModule.nontrivial k[G] rho.asModule
   haveI : IsArtinian k[H] r.asModule :=
     isArtinian_of_tower k (inferInstance : IsArtinian k r.asModule)
   obtain ⟨Q, hQ⟩ := IsAtomic.exists_atom (Submodule k[H] r.asModule)
@@ -137,6 +138,7 @@ theorem actual_normal_restriction_semisimple (H : Subgroup G) [H.Normal]
     have hE := congrArg E hS
     simpa [S] using hE
   apply IsSemisimpleModule.of_sSup_simples_eq_top
+  change sSup {m : Submodule k[H] r.asModule | IsSimpleModule k[H] m} = ⊤
   simpa only [isSimpleModule_iff_isAtom] using hPt
 
 end
