@@ -1,3 +1,4 @@
+import PaperIII.LevelFiveActualCechQuotient
 import PaperIII.LevelFiveOverlapCoordinates
 import PaperIII.EulerArithmeticFrobeniusRoot
 import PaperIII.LevelFiveGlobalProj
@@ -1680,3 +1681,15 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.LevelFiveOverlapCoordinates.flip_laurent
 #print axioms PaperIII.LevelFiveOverlapCoordinates.flip_coordinate_values
 #print axioms PaperIII.LevelFiveOverlapCoordinates.infinity_to_affine_coordinates
+
+#print axioms PaperIII.LevelFiveActualCechQuotient.even_polynomial_sum
+#print axioms PaperIII.LevelFiveActualCechQuotient.affineRestriction
+#print axioms PaperIII.LevelFiveActualCechQuotient.infinityRestriction
+#print axioms PaperIII.LevelFiveActualCechQuotient.affine_restriction_coordinates
+#print axioms PaperIII.LevelFiveActualCechQuotient.infinity_restriction_coordinates
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualClassMap
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualClassMap_apply
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualClassMap_surjective
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualClassMap_kernel
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualCechQuotientEquiv
+#print axioms PaperIII.LevelFiveActualCechQuotient.actualCechQuotient_finrank
