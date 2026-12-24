@@ -1,3 +1,4 @@
+import PaperIII.LevelFiveOverlapCoordinates
 import PaperIII.EulerArithmeticFrobeniusRoot
 import PaperIII.LevelFiveGlobalProj
 import PaperIII.LevelFiveAbsoluteProperness
@@ -1675,3 +1676,7 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.LevelFiveLocalizedBasis.laurent_coord
 #print axioms PaperIII.LevelFiveLocalizedBasis.laurent_inv_coord
 #print axioms PaperIII.LevelFiveLocalizedBasis.laurent_inv_cube
+
+#print axioms PaperIII.LevelFiveOverlapCoordinates.flip_laurent
+#print axioms PaperIII.LevelFiveOverlapCoordinates.flip_coordinate_values
+#print axioms PaperIII.LevelFiveOverlapCoordinates.infinity_to_affine_coordinates

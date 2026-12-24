@@ -15,6 +15,16 @@ set_option maxHeartbeats 7000000
 set_option synthInstance.maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 
+-- Reuse the canonical self action verified in the two imported modules.
+set_option backward.isDefEq.respectTransparency true in
+local instance (priority := 3000) chartRingSelfModule (p : K[X]) :
+    Module (ChartRing p) (ChartRing p) := Semiring.toModule
+
+set_option backward.isDefEq.respectTransparency true in
+local instance (priority := 3000) chartRingSelfDistribMulAction (p : K[X]) :
+    DistribMulAction (ChartRing p) (ChartRing p) :=
+  (chartRingSelfModule p).toDistribMulAction
+
 theorem even_polynomial_sum (f : LaurentPolynomial K) :
     ∃ a b : K[X], a.toLaurent + invert b.toLaurent = f := by
   let u : LaurentPolynomial K := AddMonoidAlgebra.ofCoeff (f.coeff.filter (fun n : ℤ => 0 ≤ n))
@@ -27,7 +37,7 @@ theorem even_polynomial_sum (f : LaurentPolynomial K) :
     intro n hn
     rw [show (invert v).coeff n = v.coeff (-n) from invert_apply v n]
     change (f.coeff.filter (fun n : ℤ => n < 0)) (-n) = 0
-    simp [Finsupp.filter_apply, show ¬ -n < 0 by omega]
+    rw [Finsupp.filter_apply, if_neg (show ¬ -n < 0 by omega)]
   obtain ⟨a,ha⟩ := (affine_polynomial_image K u).mp hu
   obtain ⟨b,hb⟩ := (affine_polynomial_image K (invert v)).mp hv
   refine ⟨a,b,?_⟩
