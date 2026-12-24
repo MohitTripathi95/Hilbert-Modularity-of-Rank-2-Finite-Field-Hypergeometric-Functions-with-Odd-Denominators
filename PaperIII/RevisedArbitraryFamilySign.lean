@@ -62,7 +62,7 @@ theorem simultaneous_sign_vector_arbitrary_family
       exact h.1
     have hPQ : P ≤ Q := by
       by_contra hn
-      exact hmin Q hQC (lt_of_le_not_le hQP hn)
+      exact hmin Q hQC (lt_iff_le_not_ge.mpr ⟨hQP, hn⟩)
     have hxQ : x ∈ Q := hPQ hx
     exact hxQ.2
 
