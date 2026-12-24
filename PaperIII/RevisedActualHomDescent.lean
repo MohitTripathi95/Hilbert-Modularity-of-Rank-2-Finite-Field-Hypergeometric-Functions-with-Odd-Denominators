@@ -54,5 +54,49 @@ theorem actual_hom_quotient_eigenintertwiner
     rw [hs] at hh
     exact hh
 
+/-- Promotion of the actual quotient eigenintertwiner to an equivalence,
+using irreducibility only of the upstairs target and equality of finite
+dimensions. The nonzero invariant is the remaining input, to be derived
+from common restricted semisimplifications. Not a full manuscript certificate. -/
+theorem actual_hom_quotient_twist_equiv
+    [FiniteDimensional k V] [FiniteDimensional k W]
+    (H : Subgroup G) [H.Normal] [Fintype (G ⧸ H)]
+    (rho : Representation k G V) (sigma : Representation k G W)
+    [Representation.IsIrreducible rho]
+    (hQ : ∀ q : G ⧸ H, q * q = 1)
+    (hdim : Module.finrank k W = Module.finrank k V)
+    (v : Representation.invariants ((sigma.linHom rho).comp H.subtype)) (hv : v ≠ 0) :
+    ∃ (e : W ≃ₗ[k] V) (η : (G ⧸ H) →* kˣ),
+      (∀ q, η q = 1 ∨ η q = -1) ∧
+      ∀ g w, rho g (e w) = (η (QuotientGroup.mk' H g) : k) • e (sigma g w) := by
+  classical
+  obtain ⟨f, η, hf, hη, he⟩ :=
+    actual_hom_quotient_eigenintertwiner H rho sigma hQ v hv
+  let S : Subrepresentation rho :=
+    { toSubmodule := f.range
+      apply_mem_toSubmodule := by
+        intro g x hx
+        obtain ⟨w, rfl⟩ := LinearMap.mem_range.mp hx
+        apply LinearMap.mem_range.mpr
+        refine ⟨(η (QuotientGroup.mk' H g) : k) • sigma g w, ?_⟩
+        rw [map_smul, he g w] }
+  have hn : S ≠ ⊥ := by
+    intro hb
+    apply hf
+    apply LinearMap.ext
+    intro w
+    have hm : f w ∈ S.toSubmodule := LinearMap.mem_range.mpr ⟨w, rfl⟩
+    rw [hb] at hm
+    exact hm
+  have ht : S = ⊤ := (eq_bot_or_eq_top S).resolve_left hn
+  have hs : Function.Surjective f := by
+    intro x
+    have hm : x ∈ S.toSubmodule := by rw [ht]; trivial
+    exact LinearMap.mem_range.mp hm
+  have hi : Function.Injective f :=
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := f) hdim).mpr hs
+  let e := LinearEquiv.ofBijective f ⟨hi, hs⟩
+  exact ⟨e, η, hη, fun g w => he g w⟩
+
 end
 end PaperIII.RevisedElementaryDescent
