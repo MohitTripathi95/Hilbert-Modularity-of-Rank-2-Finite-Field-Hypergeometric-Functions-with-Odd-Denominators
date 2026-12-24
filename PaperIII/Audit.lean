@@ -1,3 +1,4 @@
+import PaperIII.RevisedArbitraryFamilySign
 import PaperIII.RevisedCliffordRestriction
 import PaperIII.LevelFiveActualCechQuotient
 import PaperIII.LevelFiveOverlapCoordinates
@@ -1701,3 +1702,5 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedElementaryDescent.actual_hom_from_common_quotient_subobject
 #print axioms PaperIII.RevisedElementaryDescent.normalSubgroupConjugationOrderIso
 #print axioms PaperIII.RevisedElementaryDescent.actual_normal_restriction_semisimple
+
+#print axioms PaperIII.RevisedElementaryDescent.simultaneous_sign_vector_arbitrary_family
