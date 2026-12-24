@@ -1,0 +1,88 @@
+name: Revised Clifford restriction replays
+on:
+  push:
+    paths:
+      - '.github/workflows/revised-clifford-restriction-replays.yml'
+      - 'PaperIII/RevisedCliffordRestriction.lean'
+      - 'PaperIII/Audit_RevisedCliffordRestriction.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-component:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        replay: [1, 2]
+        module: [RevisedCliffordRestriction]
+    name: "${{ matrix.module }} / replay ${{ matrix.replay }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Configure reliable Git transport
+        run: git config --global http.version HTTP/1.1
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if curl --retry 3 --retry-delay 5 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if lake exe cache get; then break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((20 * attempt))
+          done
+      - name: Verify component
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          for attempt in 1 2 3; do
+            if lean --version; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+          set -o pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.36.0'
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+          git diff --exit-code -- lean-toolchain lake-manifest.json
+          git rev-parse HEAD | tee replay-head.txt
+          lean --version | tee lean-version.txt
+          git -C .lake/packages/mathlib rev-parse HEAD | tee mathlib-head.txt
+          lake build "+PaperIII.$MODULE" 2>&1 | tee build.txt
+          lake env lean "PaperIII/Audit_$MODULE.lean" | tee audit.txt
+          python3 - <<'PY'
+          import os,re
+          s=open('audit.txt').read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          expected=sum(l.startswith('#print axioms ') for l in open('PaperIII/Audit_'+os.environ['MODULE']+'.lean'))
+          if len(entries)+s.count('does not depend on any axioms') != expected:
+              raise SystemExit('Incomplete audit')
+          with open('PaperIII/Audit_'+os.environ['MODULE']+'.lean') as audit:
+              names=[l.split()[2] for l in audit if l.startswith('#print axioms ')]
+          printed=re.findall(r"'([^']+)'\s+(?:depends on axioms:|does not depend on any axioms)",s)
+          if not names or len(set(names)) != expected or printed != names:
+              raise SystemExit(f'Wrong declarations or order. Expected {names}, got {printed}')
+          print(f'Checked {expected} named declarations')
+          for entry in entries:
+              bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
+              if bad: raise SystemExit(f'Unapproved axioms: {bad}')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-${{ matrix.module }}-${{ matrix.replay }}
+          path: |
+            audit.txt
+            build.txt
+            replay-head.txt
+            lean-version.txt
+            mathlib-head.txt
+            lake-manifest.json
