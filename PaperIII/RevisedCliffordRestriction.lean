@@ -97,7 +97,19 @@ theorem actual_normal_restriction_semisimple (H : Subgroup G) [H.Normal]
         refine ⟨e.symm Q, (e.symm.isAtom_iff Q).mpr hQ, e.apply_symm_apply Q⟩
     have he : e P = P := by
       change e (sSup A) = sSup A
-      rw [e.map_sSup, himage]
+      rw [e.map_sSup]
+      apply le_antisymm
+      · refine iSup_le (fun Q => iSup_le (fun hQ => ?_))
+        have hmem : e Q ∈ e '' A := ⟨Q, hQ, rfl⟩
+        rw [himage] at hmem
+        exact le_sSup hmem
+      · apply sSup_le
+        intro Q hQ
+        have hmem : Q ∈ e '' A := by
+          rw [himage]
+          exact hQ
+        obtain ⟨Q', hQ', rfl⟩ := hmem
+        exact le_iSup_of_le Q' (le_iSup_of_le hQ' le_rfl)
     apply E.injective
     change e P = E (E.symm P)
     rw [E.apply_symm_apply]
