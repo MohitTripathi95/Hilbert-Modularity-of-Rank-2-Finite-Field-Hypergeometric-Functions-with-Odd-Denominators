@@ -55,4 +55,59 @@ theorem cyclic_vector (C : Mat)
     ext i
     fin_cases i <;> simp [Matrix.mulVec,dotProduct,Fin.sum_univ_two,div_mul_cancel₀ _ h]
 
+
+/-- A matrix preserving or swapping a spanning pair of eigenlines of a
+trace-zero matrix commutes or anticommutes with that matrix. This
+derives the algebraic normalization condition used in pair_bound;
+it does not yet construct the eigenlines from the subgroup index. -/
+theorem normalizes_of_spanning_eigenpair {K : Type*} [Field K]
+    (A C : Matrix (Fin 2) (Fin 2) K) (v w : Fin 2 → K) (l : K)
+    (hv : C.mulVec v = l • v) (hw : C.mulVec w = (-l) • w)
+    (spans : ∀ z : Fin 2 → K, ∃ a b : K, z = a • v + b • w)
+    (pair : (∃ a b : K, A.mulVec v = a • v ∧ A.mulVec w = b • w) ∨
+      (∃ a b : K, A.mulVec v = a • w ∧ A.mulVec w = b • v)) :
+    A * C = C * A ∨ A * C = -(C * A) := by
+  rcases pair with ⟨a,b,ha,hb⟩ | ⟨a,b,ha,hb⟩
+  · left
+    have ev : (A * C).mulVec v = (C * A).mulVec v := by
+      simp only [← Matrix.mulVec_mulVec, hv, ha, Matrix.mulVec_smul, smul_smul]
+      rw [mul_comm l a]
+    have ew : (A * C).mulVec w = (C * A).mulVec w := by
+      simp only [← Matrix.mulVec_mulVec, hw, hb, Matrix.mulVec_smul, smul_smul]
+      rw [mul_comm (-l) b]
+    have allv (z : Fin 2 → K) : (A * C).mulVec z = (C * A).mulVec z := by
+      obtain ⟨c,d,rfl⟩ := spans z
+      simp only [Matrix.mulVec_add, Matrix.mulVec_smul, ev, ew]
+    exact Matrix.ext_of_mulVec_single (fun i => allv (Pi.single i 1))
+  · right
+    have ev : (A * C).mulVec v = (-(C * A)).mulVec v := by
+      simp only [Matrix.neg_mulVec, ← Matrix.mulVec_mulVec, hv, hw, ha,
+        Matrix.mulVec_smul, smul_smul]
+      simp [mul_comm, neg_mul, mul_neg, neg_smul]
+    have ew : (A * C).mulVec w = (-(C * A)).mulVec w := by
+      simp only [Matrix.neg_mulVec, ← Matrix.mulVec_mulVec, hv, hw, hb,
+        Matrix.mulVec_smul, smul_smul]
+      simp [mul_comm, neg_mul, mul_neg, neg_smul]
+    have allv (z : Fin 2 → K) : (A * C).mulVec z = (-(C * A)).mulVec z := by
+      obtain ⟨c,d,rfl⟩ := spans z
+      simp only [Matrix.mulVec_add, Matrix.mulVec_smul, ev, ew]
+    exact Matrix.ext_of_mulVec_single (fun i => allv (Pi.single i 1))
+
+/-- Apply the existing finite-cardinality bound to a split spanning
+eigenpair stabilized as an unordered pair. The nonsplit scalar-extension
+descent and construction of the pair from subgroup data remain separate. -/
+theorem pair_bound_of_spanning_eigenpair {H : Type*} [Fintype H]
+    (r : H → Mat) (hr : Function.Injective r) (C : Mat)
+    (ns : ¬ (C 1 0 = 0 ∧ C 0 1 = 0 ∧ C 0 0 = C 1 1))
+    (v w : V) (l : ZMod 5)
+    (hv : C.mulVec v = l • v) (hw : C.mulVec w = (-l) • w)
+    (spans : ∀ z : V, ∃ a b : ZMod 5, z = a • v + b • w)
+    (pair : ∀ h, (∃ a b : ZMod 5, (r h).mulVec v = a • v ∧ (r h).mulVec w = b • w) ∨
+      (∃ a b : ZMod 5, (r h).mulVec v = a • w ∧ (r h).mulVec w = b • v)) :
+    Fintype.card H ≤ 50 := by
+  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
+  obtain ⟨u,hu⟩ := cyclic_vector C ns
+  exact pair_bound r hr C u hu
+    (fun h => normalizes_of_spanning_eigenpair (r h) C v w l hv hw spans (pair h))
+
 end PaperIII.Revised83

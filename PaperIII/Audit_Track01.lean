@@ -1,3 +1,7 @@
 import PaperIII.Track01
 #print axioms PaperIII.RevisedElementaryDescent.actual_twist_from_restricted_equivalence
 #print axioms PaperIII.TenTracks.trace_pair_mem
+
+#print axioms PaperIII.Revised83.normalizes_of_spanning_eigenpair
+#print axioms PaperIII.Revised83.pair_bound_of_spanning_eigenpair
+#print axioms PaperIII.RevisedElementaryDescent.continuous_character_of_matrix_twist
