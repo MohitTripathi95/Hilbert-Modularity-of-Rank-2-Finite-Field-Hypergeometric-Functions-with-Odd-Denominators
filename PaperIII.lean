@@ -237,3 +237,4 @@ import PaperIII.RevisedArbitraryQuotientDescent
 import PaperIII.AdjacentLatticeQuotients
 import PaperIII.RevisedStableLatticeBases
 import PaperIII.RevisedSemisimpleRestriction
+import PaperIII.RevisedProof611

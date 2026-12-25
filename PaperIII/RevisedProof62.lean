@@ -85,15 +85,19 @@ theorem factorMultiplicity_smash (Q : Type*) [AddCommGroup Q] [Module S Q]
     if Nonempty (compositionFactor (s.smash t h) i ≃ₗ[S] Q)
       then 1 else 0) = _
   rw [Fin.sum_univ_add]
+  -- Transport both endpoints together so dependent quotient instances
+  -- change along the same equalities as their submodules.
+  let weight := fun (L U : Submodule S M) =>
+    if Nonempty ((U ⧸ L.comap U.subtype) ≃ₗ[S] Q) then (1 : ℕ) else 0
   apply congrArg₂ (fun a b : ℕ => a + b)
   · apply Finset.sum_congr rfl
     intro i _
-    simp only [compositionFactor, RelSeries.smash_castAdd,
-      RelSeries.smash_succ_castAdd]
+    exact congrArg₂ weight (RelSeries.smash_castAdd h i)
+      (RelSeries.smash_succ_castAdd h i)
   · apply Finset.sum_congr rfl
     intro i _
-    simp only [compositionFactor, RelSeries.smash_natAdd,
-      RelSeries.smash_succ_natAdd]
+    exact congrArg₂ weight (RelSeries.smash_natAdd h i)
+      (RelSeries.smash_succ_natAdd h i)
 
 /-- Additivity for any series of the full interval: combine the actual
 concatenation result with the verified Jordan–Hölder invariance. -/

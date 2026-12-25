@@ -1,3 +1,4 @@
+import PaperIII.RevisedProof611
 import PaperIII.RevisedArbitraryQuotientDescent
 import PaperIII.AdjacentLatticeQuotients
 import PaperIII.RevisedArbitraryFamilySign
@@ -1720,3 +1721,7 @@ import PaperIII.RevisedArbitraryRankLattices
 
 #print axioms PaperIII.RevisedElementaryDescent.actual_normal_restriction_of_semisimple
 #print axioms PaperIII.RevisedElementaryDescent.actual_twist_from_restricted_equivalence
+
+#print axioms PaperIII.TenTracks.trace_pair_mem
+#print axioms PaperIII.Revised611.no_common_line
+#print axioms PaperIII.Revised611.irreducible

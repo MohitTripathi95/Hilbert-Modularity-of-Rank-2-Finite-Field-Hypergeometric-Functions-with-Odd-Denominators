@@ -7,3 +7,5 @@ import PaperIII.RevisedStableLatticeBases
 -- Replay actual factor multiplicities after explicit inverse-index transport.
 
 -- Replay actual interval additivity via concatenation of composition series.
+
+-- Recheck quotient weights after simultaneous transport of the two endpoints.

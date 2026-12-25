@@ -39,7 +39,7 @@ number,environment,source_line,source_end_line,label,legacy_register_ids,status,
 "6.7","theorem","2088","2102","thm:target-side-specialization","25","not certified","Legacy source label match; review exact revised hypotheses and conclusion.",""
 "6.8","proposition","2126","2143","prop:rationalHilbert","28","not certified","Legacy source label match; review exact revised hypotheses and conclusion.",""
 "6.10","lemma","2222","2227","lem:unipotent-frobenius","67","certified (carried forward)","Identical subgroup, unipotent, characteristic-polynomial, absolute irreducibility implication.","docs/certificates/lem-unipotent-frobenius.md"
-"6.11","lemma","2236","2243","lem:split-nonsplit","","not certified","New source entry; inspect related audited infrastructure.",""
+"6.11","lemma","2236","2243","lem:split-nonsplit","","certified","Split and nonsplit quadratic criteria imply absolute irreducibility via PaperIII.Revised611.irreducible. Dual replay at a8c0002.","docs/certificates/lem-split-nonsplit.md"
 "7.1","lemma","2261","2275","lem:edgebookkeeping","37","not certified","Old 37: actual effective residual representation comparison remains.",""
 "7.2","theorem","2347","2349","thm:generalden","40","not certified","Old 40: conditional path theorem, not unconditional modularity.",""
 "7.3","corollary","2357","2365","thm:generalgeneric","51","not certified","Legacy source label match; review exact revised hypotheses and conclusion.",""
