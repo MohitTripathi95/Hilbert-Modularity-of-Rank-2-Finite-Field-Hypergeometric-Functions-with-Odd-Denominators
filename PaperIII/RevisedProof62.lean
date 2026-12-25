@@ -70,4 +70,42 @@ theorem factorMultiplicity_eq (Q : Type*) [AddCommGroup Q] [Module S Q]
     apply Subtype.ext
     exact e.apply_symm_apply j.1
 
+
+/-- Additivity of actual composition-factor multiplicities under concatenation
+of two composition series meeting at an intermediate submodule. This is
+the interval-additivity step, not yet the entire stable-lattice theorem.
+The factors on either side of the joining point are unchanged. -/
+theorem factorMultiplicity_smash (Q : Type*) [AddCommGroup Q] [Module S Q]
+    (s t : CompositionSeries (Submodule S M)) (h : s.last = t.head) :
+    factorMultiplicity Q (s.smash t h) =
+      factorMultiplicity Q s + factorMultiplicity Q t := by
+  classical
+  simp only [factorMultiplicity, Fintype.card_subtype, Finset.card_filter]
+  change (∑ i : Fin (s.length + t.length),
+    if Nonempty (compositionFactor (s.smash t h) i ≃ₗ[S] Q)
+      then 1 else 0) = _
+  rw [Fin.sum_univ_add]
+  apply congrArg₂ (fun a b : ℕ => a + b)
+  · apply Finset.sum_congr rfl
+    intro i _
+    simp only [compositionFactor, RelSeries.smash_castAdd,
+      RelSeries.smash_succ_castAdd]
+  · apply Finset.sum_congr rfl
+    intro i _
+    simp only [compositionFactor, RelSeries.smash_natAdd,
+      RelSeries.smash_succ_natAdd]
+
+/-- Additivity for any series of the full interval: combine the actual
+concatenation result with the verified Jordan–Hölder invariance. -/
+theorem factorMultiplicity_interval_add (Q : Type*) [AddCommGroup Q] [Module S Q]
+    (s t u : CompositionSeries (Submodule S M)) (h : s.last = t.head)
+    (hhead : u.head = s.head) (hlast : u.last = t.last) :
+    factorMultiplicity Q u = factorMultiplicity Q s + factorMultiplicity Q t := by
+  calc
+    factorMultiplicity Q u = factorMultiplicity Q (s.smash t h) := by
+      apply factorMultiplicity_eq
+      · simpa only [RelSeries.head_smash] using hhead
+      · simpa only [RelSeries.last_smash] using hlast
+    _ = _ := factorMultiplicity_smash Q s t h
+
 end PaperIII.Revised62

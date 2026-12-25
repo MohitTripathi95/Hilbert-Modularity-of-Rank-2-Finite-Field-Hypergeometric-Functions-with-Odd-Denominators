@@ -1,3 +1,6 @@
 import PaperIII.Track02
 #print axioms PaperIII.RevisedStableLatticeBases.actual_stable_lattices_residual_charpoly
 #print axioms PaperIII.Revised62.factorMultiplicity_eq
+
+#print axioms PaperIII.Revised62.factorMultiplicity_smash
+#print axioms PaperIII.Revised62.factorMultiplicity_interval_add
