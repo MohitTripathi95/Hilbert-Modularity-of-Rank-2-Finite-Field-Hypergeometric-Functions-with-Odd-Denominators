@@ -1,3 +1,4 @@
+import PaperIII.RevisedProof62
 import PaperIII.RevisedStableLatticeBases
 
 -- Lattices and specialization | 6.2, 6.1, 6.3, 6.4, 6.6, 6.7, 6.8

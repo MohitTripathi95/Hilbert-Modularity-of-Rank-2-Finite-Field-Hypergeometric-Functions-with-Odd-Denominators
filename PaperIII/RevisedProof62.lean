@@ -32,4 +32,41 @@ theorem cancel_interval (pi : R)
   rw [e, add_comm (c A ⊤)] at eq
   exact add_right_cancel eq
 
+
+/-- Multiplicity of the isomorphism class of Q among the actual successive
+quotients of a composition series. No character comparison is used. -/
+noncomputable def factorMultiplicity (Q : Type*) [AddCommGroup Q] [Module S Q]
+    (s : CompositionSeries (Submodule S M)) : ℕ := by
+  classical
+  exact Fintype.card {i : Fin s.length // Nonempty (compositionFactor s i ≃ₗ[S] Q)}
+
+/-- The actual Jordan–Hölder bijection preserves each multiplicity,
+including repeated factors, for any two series of the same interval.
+This is the well-definedness step for the additive interval invariant. -/
+theorem factorMultiplicity_eq (Q : Type*) [AddCommGroup Q] [Module S Q]
+    (s t : CompositionSeries (Submodule S M))
+    (hhead : s.head = t.head) (hlast : s.last = t.last) :
+    factorMultiplicity Q s = factorMultiplicity Q t := by
+  classical
+  obtain ⟨e, he⟩ := CompositionSeries.jordan_holder s t hhead hlast
+  let f : ∀ i : Fin s.length,
+      compositionFactor s i ≃ₗ[S] compositionFactor t (e i) :=
+    fun i => JordanHolderLattice.Iso.linearEquiv (he i)
+  unfold factorMultiplicity
+  apply Fintype.card_congr
+  refine
+    { toFun := fun i => ⟨e i.1, ⟨(f i.1).symm.trans (Classical.choice i.2)⟩⟩
+      invFun := fun j => ⟨e.symm j.1, ?_⟩
+      left_inv := ?_
+      right_inv := ?_ }
+  · have hj : Nonempty (compositionFactor t (e (e.symm j.1)) ≃ₗ[S] Q) := by
+      simpa only [Equiv.apply_symm_apply] using j.2
+    exact ⟨(f (e.symm j.1)).trans (Classical.choice hj)⟩
+  · intro i
+    apply Subtype.ext
+    exact e.symm_apply_apply i.1
+  · intro j
+    apply Subtype.ext
+    exact e.apply_symm_apply j.1
+
 end PaperIII.Revised62
