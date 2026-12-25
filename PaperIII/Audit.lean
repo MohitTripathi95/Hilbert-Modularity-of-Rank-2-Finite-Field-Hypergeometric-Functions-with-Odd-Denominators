@@ -1717,3 +1717,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 #print axioms PaperIII.RevisedStableLatticeBases.stableIntegralMatrix_realizes
 #print axioms PaperIII.RevisedStableLatticeBases.actual_stable_lattices_residual_charpoly
+
+#print axioms PaperIII.RevisedElementaryDescent.actual_normal_restriction_of_semisimple
+#print axioms PaperIII.RevisedElementaryDescent.actual_twist_from_restricted_equivalence
