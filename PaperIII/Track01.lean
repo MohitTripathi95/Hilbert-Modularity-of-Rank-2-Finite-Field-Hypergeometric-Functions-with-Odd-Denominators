@@ -22,3 +22,5 @@ theorem PaperIII.TenTracks.trace_pair_mem {K : Type*} [Field K] (k : Subfield K)
 -- Replay the twist-continuity dependency after the matrix-associativity repair.
 
 -- Replay scalar-extension descent of the eigenpair normalizer bound.
+
+-- Replay scalar-extension transport with explicit beta-reduced matrix-map goals.

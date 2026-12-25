@@ -147,11 +147,18 @@ theorem pair_bound_of_extension_eigenpair {H K : Type*} [Fintype H] [Field K]
     v w l hv hw spans (pair h) with e | e
   · left
     apply inj
-    rw [hm, hm]
-    exact e
+    change (r h * C).map f = (C * r h).map f
+    calc
+      (r h * C).map f = (r h).map f * C.map f := hm (r h) C
+      _ = C.map f * (r h).map f := e
+      _ = (C * r h).map f := (hm C (r h)).symm
   · right
     apply inj
-    rw [hm, hn, hm]
-    exact e
+    change (r h * C).map f = (-(C * r h)).map f
+    calc
+      (r h * C).map f = (r h).map f * C.map f := hm (r h) C
+      _ = -(C.map f * (r h).map f) := e
+      _ = -((C * r h).map f) := congrArg Neg.neg (hm C (r h)).symm
+      _ = (-(C * r h)).map f := (hn (C * r h)).symm
 
 end PaperIII.Revised83
