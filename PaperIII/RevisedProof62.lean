@@ -60,7 +60,8 @@ theorem factorMultiplicity_eq (Q : Type*) [AddCommGroup Q] [Module S Q]
       left_inv := ?_
       right_inv := ?_ }
   · have hj : Nonempty (compositionFactor t (e (e.symm j.1)) ≃ₗ[S] Q) := by
-      simpa only [Equiv.apply_symm_apply] using j.2
+      rw [show e (e.symm j.1) = j.1 from e.apply_symm_apply j.1]
+      exact j.2
     exact ⟨(f (e.symm j.1)).trans (Classical.choice hj)⟩
   · intro i
     apply Subtype.ext

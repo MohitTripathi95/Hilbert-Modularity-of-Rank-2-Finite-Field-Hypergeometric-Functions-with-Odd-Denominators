@@ -30,14 +30,20 @@ theorem continuous_character_of_matrix_twist
   have hfun : (fun g : G => (η g : k)) =
       fun g => (r g * E * s g⁻¹) i j / E i j := by
     funext g
-    have hh := congrArg (fun A : Matrix n n k => A * s g⁻¹) (h g)
-    rw [smul_mul_assoc, Matrix.mul_assoc, ← map_mul, mul_inv_cancel,
-      map_one, mul_one] at hh
+    have hsone : s g * s g⁻¹ = 1 := by
+      rw [← map_mul, mul_inv_cancel, map_one]
+    have hh : r g * E * s g⁻¹ = (η g : k) • E := by
+      calc
+        r g * E * s g⁻¹ = ((η g : k) • (E * s g)) * s g⁻¹ :=
+          congrArg (fun A : Matrix n n k => A * s g⁻¹) (h g)
+        _ = (η g : k) • ((E * s g) * s g⁻¹) := by rw [smul_mul_assoc]
+        _ = (η g : k) • (E * (s g * s g⁻¹)) := by rw [Matrix.mul_assoc E (s g) (s g⁻¹)]
+        _ = (η g : k) • E := by rw [hsone, mul_one]
     have he := congrArg (fun A : Matrix n n k => A i j) hh
     apply (eq_div_iff hij).2
     simpa only [Matrix.smul_apply, smul_eq_mul] using he.symm
   rw [hfun]
-  simpa only [div_eq_mul_inv] using
+  simpa only [div_eq_mul_inv, Pi.mul_apply] using
     hc.mul (continuous_const : Continuous (fun _ : G => (E i j)⁻¹))
 
 end PaperIII.RevisedElementaryDescent

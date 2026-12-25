@@ -18,3 +18,5 @@ theorem PaperIII.TenTracks.trace_pair_mem {K : Type*} [Field K] (k : Subfield K)
     exact (show ((a*x + b*y) - b*(x+y)) / (a-b) ∈ k from
       k.div_mem (k.sub_mem ht (k.mul_mem hb h)) (k.sub_mem ha hb))
   exact ⟨hmem, by simpa using k.sub_mem h hmem⟩
+
+-- Replay the twist-continuity dependency after the matrix-associativity repair.

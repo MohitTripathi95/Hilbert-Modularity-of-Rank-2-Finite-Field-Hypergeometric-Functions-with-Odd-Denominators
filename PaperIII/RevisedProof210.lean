@@ -60,3 +60,5 @@ theorem sign_continuous {B : Type*} [Group B] [TopologicalSpace B]
     Continuous η := continuous_of_discreteTopology
 
 end PaperIII.Revised210
+
+-- Replay the repaired arbitrary-dimensional matrix-continuity dependency.
