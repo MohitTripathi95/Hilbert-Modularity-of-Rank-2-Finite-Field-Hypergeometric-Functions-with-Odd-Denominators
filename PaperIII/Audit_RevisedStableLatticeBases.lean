@@ -1,0 +1,4 @@
+import PaperIII.RevisedStableLatticeBases
+
+#print axioms PaperIII.RevisedStableLatticeBases.stableIntegralMatrix_realizes
+#print axioms PaperIII.RevisedStableLatticeBases.actual_stable_lattices_residual_charpoly

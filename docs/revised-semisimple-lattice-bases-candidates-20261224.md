@@ -1,0 +1,8 @@
+# Revised Lemmas 2.10 and 6.2 — additional candidates, December 24
+
+Parent 44e672b83943575c25aab9827e6221dbe0583474. Actual focused run 51694555449 completed successfully (four jobs, two independent replays each). Run 51694555271 completed all 18 realization replay jobs; their status alone is not a new audit count. Aggregate 51694555293 was queued at inspection. No duplicate dispatch.
+
+- RevisedSemisimpleRestriction reuses the socle stability argument from RevisedCliffordRestriction, replacing irreducibility of the whole module by the sum of its simple upstairs submodules. The second theorem derives the dimension/nonzero Hom from an actual restricted representation equivalence and invokes the audited arbitrary quotient twist theorem. Jordan–Hölder-to-restricted-equivalence correspondence and continuity (if required) remain open.
+- RevisedStableLatticeBases generalizes the original rank-two proof in Manuscript20LatticeCompletion and StableLatticeAssembly to Fin n. It constructs the actual stable integral matrices and proves equal residual characteristic polynomials from two actual full lattices in one representation. Arbitrary-rank semisimplification/Brauer–Nesbitt remains open.
+
+Both candidates are uncompiled. Four named targets are staged in two independent replay tracks; existing imports, audit inventory, certificates and toolchain are unchanged. The exact private December 20 source could not be materialized or read in this cycle, so no source correspondence claim or revised certificate is added. The published older version is not substituted. No new axioms or admitted proof placeholders were added.
