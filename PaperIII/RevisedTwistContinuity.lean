@@ -43,7 +43,8 @@ theorem continuous_character_of_matrix_twist
     apply (eq_div_iff hij).2
     simpa only [Matrix.smul_apply, smul_eq_mul] using he.symm
   rw [hfun]
-  simpa only [div_eq_mul_inv, Pi.mul_apply] using
-    hc.mul (continuous_const : Continuous (fun _ : G => (E i j)⁻¹))
+  simp only [div_eq_mul_inv]
+  exact continuous_mul.comp (hc.prodMk
+    (continuous_const : Continuous (fun _ : G => (E i j)⁻¹)))
 
 end PaperIII.RevisedElementaryDescent

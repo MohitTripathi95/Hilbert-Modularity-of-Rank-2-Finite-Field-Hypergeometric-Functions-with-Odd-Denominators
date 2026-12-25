@@ -20,3 +20,5 @@ theorem PaperIII.TenTracks.trace_pair_mem {K : Type*} [Field K] (k : Subfield K)
   exact ⟨hmem, by simpa using k.sub_mem h hmem⟩
 
 -- Replay the twist-continuity dependency after the matrix-associativity repair.
+
+-- Replay scalar-extension descent of the eigenpair normalizer bound.

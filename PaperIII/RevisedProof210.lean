@@ -62,3 +62,5 @@ theorem sign_continuous {B : Type*} [Group B] [TopologicalSpace B]
 end PaperIII.Revised210
 
 -- Replay the repaired arbitrary-dimensional matrix-continuity dependency.
+
+-- Replay the explicit product-map continuity repair.

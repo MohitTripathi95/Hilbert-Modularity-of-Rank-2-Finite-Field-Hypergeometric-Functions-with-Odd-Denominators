@@ -110,4 +110,48 @@ theorem pair_bound_of_spanning_eigenpair {H : Type*} [Fintype H]
   exact pair_bound r hr C u hu
     (fun h => normalizes_of_spanning_eigenpair (r h) C v w l hv hw spans (pair h))
 
+
+/-- The normalizer bound also applies to a nonsplit eigenpair after an
+injective scalar extension: normalization descends entry by entry.
+This does not construct the stabilized pair from the subgroup index. -/
+theorem pair_bound_of_extension_eigenpair {H K : Type*} [Fintype H] [Field K]
+    (f : ZMod 5 →+* K) (r : H → Mat) (hr : Function.Injective r)
+    (C : Mat) (ns : ¬ (C 1 0 = 0 ∧ C 0 1 = 0 ∧ C 0 0 = C 1 1))
+    (v w : Fin 2 → K) (l : K)
+    (hv : (C.map f).mulVec v = l • v)
+    (hw : (C.map f).mulVec w = (-l) • w)
+    (spans : ∀ z : Fin 2 → K, ∃ a b : K, z = a • v + b • w)
+    (pair : ∀ h, (∃ a b : K, ((r h).map f).mulVec v = a • v ∧
+      ((r h).map f).mulVec w = b • w) ∨
+      (∃ a b : K, ((r h).map f).mulVec v = a • w ∧
+      ((r h).map f).mulVec w = b • v)) :
+    Fintype.card H ≤ 50 := by
+  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
+  have inj : Function.Injective (fun A : Mat => A.map f) := by
+    intro A B h
+    ext i j
+    apply f.injective
+    exact congrArg (fun D : Matrix (Fin 2) (Fin 2) K => D i j) h
+  have hm (A B : Mat) : (A * B).map f = A.map f * B.map f := by
+    ext i j
+    change f ((A * B) i j) = (A.map f * B.map f) i j
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
+  have hn (A : Mat) : (-A).map f = -(A.map f) := by
+    ext i j
+    change f (-A i j) = -f (A i j)
+    exact map_neg f _
+  obtain ⟨u,hu⟩ := cyclic_vector C ns
+  apply pair_bound r hr C u hu
+  intro h
+  rcases normalizes_of_spanning_eigenpair ((r h).map f) (C.map f)
+    v w l hv hw spans (pair h) with e | e
+  · left
+    apply inj
+    rw [hm, hm]
+    exact e
+  · right
+    apply inj
+    rw [hm, hn, hm]
+    exact e
+
 end PaperIII.Revised83
