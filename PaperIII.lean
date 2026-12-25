@@ -235,3 +235,4 @@ import PaperIII.RevisedCliffordRestriction
 import PaperIII.RevisedArbitraryFamilySign
 import PaperIII.RevisedArbitraryQuotientDescent
 import PaperIII.AdjacentLatticeQuotients
+import PaperIII.RevisedStableLatticeBases

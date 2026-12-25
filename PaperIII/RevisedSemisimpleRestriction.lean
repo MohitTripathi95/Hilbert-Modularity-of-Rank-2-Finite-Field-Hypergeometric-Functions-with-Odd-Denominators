@@ -90,7 +90,7 @@ theorem actual_normal_restriction_of_semisimple (H : Subgroup G) [H.Normal]
     by_contra hle
     have hlt : T ⊓ U < T :=
       lt_iff_le_not_ge.mpr ⟨inf_le_left, fun h => hle (h.trans inf_le_right)⟩
-    have hb : T ⊓ U = ⊥ := hT.2 hlt
+    have hb : T ⊓ U = ⊥ := hT.2 (T ⊓ U) hlt
     apply hne
     apply le_bot_iff.mp
     intro x hx

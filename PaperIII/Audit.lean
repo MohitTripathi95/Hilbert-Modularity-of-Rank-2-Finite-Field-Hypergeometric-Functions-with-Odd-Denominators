@@ -1714,3 +1714,6 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.AdjacentLatticeQuotients.uniformizerQuotientEquiv
 #print axioms PaperIII.AdjacentLatticeQuotients.finiteAdjacentChain
 #print axioms PaperIII.AdjacentLatticeQuotients.compositionSeries_factor_product_equiv
+
+#print axioms PaperIII.RevisedStableLatticeBases.stableIntegralMatrix_realizes
+#print axioms PaperIII.RevisedStableLatticeBases.actual_stable_lattices_residual_charpoly
