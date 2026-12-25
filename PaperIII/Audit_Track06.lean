@@ -1,0 +1,2 @@
+import PaperIII.Track06
+#print axioms PaperIII.AlgebraicTwistPromotion.compatible_algebraic_twist

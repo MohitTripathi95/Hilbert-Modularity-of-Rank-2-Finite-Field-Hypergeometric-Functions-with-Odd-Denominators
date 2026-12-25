@@ -1,0 +1,2 @@
+import PaperIII.Track02
+#print axioms PaperIII.RevisedStableLatticeBases.actual_stable_lattices_residual_charpoly

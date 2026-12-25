@@ -1,0 +1,3 @@
+import PaperIII.Track01
+#print axioms PaperIII.RevisedElementaryDescent.actual_twist_from_restricted_equivalence
+#print axioms PaperIII.TenTracks.trace_pair_mem
