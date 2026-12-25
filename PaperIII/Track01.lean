@@ -122,3 +122,18 @@ theorem no_common_line_of_normal_trace_zero {H K : Type*} [Group H]
 
 end
 end PaperIII.Revised83
+
+namespace PaperIII.Revised83
+section
+local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+
+-- Scalar centering preserves the commutation relation used in the index-five argument.
+theorem centered_commute (A B : Mat) (t : ZMod 5) (h : A * B = B * A) :
+    (A - t • (1 : Mat)) * (B - t • (1 : Mat)) =
+      (B - t • (1 : Mat)) * (A - t • (1 : Mat)) := by
+  simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one,
+    smul_sub, h]
+  <;> abel
+
+end
+end PaperIII.Revised83

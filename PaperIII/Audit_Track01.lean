@@ -15,3 +15,5 @@ import PaperIII.Track01
 #print axioms PaperIII.Revised83.small_of_commuting_conjugates
 
 #print axioms PaperIII.Revised83.no_common_line_of_normal_trace_zero
+
+#print axioms PaperIII.Revised83.centered_commute

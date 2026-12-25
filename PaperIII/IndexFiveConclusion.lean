@@ -2,6 +2,7 @@ import PaperIII.Track01
 import Mathlib
 
 namespace PaperIII.Revised83
+open scoped commutatorElement
 section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 
@@ -33,7 +34,10 @@ theorem centered_det (A : Mat) (p : A^96 = 1) (ns : ¬ ScalarShape A)
     · linear_combination C 0 1 * tc
     · linear_combination C 1 0 * tc
     · linear_combination C 1 1 * tc - hd
-  have h5 : C^5 = 0 := by rw [show (5:ℕ) = 2+3 by decide,pow_add,sq,zero_mul]
+  have h5 : C^5 = 0 := by
+    calc
+      C^5 = C^2 * C^3 := pow_add C 2 3
+      _ = 0 := by rw [sq, zero_mul]
   have hc : Commute C (t • (1 : Mat)) := by
     show C * (t • (1 : Mat)) = (t • (1 : Mat)) * C
     rw [mul_smul_comm,smul_mul_assoc,mul_one,one_mul]
@@ -79,8 +83,7 @@ theorem small_of_nonscalar {H : Type*} [Group H] [Fintype H]
         ← map_mul,← map_mul,mul_inv_cancel,map_one]
     rw [eq]
     unfold C
-    simp only [sub_mul,mul_sub,smul_mul_assoc,mul_smul_comm,one_mul,mul_one,hc g]
-    <;> abel
+    exact centered_commute (r (g*a*g⁻¹)) (r a) t (hc g)
   omega
 
 theorem derived_no_line {H K : Type*} [Group H] [Fintype H] [Field K]
@@ -114,6 +117,7 @@ theorem derived_no_line {H K : Type*} [Group H] [Fintype H] [Field K]
     obtain ⟨y,hy⟩ := line a ha
     exact commute_of_common_eigenvector f r hcard (g*a*g⁻¹) a v hv x y hx hy
 
+set_option maxRecDepth 4096 in
 theorem index_five_absolute {K : Type*} [Field K] (f : ZMod 5 →+* K)
     (H : Subgroup Matˣ) (hi : H.index = 5)
     (U : Submodule K (Fin 2 → K))
@@ -124,9 +128,10 @@ theorem index_five_absolute {K : Type*} [Field K] (f : ZMod 5 →+* K)
   have card : Fintype.card H = 96 := by
     have e := H.card_mul_index
     have hg : Nat.card Matˣ = 480 := by
-      have hgl := Matrix.card_GL_field (𝔽 := ZMod 5) 2
-      norm_num [Fin.prod_univ_two,ZMod.card] at hgl
-      exact hgl
+      calc
+        Nat.card Matˣ = ∏ i : Fin 2, (Fintype.card (ZMod 5) ^ 2 - Fintype.card (ZMod 5) ^ (i : ℕ)) :=
+          Matrix.card_GL_field (𝔽 := ZMod 5) 2
+        _ = 480 := by rw [Fin.prod_univ_two, ZMod.card]; decide
     rw [hi,hg,Nat.card_eq_fintype_card] at e
     omega
   let r : H →* Mat := (Units.coeHom Mat).comp H.subtype
