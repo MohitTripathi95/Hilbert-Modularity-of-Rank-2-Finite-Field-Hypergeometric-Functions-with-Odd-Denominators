@@ -27,7 +27,16 @@ theorem finite_interval_series (A B : Submodule S M) (hab : A ≤ B)
     · simpa only [RelSeries.last_smash] using et
   · have cov : A ⋖ B := ⟨lt_of_le_of_ne hab e,fun C l r => h ⟨C,l,r⟩⟩
     let s : CompositionSeries (Submodule S M) := RelSeries.singleton _ A
-    exact ⟨s.snoc B cov,by rw [RelSeries.head_snoc]; rfl,by rw [RelSeries.last_snoc]⟩
+    have hs : s.head = A := rfl
+    have hl : s.last = A := rfl
+    have step : (s.last, B) ∈
+        {p : Submodule S M × Submodule S M | JordanHolderLattice.IsMaximal p.1 p.2} := by
+      change s.last ⋖ B
+      rw [hl]
+      exact cov
+    refine ⟨s.snoc B step, ?_, ?_⟩
+    · simpa only [RelSeries.head_snoc] using hs
+    · exact RelSeries.last_snoc s B step
 termination_by (Set.Icc A B).ncard
 decreasing_by
   · exact Set.ncard_lt_ncard sub₁ fin

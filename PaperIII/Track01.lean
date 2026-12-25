@@ -52,7 +52,9 @@ theorem commute_of_common_eigenvector {H K : Type*} [Group H] [Fintype H]
     exact zero_ne_one h
   have hdprod : (r (b*a)).det * (r c).det = (r (b*a)).det := by
     calc
-      _ = (r (b*a*c)).det := by rw [map_mul, Matrix.det_mul]
+      _ = (r (b*a*c)).det := by
+        rw [← Matrix.det_mul]
+        exact (congrArg Matrix.det (map_mul r (b*a) c)).symm
       _ = (r (a*b)).det := by rw [hc]
       _ = (r (b*a)).det := by
         rw [map_mul r a b, map_mul r b a, Matrix.det_mul, Matrix.det_mul, mul_comm]
@@ -79,7 +81,8 @@ theorem commute_of_common_eigenvector {H K : Type*} [Group H] [Fintype H]
     exact he
   have fix : ((r c).map f).mulVec v = v := by
     have eq := congrArg (fun z => ((r (b*a)⁻¹).map f).mulVec z) he'
-    simpa only [Matrix.mulVec_mulVec, hi, Matrix.one_mulVec] using eq
+    simpa only [Matrix.mulVec_mulVec, ← mul_assoc, hi, one_mul,
+      Matrix.one_mulVec] using eq
   have hrc := fixed_vector_torsion f (r c) hd ht v hv fix
   calc
     r a * r b = r (a*b) := (map_mul r a b).symm

@@ -1,3 +1,4 @@
+import PaperIII.LatticeConclusion
 import PaperIII.LatticeMatching
 import PaperIII.RevisedProof62
 import PaperIII.RevisedStableLatticeBases
