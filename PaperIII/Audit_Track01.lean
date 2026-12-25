@@ -7,3 +7,9 @@ import PaperIII.Track01
 #print axioms PaperIII.RevisedElementaryDescent.continuous_character_of_matrix_twist
 
 #print axioms PaperIII.Revised83.pair_bound_of_extension_eigenpair
+
+#print axioms PaperIII.Revised83.fixed_vector_torsion
+#print axioms PaperIII.Revised83.commute_of_common_eigenvector
+#print axioms PaperIII.Revised83.centralizer_affine
+#print axioms PaperIII.Revised83.commuting_conjugate_sign
+#print axioms PaperIII.Revised83.small_of_commuting_conjugates

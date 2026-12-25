@@ -50,7 +50,9 @@ theorem fixed_vector_torsion {K : Type*} [Field K] (f : ZMod 5 →+* K)
       rw [pow_succ,ih,add_mul,one_mul,smul_mul_assoc,he,succ_nsmul]
       abel
   have hf : T^5 = 1 := by
-    rw [pow, ← Nat.cast_smul_eq_nsmul (ZMod 5), show (5 : ZMod 5) = 0 by decide, zero_smul, add_zero]
+    rw [pow, ← Nat.cast_smul_eq_nsmul (ZMod 5)]
+    have hz : ((5 : ℕ) : ZMod 5) = 0 := by decide
+    rw [hz, zero_smul, add_zero]
   have hh : T^96 = T := by
     rw [show (96 : ℕ) = 5*19+1 by decide,pow_succ,pow_mul,hf,one_pow,one_mul]
   exact hh.symm.trans ht

@@ -1,3 +1,5 @@
+import PaperIII.IndexFiveTorsion
+import PaperIII.IndexFiveCentralizer
 import PaperIII.RevisedProof83
 import PaperIII.RevisedTwistContinuity
 import PaperIII.RevisedSemisimpleRestriction
@@ -24,3 +26,66 @@ theorem PaperIII.TenTracks.trace_pair_mem {K : Type*} [Field K] (k : Subfield K)
 -- Replay scalar-extension descent of the eigenpair normalizer bound.
 
 -- Replay scalar-extension transport with explicit beta-reduced matrix-map goals.
+
+
+namespace PaperIII.Revised83
+section
+local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+
+-- In a group of order 96, two elements sharing an eigenvector over an
+-- extension field commute: their commutator fixes that vector and has
+-- determinant one, so the characteristic-five torsion argument applies.
+theorem commute_of_common_eigenvector {H K : Type*} [Group H] [Fintype H]
+    [Field K] (f : ZMod 5 →+* K) (r : H →* Mat)
+    (hcard : Fintype.card H = 96) (a b : H)
+    (v : Fin 2 → K) (hv : v ≠ 0) (x y : K)
+    (ha : ((r a).map f).mulVec v = x • v)
+    (hb : ((r b).map f).mulVec v = y • v) :
+    r a * r b = r b * r a := by
+  let c := (b*a)⁻¹ * (a*b)
+  have hc : b*a*c = a*b := by dsimp [c]; group
+  have hdet : (r (b*a)).det ≠ 0 := by
+    intro hz
+    have h := congrArg Matrix.det (show r (b*a) * r (b*a)⁻¹ = 1 by
+      rw [← map_mul, mul_inv_cancel, map_one])
+    rw [Matrix.det_mul, hz, zero_mul, Matrix.det_one] at h
+    exact zero_ne_one h
+  have hdprod : (r (b*a)).det * (r c).det = (r (b*a)).det := by
+    calc
+      _ = (r (b*a*c)).det := by rw [map_mul, Matrix.det_mul]
+      _ = (r (a*b)).det := by rw [hc]
+      _ = (r (b*a)).det := by
+        rw [map_mul r a b, map_mul r b a, Matrix.det_mul, Matrix.det_mul, mul_comm]
+  have hd : (r c).det = 1 := mul_left_cancel₀ hdet (hdprod.trans (mul_one _).symm)
+  have ht : (r c)^96 = 1 := by
+    have h : c^96 = 1 := by simpa only [hcard] using (pow_card_eq_one (x := c))
+    rw [← map_pow, h, map_one]
+  have hm (g h : H) : (r (g*h)).map f = (r g).map f * (r h).map f := by
+    rw [map_mul]
+    ext i j
+    change f ((r g * r h) i j) = ((r g).map f * (r h).map f) i j
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
+  have he : ((r (a*b)).map f).mulVec v = ((r (b*a)).map f).mulVec v := by
+    rw [hm a b, hm b a]
+    simp only [← Matrix.mulVec_mulVec, ha, hb, Matrix.mulVec_smul, smul_smul]
+    rw [mul_comm x y]
+  have hi : (r (b*a)⁻¹).map f * (r (b*a)).map f = 1 := by
+    rw [← hm, inv_mul_cancel, map_one]
+    ext i j
+    simp [Matrix.one_apply]
+  have he' : ((r (b*a)).map f).mulVec (((r c).map f).mulVec v) =
+      ((r (b*a)).map f).mulVec v := by
+    rw [Matrix.mulVec_mulVec, ← hm, hc]
+    exact he
+  have fix : ((r c).map f).mulVec v = v := by
+    have eq := congrArg (fun z => ((r (b*a)⁻¹).map f).mulVec z) he'
+    simpa only [Matrix.mulVec_mulVec, hi, Matrix.one_mulVec] using eq
+  have hrc := fixed_vector_torsion f (r c) hd ht v hv fix
+  calc
+    r a * r b = r (a*b) := (map_mul r a b).symm
+    _ = r (b*a*c) := congrArg r hc.symm
+    _ = r (b*a) := by rw [map_mul, hrc, mul_one]
+    _ = r b * r a := map_mul r b a
+
+end
+end PaperIII.Revised83
