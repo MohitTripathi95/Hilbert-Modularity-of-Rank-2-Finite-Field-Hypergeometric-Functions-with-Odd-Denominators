@@ -1,3 +1,5 @@
+import PaperIII.RevisedProof210
+import PaperIII.RevisedProof62
 import PaperIII.RevisedProof611
 import PaperIII.RevisedArbitraryQuotientDescent
 import PaperIII.AdjacentLatticeQuotients
@@ -1725,3 +1727,17 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.TenTracks.trace_pair_mem
 #print axioms PaperIII.Revised611.no_common_line
 #print axioms PaperIII.Revised611.irreducible
+
+#print axioms PaperIII.Revised210.recover
+#print axioms PaperIII.Revised210.descent
+#print axioms PaperIII.Revised210.sign_continuous
+#print axioms PaperIII.RevisedElementaryDescent.continuous_character_of_matrix_twist
+#print axioms PaperIII.Revised62.cancel_interval
+#print axioms PaperIII.Revised62.factorMultiplicity_eq
+#print axioms PaperIII.Revised62.factorMultiplicity_smash
+#print axioms PaperIII.Revised62.factorMultiplicity_interval_add
+#print axioms PaperIII.Revised83.pair_bound
+#print axioms PaperIII.Revised83.cyclic_vector
+#print axioms PaperIII.Revised83.normalizes_of_spanning_eigenpair
+#print axioms PaperIII.Revised83.pair_bound_of_spanning_eigenpair
+#print axioms PaperIII.Revised83.pair_bound_of_extension_eigenpair

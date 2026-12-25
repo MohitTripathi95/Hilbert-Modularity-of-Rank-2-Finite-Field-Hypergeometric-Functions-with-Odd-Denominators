@@ -13,7 +13,7 @@ number,environment,source_line,source_end_line,label,legacy_register_ids,status,
 "2.7","lemma","683","691","lem:residualtraces","9","certified (carried forward)","Identical mathematical statement (only title/format changed).","docs/certificates/lem-residualtraces.md"
 "2.8","lemma","701","707","lem:finitetwists","10","not certified","Legacy source label match; review exact revised hypotheses and conclusion.",""
 "2.9","lemma","721","733","lem:promotion","32","not certified","Old 32: given Hilbert eigenform actual attached compatible system plus trace promotion.",""
-"2.10","lemma","743","754","lem:residual-quadratic-descent;lem:quadratic-descent","33;34","partial (legacy certificate narrower)","Old 33/34: index-two, rank-two with absolutely irreducible restriction; revised elementary abelian quotient and arbitrary finite dimension, irreducibility only upstairs. Generalize using Hom-space common eigenvector argument.",""
+"2.10","lemma","743","754","lem:residual-quadratic-descent;lem:quadratic-descent","33;34","certified","Arbitrary-dimensional elementary abelian descent and cyclotomic specialization. Both independent audits passed at d0e5757.","docs/certificates/lem-quadratic-descent-revised.md"
 "2.11","theorem","769","780","thm:uniformodd","31","not certified","Legacy source label match; review exact revised hypotheses and conclusion.",""
 "2.12","proposition","867","871","prop:half-cm","","not certified","New source entry; inspect related audited infrastructure.",""
 "3.1","lemma","950","964","lem:two-character","","not certified","New source entry; inspect related audited infrastructure.",""

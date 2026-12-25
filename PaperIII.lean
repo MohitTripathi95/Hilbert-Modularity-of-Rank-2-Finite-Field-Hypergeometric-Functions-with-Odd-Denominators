@@ -238,3 +238,5 @@ import PaperIII.AdjacentLatticeQuotients
 import PaperIII.RevisedStableLatticeBases
 import PaperIII.RevisedSemisimpleRestriction
 import PaperIII.RevisedProof611
+import PaperIII.RevisedProof210
+import PaperIII.RevisedProof62
