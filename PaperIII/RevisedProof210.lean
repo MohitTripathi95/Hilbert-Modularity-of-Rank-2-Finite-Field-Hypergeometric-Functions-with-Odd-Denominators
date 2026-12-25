@@ -41,8 +41,8 @@ theorem descent [FiniteDimensional k V] [FiniteDimensional k W]
     [IsSemisimpleModule k[G] r.asModule] [IsSemisimpleModule k[G] s.asModule]
     (hQ : ∀ q : G ⧸ H, q * q = 1)
     (N : Type u) [AddCommGroup N] [Module k[H] N]
-    (hr : Grading k[H] N (r.comp H.subtype).asModule)
-    (hs : Grading k[H] N (s.comp H.subtype).asModule) :
+    (hr : Grading k[H] N (Representation.asModule (r.comp H.subtype)))
+    (hs : Grading k[H] N (Representation.asModule (s.comp H.subtype))) :
     ∃ (e : W ≃ₗ[k] V) (η : (G ⧸ H) →* kˣ),
       (∀ q, η q = 1 ∨ η q = -1) ∧
       ∀ g w, r g (e w) = (η (QuotientGroup.mk' H g) : k) • e (s g w) := by

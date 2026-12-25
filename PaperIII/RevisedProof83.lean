@@ -37,6 +37,7 @@ theorem pair_bound {H : Type*} [Fintype H] (r : H → Mat)
 theorem cyclic_vector (C : Mat)
     (ns : ¬ (C 1 0 = 0 ∧ C 0 1 = 0 ∧ C 0 0 = C 1 1)) :
     ∃ v : V, ∀ w : V, ∃ a b : ZMod 5, w = a • v + b • C.mulVec v := by
+  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
   by_cases h : C 1 0 = 0
   · by_cases j : C 0 1 = 0
     · have ne : C 0 0 - C 1 1 ≠ 0 := sub_ne_zero.mpr (fun e => ns ⟨h,j,e⟩)
