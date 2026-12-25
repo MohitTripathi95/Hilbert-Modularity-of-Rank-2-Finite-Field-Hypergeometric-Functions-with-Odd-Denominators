@@ -1741,3 +1741,13 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Revised83.normalizes_of_spanning_eigenpair
 #print axioms PaperIII.Revised83.pair_bound_of_spanning_eigenpair
 #print axioms PaperIII.Revised83.pair_bound_of_extension_eigenpair
+
+#print axioms PaperIII.Revised62.mappedSeries
+#print axioms PaperIII.Revised62.mappedFactor
+#print axioms PaperIII.Revised62.mappedMultiplicity
+#print axioms PaperIII.Revised62.lattice_multiplicity
+#print axioms PaperIII.Revised62.tag_card
+#print axioms PaperIII.Revised62.lattice_graded_equiv
+#print axioms PaperIII.Revised83.centralizer_affine
+#print axioms PaperIII.Revised83.commuting_conjugate_sign
+#print axioms PaperIII.Revised83.small_of_commuting_conjugates

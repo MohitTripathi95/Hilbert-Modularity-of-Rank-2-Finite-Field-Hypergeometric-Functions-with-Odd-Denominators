@@ -89,3 +89,33 @@ theorem commute_of_common_eigenvector {H K : Type*} [Group H] [Fintype H]
 
 end
 end PaperIII.Revised83
+
+
+namespace PaperIII.Revised83
+section
+local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+
+/-- A normal subgroup containing a nonscalar trace-zero element cannot
+preserve a common line in a faithful order-96 representation. The
+existence of such an element in the derived subgroup remains separate. -/
+theorem no_common_line_of_normal_trace_zero {H K : Type*} [Group H]
+    [Fintype H] [Field K] (f : ZMod 5 →+* K) (r : H →* Mat)
+    (hr : Function.Injective r) (hcard : Fintype.card H = 96)
+    (N : Subgroup H) (hN : N.Normal) (c : H) (hc : c ∈ N)
+    (ns : ¬ ((r c) 1 0 = 0 ∧ (r c) 0 1 = 0 ∧ (r c) 0 0 = (r c) 1 1))
+    (tc : (r c).trace = 0) (dc : (r c).det ≠ 0)
+    (v : Fin 2 → K) (hv : v ≠ 0)
+    (common : ∀ g ∈ N, ∃ a : K, ((r g).map f).mulVec v = a • v) :
+    False := by
+  obtain ⟨y,hy⟩ := common c hc
+  have bound : Fintype.card H ≤ 50 := by
+    apply small_of_commuting_conjugates r hr (r c) ns tc dc
+    intro h
+    obtain ⟨x,hx⟩ := common (h*c*h⁻¹) (hN.conj_mem c hc h)
+    have eq := commute_of_common_eigenvector f r hcard (h*c*h⁻¹) c v hv x y hx hy
+    rw [map_mul r (h*c) h⁻¹, map_mul r h c] at eq
+    exact eq
+  omega
+
+end
+end PaperIII.Revised83

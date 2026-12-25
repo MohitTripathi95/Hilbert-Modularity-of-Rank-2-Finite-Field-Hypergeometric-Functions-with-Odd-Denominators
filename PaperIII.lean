@@ -240,3 +240,6 @@ import PaperIII.RevisedSemisimpleRestriction
 import PaperIII.RevisedProof611
 import PaperIII.RevisedProof210
 import PaperIII.RevisedProof62
+import PaperIII.LatticeTransport
+import PaperIII.LatticeMatching
+import PaperIII.IndexFiveCentralizer

@@ -13,3 +13,5 @@ import PaperIII.Track01
 #print axioms PaperIII.Revised83.centralizer_affine
 #print axioms PaperIII.Revised83.commuting_conjugate_sign
 #print axioms PaperIII.Revised83.small_of_commuting_conjugates
+
+#print axioms PaperIII.Revised83.no_common_line_of_normal_trace_zero
