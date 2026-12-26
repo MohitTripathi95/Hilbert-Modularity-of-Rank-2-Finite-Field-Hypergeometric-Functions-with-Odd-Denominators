@@ -5,3 +5,4 @@ import PaperIII.Track05
 #print axioms PaperIII.Mixed37.inverse_weight_sum
 #print axioms PaperIII.Mixed37.character_trace_of_counts
 #print axioms PaperIII.EulerEdgeTraceIntegration.common_prime_euler_trace
+#print axioms PaperIII.Mixed31.jacobi_substitution_unique

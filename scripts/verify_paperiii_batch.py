@@ -22,7 +22,11 @@ def matrix(text):
 
 
 def check(source, output):
-    expected = sum(line.startswith("#print axioms ") for line in source.splitlines())
+    names = [line.split()[2] for line in source.splitlines() if line.startswith("#print axioms ")]
+    expected = len(names)
+    printed = re.findall(r"'([^']+)'\s+(?:depends on axioms:|does not depend on any axioms)", output)
+    if not names or len(set(names)) != expected or printed != names:
+        raise ValueError(f"Wrong declaration names or order: expected {names}, got {printed}")
     entries = re.findall(r"depends on axioms: \[([^\]]*)\]", output)
     if len(entries) + output.count("does not depend on any axioms") != expected:
         raise ValueError("Incomplete component audit")

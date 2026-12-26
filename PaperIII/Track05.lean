@@ -81,3 +81,46 @@ theorem character_trace_of_counts
 
 end
 end PaperIII.Mixed37
+
+namespace PaperIII.Mixed31
+
+-- The inverse of the open Jacobi substitution is forced by the first
+-- coordinate. The equation for the second coordinate follows from the
+-- curve equation, so the substitution misses no open rational points.
+theorem jacobi_substitution_unique {F : Type*} [Field F] (t x y : F)
+    (hx0 : x ≠ 0) (hx1 : 1-x ≠ 0)
+    (h : t*x*y = (1-x)*(1-y)) :
+    ∃! u : F, u ≠ 0 ∧ 1-u ≠ 0 ∧ 1-t*u ≠ 0 ∧
+      x = -u/(1-u) ∧ y = 1/(1-t*u) := by
+  let u : F := -x/(1-x)
+  have hxu : u*(1-x) = -x := by
+    dsimp [u]
+    exact div_mul_cancel₀ _ hx1
+  have hu0 : u ≠ 0 := by
+    intro hz
+    rw [hz] at hxu
+    apply hx0
+    linear_combination hxu
+  have hu1 : 1-u ≠ 0 := by
+    intro hz
+    have e : u = 1 := by linear_combination -hz
+    rw [e] at hxu
+    have bad : (1 : F) = 0 := by linear_combination hxu
+    exact one_ne_zero bad
+  have hx' : x*(1-u) = -u := by linear_combination hxu
+  have hy' : y*(1-t*u) = 1 := by
+    apply mul_left_cancel₀ hx1
+    linear_combination h - t*y*hxu
+  have hut : 1-t*u ≠ 0 := by
+    intro hz
+    rw [hz,mul_zero] at hy'
+    exact zero_ne_one hy'
+  refine ⟨u, ⟨hu0,hu1,hut,(eq_div_iff hu1).2 hx',(eq_div_iff hut).2 hy'⟩, ?_⟩
+  rintro v ⟨_,hv1,_,hvx,_⟩
+  have hv' := (eq_div_iff hv1).1 hvx
+  apply mul_right_cancel₀ hx1
+  calc
+    v*(1-x) = -x := by linear_combination hv'
+    _ = u*(1-x) := hxu.symm
+
+end PaperIII.Mixed31
