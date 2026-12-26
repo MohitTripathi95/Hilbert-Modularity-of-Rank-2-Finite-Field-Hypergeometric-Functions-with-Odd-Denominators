@@ -4,6 +4,7 @@ permissions:
   contents: read
 jobs:
   proof-components:
+    if: github.event_name != 'push'
     name: "Proof component / ${{ matrix.component }}"
     strategy:
       fail-fast: false
@@ -463,8 +464,48 @@ jobs:
           name: proof-component-${{ matrix.component }}
           path: audit.txt
 
+  push-components:
+    if: github.event_name == 'push'
+    name: "Proof batch / ${{ matrix.shard }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if curl --retry 3 --retry-delay 5 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib build cache
+        run: |
+          for attempt in 1 2 3; do
+            if lake exe cache get; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+      - name: Check each module and its separate audit
+        run: python3 scripts/verify_paperiii_batch.py ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-batch-${{ matrix.shard }}
+          path: component-evidence/
+          if-no-files-found: error
+
   build:
-    needs: proof-components
+    needs: [proof-components, push-components]
+    if: >-
+      ${{ !cancelled() &&
+      ((github.event_name == 'push' && needs.push-components.result == 'success') ||
+       (github.event_name != 'push' && needs.proof-components.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -525,6 +566,7 @@ jobs:
 
   independent-replay:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

@@ -245,3 +245,4 @@ import PaperIII.LatticeMatching
 import PaperIII.IndexFiveCentralizer
 import PaperIII.LatticeConclusion
 import PaperIII.IndexFiveConclusion
+import PaperIII.LatticeSpecialization
