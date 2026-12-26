@@ -524,3 +524,131 @@ def eulerReflectionPointEquiv {K : Type*} [Field K] (N m : ℕ)
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open Polynomial EulerOpenPointRealization Manuscript16Parameters ActualEulerGeneralDeck
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+/-- The reflection identities over any commutative ring, using an
+explicit inverse of the branch factor. This is valid in the actual
+localized coordinate ring, not just on field-valued points. -/
+theorem reflection_localized_coordinates {R : Type*} [CommRing R]
+    (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1)
+    (t x y d : R) (hd : (1-x)*d = 1)
+    (hy : y^N = x^m*(1-x)^(N-m)*(1-t*x)^m)
+    (hb : IsUnit (x*(1-x)*(1-t*x))) :
+    let x' := -x*d
+    let y' := (-1)^m*y*d^2
+    y'^N = x'^m*(1-x')^(N-m)*(1-(1-t)*x')^m ∧
+      IsUnit (x'*(1-x')*(1-(1-t)*x')) := by
+  dsimp only
+  have h1 : 1-(-x*d) = d := by linear_combination -hd
+  have h2 : 1-(1-t)*(-x*d) = (1-t*x)*d := by
+    linear_combination -hd
+  have hn : (-1:R)^N = -1 := by
+    have h : N = 2*(N/2)+1 := by omega
+    conv_lhs => rw [h, pow_succ, pow_mul]
+    norm_num
+  have hs : ((-1:R)^m)^N = (-1)^m := by
+    calc
+      _ = ((-1:R)^N)^m := by rw [← pow_mul, ← pow_mul, Nat.mul_comm m N]
+      _ = _ := by rw [hn]
+  have hsplit : d^(N+N) = d^m*d^(N-m)*d^m*d^(N-m) := by
+    rw [← pow_add, ← pow_add, ← pow_add, show m+(N-m)+m+(N-m) = N+N by omega]
+  have hcancel : (1-x)^(N-m)*d^(N-m) = 1 := by rw [← mul_pow, hd, one_pow]
+  constructor
+  · rw [h1,h2]
+    calc
+      ((-1:R)^m*y*d^2)^N =
+          (-1:R)^m*(x^m*(1-x)^(N-m)*(1-t*x)^m)*d^(N+N) := by
+        rw [mul_pow, mul_pow, hs, hy, ← pow_mul, show 2*N = N+N by omega]
+      _ = (-1:R)^m*x^m*d^m*d^(N-m)*(1-t*x)^m*d^m*
+          ((1-x)^(N-m)*d^(N-m)) := by rw [hsplit]; ring
+      _ = (-x*d)^m*d^(N-m)*((1-t*x)*d)^m := by
+        rw [hcancel,mul_one,show -x = (-1:R)*x by ring, mul_pow, mul_pow, mul_pow]
+        ring
+  · rw [h1,h2]
+    have ud : IsUnit d := ⟨⟨d,1-x,by rw [mul_comm,hd],hd⟩,rfl⟩
+    have hp : (-x*d)*d*((1-t*x)*d) =
+        -(x*(1-x)*(1-t*x)*d^4) := by
+      calc
+        _ = -(x*(1-t*x)*d^3) := by ring
+        _ = -(x*(1-t*x)*d^3*((1-x)*d)) := by rw [hd,mul_one]
+        _ = _ := by ring
+    rw [hp]
+    exact (hb.mul (ud.pow 4)).neg
+
+/-- Construct the actual reflection homomorphism of localized Euler
+coordinate rings by the universal properties of AdjoinRoot and Away.
+The inverse and deck/cohomology compatibility are separate targets. -/
+theorem actualEulerReflectionRingHom {K : Type*} [Field K]
+    (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K) :
+    ∃ (d : openRootRing N m t)
+      (f : openRootRing N m (1-t) →ₐ[K] openRootRing N m t),
+      (1-xCoordinate N m t)*d = 1 ∧
+      f (xCoordinate N m (1-t)) = -xCoordinate N m t*d ∧
+      f (yCoordinate N m (1-t)) = (-1)^m*yCoordinate N m t*d^2 := by
+  let A := openRootRing N m t
+  let x : A := xCoordinate N m t
+  let y : A := yCoordinate N m t
+  let P : K[X] →ₐ[K] A := IsScalarTower.toAlgHom K K[X] A
+  have hP : P = aeval x := by
+    apply Polynomial.algHom_ext
+    rw [aeval_X]
+    rfl
+  have hy0 := congrArg (algebraMap (RootRing N m t) A) (root_equation N m t)
+  rw [map_pow] at hy0
+  change y^N = P (radicand N m t) at hy0
+  rw [hP] at hy0
+  have hy : y^N = x^m*(1-x)^(N-m)*(1-algebraMap K A t*x)^m := by
+    simpa only [radicand,map_mul,map_pow,map_sub,map_one,aeval_X,aeval_C] using hy0
+  have hb0 := IsLocalization.Away.algebraMap_isUnit (S := A) (denominator N m t)
+  change IsUnit (P (ArchiveEulerScheme.branchProduct t)) at hb0
+  rw [hP] at hb0
+  have hb : IsUnit (x*(1-x)*(1-algebraMap K A t*x)) := by
+    simpa only [ArchiveEulerScheme.branchProduct,map_mul,map_sub,map_one,aeval_X,aeval_C] using hb0
+  obtain ⟨u,hu⟩ := hb
+  let d : A := x*(1-algebraMap K A t*x)*((u⁻¹ : Aˣ) : A)
+  have hd : (1-x)*d = 1 := by
+    calc
+      _ = (x*(1-x)*(1-algebraMap K A t*x))*((u⁻¹ : Aˣ) : A) := by
+        dsimp only [d]
+        ring
+      _ = 1 := by rw [← hu]; simp
+  let x' : A := -x*d
+  let y' : A := (-1)^m*y*d^2
+  obtain ⟨he,hunit⟩ := reflection_localized_coordinates N m hm hN
+    (algebraMap K A t) x y d hd hy ⟨u,hu⟩
+  change y'^N = x'^m*(1-x')^(N-m)*(1-(1-algebraMap K A t)*x')^m at he
+  change IsUnit (x'*(1-x')*(1-(1-algebraMap K A t)*x')) at hunit
+  let f : RootRing N m (1-t) →ₐ[K] A :=
+    AdjoinRoot.liftAlgHom (eulerPolynomial N m (1-t)) (aeval x') y' (by
+      change Polynomial.eval₂ (aeval x').toRingHom y' (X^N-C (radicand N m (1-t))) = 0
+      rw [Polynomial.eval₂_sub,Polynomial.eval₂_X_pow,Polynomial.eval₂_C]
+      change y'^N - (aeval x') (radicand N m (1-t)) = 0
+      simp only [radicand,map_mul,map_pow,map_sub,map_one,aeval_X,aeval_C]
+      exact sub_eq_zero.mpr he)
+  have hf (p : K[X]) : f (AdjoinRoot.of (eulerPolynomial N m (1-t)) p) = (aeval x') p :=
+    AdjoinRoot.liftAlgHom_of _ _ _ _ _
+  have hfu : IsUnit (f (denominator N m (1-t))) := by
+    change IsUnit (f (AdjoinRoot.of (eulerPolynomial N m (1-t)) (ArchiveEulerScheme.branchProduct (1-t))))
+    rw [hf]
+    simpa only [ArchiveEulerScheme.branchProduct,map_mul,map_sub,map_one,aeval_X,aeval_C] using hunit
+  let g : openRootRing N m (1-t) →ₐ[K] A :=
+    IsLocalization.Away.liftAlgHom (denominator N m (1-t)) (f := f) hfu
+  have hg (a : RootRing N m (1-t)) :
+      g (algebraMap (RootRing N m (1-t)) (openRootRing N m (1-t)) a) = f a := by
+    dsimp only [g]
+    rw [IsLocalization.Away.liftAlgHom_apply,IsLocalization.Away.lift_eq]
+    rfl
+  refine ⟨d,g,hd,?_,?_⟩
+  · rw [xCoordinate,hg,hf,aeval_X]
+    rfl
+  · rw [yCoordinate,hg]
+    exact AdjoinRoot.liftAlgHom_root _ _ _ _
+
+end
+end PaperIII.RevisedModularity
