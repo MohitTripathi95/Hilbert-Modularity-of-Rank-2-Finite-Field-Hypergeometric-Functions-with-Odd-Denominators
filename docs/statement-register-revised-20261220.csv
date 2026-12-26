@@ -16,7 +16,7 @@ number,environment,source_line,source_end_line,label,legacy_register_ids,status,
 "2.10","lemma","743","754","lem:residual-quadratic-descent;lem:quadratic-descent","33;34","certified","Arbitrary-dimensional elementary abelian descent and cyclotomic specialization. Both independent audits passed at d0e5757.","docs/certificates/lem-quadratic-descent-revised.md"
 "2.11","theorem","769","780","thm:uniformodd","31","not certified","Legacy source label match; review exact revised hypotheses and conclusion.",""
 "2.12","proposition","867","871","prop:half-cm","","not certified","New source entry; inspect related audited infrastructure.",""
-"3.1","lemma","950","964","lem:two-character","","not certified","New source entry; inspect related audited infrastructure.",""
+"3.1","lemma","950","964","lem:two-character","","certified","Open sum, inversion and integral congruence. Written cyclotomic and residue specialization. Both Track 05 replays passed at 92a2cab.","docs/certificates/lem-two-character.md"
 "3.3","proposition","1017","1052","prop:Euler-direct-congruence","19","not certified","Old 19: geometric Frobenius and Lefschetz correspondence remains.",""
 "3.4","lemma","1110","1121","lem:mixed-euler-models","","not certified","New source entry; inspect related audited infrastructure.",""
 "3.5","lemma","1200","1212","lem:mixed-descent","","not certified","New source entry; inspect related audited infrastructure.",""

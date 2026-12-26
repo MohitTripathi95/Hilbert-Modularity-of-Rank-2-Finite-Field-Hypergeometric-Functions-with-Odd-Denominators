@@ -1828,3 +1828,10 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Terminal.bcm_parameter_point_card
 #print axioms PaperIII.Revised62.adic_graded_comparison
 #print axioms PaperIII.Revised62.generic_adic_graded_comparison
+#print axioms PaperIII.Mixed31.pair_expansion
+#print axioms PaperIII.Mixed31.pair_orthogonality
+#print axioms PaperIII.Mixed31.mixedEuler_open
+#print axioms PaperIII.Mixed31.integralEuler
+#print axioms PaperIII.Mixed31.map_integralEuler
+#print axioms PaperIII.Mixed31.reduce_ratio
+#print axioms PaperIII.Mixed31.mixedEuler_congruence
