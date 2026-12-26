@@ -5,3 +5,5 @@ import PaperIII.Track03
 #print axioms PaperIII.Compatible24.lattice_projector_split
 #print axioms PaperIII.Compatible24.symmetric_jacobi
 #print axioms PaperIII.Manuscript14Normalization.exact_mccarthy_gprv
+
+#print axioms PaperIII.Compatible24.lattice_projector_split_of_unit_order

@@ -124,3 +124,64 @@ theorem jacobi_substitution_unique {F : Type*} [Field F] (t x y : F)
     _ = u*(1-x) := hxu.symm
 
 end PaperIII.Mixed31
+
+namespace PaperIII.Mixed31
+
+-- Reindex the actual open Jacobi character weights, not merely a
+-- postulated bijection. The Gauss expansion and the omitted terms
+-- of the full character sum are separate obligations.
+abbrev JacobiParameter {F : Type*} [Field F] (t : F) :=
+  {u : F // u ≠ 0 ∧ 1-u ≠ 0 ∧ 1-t*u ≠ 0}
+
+abbrev JacobiPoint {F : Type*} [Field F] (t : F) :=
+  {p : F × F // p.1 ≠ 0 ∧ 1-p.1 ≠ 0 ∧
+    t*p.1*p.2 = (1-p.1)*(1-p.2)}
+
+def jacobiPointMap {F : Type*} [Field F] (t : F)
+    (u : JacobiParameter t) : JacobiPoint t := by
+  have hu := u.property.2.1
+  have ht := u.property.2.2
+  have hx : 1 - -u.val/(1-u.val) = 1/(1-u.val) := by
+    field_simp <;> ring
+  exact ⟨(-u.val/(1-u.val),1/(1-t*u.val)),
+    div_ne_zero (neg_ne_zero.mpr u.property.1) hu,
+    by rw [hx]; exact div_ne_zero one_ne_zero hu,
+    (jacobi_substitution t u.val hu ht).1⟩
+
+noncomputable def jacobiPointEquiv {F : Type*} [Field F] (t : F) :
+    JacobiParameter t ≃ JacobiPoint t :=
+  Equiv.ofBijective (jacobiPointMap t) (by
+    constructor
+    · intro u v huv
+      apply Subtype.ext
+      have eqx := congrArg (fun p : JacobiPoint t => p.val.1) huv
+      change -u.val/(1-u.val) = -v.val/(1-v.val) at eqx
+      have hc := (div_eq_div_iff u.property.2.1 v.property.2.1).mp eqx
+      linear_combination -hc
+    · intro p
+      obtain ⟨u,hu,_⟩ := jacobi_substitution_unique t p.val.1 p.val.2
+        p.property.1 p.property.2.1 p.property.2.2
+      refine ⟨⟨u,hu.1,hu.2.1,hu.2.2.1⟩,?_⟩
+      apply Subtype.ext
+      apply Prod.ext
+      · exact hu.2.2.2.1.symm
+      · exact hu.2.2.2.2.symm)
+
+open scoped Classical in
+theorem jacobi_open_weight_sum {F R : Type*} [Field F] [Fintype F]
+    [AddCommMonoid R] (t : F) (W : F → F → R) :
+    (∑ p : JacobiPoint t, W (p.val.1/p.val.2)
+        ((1-p.val.2)/(1-p.val.1))) =
+    ∑ u : JacobiParameter t, W (-(u.val*(1-t*u.val)/(1-u.val)))
+        (-(t*u.val*(1-u.val)/(1-t*u.val))) := by
+  symm
+  apply Fintype.sum_equiv (jacobiPointEquiv t)
+  intro u
+  have h := jacobi_substitution t u.val u.property.2.1 u.property.2.2
+  change W (-(u.val*(1-t*u.val)/(1-u.val)))
+      (-(t*u.val*(1-u.val)/(1-t*u.val))) =
+    W ((-u.val/(1-u.val))/(1/(1-t*u.val)))
+      ((1-1/(1-t*u.val))/(1 - -u.val/(1-u.val)))
+  exact congrArg₂ W h.2.1.symm h.2.2.symm
+
+end PaperIII.Mixed31

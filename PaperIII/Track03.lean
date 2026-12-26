@@ -70,3 +70,37 @@ theorem symmetric_jacobi (q : ℕ) (u : ℚ) (z : ℤ) : jacobiPower q u z = 1 :
   simp [jacobiPower,hz]
 
 end PaperIII.Compatible24
+
+namespace PaperIII.Compatible24
+open ArchivePrimitiveProjectors
+
+-- A tame integral character takes values in coefficient units.
+-- When the group order is invertible in the coefficient ring, its
+-- projector coefficients are integral, by construction rather than
+-- by a separate existential integrality hypothesis.
+theorem lattice_projector_split_of_unit_order
+    {L R G V : Type*} [Field L] [CommRing R] [Algebra R L]
+    [CommGroup G] [Fintype G] [AddCommGroup V] [Module L V] [Module R V]
+    [IsScalarTower R L V] (T : Submodule R V)
+    (χ : G →* Lˣ) (χR : G →* Rˣ)
+    (hχ : ∀ g, algebraMap R L (χR g : R) = (χ g : L))
+    (ρ : Representation L G V) (hn : (Fintype.card G : L) ≠ 0)
+    (r : R) (hr : r * (Fintype.card G : R) = 1)
+    (stable : ∀ g, ∀ x ∈ T, ρ g x ∈ T) (x : V) (hx : x ∈ T) :
+    let P := characterProjector χ ρ
+    P x ∈ T ∧ P (P x) = P x ∧ x - P x ∈ T ∧ P (x - P x) = 0 := by
+  have hnr : algebraMap R L r * (Fintype.card G : L) = 1 := by
+    simpa only [map_mul,map_natCast,map_one] using congrArg (algebraMap R L) hr
+  have hi : algebraMap R L r = (Fintype.card G : L)⁻¹ := by
+    apply mul_right_cancel₀ hn
+    rw [hnr,inv_mul_cancel₀ hn]
+  apply lattice_projector_split T χ ρ hn _ stable x hx
+  intro g
+  have hgi : algebraMap R L (↑((χR g)⁻¹) : R) = (χ g : L)⁻¹ := by
+    apply mul_right_cancel₀ (Units.ne_zero (χ g))
+    rw [inv_mul_cancel₀ (Units.ne_zero (χ g)), ← hχ g, ← map_mul]
+    simp
+  refine ⟨r * (↑((χR g)⁻¹) : R),?_⟩
+  rw [map_mul,hi,hgi]
+
+end PaperIII.Compatible24
