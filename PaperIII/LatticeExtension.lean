@@ -13,8 +13,7 @@ variable {R₀ R E M : Type*} [CommRing R₀] [CommRing R] [Field E]
 theorem extended_action_commutes (f : M →ₗ[R₀] M) (x : R ⊗[R₀] M) :
     f.baseChange E (integralBaseChangeMap R₀ R E M x) =
       integralBaseChangeMap R₀ R E M (f.baseChange R x) := by
-  induction x using TensorProduct.inductionOn with
-  | zero => simp
+  induction x using _root_.TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add,hx,hy]
   | tmul r m => simp only [integralBaseChangeMap_tmul, LinearMap.baseChange_tmul]
 

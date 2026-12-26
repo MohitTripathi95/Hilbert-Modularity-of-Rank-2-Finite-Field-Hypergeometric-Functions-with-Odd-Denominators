@@ -15,3 +15,10 @@ import PaperIII.Track02
 #print axioms PaperIII.SectionStalkTower.first_stalk_quotient
 #print axioms PaperIII.Triple61.labelled_triple_order
 #print axioms PaperIII.Manuscript15LocalRigidity.local_triple_normal_form
+#print axioms PaperIII.Revised62.extended_action_commutes
+#print axioms PaperIII.Revised62.extended_stable
+#print axioms PaperIII.Revised62.adic_extended_lattice
+#print axioms PaperIII.Revised62.adic_lattice_compact
+#print axioms PaperIII.Revised62.residue_scalar
+#print axioms PaperIII.Revised62.residue_equivalence
+#print axioms PaperIII.Revised62.adic_graded_comparison

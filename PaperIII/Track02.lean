@@ -1,3 +1,4 @@
+import PaperIII.LatticeAdic
 import PaperIII.SectionStalkTower
 import PaperIII.Manuscript15LocalRigidity
 import PaperIII.LatticeConclusion
