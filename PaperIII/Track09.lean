@@ -143,6 +143,7 @@ noncomputable section
 theorem bcm_point_card_dvd_three {K : Type*} [Field K] [Fintype K]
     (μ : K) (hμ : μ ≠ 0) (hdisc : 1 - 27*μ ≠ 0) :
     3 ∣ Nat.card (bcmWeierstrass μ).toAffine.Point := by
+  classical
   letI : (bcmWeierstrass μ).IsElliptic := by
     constructor
     rw [isUnit_iff_ne_zero,bcm_discriminant]
