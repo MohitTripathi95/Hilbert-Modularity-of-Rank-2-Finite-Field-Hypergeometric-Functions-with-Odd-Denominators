@@ -1,5 +1,6 @@
 import Mathlib
 import PaperIII.CharacterReduction
+import PaperIII.ActualEuler
 import PaperIII.AlgebraicTwistPromotion
 
 -- Unconditional modularity | 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7
@@ -286,4 +287,58 @@ theorem quarter_dvr_root_construction {R : Type*} [CommRing R] [IsDomain R]
       norm_num
     exact ⟨a,b,hp,hs,quarter_dvr_valuation realMap a b t (Or.inr ht) hp hs⟩
 
+end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+noncomputable section
+
+-- Lemmas 4.1 and 4.2: prove reflection for the actual integral Euler
+-- trace sum, including the omitted x=1 term.  This is the split-prime
+-- trace identity, not yet arithmetic motivic descent or automorphy.
+theorem actualEulerT_reflection {F R : Type*} [Field F] [Fintype F] [CommRing R]
+    (A : MulChar F R) (t : F) (ha : A (-1) = 1) :
+    actualEulerT A t = actualEulerT A (1-t) := by
+  classical
+  let f : F → F := fun x => if x = 1 then 1 else -x/(1-x)
+  have hd (x : F) (hx : x ≠ 1) : 1-x ≠ 0 :=
+    sub_ne_zero.mpr (Ne.symm hx)
+  have hden (x : F) (hx : x ≠ 1) :
+      1 - (-x/(1-x)) = 1/(1-x) := by
+    field_simp [hd x hx] <;> ring
+  have hnot (x : F) (hx : x ≠ 1) : -x/(1-x) ≠ 1 := by
+    intro h
+    have e := hden x hx
+    rw [h, sub_self] at e
+    exact (div_ne_zero one_ne_zero (hd x hx)) e.symm
+  have hi : Function.Involutive f := by
+    intro x
+    by_cases hx : x = 1
+    · subst x
+      simp [f]
+    · have he : f x = -x/(1-x) := by simp [f,hx]
+      rw [he]
+      change (if -x/(1-x) = 1 then 1 else -(-x/(1-x))/(1-(-x/(1-x)))) = x
+      rw [if_neg (hnot x hx),hden x hx]
+      field_simp [hd x hx] <;> ring
+  let e : F ≃ F := ⟨f,f,hi,hi⟩
+  rw [actualEulerT_eq_neg_S,actualEulerT_eq_neg_S]
+  apply congrArg Neg.neg
+  unfold actualEulerS
+  apply Fintype.sum_equiv e
+  intro x
+  rw [← actualEuler_integrand, ← actualEuler_integrand]
+  change A (x*(1-t*x)/(1-x)) = A (f x*(1-(1-t)*f x)/(1-f x))
+  by_cases hx : x = 1
+  · subst x
+    simp [f, MulChar.map_zero]
+  · have he : f x = -x/(1-x) := by simp [f,hx]
+    rw [he]
+    have hr :
+        (-x/(1-x))*(1-(1-t)*(-x/(1-x)))/(1-(-x/(1-x))) =
+          -(x*(1-t*x)/(1-x)) := by
+      rw [hden x hx]
+      field_simp [hd x hx] <;> ring
+    rw [hr, ← neg_one_mul, map_mul, ha, one_mul]
+
+end
 end PaperIII.RevisedModularity
