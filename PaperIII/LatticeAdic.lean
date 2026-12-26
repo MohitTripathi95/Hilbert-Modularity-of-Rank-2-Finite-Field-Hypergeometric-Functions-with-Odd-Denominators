@@ -24,8 +24,8 @@ def AdicGradedComparison (e : W ≃L[S] V)
       s.head = a.map f ∧ s.last = a ∧ t.head = b.map f ∧ t.last = b ∧
       ∃ (hx : ∀ x : ∀ i : Fin s.length, compositionFactor s i, algebraMap R S pi • x = 0)
         (hy : ∀ y : ∀ j : Fin t.length, compositionFactor t j, algebraMap R S pi • y = 0),
-        letI := residueModule (S := S) pi hp hx
-        letI := residueModule (S := S) pi hp hy
+        letI := residueModule (S := S) (X := ∀ i : Fin s.length, compositionFactor s i) pi hp hx
+        letI := residueModule (S := S) (X := ∀ j : Fin t.length, compositionFactor t j) pi hp hy
         ∃ d : (∀ i : Fin s.length, compositionFactor s i) ≃ₗ[ResidueField R]
             (∀ j : Fin t.length, compositionFactor t j),
           ∀ (r : S) (x : ∀ i : Fin s.length, compositionFactor s i), d (r • x) = r • d x
@@ -40,7 +40,8 @@ theorem generic_adic_graded_comparison [IsTopologicalAddGroup V]
   obtain ⟨s,t,hs,ls,ht,lt,hx,hy,⟨c⟩⟩ :=
     isomorphic_lattice_comparison (S := S) e pi u hu A D ca cd oa od
   refine ⟨s,t,hs,ls,ht,lt,hx,hy,?_⟩
-  obtain ⟨d,_,hd⟩ := residue_equivalence (S := S) pi hp hx hy c
+  obtain ⟨d,_,hd⟩ := residue_equivalence (S := S) (X := ∀ i : Fin s.length, compositionFactor s i)
+    (Y := ∀ j : Fin t.length, compositionFactor t j) pi hp hx hy c
   exact ⟨d,hd⟩
 
 end

@@ -119,3 +119,4 @@ theorem labelled_triple_order (N m : ℕ) [NeZero N] (hN : 3 ≤ N) (hm : m.Copr
 end PaperIII.Triple61
 
 -- Replay the definitional arithmetic specialization and generic residue comparison.
+-- Use explicit dependent product modules for both residue actions.
