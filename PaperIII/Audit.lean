@@ -1852,3 +1852,5 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedModularity.quarter_dvr_root_construction
 #print axioms PaperIII.Triple61.normal_form_of_infinity_eigenbasis
 #print axioms PaperIII.RevisedModularity.actualEulerT_reflection
+#print axioms PaperIII.RevisedModularity.actualEulerT_reflection_odd
+#print axioms PaperIII.RevisedModularity.reflection_twist_of_dense_euler_traces

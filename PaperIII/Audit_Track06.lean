@@ -15,3 +15,5 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.actualEulerT_reflection
 #print axioms PaperIII.RevisedModularity.actualEulerT_reflection_odd
 #print axioms PaperIII.RevisedModularity.reflection_twist_of_dense_euler_traces
+#print axioms PaperIII.RevisedModularity.reflectionPair_mem
+#print axioms PaperIII.RevisedModularity.eulerReflectionPointEquiv

@@ -3,6 +3,7 @@ import PaperIII.CharacterReduction
 import PaperIII.ActualEuler
 import PaperIII.AlgebraicTwistPromotion
 import PaperIII.RevisedSemisimpleRestriction
+import PaperIII.EulerOpenPointRealization
 
 -- Unconditional modularity | 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7
 -- Remaining manuscript obligations are listed in docs/ten-tracks.json.
@@ -417,6 +418,109 @@ theorem reflection_twist_of_dense_euler_traces
     (s.comp H.subtype) (r.comp H.subtype) S hS h2 hs hr htrace
   exact RevisedElementaryDescent.actual_twist_from_restricted_equivalence H
     (FinalOddness.matrixRep r) (FinalOddness.matrixRep s) hQ a
+
+end
+end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open Polynomial EulerOpenPointRealization Manuscript16Parameters
+noncomputable section
+
+-- The actual unshifted Euler curve, on its branch-free field-valued
+-- points. This does not assert a cohomological or automorphic comparison.
+def reflectionPair {K : Type*} [Field K] (m : ℕ) (p : K × K) : K × K :=
+  (-p.1 / (1-p.1), (-1)^m * p.2 / (1-p.1)^2)
+
+theorem reflectionPair_mem {K : Type*} [Field K] (N m : ℕ)
+    (hm : m ≤ N) (hN : N % 2 = 1) (t u : K) (hu : u = 1-t)
+    (p : PointData N m t) :
+    (reflectionPair m p.val).2^N = (radicand N m u).eval (reflectionPair m p.val).1 ∧
+    (ArchiveEulerScheme.branchProduct u).eval (reflectionPair m p.val).1 ≠ 0 := by
+  subst u
+  let x := p.val.1
+  let y := p.val.2
+  have hy : y^N = x^m * (1-x)^(N-m) * (1-t*x)^m := by
+    simpa only [radicand, eval_mul, eval_pow, eval_sub, eval_one, eval_X, eval_C] using p.property.1
+  have hb : x * (1-x) * (1-t*x) ≠ 0 := by
+    simpa only [ArchiveEulerScheme.branchProduct, eval_mul, eval_sub, eval_one, eval_X, eval_C] using p.property.2
+  have hx : x ≠ 0 := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hb).1).1
+  have hd : 1-x ≠ 0 := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hb).1).2
+  have hw : 1-t*x ≠ 0 := (mul_ne_zero_iff.mp hb).2
+  have h1 : 1-(-x/(1-x)) = 1/(1-x) := by field_simp [hd] <;> ring
+  have h2 : 1-(1-t)*(-x/(1-x)) = (1-t*x)/(1-x) := by
+    field_simp [hd] <;> ring
+  have hn : (-1:K)^N = -1 := by
+    have h : N = 2*(N/2)+1 := by omega
+    conv_lhs => rw [h, pow_succ, pow_mul]
+    norm_num
+  have hs : ((-1:K)^m)^N = (-1)^m := by
+    calc
+      _ = ((-1:K)^N)^m := by rw [← pow_mul, ← pow_mul, Nat.mul_comm m N]
+      _ = _ := by rw [hn]
+  have hpow : ((1-x)^2)^N = (1-x)^(N+N) := by
+    rw [← pow_mul, show 2*N = N+N by omega]
+  have hden : (1-x)^(N+N) = (1-x)^(N+m) * (1-x)^(N-m) := by
+    rw [← pow_add, show N+m+(N-m) = N+N by omega]
+  change (((-1:K)^m*y)/(1-x)^2)^N =
+    (radicand N m (1-t)).eval (-x/(1-x)) ∧
+    (ArchiveEulerScheme.branchProduct (1-t)).eval (-x/(1-x)) ≠ 0
+  constructor
+  · simp only [radicand, eval_mul, eval_pow, eval_sub, eval_one, eval_X, eval_C]
+    rw [h1,h2]
+    have htgt : (-x/(1-x))^m * (1/(1-x))^(N-m) * ((1-t*x)/(1-x))^m =
+        ((-1:K)^m*x^m*(1-t*x)^m)/(1-x)^(N+m) := by
+      rw [show -x = (-1:K)*x by ring, div_pow, div_pow, div_pow, mul_pow,
+        one_pow, div_mul_div_comm, div_mul_div_comm, ← pow_add, ← pow_add,
+        show m+(N-m)+m = N+m by omega]
+      ring
+    rw [htgt,div_pow,mul_pow,hs,hpow,hy,hden]
+    apply (div_eq_div_iff (mul_ne_zero (pow_ne_zero _ hd) (pow_ne_zero _ hd))
+      (pow_ne_zero _ hd)).2
+    ring
+  · simp only [ArchiveEulerScheme.branchProduct, eval_mul, eval_sub, eval_one, eval_X, eval_C]
+    rw [h1,h2]
+    exact mul_ne_zero (mul_ne_zero (div_ne_zero (neg_ne_zero.mpr hx) hd)
+      (div_ne_zero one_ne_zero hd)) (div_ne_zero hw hd)
+
+-- Involutivity on the actual branch-free points, with no choice of roots.
+def eulerReflectionPointEquiv {K : Type*} [Field K] (N m : ℕ)
+    (hm : m ≤ N) (hN : N % 2 = 1) (t : K) :
+    PointData N m t ≃ PointData N m (1-t) where
+  toFun p := ⟨reflectionPair m p.val, reflectionPair_mem N m hm hN t (1-t) rfl p⟩
+  invFun p := ⟨reflectionPair m p.val, reflectionPair_mem N m hm hN (1-t) t
+    (by ring) p⟩
+  left_inv p := by
+    apply Subtype.ext
+    have hb : p.val.1 * (1-p.val.1) * (1-t*p.val.1) ≠ 0 := by
+      simpa only [ArchiveEulerScheme.branchProduct, eval_mul, eval_sub, eval_one, eval_X, eval_C] using p.property.2
+    have hd := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hb).1).2
+    have h1 : 1-(-p.val.1/(1-p.val.1)) = 1/(1-p.val.1) := by
+      field_simp [hd] <;> ring
+    have hs : (-1:K)^m * (-1)^m = 1 := by rw [← mul_pow]; norm_num
+    apply Prod.ext
+    · change -(-p.val.1/(1-p.val.1))/(1-(-p.val.1/(1-p.val.1))) = p.val.1
+      rw [h1]
+      field_simp [hd] <;> ring
+    · change (-1:K)^m*((-1)^m*p.val.2/(1-p.val.1)^2)/
+          (1-(-p.val.1/(1-p.val.1)))^2 = p.val.2
+      rw [h1, ← mul_div_assoc, ← mul_assoc, hs, one_mul]
+      field_simp [hd] <;> ring
+  right_inv p := by
+    apply Subtype.ext
+    have hb : p.val.1 * (1-p.val.1) * (1-(1-t)*p.val.1) ≠ 0 := by
+      simpa only [ArchiveEulerScheme.branchProduct, eval_mul, eval_sub, eval_one, eval_X, eval_C] using p.property.2
+    have hd := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hb).1).2
+    have h1 : 1-(-p.val.1/(1-p.val.1)) = 1/(1-p.val.1) := by
+      field_simp [hd] <;> ring
+    have hs : (-1:K)^m * (-1)^m = 1 := by rw [← mul_pow]; norm_num
+    apply Prod.ext
+    · change -(-p.val.1/(1-p.val.1))/(1-(-p.val.1/(1-p.val.1))) = p.val.1
+      rw [h1]
+      field_simp [hd] <;> ring
+    · change (-1:K)^m*((-1)^m*p.val.2/(1-p.val.1)^2)/
+          (1-(-p.val.1/(1-p.val.1)))^2 = p.val.2
+      rw [h1, ← mul_div_assoc, ← mul_assoc, hs, one_mul]
+      field_simp [hd] <;> ring
 
 end
 end PaperIII.RevisedModularity
