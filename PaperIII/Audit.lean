@@ -1,3 +1,14 @@
+import PaperIII.Track01
+import PaperIII.Track03
+import PaperIII.Track04
+import PaperIII.MixedJacobi31
+import PaperIII.Track06
+import PaperIII.Track07
+import PaperIII.Track08
+import PaperIII.Track09
+import PaperIII.Track10
+import PaperIII.LatticeExtension
+import PaperIII.LatticeResidue
 import PaperIII.LatticeSpecialization
 import PaperIII.LatticeConclusion
 import PaperIII.IndexFiveConclusion
@@ -1767,3 +1778,44 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Revised62.scaled_open_in_sum
 #print axioms PaperIII.Revised62.compact_open_comparison
 #print axioms PaperIII.Revised62.isomorphic_lattice_comparison
+#print axioms PaperIII.Revised83.fixed_vector_torsion
+#print axioms PaperIII.Revised83.commute_of_common_eigenvector
+#print axioms PaperIII.Revised83.no_common_line_of_normal_trace_zero
+#print axioms PaperIII.Revised83.centered_commute
+#print axioms PaperIII.Cover66.specialize_over_constants
+#print axioms PaperIII.Cover66.specialize_irreducible
+#print axioms PaperIII.Compatible24.zero_weights_on_units
+#print axioms PaperIII.Compatible24.corrected_det_order
+#print axioms PaperIII.Compatible24.lattice_projector_split
+#print axioms PaperIII.Compatible24.symmetric_jacobi
+#print axioms PaperIII.Compatible24.lattice_projector_split_of_unit_order
+#print axioms PaperIII.Advance29.untwist
+#print axioms PaperIII.Advance29.trace_from_local_factor
+#print axioms PaperIII.Advance29.promote_from_local_factors
+#print axioms PaperIII.Mixed31.jacobi_substitution
+#print axioms PaperIII.Mixed31.mixed_reduction
+#print axioms PaperIII.Mixed37.inverse_weight_sum
+#print axioms PaperIII.Mixed37.character_trace_of_counts
+#print axioms PaperIII.Mixed31.jacobi_substitution_unique
+#print axioms PaperIII.Mixed31.jacobiPointEquiv
+#print axioms PaperIII.Mixed31.jacobi_open_weight_sum
+#print axioms PaperIII.Mixed31.jacobi_character_sum
+#print axioms PaperIII.Mixed31.mixedEuler_inversion
+#print axioms PaperIII.RevisedModularity.mpvt_reflection_obstruction
+#print axioms PaperIII.RevisedModularity.reflection_reduction
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_prime
+#print axioms PaperIII.RevisedModularity.primary_pair_reduction
+#print axioms PaperIII.Inert51.inert_projected_sum
+#print axioms PaperIII.Inert51.inert_power_step
+#print axioms PaperIII.Edge71.semisimple_edge_twist
+#print axioms PaperIII.Terminal.bcm_affine_card
+#print axioms PaperIII.Terminal.five_field_and_residue
+#print axioms PaperIII.Large85.index_five_reduction
+#print axioms PaperIII.Large85.abelian_restriction
+#print axioms PaperIII.Large85.twist_stable_iff
+#print axioms PaperIII.Revised62.extended_action_commutes
+#print axioms PaperIII.Revised62.extended_stable
+#print axioms PaperIII.Revised62.adic_extended_lattice
+#print axioms PaperIII.Revised62.adic_lattice_compact
+#print axioms PaperIII.Revised62.residue_scalar
+#print axioms PaperIII.Revised62.residue_equivalence

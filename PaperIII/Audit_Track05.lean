@@ -11,3 +11,6 @@ import PaperIII.Track05
 #print axioms PaperIII.Mixed31.jacobi_open_weight_sum
 #print axioms PaperIII.Mixed31.jacobi_character_sum
 #print axioms PaperIII.Mixed31.mixedEuler_inversion
+#print axioms PaperIII.Mixed31.paired_gauss
+#print axioms PaperIII.Mixed31.mixed_denominator
+#print axioms PaperIII.Mixed31.mixedEuler_jacobi
