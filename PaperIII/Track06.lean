@@ -170,3 +170,48 @@ theorem auxiliary_residue_roots_ne_sign {k : Type*} [Field k]
   exact ⟨ha,hb,ha1,han,hb1,hbn⟩
 
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+
+-- MPVT equation (5): for integral reciprocal quarter roots with a real
+-- realization and a finite residue map, the actual valuation numerator
+-- is nonzero and lies in the kernel of the residue map. Identifying the
+-- maps with the chosen number-field prime and its valuation remains open.
+theorem quarter_valuation_numerator {R k : Type*} [CommRing R]
+    [Field k] [Fintype k] (realMap : R →+* ℝ) (red : R →+* k)
+    (a b : R) (t : ℝ) (ht : t = 1/4 ∨ t = 3/4)
+    (hp : a*b = 1) (hs : realMap a + realMap b = 2-4/t) :
+    a^(Fintype.card k - 1) - 1 ≠ 0 ∧
+      red (a^(Fintype.card k - 1) - 1) = 0 := by
+  obtain ⟨u,v,huv,hsuv,hpow⟩ := quarter_auxiliary_roots t ht
+  have hab : realMap a * realMap b = 1 := by
+    rw [← map_mul,hp,map_one]
+  have hsum : realMap a + realMap b = u+v := hs.trans hsuv.symm
+  have hfactor : (realMap a-u)*(realMap a-v) = 0 := by
+    calc
+      (realMap a-u)*(realMap a-v) =
+          (realMap a)^2 - realMap a*(u+v) + u*v := by ring
+      _ = (realMap a)^2 - realMap a*(realMap a+realMap b) + 1 := by
+        rw [← hsum,huv]
+      _ = 0 := by nlinarith [hab]
+  have hcard : 1 < Fintype.card k := Fintype.one_lt_card
+  have hn : Fintype.card k - 1 ≠ 0 := by omega
+  obtain ⟨hu,hv⟩ := hpow (Fintype.card k - 1) hn
+  have hreal : (realMap a)^(Fintype.card k - 1) - 1 ≠ 0 := by
+    rcases mul_eq_zero.mp hfactor with h | h
+    · rw [sub_eq_zero.mp h]
+      exact hu
+    · rw [sub_eq_zero.mp h]
+      exact hv
+  have hred : red a ≠ 0 := by
+    intro h
+    have he : red a * red b = 1 := by rw [← map_mul,hp,map_one]
+    rw [h,zero_mul] at he
+    exact zero_ne_one he
+  constructor
+  · intro h
+    apply hreal
+    simpa only [map_sub,map_pow,map_one,map_zero] using congrArg realMap h
+  · rw [map_sub,map_pow,map_one,FiniteField.pow_card_sub_one_eq_one _ hred,sub_self]
+
+end PaperIII.RevisedModularity

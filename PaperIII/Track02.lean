@@ -236,6 +236,7 @@ theorem first_stalk_kernel_of_quotient_presentations
     obtain ⟨y,hy⟩ := (hk (n+1) (π • m)).1 hz
     have hmy : m = π^(n+1) • y := by
       apply hinj
+      change π • m = π • (π^(n+1) • y)
       rw [← mul_smul, ← pow_succ']
       exact hy
     have h0 : f n m = 0 := (hk n m).2 ⟨y,hmy⟩

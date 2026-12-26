@@ -1,4 +1,5 @@
 import PaperIII.Track01
+import PaperIII.Track02
 import PaperIII.Track03
 import PaperIII.Track04
 import PaperIII.Track05
@@ -1839,3 +1840,5 @@ import PaperIII.RevisedArbitraryRankLattices
 
 #print axioms PaperIII.SectionStalkTower.first_stalk_kernel_uniformizer
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_roots
+
+#print axioms PaperIII.RevisedModularity.auxiliary_residue_roots_ne_sign
