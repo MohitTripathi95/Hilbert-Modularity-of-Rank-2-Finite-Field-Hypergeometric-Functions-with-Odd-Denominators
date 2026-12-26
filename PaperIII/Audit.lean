@@ -1821,3 +1821,7 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Revised62.residue_equivalence
 #print axioms PaperIII.Terminal.bcm_discriminant
 #print axioms PaperIII.Terminal.bcm_actual_point_card
+#print axioms PaperIII.Mixed31.paired_gauss
+#print axioms PaperIII.Mixed31.mixed_denominator
+#print axioms PaperIII.Mixed31.mixedEuler_jacobi
+#print axioms PaperIII.Terminal.bcm_parameter_point_card

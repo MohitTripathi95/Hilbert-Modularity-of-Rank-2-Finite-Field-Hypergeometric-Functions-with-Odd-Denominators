@@ -5,3 +5,4 @@ import PaperIII.Track09
 #print axioms PaperIII.Terminal.bcm_discriminant
 #print axioms PaperIII.Terminal.bcm_actual_point_card
 #print axioms PaperIII.Terminal.bcm_parameter_point_card
+#print axioms PaperIII.Terminal.bcm_point_card_dvd_three

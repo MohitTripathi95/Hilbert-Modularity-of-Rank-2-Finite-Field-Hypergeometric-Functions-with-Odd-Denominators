@@ -132,3 +132,42 @@ theorem bcm_parameter_point_card {K : Type*} [Field K] [Fintype K]
 
 end
 end PaperIII.Terminal
+
+namespace PaperIII.Terminal
+open WeierstrassCurve
+noncomputable section
+
+-- Generalize the verified rational origin_order_three argument in
+-- ActualEllipticCertificates to every nonsingular finite-field fibre.
+-- This gives a necessary congruence on the actual terminal point count.
+theorem bcm_point_card_dvd_three {K : Type*} [Field K] [Fintype K]
+    (μ : K) (hμ : μ ≠ 0) (hdisc : 1 - 27*μ ≠ 0) :
+    3 ∣ Nat.card (bcmWeierstrass μ).toAffine.Point := by
+  letI : (bcmWeierstrass μ).IsElliptic := by
+    constructor
+    rw [isUnit_iff_ne_zero,bcm_discriminant]
+    exact mul_ne_zero (pow_ne_zero _ hμ) hdisc
+  have hP : (bcmWeierstrass μ).toAffine.Nonsingular 0 0 := by
+    rw [Affine.nonsingular_zero]
+    exact ⟨rfl,Or.inl hμ⟩
+  let P : (bcmWeierstrass μ).toAffine.Point := .some 0 0 hP
+  have hn : (0 : K) ≠ (bcmWeierstrass μ).toAffine.negY 0 0 := by
+    simp [bcmWeierstrass,Affine.negY,hμ]
+  have hs : (bcmWeierstrass μ).toAffine.slope 0 0 0 0 = 0 := by
+    rw [Affine.slope_of_Y_ne rfl hn]
+    simp [bcmWeierstrass]
+  have hdouble : P + P = -P := by
+    dsimp only [P]
+    rw [Affine.Point.add_self_of_Y_ne' hn]
+    congr 1
+    simp only [Affine.addX,Affine.negAddY,hs]
+    simp [bcmWeierstrass]
+  have h3 : 3 • P = 0 := by
+    rw [show (3:ℕ) = 2+1 by decide,add_nsmul,two_nsmul,one_nsmul,hdouble,neg_add_cancel]
+  have hnP : P ≠ 0 := Affine.Point.some_ne_zero hP
+  have horder : addOrderOf P = 3 := addOrderOf_eq_prime (p := 3) h3 hnP
+  rw [← horder]
+  exact addOrderOf_dvd_natCard P
+
+end
+end PaperIII.Terminal
