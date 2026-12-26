@@ -2,3 +2,5 @@ import PaperIII.Track09
 #print axioms PaperIII.LevelFiveCoefficientRealization.level_five_residue_realization
 #print axioms PaperIII.Terminal.bcm_affine_card
 #print axioms PaperIII.Terminal.five_field_and_residue
+#print axioms PaperIII.Terminal.bcm_discriminant
+#print axioms PaperIII.Terminal.bcm_actual_point_card

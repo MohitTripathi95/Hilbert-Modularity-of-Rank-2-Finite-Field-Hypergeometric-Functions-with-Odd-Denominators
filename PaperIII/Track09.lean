@@ -1,4 +1,5 @@
 import PaperIII.LevelFiveCoefficientRealization
+import PaperIII.ActualEllipticCertificates
 
 -- Terminal cases and thin sets | 1.3, 7.4, 7.5, 7.6, 7.7, 7.11, 7.12, 7.13
 -- Remaining manuscript obligations are listed in docs/ten-tracks.json.
@@ -67,6 +68,46 @@ theorem five_field_and_residue {I : Type*} {F : I → Type*}
   have he : E ≤ real 5 := gen.le.trans (algebraic_traces_in_real_field m A t ho ht a ha)
   exact ⟨he,residue_card_of_trace_containment E he P,
     level_five_residue_realization P r hr hirr S hd hu⟩
+
+end
+end PaperIII.Terminal
+
+namespace PaperIII.Terminal
+open WeierstrassCurve
+noncomputable section
+
+-- Reuse the actual Weierstrass point interface from ActualEllipticCertificates.
+-- This is a uniform finite-field point count, not a claimed Galois trace theorem.
+def bcmWeierstrass {K : Type*} [Field K] (μ : K) : WeierstrassCurve K :=
+  {a₁ := 1, a₂ := 0, a₃ := μ, a₄ := 0, a₆ := 0}
+
+theorem bcm_discriminant {K : Type*} [Field K] (μ : K) :
+    (bcmWeierstrass μ).Δ = μ^3 * (1 - 27*μ) := by
+  simp only [bcmWeierstrass, WeierstrassCurve.Δ, WeierstrassCurve.b₂,
+    WeierstrassCurve.b₄, WeierstrassCurve.b₆, WeierstrassCurve.b₈]
+  ring
+
+-- The point at infinity is included by the genuine Mathlib point equivalence.
+-- The hypotheses express exactly the nonvanishing discriminant and scaling.
+theorem bcm_actual_point_card {K : Type*} [Field K] [Fintype K]
+    (μ : K) (hμ : μ ≠ 0) (hdisc : 1 - 27*μ ≠ 0) :
+    Nat.card (bcmWeierstrass μ).toAffine.Point =
+      Nat.card {p : K × K // p.2^2 + p.1*p.2 + p.2 = μ*p.1^3} + 1 := by
+  classical
+  letI : (bcmWeierstrass μ).IsElliptic := by
+    constructor
+    rw [isUnit_iff_ne_zero,bcm_discriminant]
+    exact mul_ne_zero (pow_ne_zero _ hμ) hdisc
+  let e : {p : K × K // (bcmWeierstrass μ).toAffine.Equation p.1 p.2} ≃
+      {p : K × K // p.2^2 + p.1*p.2 + μ*p.2 = p.1^3} :=
+    Equiv.subtypeEquivProp (by
+      funext p
+      apply propext
+      simp [Affine.equation_iff,bcmWeierstrass])
+  let e' := ((bcmWeierstrass μ).toAffine.pointEquiv).trans
+      ((e.trans (bcmCurveEquiv μ hμ).symm).optionCongr)
+  rw [Nat.card_congr e']
+  simp [Nat.card_eq_fintype_card]
 
 end
 end PaperIII.Terminal
