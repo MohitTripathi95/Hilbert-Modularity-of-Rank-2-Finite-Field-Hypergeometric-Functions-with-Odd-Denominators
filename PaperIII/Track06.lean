@@ -387,17 +387,22 @@ theorem reflection_twist_of_dense_euler_traces
       (∀ q, η q = 1 ∨ η q = -1) ∧
       ∀ g v, FinalOddness.matrixRep r g (e v) =
         (η (QuotientGroup.mk' H g) : k) • e (FinalOddness.matrixRep s g v) := by
-  haveI : Representation.IsSemisimpleRepresentation
-      (show Representation k H (Fin 2 → k) from
-        (FinalOddness.matrixRep r).comp H.subtype) := by
+  -- The comparison theorem searches for matrixRep of the restricted
+  -- matrix homomorphisms, not comp of the upstairs representations.
+  -- Register instances at precisely those heads, transporting by definitional equality.
+  letI : Representation.IsSemisimpleRepresentation
+      (FinalOddness.matrixRep (r.comp H.subtype)) := by
+    change Representation.IsSemisimpleRepresentation
+      ((FinalOddness.matrixRep r).comp H.subtype)
     apply (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule _).mpr
     letI := (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule
       (FinalOddness.matrixRep r)).mp inferInstance
     exact RevisedElementaryDescent.actual_normal_restriction_of_semisimple H
       (FinalOddness.matrixRep r)
-  haveI : Representation.IsSemisimpleRepresentation
-      (show Representation k H (Fin 2 → k) from
-        (FinalOddness.matrixRep s).comp H.subtype) := by
+  letI : Representation.IsSemisimpleRepresentation
+      (FinalOddness.matrixRep (s.comp H.subtype)) := by
+    change Representation.IsSemisimpleRepresentation
+      ((FinalOddness.matrixRep s).comp H.subtype)
     apply (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule _).mpr
     letI := (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule
       (FinalOddness.matrixRep s)).mp inferInstance
