@@ -78,7 +78,7 @@ theorem character_trace_of_counts
       -((Fintype.card G : L)⁻¹ * ∑ g : G, (chi g : L)⁻¹ * (count g : L)) := by
   rw [character_representation_trace X ell L deck chi hcard a]
   simp only [fixed,mul_sub,Finset.sum_sub_distrib]
-  rw [← Finset.sum_mul, inverse_weight_sum chi h hne,zero_mul,zero_sub,mul_neg]
+  rw [← Finset.sum_mul, inverse_weight_sum chi h hne] <;> simp
 
 end
 end PaperIII.Mixed37

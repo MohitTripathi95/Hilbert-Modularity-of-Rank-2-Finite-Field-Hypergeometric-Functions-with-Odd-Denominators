@@ -21,7 +21,7 @@ theorem mpvt_reflection_obstruction (t : ℚ) :
   · rintro ⟨ht, hr⟩
     unfold mpvtExcluded at ht hr
     rcases ht with h | h | h | h | h | h | h | h
-    all_goals subst t <;> norm_num at hr ⊢
+    all_goals subst t <;> norm_num at hr <;> norm_num
   · intro h
     rcases h with h | h | h | h | h
     all_goals subst t <;> norm_num [mpvtExcluded]

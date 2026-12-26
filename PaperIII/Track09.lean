@@ -29,7 +29,11 @@ def bcmCurveEquiv {K : Type*} [Field K] (μ : K) (hμ : μ ≠ 0) :
     simp [hμ]
   right_inv p := by
     apply Subtype.ext
-    simp [hμ]
+    apply Prod.ext
+    · change μ * (p.val.1 / μ) = p.val.1
+      rw [mul_comm μ, div_mul_cancel₀ _ hμ]
+    · change μ * (p.val.2 / μ) = p.val.2
+      rw [mul_comm μ, div_mul_cancel₀ _ hμ]
 
 theorem bcm_affine_card {K : Type*} [Field K] (μ : K) (hμ : μ ≠ 0) :
     Nat.card {p : K × K // p.2^2 + p.1*p.2 + p.2 = μ*p.1^3} =
