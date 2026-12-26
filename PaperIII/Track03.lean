@@ -1,4 +1,72 @@
+import PaperIII.TrackDRankOne
+import PaperIII.ArchivePrimitiveProjectors
+import PaperIII.Manuscript14Normalization
 import PaperIII.FinalOddness
 
--- Compatible systems | 2.1, 2.2, 2.3, 2.4, 2.5, 2.11, 2.12
--- Fix normalization once. Separate determinant, labelled weights, oddness and the CM case.
+-- Compatible systems | 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.11, 2.12
+-- Remaining manuscript obligations are listed in docs/ten-tracks.json.
+
+namespace PaperIII.Compatible24
+open ArchivePrimitiveProjectors
+
+-- Lemma 2.3. On a subgroup where reciprocity is locally algebraic,
+-- all labelled weights zero force triviality on the entire subgroup.
+theorem zero_weights_on_units {I U L : Type*} [Fintype I] [Group U] [Field L]
+    (χ : U →* Lˣ) (τ : I → U → Lˣ) (w : I → ℤ)
+    (loc : ∀ u, χ u = ∏ i, τ i u ^ (- w i)) (hw : ∀ i, w i = 0) :
+    χ = 1 := by
+  apply MonoidHom.ext
+  intro u
+  rw [loc]
+  simp [hw]
+
+-- The reciprocity factorization is a genuine external input. Once it
+-- is available for epsilon times determinant, this gives a uniform exponent.
+theorem corrected_det_order {G C L : Type*} [Group G] [Group C] [Fintype C] [Field L]
+    (eps det : G →* Lˣ) (recip : G →* C) (ray : C →* Lˣ)
+    (factor : ∀ g, eps g * det g = ray (recip g)) :
+    (eps * det) ^ Fintype.card C = 1 ∧
+    (Set.range (fun g => ((eps * det) g : L))).Finite := by
+  have h : (eps * det) ^ Fintype.card C = 1 := by
+    apply MonoidHom.ext
+    intro g
+    change (eps g * det g) ^ Fintype.card C = 1
+    rw [factor, ← map_pow, pow_card_eq_one, map_one]
+  exact ⟨h, TrackDRankOne.bounded_exponent_finite_values _ _ Fintype.card_pos h⟩
+
+-- Lemma 2.5. The normalized projector splits an integral lattice
+-- if its scalar coefficients belong to the coefficient ring.
+theorem lattice_projector_split {L R G V : Type*} [Field L] [CommRing R] [Algebra R L]
+    [CommGroup G] [Fintype G] [AddCommGroup V] [Module L V] [Module R V]
+    [IsScalarTower R L V] (T : Submodule R V)
+    (χ : G →* Lˣ) (ρ : Representation L G V)
+    (hn : (Fintype.card G : L) ≠ 0)
+    (integral : ∀ g, ∃ r : R, algebraMap R L r =
+      (Fintype.card G : L)⁻¹ * (χ g : L)⁻¹)
+    (stable : ∀ g, ∀ x ∈ T, ρ g x ∈ T) (x : V) (hx : x ∈ T) :
+    let P := characterProjector χ ρ
+    P x ∈ T ∧ P (P x) = P x ∧ x - P x ∈ T ∧ P (x - P x) = 0 := by
+  let P := characterProjector χ ρ
+  have h : P x ∈ T := by
+    simp only [P,characterProjector,LinearMap.smul_apply,LinearMap.sum_apply,
+      Finset.smul_sum,smul_smul]
+    apply T.sum_mem
+    intro g _
+    obtain ⟨r,hr⟩ := integral g
+    rw [← hr, IsScalarTower.algebraMap_smul]
+    exact T.smul_mem r (stable g x hx)
+  have eq : P (P x) = P x :=
+    DFunLike.congr_fun (projector_idempotent χ ρ hn) x
+  exact ⟨h,eq,T.sub_mem hx h,by change P (x - P x) = 0; rw [map_sub,eq,sub_self]⟩
+
+-- Normalization for the symmetric datum, where the lower pair is trivial.
+open scoped Classical in
+noncomputable def jacobiPower (q : ℕ) (u v : ℚ) : ℕ :=
+  q ^ (if u ∉ Set.range (Int.cast : ℤ → ℚ) ∧ v ∉ Set.range (Int.cast : ℤ → ℚ)
+    then 1 else 0 : ℕ)
+
+theorem symmetric_jacobi (q : ℕ) (u : ℚ) (z : ℤ) : jacobiPower q u z = 1 := by
+  have hz : (z : ℚ) ∈ Set.range (Int.cast : ℤ → ℚ) := ⟨z,rfl⟩
+  simp [jacobiPower,hz]
+
+end PaperIII.Compatible24

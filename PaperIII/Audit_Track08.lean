@@ -1,2 +1,4 @@
 import PaperIII.Track08
 #print axioms PaperIII.CyclotomicEulerEdge.common_prime_twist
+#print axioms PaperIII.Edge71.semisimple_edge_twist
+#print axioms PaperIII.RevisedElementaryDescent.actual_normal_restriction_of_semisimple

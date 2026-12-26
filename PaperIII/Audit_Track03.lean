@@ -1,2 +1,7 @@
 import PaperIII.Track03
 #print axioms PaperIII.FinalOddness.oddness_along_actual_semisimplifications
+#print axioms PaperIII.Compatible24.zero_weights_on_units
+#print axioms PaperIII.Compatible24.corrected_det_order
+#print axioms PaperIII.Compatible24.lattice_projector_split
+#print axioms PaperIII.Compatible24.symmetric_jacobi
+#print axioms PaperIII.Manuscript14Normalization.exact_mccarthy_gprv

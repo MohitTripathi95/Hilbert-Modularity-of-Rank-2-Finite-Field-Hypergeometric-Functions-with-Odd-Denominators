@@ -1,3 +1,4 @@
+import PaperIII.TrackFFiniteCover
 import PaperIII.IndexFiveTorsion
 import PaperIII.IndexFiveCentralizer
 import PaperIII.RevisedProof83
@@ -5,8 +6,8 @@ import PaperIII.RevisedTwistContinuity
 import PaperIII.RevisedSemisimpleRestriction
 import Mathlib
 
--- Descent and finite groups | 2.10, 6.11, 8.3
--- Split 2.10 into semisimplification, continuity and the cyclotomic application. Prove 6.11 by solving the two trace equations. For 8.3 bound the stabilizer of the unordered eigenline pair.
+-- Descent and finite groups | 2.10, 6.6, 6.11, 7.9, 8.3
+-- Remaining manuscript obligations are listed in docs/ten-tracks.json.
 
 -- Lemma 6.11: recover both diagonal entries over the trace subfield.
 theorem PaperIII.TenTracks.trace_pair_mem {K : Type*} [Field K] (k : Subfield K)
@@ -137,3 +138,42 @@ theorem centered_commute (A B : Mat) (t : ZMod 5) (h : A * B = B * A) :
 
 end
 end PaperIII.Revised83
+
+namespace PaperIII.Cover66
+
+-- After the Hilbert specialization isomorphism, restrict to the kernel
+-- on constants before passing to the finite quotient defining the cover.
+theorem specialize_over_constants {A B C H D : Type*}
+    [Group A] [Group B] [Group C] [Group H] [Group D]
+    (sp : A ≃* B) (a : A →* C) (b : B →* C)
+    (square : ∀ x, b (sp x) = a x)
+    (p : D →* a.ker) (hp : Function.Surjective p)
+    (q : b.ker →* H) (hq : Function.Surjective q) :
+    Function.Surjective (fun d : D =>
+      q ⟨sp (p d).val, show b (sp (p d).val) = 1 from
+        (square _).trans (p d).property⟩) := by
+  intro h
+  obtain ⟨y,rfl⟩ := hq h
+  have hy : sp.symm y.val ∈ a.ker := by
+    change a (sp.symm y.val) = 1
+    rw [← square, sp.apply_symm_apply]
+    exact y.property
+  obtain ⟨d,hd⟩ := hp ⟨sp.symm y.val,hy⟩
+  refine ⟨d,congrArg q (Subtype.ext ?_)⟩
+  change sp (p d).val = y.val
+  rw [hd]
+  exact sp.apply_symm_apply _
+
+-- Apply over an algebraic closure. No rationality assumption on W.
+theorem specialize_irreducible {D H k V : Type*} [Group H] [Field k]
+    [AddCommGroup V] [Module k V] (ρ : Representation k H V)
+    (geom : Subgroup H) (sp : D → H) (hs : Function.Surjective sp)
+    (hi : ∀ W : Submodule k V, (∀ g ∈ geom, ∀ w ∈ W, ρ g w ∈ W) → W = ⊥ ∨ W = ⊤)
+    (W : Submodule k V) (stable : ∀ d, ∀ w ∈ W, ρ (sp d) w ∈ W) :
+    W = ⊥ ∨ W = ⊤ := by
+  apply hi W
+  intro g _
+  obtain ⟨d,rfl⟩ := hs g
+  exact stable d
+
+end PaperIII.Cover66

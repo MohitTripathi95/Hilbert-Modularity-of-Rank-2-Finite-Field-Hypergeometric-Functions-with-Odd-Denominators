@@ -17,3 +17,6 @@ import PaperIII.Track01
 #print axioms PaperIII.Revised83.no_common_line_of_normal_trace_zero
 
 #print axioms PaperIII.Revised83.centered_commute
+#print axioms PaperIII.Cover66.specialize_over_constants
+#print axioms PaperIII.Cover66.specialize_irreducible
+#print axioms PaperIII.TrackFFiniteCover.finite_galois_cover_restriction

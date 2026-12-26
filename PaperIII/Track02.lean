@@ -1,10 +1,12 @@
+import PaperIII.SectionStalkTower
+import PaperIII.Manuscript15LocalRigidity
 import PaperIII.LatticeConclusion
 import PaperIII.LatticeMatching
 import PaperIII.RevisedProof62
 import PaperIII.RevisedStableLatticeBases
 
--- Lattices and specialization | 6.2, 6.1, 6.3, 6.4, 6.6, 6.7, 6.8
--- Compare adjacent stable lattices by exact sequences and cancel their common composition factors. Check scalar extension to the common residue field. Build the finite cover argument independently.
+-- Lattices and specialization | 6.1, 6.2, 6.3, 6.4, 6.7, 6.8, 6.10
+-- Remaining manuscript obligations are listed in docs/ten-tracks.json.
 
 -- Replay actual factor multiplicities after explicit inverse-index transport.
 
@@ -43,3 +45,73 @@ theorem lattice_chain_graded_equiv
 
 end
 end PaperIII.Revised62
+
+namespace PaperIII.SectionStalkTower
+open CategoryTheory AlgebraicGeometry EtaleStalkReduction SectionStalkAction SectionStalkGroup
+noncomputable section
+universe u
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] stalkModuleLimits stalkModuleColimits bigSiteSheafify
+variable (U : Scheme.{u}) (K Ω : Type u) [Field K] [Field Ω] [IsSepClosed Ω]
+    [Algebra K Ω] (ξ : Spec (CommRingCat.of K) ⟶ U) (R : Type (u+1)) [CommRing R]
+
+variable (S : ℕ → Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R))
+    (r : ∀ n, S (n+1) ⟶ S n)
+
+
+-- At level zero every section lifts to the inverse limit of a
+-- surjective tower. No equivariant choice of lifts is assumed.
+theorem first_stalk_surjective
+    (hs : ∀ n, Function.Surjective (stalkTransition U K Ω ξ R S r n)) :
+    Function.Surjective (limitProjection U K Ω ξ R S r 0) := by
+  classical
+  intro x
+  let a : ∀ n, Fiber U K Ω ξ R S n :=
+    Nat.rec (motive := fun n => Fiber U K Ω ξ R S n) x
+      (fun n y => Classical.choose (hs n y))
+  have ha : ∀ n, stalkTransition U K Ω ξ R S r n (a (n+1)) = a n :=
+    fun n => Classical.choose_spec (hs n (a n))
+  exact ⟨⟨a,ha⟩,rfl⟩
+
+-- The quotient by the first projection kernel is canonical and equivariant.
+-- Identifying the kernel with the maximal-ideal multiple is a separate step.
+theorem first_stalk_quotient
+    (hs : ∀ n, Function.Surjective (stalkTransition U K Ω ξ R S r n)) :
+    let p := limitProjection U K Ω ξ R S r 0
+    ∃ e : (↥(stalkLimit U K Ω ξ R S r) ⧸ p.ker) ≃ₗ[R] Fiber U K Ω ξ R S 0,
+      (∀ x, e (Submodule.Quotient.mk x) = p x) ∧
+      ∀ σ x, e (Submodule.Quotient.mk (limitRepresentation U K Ω ξ R S r σ x)) =
+        sectionStalkRepresentation U K Ω ξ R (S 0) σ (e (Submodule.Quotient.mk x)) := by
+  let p := limitProjection U K Ω ξ R S r 0
+  have hp := first_stalk_surjective U K Ω ξ R S r hs
+  refine ⟨p.quotKerEquivOfSurjective hp,fun x => ?_,?_⟩
+  · rfl
+  · intro σ x
+    rw [LinearMap.quotKerEquivOfSurjective_apply_mk,
+        LinearMap.quotKerEquivOfSurjective_apply_mk]
+    rfl
+
+end
+end PaperIII.SectionStalkTower
+
+namespace PaperIII.Triple61
+open ManuscriptFields Manuscript15IntegralTriple LemmaMonodromy
+
+theorem labelled_triple_order (N m : ℕ) [NeZero N] (hN : 3 ≤ N) (hm : m.Coprime N) :
+    let f := (ActualCyclotomicLabels.labelledEmbedding N m hm).toRingHom
+    let t := root N ^ m + (root N)⁻¹ ^ m
+    ArchiveAdmissible.AdmissibleTriple (ArchiveAdmissible.standardTriple (realTrace N m)) ∧
+    (U0 : Matrix (Fin 2) (Fin 2) (real N)).map f = U0 ∧
+    (U1 (realTrace N 1)).map f = U1 t ∧
+    (Uinf (realTrace N 1)).map f = Uinf t ∧
+    orderOf ((Uinf (realTrace N 1)).map f) = N := by
+  let f := (ActualCyclotomicLabels.labelledEmbedding N m hm).toRingHom
+  obtain ⟨h0,h1,hi⟩ := PriorityAdmissible.labelled_triple_comparison
+    f (realTrace N 1) (root N ^ m + (root N)⁻¹ ^ m) (real_trace_embedding N m hm)
+  refine ⟨real_trace_admissible N m hN hm,h0,h1,hi,?_⟩
+  rw [hi]
+  exact PriorityAdmissible.exact_infinity_order hN (root_primitive N) hm
+
+end PaperIII.Triple61

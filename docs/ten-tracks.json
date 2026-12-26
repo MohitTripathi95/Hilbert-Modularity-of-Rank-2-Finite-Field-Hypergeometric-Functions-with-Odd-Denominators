@@ -3,25 +3,46 @@
     "name": "Descent and finite groups",
     "statements": [
       "2.10",
+      "6.6",
       "6.11",
+      "7.9",
       "8.3"
     ],
-    "next": "Split 2.10 into semisimplification, continuity and the cyclotomic application. Prove 6.11 by solving the two trace equations. For 8.3 bound the stabilizer of the unordered eigenline pair.",
-    "baseline": "RevisedSemisimpleRestriction"
+    "next": "Identify the geometric image after adjoining constants and prove the rational thin exceptional set by Hilbert irreducibility.",
+    "baseline": "RevisedSemisimpleRestriction",
+    "priority21": [
+      "6.6"
+    ],
+    "deep": [],
+    "candidates": [
+      "PaperIII.Cover66.specialize_over_constants",
+      "PaperIII.Cover66.specialize_irreducible"
+    ]
   },
   "Track02": {
     "name": "Lattices and specialization",
     "statements": [
-      "6.2",
       "6.1",
+      "6.2",
       "6.3",
       "6.4",
-      "6.6",
       "6.7",
-      "6.8"
+      "6.8",
+      "6.10"
     ],
-    "next": "Compare adjacent stable lattices by exact sequences and cancel their common composition factors. Check scalar extension to the common residue field. Build the finite cover argument independently.",
-    "baseline": "RevisedStableLatticeBases"
+    "next": "Match actual local conjugacy classes for 6.1. Identify the first stalk kernel with the maximal ideal multiple in the lisse tower and apply the verified common-lattice comparison only after the adic replay passes.",
+    "baseline": "RevisedStableLatticeBases",
+    "priority21": [
+      "6.1"
+    ],
+    "deep": [
+      "6.3"
+    ],
+    "candidates": [
+      "PaperIII.SectionStalkTower.first_stalk_surjective",
+      "PaperIII.SectionStalkTower.first_stalk_quotient",
+      "PaperIII.Triple61.labelled_triple_order"
+    ]
   },
   "Track03": {
     "name": "Compatible systems",
@@ -31,27 +52,55 @@
       "2.3",
       "2.4",
       "2.5",
+      "2.6",
       "2.11",
       "2.12"
     ],
-    "next": "Fix normalization once. Separate determinant, labelled weights, oddness and the CM case.",
-    "baseline": "FinalOddness"
+    "next": "Verify effective cohomological normalization and local reciprocity, construct the ray class factorization, and prove smooth proper base change and the rank-two projector identification.",
+    "baseline": "FinalOddness",
+    "priority21": [
+      "2.1",
+      "2.3",
+      "2.5"
+    ],
+    "deep": [
+      "2.4"
+    ],
+    "candidates": [
+      "PaperIII.Compatible24.zero_weights_on_units",
+      "PaperIII.Compatible24.corrected_det_order",
+      "PaperIII.Compatible24.lattice_projector_split",
+      "PaperIII.Compatible24.symmetric_jacobi"
+    ]
   },
   "Track04": {
     "name": "Automorphic inputs",
     "statements": [
       "2.8",
       "2.9",
+      "7.8",
+      "7.10",
       "B.1",
-      "B.2",
-      "7.10"
+      "B.2"
     ],
-    "next": "Check actual attached representations, twisting and cyclic base change. Inventory unformalized external results explicitly.",
-    "baseline": "AlgebraicTracePromotion"
+    "next": "Construct the attached representations of the given Hilbert eigenform with the stated local factors. Prove automorphic and residual twisting, then cuspidal base change.",
+    "baseline": "AlgebraicTracePromotion",
+    "priority21": [
+      "2.8"
+    ],
+    "deep": [
+      "2.9"
+    ],
+    "candidates": [
+      "PaperIII.Advance29.untwist",
+      "PaperIII.Advance29.trace_from_local_factor",
+      "PaperIII.Advance29.promote_from_local_factors"
+    ]
   },
   "Track05": {
     "name": "Euler congruences",
     "statements": [
+      "2.7",
       "3.1",
       "3.3",
       "3.4",
@@ -60,8 +109,21 @@
       "3.7",
       "3.8"
     ],
-    "next": "Separate character sums from geometric Frobenius, descent and comparison. Check all normalization characters.",
-    "baseline": "EulerOpenPointRealization"
+    "next": "Complete the Jacobi sum bijection and orthogonality. Identify the geometric Frobenius operator and prove the fixed-point formula on the proper model, including the boundary.",
+    "baseline": "EulerOpenPointRealization",
+    "priority21": [
+      "3.1",
+      "3.3"
+    ],
+    "deep": [
+      "3.7"
+    ],
+    "candidates": [
+      "PaperIII.Mixed31.jacobi_substitution",
+      "PaperIII.Mixed31.mixed_reduction",
+      "PaperIII.Mixed37.inverse_weight_sum",
+      "PaperIII.Mixed37.character_trace_of_counts"
+    ]
   },
   "Track06": {
     "name": "Unconditional modularity",
@@ -74,56 +136,97 @@
       "4.6",
       "4.7"
     ],
-    "next": "Start 4.3 alongside 4.2. Check the upper and lower quarter cases separately. Combine 4.2 and 4.6 only after both close.",
-    "baseline": "AlgebraicTwistPromotion"
+    "next": "Check the MPVT hypotheses including the quarter-point auxiliary local representation. Prove the motivic reflection, CM case and both modularity lifts before combining the exceptional cases.",
+    "baseline": "AlgebraicTwistPromotion",
+    "priority21": [],
+    "deep": [],
+    "candidates": [
+      "PaperIII.RevisedModularity.reflection_reduction",
+      "PaperIII.RevisedModularity.quarter_auxiliary_prime",
+      "PaperIII.RevisedModularity.primary_pair_reduction"
+    ]
   },
   "Track07": {
     "name": "Trace formulas",
     "statements": [
-      "5.1",
-      "1.1"
+      "1.1",
+      "5.1"
     ],
-    "next": "Separate the signed inert trace from the trace of the square. Audit the proof of 1.1 separately from the use of its notation in 5.1.",
-    "baseline": "RevisedInertFibreCount"
+    "next": "Match the actual inert fixed points to the norm fibre and check the descent sign. Derive the Hecke formula over all residue extensions.",
+    "baseline": "RevisedInertFibreCount",
+    "priority21": [],
+    "deep": [],
+    "candidates": [
+      "PaperIII.Inert51.inert_projected_sum",
+      "PaperIII.Inert51.inert_power_step"
+    ]
   },
   "Track08": {
     "name": "Reduction paths",
     "statements": [
-      "7.1",
       "1.2",
+      "1.5",
+      "7.1",
       "7.2",
       "7.3",
-      "9.1",
-      "1.5"
+      "9.1"
     ],
-    "next": "Prove one edge, then path induction. Check deep cusp inputs and the infinite family separately.",
-    "baseline": "CyclotomicEulerEdge"
+    "next": "Supply the effective common-prime trace formulas and density, then verify the automorphic edge lifting hypotheses. Keep 7.2 conditional on its path.",
+    "baseline": "CyclotomicEulerEdge",
+    "priority21": [],
+    "deep": [
+      "7.1"
+    ],
+    "candidates": [
+      "PaperIII.Edge71.semisimple_edge_twist"
+    ]
   },
   "Track09": {
     "name": "Terminal cases and thin sets",
     "statements": [
+      "1.3",
+      "7.4",
       "7.5",
       "7.6",
       "7.7",
       "7.11",
       "7.12",
-      "7.13",
-      "1.3"
+      "7.13"
     ],
-    "next": "Work on the denominator-three trace comparison and denominator-five trace field independently. Use 6.7 for 7.12.",
-    "baseline": "LevelFiveCoefficientRealization"
+    "next": "Identify the actual level-three elliptic traces and the level-five GPRV descent, Frobenius trace field and dense reduction data, then specialize the invariant-line covers.",
+    "baseline": "LevelFiveCoefficientRealization",
+    "priority21": [
+      "7.5"
+    ],
+    "deep": [
+      "7.11"
+    ],
+    "candidates": [
+      "PaperIII.Terminal.bcm_affine_card",
+      "PaperIII.Terminal.five_field_and_residue"
+    ]
   },
   "Track10": {
     "name": "Large image and exceptional fibres",
     "statements": [
+      "1.4",
       "8.1",
+      "8.2",
       "8.4",
       "8.5",
       "8.6",
-      "8.7",
-      "1.4"
+      "8.7"
     ],
-    "next": "Verify finite point counts independently of the link to the actual representations. Check all six fibres and all required primes.",
-    "baseline": "ParallelPointCounts"
+    "next": "Prove or locate the exact FGMR image classification, construct the ramified quadratic twist, verify the six fibres and link the finite computations to the actual elliptic representations.",
+    "baseline": "ParallelPointCounts",
+    "priority21": [
+      "8.4"
+    ],
+    "deep": [],
+    "candidates": [
+      "PaperIII.Large85.index_five_reduction",
+      "PaperIII.Large85.abelian_restriction",
+      "PaperIII.Large85.twist_stable_iff"
+    ]
   }
 }

@@ -1,3 +1,6 @@
 import PaperIII.Track06
 #print axioms PaperIII.AlgebraicTwistPromotion.compatible_algebraic_twist
 #print axioms PaperIII.RevisedModularity.mpvt_reflection_obstruction
+#print axioms PaperIII.RevisedModularity.reflection_reduction
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_prime
+#print axioms PaperIII.RevisedModularity.primary_pair_reduction

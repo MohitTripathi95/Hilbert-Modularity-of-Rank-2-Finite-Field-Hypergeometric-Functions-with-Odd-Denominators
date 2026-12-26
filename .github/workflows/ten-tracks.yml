@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/ten-tracks.yml'
       - 'docs/ten-tracks.json'
+      - 'docs/statement-register-revised-20261220.csv'
       - 'PaperIII/Track[0-9][0-9].lean'
       - 'PaperIII/Audit_Track[0-9][0-9].lean'
   workflow_dispatch:
@@ -28,9 +29,22 @@ jobs:
           assert sorted(tracks)==[f'Track{i:02d}' for i in range(1,11)]
           rows=list(csv.DictReader(open('docs/statement-register-revised-20261220.csv')))
           numbers=[n for t in tracks.values() for n in t['statements']]
-          assert len(rows)==64 and len(numbers)==len(set(numbers))
-          assert set(numbers) <= {r['number'] for r in rows}
-          assert all(r['number'] in numbers or r['status'].startswith('certified') for r in rows)
+          registered={r['number'] for r in rows if r['status'].startswith('certified')}
+          assert len(rows)==len(set(numbers))==len(numbers)==64
+          assert set(numbers)=={r['number'] for r in rows}
+          for key,targets in [('priority21','2.1 2.3 2.5 2.8 3.1 3.3 6.1 6.6 7.5 8.4'),
+                              ('deep','2.4 2.9 3.7 6.3 7.1 7.11')]:
+              assert sorted(n for t in tracks.values() for n in t[key])==sorted(targets.split())
+          report=['## Paper III manuscript coverage',
+                  f'{len(registered)}/64 registered. The next milestone is 21/64. Job results cover supporting declarations only.',
+                  '', '| Track | Statements | Priority to 21 | Deep | Candidate count |','|---|---|---|---|---|']
+          for m,t in tracks.items():
+              assert set(t['priority21']+t['deep']) <= set(t['statements'])
+              names=[l.split()[2] for l in open(f'PaperIII/Audit_{m}.lean') if l.startswith('#print axioms ')]
+              assert len(set(names))==len(names) and t['candidates'] and set(t['candidates']) <= set(names), m
+              report.append('| '+' | '.join([m,', '.join(t['statements']),', '.join(t['priority21']),', '.join(t['deep']),str(len(t['candidates']))])+' |')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as stream:
+              print(*report,sep='\n',file=stream)
           before=os.environ.get('BEFORE')
           paths=[]
           if before and subprocess.call(['git','cat-file','-e',before])==0:
@@ -38,6 +52,7 @@ jobs:
           selected=[m for m in tracks if any(p in paths for p in (f'PaperIII/{m}.lean',f'PaperIII/Audit_{m}.lean'))]
           if not selected or any(p.startswith(('.github/','docs/')) for p in paths):
               selected=list(tracks)
+          selected.sort(key=lambda m: (not tracks[m]['deep'],not tracks[m]['priority21'],m))
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:
               print('modules='+json.dumps(selected),file=out)
           PY
@@ -91,7 +106,7 @@ jobs:
           lake build "+PaperIII.$MODULE" 2>&1 | tee build.txt
           lake env lean "PaperIII/Audit_$MODULE.lean" 2>&1 | tee audit.txt
           python3 - <<'PY'
-          import os,re
+          import json,os,re
           s=open('audit.txt').read()
           allowed={'propext','Classical.choice','Quot.sound'}
           entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
@@ -107,12 +122,22 @@ jobs:
           for entry in entries:
               bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
               if bad: raise SystemExit(f'Unapproved axioms: {bad}')
+          module=os.environ['MODULE']
+          track=json.load(open('docs/ten-tracks.json'))[module]
+          with open('checked.json','w') as f:
+              json.dump(dict(commit=os.environ['GITHUB_SHA'],module=module,names=printed,
+                             priority21=track['priority21'],deep=track['deep'],
+                             candidates=track['candidates']),f,indent=2)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              print(f"Checked {len(printed)} declarations in {module}. No certificate was issued by this job.",file=f)
+              print(track['next'],file=f)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ten-${{ matrix.module }}-${{ matrix.replay }}
           path: |
+            checked.json
             audit.txt
             build.txt
             replay-head.txt
