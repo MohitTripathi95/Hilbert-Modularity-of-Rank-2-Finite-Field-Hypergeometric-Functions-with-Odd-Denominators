@@ -118,7 +118,9 @@ theorem mixedEuler_open [CharZero K] (A C : MulChar F K) (ψ : AddChar F K)
   simp_rw [pair_orthogonality A C t ht]
   let P := fun p : F × F => p.1 ≠ 0 ∧ 1-p.1 ≠ 0 ∧ t*p.1*p.2 = (1-p.1)*(1-p.2)
   let w := fun p : F × F => A (p.1/p.2) * C ((1-p.2)/(1-p.1))
-  have hs := Finset.sum_subtype (p := P) (Finset.univ.filter P)
+  letI : DecidablePred P := fun x => by unfold P; infer_instance
+  have hs := Finset.sum_subtype (p := P) (F := inferInstanceAs (Fintype (JacobiPoint t)))
+    (Finset.univ.filter P)
     (by intro x; simp) (fun x => w x * ((Fintype.card F : K)-1))
   rw [Finset.sum_filter] at hs
   refine hs.trans ?_
