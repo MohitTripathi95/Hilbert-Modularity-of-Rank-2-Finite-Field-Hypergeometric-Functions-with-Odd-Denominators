@@ -243,3 +243,5 @@ import PaperIII.RevisedProof62
 import PaperIII.LatticeTransport
 import PaperIII.LatticeMatching
 import PaperIII.IndexFiveCentralizer
+import PaperIII.LatticeConclusion
+import PaperIII.IndexFiveConclusion
