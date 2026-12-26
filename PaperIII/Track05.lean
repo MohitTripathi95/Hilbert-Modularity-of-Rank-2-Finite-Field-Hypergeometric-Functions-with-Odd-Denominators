@@ -1,3 +1,4 @@
+import PaperIII.FullOrthogonality
 import PaperIII.MixedJacobi31
 
 namespace PaperIII.Mixed31
@@ -63,6 +64,115 @@ theorem mixedEuler_jacobi [Fintype (MulChar F K)]
   intro χ _
   rw [paired_gauss A C χ ψ hp hq hne ha hc, mixed_denominator A C ψ hp hψ hne ha hc]
   field_simp [scale,hq] <;> ring
+
+-- Expand both Jacobi sums before interchanging the two finite sums.
+theorem pair_expansion (A C χ : MulChar F K) (t : F) :
+    jacobiSum (A*χ) (C⁻¹*χ⁻¹) * jacobiSum (A⁻¹*χ) (C*χ⁻¹) * χ t =
+    ∑ p : F × F, (A (p.1/p.2) * C ((1-p.2)/(1-p.1))) *
+      (χ⁻¹ (((1-p.1)*(1-p.2))/(p.1*p.2)) * χ t) := by
+  unfold jacobiSum
+  rw [Fintype.sum_prod_type]
+  simp only [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [Finset.mul_sum, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro y _
+  simp only [MulChar.mul_apply, MulChar.inv_apply', div_eq_mul_inv, mul_inv_rev,
+    inv_inv, map_mul]
+  ring
+
+variable [Fintype (MulChar F K)] [HasEnoughRootsOfUnity K (Monoid.exponent Fˣ)]
+
+theorem pair_orthogonality (A C : MulChar F K) (t : F) (ht : t ≠ 0) (x y : F) :
+    (∑ χ : MulChar F K, (A (x/y) * C ((1-y)/(1-x))) *
+      (χ⁻¹ (((1-x)*(1-y))/(x*y)) * χ t)) =
+      if x ≠ 0 ∧ 1-x ≠ 0 ∧ t*x*y = (1-x)*(1-y) then
+        A (x/y) * C ((1-y)/(1-x)) * ((Fintype.card F : K)-1) else 0 := by
+  rw [← Finset.mul_sum, full_character_orthogonality t ht]
+  by_cases hx : x = 0
+  · simp [hx, MulChar.map_zero]
+  by_cases ho : 1-x = 0
+  · simp [ho, MulChar.map_zero]
+  by_cases hy : y = 0
+  · simp [hy, MulChar.map_zero]
+  have he : (1-x)*(1-y)/(x*y) = t ↔ t*x*y = (1-x)*(1-y) := by
+    rw [div_eq_iff (mul_ne_zero hx hy), ← mul_assoc, eq_comm]
+  simp [he, hx, ho, mul_ite]
+
+theorem mixedEuler_open [CharZero K] (A C : MulChar F K) (ψ : AddChar F K)
+    (t : F) (ht : t ≠ 0) (hp : ψ.IsPrimitive) (hψ : ψ ≠ 1)
+    (hne : A ≠ C) (n m : ℕ) (hn : Odd n) (hm : Odd m) (ha : A^n = 1) (hc : C^m = 1) :
+    mixedEuler A C ψ t =
+    -(∑ u : JacobiParameter t, A (u.val*(1-t*u.val)/(1-u.val)) *
+      C (t*u.val*(1-u.val)/(1-t*u.val))) := by
+  have hq : (Fintype.card F : K) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  have h1 : (1 : K) ≠ (Fintype.card F : K) := by
+    exact_mod_cast (ne_of_lt (Fintype.one_lt_card (α := F)))
+  rw [mixedEuler_jacobi A C ψ t hp hψ hq hne
+        (odd_order_character_neg_one A n hn ha) (odd_order_character_neg_one C m hm hc),
+      ← jacobi_character_sum t A C n m hn hm ha hc]
+  apply (div_eq_iff (sub_ne_zero.mpr h1)).2
+  simp_rw [pair_expansion]
+  rw [Finset.sum_comm]
+  simp_rw [pair_orthogonality A C t ht]
+  let P := fun p : F × F => p.1 ≠ 0 ∧ 1-p.1 ≠ 0 ∧ t*p.1*p.2 = (1-p.1)*(1-p.2)
+  let w := fun p : F × F => A (p.1/p.2) * C ((1-p.2)/(1-p.1))
+  have hs := Finset.sum_subtype (p := P) (Finset.univ.filter P)
+    (by intro x; simp) (fun x => w x * ((Fintype.card F : K)-1))
+  rw [Finset.sum_filter] at hs
+  refine hs.trans ?_
+  rw [← Finset.sum_mul]
+  change (∑ p : JacobiPoint t, w p.val) * ((Fintype.card F : K)-1) =
+    -(∑ p : JacobiPoint t, w p.val) * (1-(Fintype.card F : K))
+  ring
+
+variable {R k : Type*} [CommRing R] [Field k]
+
+def integralEuler (A C : MulChar F R) (t : F) : R :=
+  -(∑ u : JacobiParameter t, A (u.val*(1-t*u.val)/(1-u.val)) *
+    C (t*u.val*(1-u.val)/(1-t*u.val)))
+
+theorem map_integralEuler (f : R →+* k) (A C : MulChar F R) (t : F) :
+    f (integralEuler A C t) = integralEuler (A.ringHomComp f) (C.ringHomComp f) t := by
+  simp only [integralEuler, map_neg, map_sum, map_mul, MulChar.ringHomComp_apply]
+
+theorem reduce_ratio (red : R →+* k) (p a : ℕ) [Fact p.Prime] [CharP k p]
+    (A B : MulChar F R) (h : (B*A⁻¹)^(p^a) = 1) :
+    B.ringHomComp red = A.ringHomComp red := by
+  have he : (B*A⁻¹).ringHomComp red = 1 := by
+    apply MulChar.ext
+    intro x
+    rw [MulChar.one_apply_coe]
+    apply primePowerRoot_eq_one p a
+    rw [← MulChar.pow_apply_coe, MulChar.ringHomComp_pow, h,
+      MulChar.ringHomComp_one, MulChar.one_apply_coe]
+  rw [MulChar.ringHomComp_mul, ← MulChar.ringHomComp_inv] at he
+  exact mul_inv_eq_one.mp he
+
+-- Give integral representatives of both normalized Gauss sums and
+-- compare them under any residue map of the requested characteristic.
+theorem mixedEuler_congruence [CharZero K] (ι : R →+* K) (red : R →+* k)
+    (p a b : ℕ) [Fact p.Prime] [CharP k p]
+    (A C B D : MulChar F R) (ψ : AddChar F K) (t : F) (ht : t ≠ 0)
+    (hp : ψ.IsPrimitive) (hψ : ψ ≠ 1)
+    (hne : A.ringHomComp ι ≠ C.ringHomComp ι)
+    (hne' : B.ringHomComp ι ≠ D.ringHomComp ι)
+    (n m r s : ℕ) (hn : Odd n) (hm : Odd m) (hr : Odd r) (hs : Odd s)
+    (ha : A^n = 1) (hc : C^m = 1) (hb : B^r = 1) (hd : D^s = 1)
+    (hab : (B*A⁻¹)^(p^a) = 1) (hcd : (D*C⁻¹)^(p^b) = 1) :
+    mixedEuler (A.ringHomComp ι) (C.ringHomComp ι) ψ t = ι (integralEuler A C t) ∧
+    mixedEuler (B.ringHomComp ι) (D.ringHomComp ι) ψ t = ι (integralEuler B D t) ∧
+    red (integralEuler A C t) = red (integralEuler B D t) := by
+  have liftPow (X : MulChar F R) (d : ℕ) (h : X^d = 1) : X.ringHomComp ι ^ d = 1 := by
+    rw [MulChar.ringHomComp_pow, h, MulChar.ringHomComp_one]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [map_integralEuler]
+    exact mixedEuler_open _ _ ψ t ht hp hψ hne n m hn hm (liftPow A n ha) (liftPow C m hc)
+  · rw [map_integralEuler]
+    exact mixedEuler_open _ _ ψ t ht hp hψ hne' r s hr hs (liftPow B r hb) (liftPow D s hd)
+  · rw [map_integralEuler, map_integralEuler, reduce_ratio red p a A B hab,
+        reduce_ratio red p b C D hcd]
 
 end
 end PaperIII.Mixed31
