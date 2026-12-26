@@ -29,3 +29,4 @@ import PaperIII.Track02
 #print axioms PaperIII.SectionStalkTower.first_stalk_uniformizer_quotient
 
 #print axioms PaperIII.SectionStalkTower.first_stalk_quotient_of_levelwise_presentations
+#print axioms PaperIII.Triple61.normal_form_of_infinity_eigenbasis

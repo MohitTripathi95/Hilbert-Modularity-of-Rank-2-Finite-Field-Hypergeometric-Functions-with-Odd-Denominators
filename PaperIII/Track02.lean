@@ -369,3 +369,56 @@ theorem first_stalk_quotient_of_levelwise_presentations
 
 end
 end PaperIII.SectionStalkTower
+
+namespace PaperIII.Triple61
+open LemmaMonodromy
+
+-- The two local eigenvectors at infinity rule out common fixed vectors.
+-- No irreducibility hypothesis or independent trace input is required.
+theorem normal_form_of_infinity_eigenbasis {K : Type*} [Field K]
+    {N m : ℕ} (hN : 3 ≤ N) (hm : m.Coprime N) {z : K} (hz : IsPrimitiveRoot z N)
+    (A B C : Module.End K (Fin 2 → K))
+    (hA : (A-1)^2 = 0) (hB : (B-1)^2 = 0) (hBne : B ≠ 1)
+    (hprod : A*B*C = 1) (b : Module.Basis (Fin 2) K (Fin 2 → K))
+    (h0 : C (b 0) = z^m • b 0) (h1 : C (b 1) = z⁻¹^m • b 1) :
+    ∃ e : Module.Basis (Fin 2) K (Fin 2 → K),
+      LinearMap.toMatrix e e A = U0 ∧
+      LinearMap.toMatrix e e B = U1 (z^m + z⁻¹^m) ∧
+      LinearMap.toMatrix e e C = Uinf (z^m + z⁻¹^m) := by
+  have ht : LinearMap.trace K (Fin 2 → K) C = z^m + z⁻¹^m := by
+    rw [LinearMap.trace_eq_matrix_trace K b]
+    simp [Matrix.trace, Fin.sum_univ_two, LinearMap.toMatrix_apply, h0, h1]
+  have hp : ∀ x, (A*B) (C x) = x := by
+    intro x
+    change (A*B*C) x = x
+    exact congrArg (fun f : Module.End K (Fin 2 → K) => f x) hprod
+  have hinj : Function.Injective (A*B) :=
+    LinearMap.injective_iff_surjective.mpr (fun x => ⟨C x, hp x⟩)
+  refine Manuscript15LocalRigidity.local_triple_normal_form A B C hA hB hBne ?_ hprod _ ht
+  intro v ha hb
+  have hc : C v = v := hinj ((hp v).trans (by rw [Module.End.mul_apply, hb, ha]))
+  have hn : z^m ≠ 1 := by
+    intro h
+    have he := (hz.pow_of_coprime m hm).eq_orderOf
+    rw [h, orderOf_one] at he
+    omega
+  have hi : z⁻¹^m ≠ 1 := by
+    rw [inv_pow]
+    intro h
+    apply hn
+    simpa only [inv_inv, inv_one] using congrArg (fun a : K => a⁻¹) h
+  have hv : b.repr v 0 • b 0 + b.repr v 1 • b 1 = v := by
+    simpa only [Fin.sum_univ_two] using b.sum_repr v
+  have he := congrArg C hv
+  rw [map_add, map_smul, map_smul, h0, h1, hc] at he
+  have hx : b.repr v 0 * z^m = b.repr v 0 := by
+    simpa [Finsupp.single_apply] using congrArg (fun w => b.repr w 0) he
+  have hy : b.repr v 1 * z⁻¹^m = b.repr v 1 := by
+    simpa [Finsupp.single_apply] using congrArg (fun w => b.repr w 1) he
+  have zero_of_mul (x y : K) (h : x*y = x) (hne : y ≠ 1) : x = 0 :=
+    (mul_eq_zero.mp (show x*(y-1) = 0 by rw [mul_sub, h, mul_one, sub_self])).resolve_right
+      (sub_ne_zero.mpr hne)
+  rw [zero_of_mul _ _ hx hn, zero_of_mul _ _ hy hi, zero_smul, zero_smul, add_zero] at hv
+  exact hv.symm
+
+end PaperIII.Triple61
