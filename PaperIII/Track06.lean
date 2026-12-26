@@ -1,3 +1,4 @@
+import Mathlib
 import PaperIII.CharacterReduction
 import PaperIII.AlgebraicTwistPromotion
 
@@ -73,3 +74,55 @@ theorem primary_pair_reduction {R k : Type*} [CommRing R] [Field k]
   · rw [mul_inv_rev,Units.val_mul,map_mul,hz _ hi,one_mul]
 
 end PaperIII.RevisedModularity
+namespace PaperIII.RevisedModularity
+
+-- MPVT v1, equation (4): the two choices of auxiliary root at each
+-- quarter point are reciprocal and neither is a root of unity.
+-- This verifies the nonvanishing required to define k, not its local valuation.
+theorem quarter_auxiliary_roots (t : ℝ) (ht : t = 1/4 ∨ t = 3/4) :
+    ∃ a b : ℝ, a*b = 1 ∧ a+b = 2-4/t ∧
+      ∀ n : ℕ, n ≠ 0 → a^n - 1 ≠ 0 ∧ b^n - 1 ≠ 0 := by
+  have finish (a b : ℝ) (hp : a*b = 1) (hs : a+b = 2-4/t)
+      (ha : a < -1) :
+      ∃ a b : ℝ, a*b = 1 ∧ a+b = 2-4/t ∧
+        ∀ n : ℕ, n ≠ 0 → a^n - 1 ≠ 0 ∧ b^n - 1 ≠ 0 := by
+    refine ⟨a,b,hp,hs,?_⟩
+    have hab : 1 < |a| := by rw [abs_of_neg (by linarith : a < 0)]; linarith
+    have hge (j : ℕ) : 1 ≤ |a|^j := by
+      induction j with
+      | zero => simp
+      | succ j ih =>
+        rw [pow_succ]
+        nlinarith [mul_nonneg (sub_nonneg.mpr ih) (sub_nonneg.mpr hab.le)]
+    intro n hn
+    have hlt : 1 < |a|^n := by
+      cases n with
+      | zero => exact (hn rfl).elim
+      | succ j =>
+        rw [pow_succ]
+        nlinarith [mul_nonneg (sub_nonneg.mpr (hge j)) (sub_nonneg.mpr hab.le)]
+    have hna : a^n ≠ 1 := by
+      intro eq
+      rw [← abs_pow,eq,abs_one] at hlt
+      exact (lt_irrefl 1) hlt
+    have hnb : b^n ≠ 1 := by
+      intro eq
+      have h : a^n*b^n = 1 := by rw [← mul_pow,hp,one_pow]
+      rw [eq,mul_one] at h
+      exact hna h
+    exact ⟨sub_ne_zero.mpr hna,sub_ne_zero.mpr hnb⟩
+  rcases ht with ht | ht
+  · have hsq : (Real.sqrt 3)^2 = 3 := Real.sq_sqrt (by norm_num)
+    apply finish (-7-4*Real.sqrt 3) (-7+4*Real.sqrt 3)
+    · nlinarith [hsq]
+    · rw [ht]
+      ring
+    · nlinarith [Real.sqrt_nonneg 3]
+  · apply finish (-3) (-1/3)
+    · norm_num
+    · rw [ht]
+      norm_num
+    · norm_num
+
+end PaperIII.RevisedModularity
+

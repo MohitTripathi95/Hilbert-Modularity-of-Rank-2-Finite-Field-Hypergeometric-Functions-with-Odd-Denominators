@@ -23,3 +23,5 @@ import PaperIII.Track02
 #print axioms PaperIII.Revised62.residue_equivalence
 #print axioms PaperIII.Revised62.adic_graded_comparison
 #print axioms PaperIII.Revised62.generic_adic_graded_comparison
+#print axioms PaperIII.SectionStalkTower.first_stalk_kernel_uniformizer
+

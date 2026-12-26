@@ -1835,3 +1835,5 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Mixed31.map_integralEuler
 #print axioms PaperIII.Mixed31.reduce_ratio
 #print axioms PaperIII.Mixed31.mixedEuler_congruence
+#print axioms PaperIII.Terminal.bcm_point_card_dvd_three
+

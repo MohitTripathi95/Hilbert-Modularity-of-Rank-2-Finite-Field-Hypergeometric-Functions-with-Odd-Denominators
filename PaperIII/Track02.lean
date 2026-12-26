@@ -120,3 +120,61 @@ end PaperIII.Triple61
 
 -- Replay the definitional arithmetic specialization and generic residue comparison.
 -- Use explicit dependent product modules for both residue actions.
+namespace PaperIII.SectionStalkTower
+open CategoryTheory AlgebraicGeometry EtaleStalkReduction SectionStalkAction SectionStalkGroup
+noncomputable section
+universe u
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] stalkModuleLimits stalkModuleColimits bigSiteSheafify
+variable (U : Scheme.{u}) (K Ω : Type u) [Field K] [Field Ω] [IsSepClosed Ω]
+    [Algebra K Ω] (ξ : Spec (CommRingCat.of K) ⟶ U) (R : Type (u+1)) [CommRing R]
+variable (S : ℕ → Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R))
+    (r : ∀ n, S (n+1) ⟶ S n)
+
+-- Lemma 6.3: finite-level division, unique after transition, supplies
+-- compatible divisions in the actual inverse stalk limit. The two
+-- finite-level division hypotheses must come from the lisse adic system.
+theorem first_stalk_kernel_uniformizer
+    (π : R)
+    (hkill : ∀ x : Fiber U K Ω ξ R S 0, π • x = 0)
+    (hdiv : ∀ x : stalkLimit U K Ω ξ R S r,
+      limitProjection U K Ω ξ R S r 0 x = 0 →
+      ∀ n, ∃ a : Fiber U K Ω ξ R S (n+1), π • a = x.1 (n+1))
+    (hunique : ∀ n (a b : Fiber U K Ω ξ R S (n+1)),
+      π • a = π • b →
+      stalkTransition U K Ω ξ R S r n a = stalkTransition U K Ω ξ R S r n b) :
+    (limitProjection U K Ω ξ R S r 0).ker =
+      LinearMap.range (π • (LinearMap.id :
+        stalkLimit U K Ω ξ R S r →ₗ[R] stalkLimit U K Ω ξ R S r)) := by
+  classical
+  apply le_antisymm
+  · intro x hx
+    have hx0 : limitProjection U K Ω ξ R S r 0 x = 0 := hx
+    let a (n : ℕ) : Fiber U K Ω ξ R S (n+1) := Classical.choose (hdiv x hx0 n)
+    have ha (n : ℕ) : π • a n = x.1 (n+1) :=
+      Classical.choose_spec (hdiv x hx0 n)
+    have hcompat (n : ℕ) :
+        stalkTransition U K Ω ξ R S r n
+          (stalkTransition U K Ω ξ R S r (n+1) (a (n+1))) =
+        stalkTransition U K Ω ξ R S r n (a n) := by
+      apply hunique n
+      rw [← map_smul, ha (n+1), x.2 (n+1), ha n]
+    let y : stalkLimit U K Ω ξ R S r :=
+      ⟨fun n => stalkTransition U K Ω ξ R S r n (a n), hcompat⟩
+    refine ⟨y,?_⟩
+    change π • y = x
+    apply Subtype.ext
+    funext n
+    change π • stalkTransition U K Ω ξ R S r n (a n) = x.1 n
+    rw [← map_smul,ha n,x.2 n]
+  · intro x hx
+    obtain ⟨y,rfl⟩ := hx
+    change limitProjection U K Ω ξ R S r 0 (π • y) = 0
+    rw [map_smul]
+    exact hkill _
+
+end
+end PaperIII.SectionStalkTower
+
