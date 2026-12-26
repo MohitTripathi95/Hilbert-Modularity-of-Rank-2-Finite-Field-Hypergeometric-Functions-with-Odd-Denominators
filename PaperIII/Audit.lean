@@ -1847,3 +1847,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 #print axioms PaperIII.SectionStalkTower.first_stalk_uniformizer_quotient
 #print axioms PaperIII.RevisedModularity.quarter_dvr_valuation
+
+#print axioms PaperIII.SectionStalkTower.first_stalk_quotient_of_levelwise_presentations
+#print axioms PaperIII.RevisedModularity.quarter_dvr_root_construction
