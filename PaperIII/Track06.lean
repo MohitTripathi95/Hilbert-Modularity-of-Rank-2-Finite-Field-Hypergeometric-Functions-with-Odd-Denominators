@@ -263,14 +263,20 @@ theorem quarter_dvr_root_construction {R : Type*} [CommRing R] [IsDomain R]
       dsimp [a,b]
       ring
     have hs : realMap a + realMap b = 2-4/t := by
-      rw [← map_add,hab,ht]
+      have h14 : realMap (14 : R) = 14 := by
+        simpa only [Nat.cast_ofNat] using (map_natCast realMap 14)
+      rw [← map_add,hab,ht,map_neg,h14]
       norm_num
     exact ⟨a,b,hp,hs,quarter_dvr_valuation realMap a b t (Or.inl ht) hp hs⟩
   · obtain ⟨u,hu⟩ := h3
     let a : R := -(u:R)
     let b : R := -((u⁻¹ : Rˣ):R)
     have hp : a*b = 1 := by simp [a,b]
-    have ha : realMap a = -3 := by simp [a,hu]
+    have ha : realMap a = -3 := by
+      change realMap (-(u : R)) = -3
+      rw [hu,map_neg]
+      exact congrArg Neg.neg (show realMap (3 : R) = 3 by
+        simpa only [Nat.cast_ofNat] using (map_natCast realMap 3))
     have hprod : realMap a * realMap b = 1 := by rw [← map_mul,hp,map_one]
     have hb : realMap b = -(1/3) := by
       rw [ha] at hprod
