@@ -6,3 +6,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.primary_pair_reduction
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_roots
 
+#print axioms PaperIII.RevisedModularity.auxiliary_residue_roots_ne_sign

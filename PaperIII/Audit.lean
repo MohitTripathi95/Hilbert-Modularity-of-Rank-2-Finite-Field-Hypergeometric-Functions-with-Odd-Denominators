@@ -1837,3 +1837,5 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Mixed31.mixedEuler_congruence
 #print axioms PaperIII.Terminal.bcm_point_card_dvd_three
 
+#print axioms PaperIII.SectionStalkTower.first_stalk_kernel_uniformizer
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_roots

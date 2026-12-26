@@ -126,3 +126,47 @@ theorem quarter_auxiliary_roots (t : ℝ) (ht : t = 1/4 ∨ t = 3/4) :
 
 end PaperIII.RevisedModularity
 
+
+namespace PaperIII.RevisedModularity
+
+-- MPVT Remark 4.1: on a good residual fibre, reciprocal roots
+-- of the auxiliary polynomial cannot specialize to either sign of one.
+theorem auxiliary_residue_roots_ne_sign {k : Type*} [Field k]
+    (t a b : k) (h2 : (2:k) ≠ 0) (ht : t ≠ 0) (ht1 : t ≠ 1)
+    (hp : a*b = 1) (hs : a+b = 2-4/t) :
+    a ≠ 0 ∧ b ≠ 0 ∧ a ≠ 1 ∧ a ≠ -1 ∧ b ≠ 1 ∧ b ≠ -1 := by
+  have h4 : (4:k) ≠ 0 := by
+    simpa only [show (2:k)*2 = 4 by ring] using mul_ne_zero h2 h2
+  have hsign (x y : k) (hxy : x*y = 1) (hxy' : x+y = 2-4/t) :
+      x ≠ 1 ∧ x ≠ -1 := by
+    constructor
+    · intro hx
+      have hy : y = 1 := by simpa [hx] using hxy
+      have he : (4:k)/t = 0 := by
+        rw [hx,hy] at hxy'
+        linear_combination hxy'
+      exact (div_ne_zero h4 ht) he
+    · intro hx
+      have hy : y = -1 := by
+        rw [hx] at hxy
+        linear_combination -hxy
+      have he : (4:k)/t = 4 := by
+        rw [hx,hy] at hxy'
+        linear_combination hxy'
+      have hmul : (4:k) = 4*t := (div_eq_iff ht).mp he
+      have hz : (4:k)*(t-1) = 0 := by linear_combination -hmul
+      exact ht1 (sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left h4))
+  have ha : a ≠ 0 := by
+    intro h
+    rw [h,zero_mul] at hp
+    exact zero_ne_one hp
+  have hb : b ≠ 0 := by
+    intro h
+    rw [h,mul_zero] at hp
+    exact zero_ne_one hp
+  obtain ⟨ha1,han⟩ := hsign a b hp hs
+  obtain ⟨hb1,hbn⟩ := hsign b a (by simpa [mul_comm] using hp)
+    (by simpa [add_comm] using hs)
+  exact ⟨ha,hb,ha1,han,hb1,hbn⟩
+
+end PaperIII.RevisedModularity

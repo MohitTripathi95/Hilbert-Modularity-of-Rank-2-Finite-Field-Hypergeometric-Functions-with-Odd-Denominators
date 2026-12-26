@@ -178,3 +178,70 @@ theorem first_stalk_kernel_uniformizer
 end
 end PaperIII.SectionStalkTower
 
+
+namespace PaperIII.SectionStalkTower
+open CategoryTheory AlgebraicGeometry EtaleStalkReduction SectionStalkAction SectionStalkGroup
+noncomputable section
+universe u
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] stalkModuleLimits stalkModuleColimits bigSiteSheafify
+variable (U : Scheme.{u}) (K Ω : Type u) [Field K] [Field Ω] [IsSepClosed Ω]
+    [Algebra K Ω] (ξ : Spec (CommRingCat.of K) ⟶ U) (R : Type (u+1)) [CommRing R]
+variable (S : ℕ → Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R))
+    (r : ∀ n, S (n+1) ⟶ S n)
+
+-- The actual stalk tower is compared with quotients of one torsion-free
+-- integral module. Derive finite-level division from the quotient kernels,
+-- rather than taking adic division and its uniqueness as separate inputs.
+-- Constructing these compatible presentations from the lisse sheaf remains open.
+theorem first_stalk_kernel_of_quotient_presentations
+    {M : Type (u+1)} [AddCommGroup M] [Module R M]
+    (π : R) (hinj : Function.Injective (fun m : M => π • m))
+    (f : ∀ n, M →ₗ[R] Fiber U K Ω ξ R S n)
+    (hsur : ∀ n, Function.Surjective (f n))
+    (hc : ∀ n m, stalkTransition U K Ω ξ R S r n (f (n+1) m) = f n m)
+    (hk : ∀ n m, f n m = 0 ↔ ∃ y : M, m = π^(n+1) • y) :
+    (limitProjection U K Ω ξ R S r 0).ker =
+      LinearMap.range (π • (LinearMap.id :
+        stalkLimit U K Ω ξ R S r →ₗ[R] stalkLimit U K Ω ξ R S r)) := by
+  apply first_stalk_kernel_uniformizer U K Ω ξ R S r π
+  · intro x
+    obtain ⟨m,rfl⟩ := hsur 0 x
+    rw [← map_smul]
+    exact (hk 0 (π • m)).2 ⟨m, by simp⟩
+  · intro x hx n
+    have hzero : ∀ j (m : M), f j m = x.1 j → f 0 m = 0 := by
+      intro j
+      induction j with
+      | zero =>
+        intro m hm
+        rw [hm]
+        exact hx
+      | succ j ih =>
+        intro m hm
+        apply ih m
+        rw [← hc j m, hm, x.2 j]
+    obtain ⟨m,hm⟩ := hsur (n+1) (x.1 (n+1))
+    obtain ⟨y,hy⟩ := (hk 0 m).1 (hzero (n+1) m hm)
+    refine ⟨f (n+1) y, ?_⟩
+    rw [← map_smul, ← hm]
+    congr 1
+    simpa using hy.symm
+  · intro n a b hab
+    obtain ⟨m,hm⟩ := hsur (n+1) (a-b)
+    have hz : f (n+1) (π • m) = 0 := by
+      rw [map_smul, hm, smul_sub, hab, sub_self]
+    obtain ⟨y,hy⟩ := (hk (n+1) (π • m)).1 hz
+    have hmy : m = π^(n+1) • y := by
+      apply hinj
+      rw [← mul_smul, ← pow_succ']
+      exact hy
+    have h0 : f n m = 0 := (hk n m).2 ⟨y,hmy⟩
+    have he := hc n m
+    rw [hm, map_sub, h0] at he
+    exact sub_eq_zero.mp he
+
+end
+end PaperIII.SectionStalkTower
