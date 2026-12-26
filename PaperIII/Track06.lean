@@ -588,9 +588,11 @@ theorem actualEulerReflectionRingHom {K : Type*} [Field K]
     (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K) :
     ∃ (d : openRootRing N m t)
       (f : openRootRing N m (1-t) →ₐ[K] openRootRing N m t),
-      (1-xCoordinate N m t)*d = 1 ∧
-      f (xCoordinate N m (1-t)) = -xCoordinate N m t*d ∧
-      f (yCoordinate N m (1-t)) = (-1)^m*yCoordinate N m t*d^2 := by
+      Mul.mul (1 - xCoordinate N m t) d = 1 ∧
+      f (xCoordinate N m (1-t)) =
+        Mul.mul (Neg.neg (xCoordinate N m t)) d ∧
+      f (yCoordinate N m (1-t)) =
+        Mul.mul (Mul.mul ((-1 : openRootRing N m t)^m) (yCoordinate N m t)) (d^2) := by
   let A := openRootRing N m t
   let x : A := xCoordinate N m t
   let y : A := yCoordinate N m t
