@@ -1819,3 +1819,5 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Revised62.adic_lattice_compact
 #print axioms PaperIII.Revised62.residue_scalar
 #print axioms PaperIII.Revised62.residue_equivalence
+#print axioms PaperIII.Terminal.bcm_discriminant
+#print axioms PaperIII.Terminal.bcm_actual_point_card

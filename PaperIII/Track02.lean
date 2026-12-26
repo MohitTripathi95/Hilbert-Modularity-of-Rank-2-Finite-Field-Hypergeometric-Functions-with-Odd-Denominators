@@ -117,3 +117,5 @@ theorem labelled_triple_order (N m : ℕ) [NeZero N] (hN : 3 ≤ N) (hm : m.Copr
   exact PriorityAdmissible.exact_infinity_order hN (root_primitive N) hm
 
 end PaperIII.Triple61
+
+-- Replay the definitional arithmetic specialization and generic residue comparison.

@@ -111,3 +111,24 @@ theorem bcm_actual_point_card {K : Type*} [Field K] [Fintype K]
 
 end
 end PaperIII.Terminal
+
+namespace PaperIII.Terminal
+open WeierstrassCurve
+noncomputable section
+
+-- The actual terminal model at t/27, excluding precisely the singular
+-- parameters and the characteristic where this parameterization is undefined.
+theorem bcm_parameter_point_card {K : Type*} [Field K] [Fintype K]
+    (t : K) (h27 : (27 : K) ≠ 0) (ht : t ≠ 0) (ht1 : t ≠ 1) :
+    (bcmWeierstrass (t/27)).Δ = (t/27)^3 * (1-t) ∧
+    Nat.card (bcmWeierstrass (t/27)).toAffine.Point =
+      Nat.card {p : K × K // p.2^2 + p.1*p.2 + p.2 = (t/27)*p.1^3} + 1 := by
+  have hm : (27 : K) * (t/27) = t := by
+    rw [mul_comm, div_mul_cancel₀ _ h27]
+  constructor
+  · rw [bcm_discriminant, hm]
+  · exact bcm_actual_point_card (t/27) (div_ne_zero ht h27)
+      (by rw [hm]; exact sub_ne_zero.mpr (Ne.symm ht1))
+
+end
+end PaperIII.Terminal

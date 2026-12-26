@@ -16,7 +16,11 @@ theorem paired_gauss (A C χ : MulChar F K) (ψ : AddChar F K)
     rw [mul_mul_mul_comm, mul_inv_cancel, mul_one]
   have e₂ : A⁻¹*χ*(C*χ⁻¹) = (A*C⁻¹)⁻¹ := by
     rw [mul_mul_mul_comm, mul_inv_cancel, mul_one, mul_inv_rev, inv_inv, mul_comm]
-  have hd' : (A*C⁻¹)⁻¹ ≠ 1 := by simpa using hd
+  have hd' : (A*C⁻¹)⁻¹ ≠ 1 := by
+    intro h
+    apply hd
+    have h' := congrArg (fun z : MulChar F K => z⁻¹) h
+    simpa only [inv_inv, inv_one] using h'
   have hsign : (A*C⁻¹) (-1) = 1 := by
     rw [MulChar.mul_apply, MulChar.inv_apply', inv_neg_one, ha, hc, one_mul]
   rw [jacobi_product_nontrivial _ _ ψ hq hp (show A*χ*(C⁻¹*χ⁻¹) ≠ 1 by rw [e₁]; exact hd),
