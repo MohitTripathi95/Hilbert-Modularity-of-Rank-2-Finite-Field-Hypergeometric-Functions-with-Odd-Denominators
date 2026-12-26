@@ -13,3 +13,5 @@ import PaperIII.Track06
 
 #print axioms PaperIII.RevisedModularity.quarter_dvr_root_construction
 #print axioms PaperIII.RevisedModularity.actualEulerT_reflection
+#print axioms PaperIII.RevisedModularity.actualEulerT_reflection_odd
+#print axioms PaperIII.RevisedModularity.reflection_twist_of_dense_euler_traces

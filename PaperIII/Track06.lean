@@ -2,6 +2,7 @@ import Mathlib
 import PaperIII.CharacterReduction
 import PaperIII.ActualEuler
 import PaperIII.AlgebraicTwistPromotion
+import PaperIII.RevisedSemisimpleRestriction
 
 -- Unconditional modularity | 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7
 -- Remaining manuscript obligations are listed in docs/ten-tracks.json.
@@ -339,6 +340,78 @@ theorem actualEulerT_reflection {F R : Type*} [Field F] [Fintype F] [CommRing R]
       rw [hden x hx]
       field_simp [hd x hx] <;> ring
     rw [hr, ← neg_one_mul, map_mul, ha, one_mul]
+
+end
+end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+noncomputable section
+
+/-- Reflection for actual odd-order characters; the sign hypothesis is
+derived from the odd exponent rather than assumed. -/
+theorem actualEulerT_reflection_odd {F R : Type*} [Field F] [Fintype F] [CommRing R]
+    (A : MulChar F R) (N : ℕ) (hN : N % 2 = 1)
+    (hA : A ^ N = 1) (t : F) :
+    actualEulerT A t = actualEulerT A (1-t) := by
+  apply actualEulerT_reflection
+  have hs : (A (-1))^2 = 1 := by
+    rw [pow_two, ← map_mul]
+    simp
+  have hp : (A (-1))^N = 1 :=
+    actualChar_root_value A N hA (-1) (by simp)
+  rw [power_mod_of_root (A (-1)) 2 N hs, hN, pow_one] at hp
+  exact hp
+
+/-- Comparison and elementary quadratic descent from the actual Euler
+sums on a dense set of conjugacy classes in the normal subgroup.
+The arithmetic Frobenius realization, density in the chosen Galois
+subgroup, and irreducibility are explicit inputs, not assumed axioms. -/
+theorem reflection_twist_of_dense_euler_traces
+    {G k : Type*} [Group G] [TopologicalSpace G]
+    [Field k] [TopologicalSpace k] [T2Space k] [ContinuousAdd k]
+    (H : Subgroup G) [H.Normal]
+    (r s : G →* Matrix (Fin 2) (Fin 2) k)
+    [Representation.IsIrreducible (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (hQ : ∀ q : G ⧸ H, q * q = 1)
+    (S : Set H) (hS : Dense (DenseFrobeniusPromotion.conjugates S))
+    (hr : Continuous (r.comp H.subtype)) (hs : Continuous (s.comp H.subtype))
+    (h2 : (2:k) ≠ 0) (N : ℕ) (hN : N % 2 = 1)
+    {F : H → Type*} [∀ g, Field (F g)] [∀ g, Fintype (F g)]
+    (A : ∀ g, MulChar (F g) k) (t : ∀ g, F g)
+    (hA : ∀ g ∈ S, A g ^ N = 1)
+    (htr : ∀ g ∈ S, (r g.val).trace = actualEulerT (A g) (t g))
+    (hts : ∀ g ∈ S, (s g.val).trace = actualEulerT (A g) (1-t g)) :
+    ∃ (e : (Fin 2 → k) ≃ₗ[k] (Fin 2 → k)) (η : (G ⧸ H) →* kˣ),
+      (∀ q, η q = 1 ∨ η q = -1) ∧
+      ∀ g v, FinalOddness.matrixRep r g (e v) =
+        (η (QuotientGroup.mk' H g) : k) • e (FinalOddness.matrixRep s g v) := by
+  haveI : Representation.IsSemisimpleRepresentation
+      (show Representation k H (Fin 2 → k) from
+        (FinalOddness.matrixRep r).comp H.subtype) := by
+    apply (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule _).mpr
+    letI := (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule
+      (FinalOddness.matrixRep r)).mp inferInstance
+    exact RevisedElementaryDescent.actual_normal_restriction_of_semisimple H
+      (FinalOddness.matrixRep r)
+  haveI : Representation.IsSemisimpleRepresentation
+      (show Representation k H (Fin 2 → k) from
+        (FinalOddness.matrixRep s).comp H.subtype) := by
+    apply (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule _).mpr
+    letI := (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule
+      (FinalOddness.matrixRep s)).mp inferInstance
+    exact RevisedElementaryDescent.actual_normal_restriction_of_semisimple H
+      (FinalOddness.matrixRep s)
+  have htrace : ∀ g ∈ S, ((s.comp H.subtype) g).trace = ((r.comp H.subtype) g).trace := by
+    intro g hg
+    change (s g.val).trace = (r g.val).trace
+    rw [hts g hg, htr g hg]
+    exact (actualEulerT_reflection_odd (A g) N hN (hA g hg) (t g)).symm
+  obtain ⟨a⟩ := ArithmeticContinuityAndTwists.dense_frobenius_comparison
+    (s.comp H.subtype) (r.comp H.subtype) S hS h2 hs hr htrace
+  exact RevisedElementaryDescent.actual_twist_from_restricted_equivalence H
+    (FinalOddness.matrixRep r) (FinalOddness.matrixRep s) hQ a
 
 end
 end PaperIII.RevisedModularity
