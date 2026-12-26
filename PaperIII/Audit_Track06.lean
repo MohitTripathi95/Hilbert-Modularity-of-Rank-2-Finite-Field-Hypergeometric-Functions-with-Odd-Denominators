@@ -10,3 +10,5 @@ import PaperIII.Track06
 
 #print axioms PaperIII.RevisedModularity.quarter_valuation_numerator
 #print axioms PaperIII.RevisedModularity.quarter_dvr_valuation
+
+#print axioms PaperIII.RevisedModularity.quarter_dvr_root_construction

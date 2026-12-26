@@ -288,3 +288,84 @@ theorem first_stalk_uniformizer_quotient
 
 end
 end PaperIII.SectionStalkTower
+
+namespace PaperIII.SectionStalkTower
+open CategoryTheory AlgebraicGeometry EtaleStalkReduction SectionStalkAction SectionStalkGroup
+noncomputable section
+universe u
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] stalkModuleLimits stalkModuleColimits bigSiteSheafify
+variable (U : Scheme.{u}) (K Ω : Type u) [Field K] [Field Ω] [IsSepClosed Ω]
+    [Algebra K Ω] (ξ : Spec (CommRingCat.of K) ⟶ U) (R : Type (u+1)) [CommRing R]
+variable (S : ℕ → Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R))
+    (r : ∀ n, S (n+1) ⟶ S n)
+
+-- Lemma 6.3: the local free presentations need not be chosen compatibly.
+-- The transition kernels are the canonical adic kernels. Derive the
+-- equivariant residual comparison using only levelwise presentations.
+-- Establishing these hypotheses on the given sheaf is still required.
+theorem first_stalk_quotient_of_levelwise_presentations
+    {M : Type (u+1)} [AddCommGroup M] [Module R M]
+    (π : R) (hinj : Function.Injective (fun m : M => π • m))
+    (f : ∀ n, M →ₗ[R] Fiber U K Ω ξ R S n)
+    (hsur : ∀ n, Function.Surjective (f n))
+    (hk : ∀ n m, f n m = 0 ↔ ∃ y : M, m = π^(n+1) • y)
+    (hs : ∀ n, Function.Surjective (stalkTransition U K Ω ξ R S r n))
+    (hrker : ∀ n (x : Fiber U K Ω ξ R S (n+1)),
+      stalkTransition U K Ω ξ R S r n x = 0 ↔
+        ∃ y : Fiber U K Ω ξ R S (n+1), x = π^(n+1) • y) :
+    let p := limitProjection U K Ω ξ R S r 0
+    let Q := LinearMap.range (π • (LinearMap.id :
+      stalkLimit U K Ω ξ R S r →ₗ[R] stalkLimit U K Ω ξ R S r))
+    ∃ e : (↥(stalkLimit U K Ω ξ R S r) ⧸ Q) ≃ₗ[R] Fiber U K Ω ξ R S 0,
+      (∀ x, e (Submodule.Quotient.mk x) = p x) ∧
+      ∀ σ x, e (Submodule.Quotient.mk (limitRepresentation U K Ω ξ R S r σ x)) =
+        sectionStalkRepresentation U K Ω ξ R (S 0) σ (e (Submodule.Quotient.mk x)) := by
+  have hker := show (limitProjection U K Ω ξ R S r 0).ker =
+      LinearMap.range (π • (LinearMap.id :
+        stalkLimit U K Ω ξ R S r →ₗ[R] stalkLimit U K Ω ξ R S r)) from by
+    apply first_stalk_kernel_uniformizer U K Ω ξ R S r π
+    · intro x
+      obtain ⟨m,rfl⟩ := hsur 0 x
+      rw [← map_smul]
+      exact (hk 0 (π • m)).2 ⟨m, by simp⟩
+    · intro x hx n
+      have hdiv : ∀ j, ∃ a : Fiber U K Ω ξ R S j, π • a = x.1 j := by
+        intro j
+        induction j with
+        | zero =>
+          change x.1 0 = 0 at hx
+          exact ⟨0, by simpa using hx.symm⟩
+        | succ j ih =>
+          obtain ⟨a,ha⟩ := ih
+          obtain ⟨b,hb⟩ := hs j a
+          have hz : stalkTransition U K Ω ξ R S r j (x.1 (j+1) - π • b) = 0 := by
+            rw [map_sub,map_smul,x.2 j,hb,ha,sub_self]
+          obtain ⟨c,hc⟩ := (hrker j _).1 hz
+          refine ⟨b + π^j • c, ?_⟩
+          rw [smul_add, ← mul_smul, ← pow_succ', ← hc]
+          abel
+      exact hdiv (n+1)
+    · intro n a b hab
+      obtain ⟨m,hm⟩ := hsur (n+1) (a-b)
+      have hz : f (n+1) (π • m) = 0 := by
+        rw [map_smul,hm,smul_sub,hab,sub_self]
+      obtain ⟨y,hy⟩ := (hk (n+1) (π • m)).1 hz
+      have hmy : m = π^(n+1) • y := by
+        apply hinj
+        change π • m = π • (π^(n+1) • y)
+        rw [← mul_smul, ← pow_succ']
+        exact hy
+      have he : a-b = π^(n+1) • f (n+1) y := by
+        rw [← hm,hmy,map_smul]
+      have h0 := (hrker n (a-b)).2 ⟨f (n+1) y,he⟩
+      rw [map_sub] at h0
+      exact sub_eq_zero.mp h0
+  dsimp only
+  rw [← hker]
+  exact first_stalk_quotient U K Ω ξ R S r hs
+
+end
+end PaperIII.SectionStalkTower

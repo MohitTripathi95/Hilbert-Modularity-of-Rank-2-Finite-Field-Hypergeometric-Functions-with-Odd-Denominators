@@ -239,3 +239,45 @@ theorem quarter_dvr_valuation {R : Type*} [CommRing R] [IsDomain R]
     exact hn (IsDiscreteValuationRing.addVal_eq_top_iff.mp ht')
 
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+
+-- Construct both quarter-point roots in the actual valuation ring.
+-- At 1/4 an integral square root of 3 suffices; at 3/4 only the
+-- invertibility of 3 is needed. The chosen prime localization and
+-- its residue-field finiteness are separate arithmetic obligations.
+theorem quarter_dvr_root_construction {R : Type*} [CommRing R] [IsDomain R]
+    [IsDiscreteValuationRing R] [Fintype (IsLocalRing.ResidueField R)]
+    (realMap : R →+* ℝ) (t : ℝ)
+    (ht : (t = 1/4 ∧ ∃ s : R, s^2 = 3) ∨ (t = 3/4 ∧ IsUnit (3:R))) :
+    ∃ a b : R, a*b = 1 ∧ realMap a + realMap b = 2-4/t ∧
+      IsDiscreteValuationRing.addVal R (a^(Fintype.card (IsLocalRing.ResidueField R)-1)-1) ≠ 0 ∧
+      IsDiscreteValuationRing.addVal R (a^(Fintype.card (IsLocalRing.ResidueField R)-1)-1) ≠ ⊤ := by
+  rcases ht with ⟨ht,⟨s,hsq⟩⟩ | ⟨ht,h3⟩
+  · let a : R := -7-4*s
+    let b : R := -7+4*s
+    have hp : a*b = 1 := by
+      dsimp [a,b]
+      linear_combination -16*hsq
+    have hab : a+b = -14 := by
+      dsimp [a,b]
+      ring
+    have hs : realMap a + realMap b = 2-4/t := by
+      rw [← map_add,hab,ht]
+      norm_num
+    exact ⟨a,b,hp,hs,quarter_dvr_valuation realMap a b t (Or.inl ht) hp hs⟩
+  · obtain ⟨u,hu⟩ := h3
+    let a : R := -(u:R)
+    let b : R := -((u⁻¹ : Rˣ):R)
+    have hp : a*b = 1 := by simp [a,b]
+    have ha : realMap a = -3 := by simp [a,hu]
+    have hprod : realMap a * realMap b = 1 := by rw [← map_mul,hp,map_one]
+    have hb : realMap b = -(1/3) := by
+      rw [ha] at hprod
+      linarith
+    have hs : realMap a + realMap b = 2-4/t := by
+      rw [ha,hb,ht]
+      norm_num
+    exact ⟨a,b,hp,hs,quarter_dvr_valuation realMap a b t (Or.inr ht) hp hs⟩
+
+end PaperIII.RevisedModularity
