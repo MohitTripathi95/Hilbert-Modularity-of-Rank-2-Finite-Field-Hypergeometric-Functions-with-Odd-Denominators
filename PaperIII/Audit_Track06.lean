@@ -9,3 +9,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.auxiliary_residue_roots_ne_sign
 
 #print axioms PaperIII.RevisedModularity.quarter_valuation_numerator
+#print axioms PaperIII.RevisedModularity.quarter_dvr_valuation

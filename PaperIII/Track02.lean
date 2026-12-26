@@ -246,3 +246,45 @@ theorem first_stalk_kernel_of_quotient_presentations
 
 end
 end PaperIII.SectionStalkTower
+
+namespace PaperIII.SectionStalkTower
+open CategoryTheory AlgebraicGeometry EtaleStalkReduction SectionStalkAction SectionStalkGroup
+noncomputable section
+universe u
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] stalkModuleLimits stalkModuleColimits bigSiteSheafify
+variable (U : Scheme.{u}) (K Ω : Type u) [Field K] [Field Ω] [IsSepClosed Ω]
+    [Algebra K Ω] (ξ : Spec (CommRingCat.of K) ⟶ U) (R : Type (u+1)) [CommRing R]
+variable (S : ℕ → Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R))
+    (r : ∀ n, S (n+1) ⟶ S n)
+
+-- Lemma 6.3: compare the actual residual stalk with reduction of the
+-- inverse limit, including the Galois action. The compatible presentations
+-- still have to be constructed from the given lisse adic sheaf.
+theorem first_stalk_uniformizer_quotient
+    {M : Type (u+1)} [AddCommGroup M] [Module R M]
+    (π : R) (hinj : Function.Injective (fun m : M => π • m))
+    (f : ∀ n, M →ₗ[R] Fiber U K Ω ξ R S n)
+    (hsur : ∀ n, Function.Surjective (f n))
+    (hc : ∀ n m, stalkTransition U K Ω ξ R S r n (f (n+1) m) = f n m)
+    (hk : ∀ n m, f n m = 0 ↔ ∃ y : M, m = π^(n+1) • y) :
+    let p := limitProjection U K Ω ξ R S r 0
+    let Q := LinearMap.range (π • (LinearMap.id :
+      stalkLimit U K Ω ξ R S r →ₗ[R] stalkLimit U K Ω ξ R S r))
+    ∃ e : (↥(stalkLimit U K Ω ξ R S r) ⧸ Q) ≃ₗ[R] Fiber U K Ω ξ R S 0,
+      (∀ x, e (Submodule.Quotient.mk x) = p x) ∧
+      ∀ σ x, e (Submodule.Quotient.mk (limitRepresentation U K Ω ξ R S r σ x)) =
+        sectionStalkRepresentation U K Ω ξ R (S 0) σ (e (Submodule.Quotient.mk x)) := by
+  have hs : ∀ n, Function.Surjective (stalkTransition U K Ω ξ R S r n) := by
+    intro n x
+    obtain ⟨m,hm⟩ := hsur n x
+    exact ⟨f (n+1) m, (hc n m).trans hm⟩
+  have hker := first_stalk_kernel_of_quotient_presentations U K Ω ξ R S r π hinj f hsur hc hk
+  dsimp only
+  rw [← hker]
+  exact first_stalk_quotient U K Ω ξ R S r hs
+
+end
+end PaperIII.SectionStalkTower

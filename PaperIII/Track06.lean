@@ -215,3 +215,27 @@ theorem quarter_valuation_numerator {R k : Type*} [CommRing R]
   · rw [map_sub,map_pow,map_one,FiniteField.pow_card_sub_one_eq_one _ hred,sub_self]
 
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+
+-- Use the actual normalized additive valuation and canonical residue
+-- of a DVR (e.g. localization at a number-field prime). Existence of
+-- the reciprocal roots in that localization remains a separate step.
+theorem quarter_dvr_valuation {R : Type*} [CommRing R] [IsDomain R]
+    [IsDiscreteValuationRing R] [Fintype (IsLocalRing.ResidueField R)]
+    (realMap : R →+* ℝ) (a b : R) (t : ℝ) (ht : t = 1/4 ∨ t = 3/4)
+    (hp : a*b = 1) (hs : realMap a + realMap b = 2-4/t) :
+    let x := a^(Fintype.card (IsLocalRing.ResidueField R) - 1) - 1
+    IsDiscreteValuationRing.addVal R x ≠ 0 ∧
+      IsDiscreteValuationRing.addVal R x ≠ ⊤ := by
+  obtain ⟨hn,hr⟩ := quarter_valuation_numerator realMap (IsLocalRing.residue R)
+    a b t ht hp hs
+  dsimp only
+  constructor
+  · intro hz
+    have hu := IsDiscreteValuationRing.addVal_eq_zero_iff.mp hz
+    exact ((IsLocalRing.residue_ne_zero_iff_isUnit _).2 hu) hr
+  · intro ht'
+    exact hn (IsDiscreteValuationRing.addVal_eq_top_iff.mp ht')
+
+end PaperIII.RevisedModularity

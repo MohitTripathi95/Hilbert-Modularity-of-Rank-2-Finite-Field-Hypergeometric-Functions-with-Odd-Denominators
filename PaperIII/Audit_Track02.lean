@@ -26,3 +26,4 @@ import PaperIII.Track02
 #print axioms PaperIII.SectionStalkTower.first_stalk_kernel_uniformizer
 
 #print axioms PaperIII.SectionStalkTower.first_stalk_kernel_of_quotient_presentations
+#print axioms PaperIII.SectionStalkTower.first_stalk_uniformizer_quotient

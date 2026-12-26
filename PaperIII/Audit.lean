@@ -1842,3 +1842,5 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_roots
 
 #print axioms PaperIII.RevisedModularity.auxiliary_residue_roots_ne_sign
+#print axioms PaperIII.SectionStalkTower.first_stalk_kernel_of_quotient_presentations
+#print axioms PaperIII.RevisedModularity.quarter_valuation_numerator
