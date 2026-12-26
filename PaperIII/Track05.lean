@@ -1,3 +1,4 @@
+import PaperIII.GaussNormalization
 import PaperIII.CharacterReduction
 import PaperIII.EulerCharacterCohomologyAction
 import PaperIII.CyclotomicEulerEdge
@@ -145,7 +146,10 @@ def jacobiPointMap {F : Type*} [Field F] (t : F)
     field_simp <;> ring
   exact ⟨(-u.val/(1-u.val),1/(1-t*u.val)),
     div_ne_zero (neg_ne_zero.mpr u.property.1) hu,
-    by rw [hx]; exact div_ne_zero one_ne_zero hu,
+    by
+      change 1 - -u.val/(1-u.val) ≠ 0
+      rw [hx]
+      exact div_ne_zero one_ne_zero hu,
     (jacobi_substitution t u.val hu ht).1⟩
 
 noncomputable def jacobiPointEquiv {F : Type*} [Field F] (t : F) :
@@ -184,4 +188,56 @@ theorem jacobi_open_weight_sum {F R : Type*} [Field F] [Fintype F]
       ((1-1/(1-t*u.val))/(1 - -u.val/(1-u.val)))
   exact congrArg₂ W h.2.1.symm h.2.2.symm
 
+end PaperIII.Mixed31
+
+namespace PaperIII.Mixed31
+noncomputable section
+open scoped Classical
+variable {F K : Type*} [Field F] [Fintype F] [Field K]
+
+-- Apply the sign cancellation to the two actual multiplicative characters.
+theorem jacobi_character_sum (t : F) (A C : MulChar F K)
+    (n m : ℕ) (hn : Odd n) (hm : Odd m) (ha : A^n = 1) (hc : C^m = 1) :
+    (∑ p : JacobiPoint t, A (p.val.1 / p.val.2) *
+      C ((1-p.val.2)/(1-p.val.1))) =
+    ∑ u : JacobiParameter t, A (u.val*(1-t*u.val)/(1-u.val)) *
+      C (t*u.val*(1-u.val)/(1-t*u.val)) := by
+  have negA (x : F) : A (-x) = A x := by
+    rw [← neg_one_mul x, map_mul, odd_order_character_neg_one A n hn ha, one_mul]
+  have negC (x : F) : C (-x) = C x := by
+    rw [← neg_one_mul x, map_mul, odd_order_character_neg_one C m hm hc, one_mul]
+  simpa only [negA,negC] using
+    (jacobi_open_weight_sum t (fun x y => A x * C y))
+
+variable [Fintype (MulChar F K)]
+
+-- The normalization is symmetric even when exactly one character is trivial.
+def mixedEuler (A C : MulChar F K) (ψ : AddChar F K) (t : F) : K :=
+  (if A ≠ 1 ∧ C ≠ 1 then (Fintype.card F : K) else 1) *
+    ((∑ χ : MulChar F K,
+      (gaussSum (A*χ) ψ * gaussSum (A⁻¹*χ) ψ *
+       gaussSum (C⁻¹*χ⁻¹) ψ * gaussSum (C*χ⁻¹) ψ) /
+      (gaussSum A ψ * gaussSum A⁻¹ ψ * gaussSum C ψ * gaussSum C⁻¹ ψ) * χ t) /
+      (1-(Fintype.card F : K)))
+
+theorem mixedEuler_inversion (A C : MulChar F K) (ψ : AddChar F K) (t : F) :
+    mixedEuler A C ψ t = mixedEuler C A ψ t⁻¹ := by
+  unfold mixedEuler
+  have scale : (if A ≠ 1 ∧ C ≠ 1 then (Fintype.card F : K) else 1) =
+      (if C ≠ 1 ∧ A ≠ 1 then (Fintype.card F : K) else 1) := by
+    by_cases ha : A = 1 <;> by_cases hc : C = 1 <;> simp [ha,hc]
+  rw [scale]
+  apply congrArg (fun z : K =>
+    (if C ≠ 1 ∧ A ≠ 1 then (Fintype.card F : K) else 1) * z)
+  apply congrArg (fun z : K => z / (1-(Fintype.card F : K)))
+  apply Fintype.sum_equiv (Equiv.inv (MulChar F K))
+  intro χ
+  have hi : Equiv.inv (MulChar F K) χ = χ⁻¹ := rfl
+  simp only [hi, inv_inv, MulChar.inv_apply']
+  have hd : gaussSum C ψ * gaussSum C⁻¹ ψ * gaussSum A ψ * gaussSum A⁻¹ ψ =
+      gaussSum A ψ * gaussSum A⁻¹ ψ * gaussSum C ψ * gaussSum C⁻¹ ψ := by ring
+  rw [hd]
+  ring
+
+end
 end PaperIII.Mixed31

@@ -9,3 +9,5 @@ import PaperIII.Track05
 
 #print axioms PaperIII.Mixed31.jacobiPointEquiv
 #print axioms PaperIII.Mixed31.jacobi_open_weight_sum
+#print axioms PaperIII.Mixed31.jacobi_character_sum
+#print axioms PaperIII.Mixed31.mixedEuler_inversion
