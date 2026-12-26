@@ -10,6 +10,7 @@ import PaperIII.RevisedStableLatticeBases
 -- Remaining manuscript obligations are listed in docs/ten-tracks.json.
 
 -- Replay actual factor multiplicities after explicit inverse-index transport.
+-- Recheck adic_graded_comparison with the group-ring type exposed to instance search.
 
 -- Replay actual interval additivity via concatenation of composition series.
 
