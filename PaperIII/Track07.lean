@@ -88,8 +88,8 @@ theorem normalized_inert_geometric_fibre_count {F : Type*} [Field F] [Fintype F]
     (t x z : F) (ht : t ≠ 0) (hx : x ≠ 0)
     (h₁ : 1-x ≠ 0) (h₂ : 1-t*x ≠ 0) :
     normalizedInertFixedCount N Q m t x z =
-      if x^(Q+1) = t⁻¹ ∧ z = (GPRVInversionChart.eulerRatio t x)^(m*d)
-      then N else 0 := by
+      @ite ℕ (x^(Q+1) = t⁻¹ ∧ z = (GPRVInversionChart.eulerRatio t x)^(m*d))
+        (Classical.propDecidable _) N 0 := by
   classical
   have hn0 : N ≠ 0 := fun hz => hn (by simp [hz])
   have hr : GPRVInversionChart.eulerRatio t x ≠ 0 :=
