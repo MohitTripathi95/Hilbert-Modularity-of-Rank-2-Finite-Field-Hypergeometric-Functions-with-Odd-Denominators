@@ -172,3 +172,30 @@ theorem bcm_point_card_dvd_three {K : Type*} [Field K] [Fintype K]
 
 end
 end PaperIII.Terminal
+
+namespace PaperIII.Terminal
+open WeierstrassCurve
+noncomputable section
+local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
+
+/-- The actual Mathlib Weierstrass point counts of the two quarter-point
+level-three terminal curves at the good primes 5 and 7.  Here
+μ = t/27, so the two coefficients are 1/108 and 3/108.
+The counts include the point at infinity and use the already verified
+BCM point comparison.  They give ordinary Frobenius traces (3,-1) and
+(-3,-1), respectively; the CM exclusion still needs the arithmetic
+Frobenius/endomorphism comparison. -/
+theorem quarter_terminal_point_counts :
+    Nat.card (bcmWeierstrass ((1 : ZMod 5)/108)).toAffine.Point = 3 ∧
+    Nat.card (bcmWeierstrass ((1 : ZMod 7)/108)).toAffine.Point = 9 ∧
+    Nat.card (bcmWeierstrass ((3 : ZMod 5)/108)).toAffine.Point = 9 ∧
+    Nat.card (bcmWeierstrass ((3 : ZMod 7)/108)).toAffine.Point = 9 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  all_goals
+    rw [bcm_actual_point_card _ (by decide) (by decide),
+      Nat.card_eq_fintype_card]
+    decide
+
+end
+end PaperIII.Terminal
