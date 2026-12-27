@@ -9,3 +9,5 @@ import PaperIII.Track04
 #print axioms PaperIII.Adelic28.principal_invariance
 #print axioms PaperIII.Adelic28.twist_constant_term
 #print axioms PaperIII.Adelic28.twist_hecke_sum
+#print axioms PaperIII.Adelic28.compare_twisted_attachments
+#print axioms PaperIII.Adelic28.twist_hecke_at_class

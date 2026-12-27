@@ -1,3 +1,4 @@
+import PaperIII.ArithmeticContinuityAndTwists
 import Mathlib
 import PaperIII.AlgebraicTracePromotion
 
@@ -148,4 +149,50 @@ theorem twist_hecke_sum {J : Type*} (s : Finset J) (u : J → GL₂A R F)
     _ = _ := by rw [hf]; unfold twistForm; ring
 
 end
+end PaperIII.Adelic28
+
+namespace PaperIII.Adelic28
+open NumberField ArithmeticContinuityAndTwists
+
+-- Derive the Galois identification from the two local attachments.
+-- Only the unramified scalar and the linear coefficients are needed.
+theorem compare_twisted_attachments {G k : Type*} [Group G] [TopologicalSpace G]
+    [Field k] [TopologicalSpace k] [T2Space k] [IsTopologicalRing k]
+    (r s : G →* Matrix (Fin 2) (Fin 2) k) (ν : G →* kˣ)
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (S : Set G) (dense : Dense (DenseFrobeniusPromotion.conjugates S))
+    (h2 : (2:k) ≠ 0) (hr : Continuous r) (hs : Continuous s)
+    (hν : Continuous (fun g => (ν g : k))) (a c : G → k)
+    (hc : ∀ g ∈ S, (ν g : k) = c g)
+    (orig : ∀ g ∈ S, ∃ d : k, (r g).charpoly =
+      Polynomial.X^2 - Polynomial.C (a g) * Polynomial.X + Polynomial.C d)
+    (tw : ∀ g ∈ S, ∃ d : k, (s g).charpoly =
+      Polynomial.X^2 - Polynomial.C (c g * a g) * Polynomial.X + Polynomial.C d) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep (TrackCTwists.twist ν r))
+      (FinalOddness.matrixRep s)) := by
+  letI := twist_semisimple r ν
+  refine dense_frobenius_comparison _ _ S dense h2 (continuous_twist r ν hr hν) hs ?_
+  intro g hg
+  obtain ⟨d,hd⟩ := orig g hg
+  obtain ⟨d',hd'⟩ := tw g hg
+  rw [TrackCTwists.twist_trace,hc g hg,Advance29.trace_from_local_factor _ _ _ hd,
+    Advance29.trace_from_local_factor _ _ _ hd']
+
+-- Under geometric reciprocity the idèle class of a determinant supplies
+-- exactly the scalar in the eigenvalue calculation.
+theorem twist_hecke_at_class {R F J : Type*}
+    [CommRing R] [IsDedekindDomain R] [Field F] [Algebra R F] [IsFractionRing R F]
+    (s : Finset J) (u : J → GL₂A R F)
+    (η : IdeleClassGroup R F →* ℂˣ) (f : GL₂A R F → ℂ) (a : ℂ)
+    (π : IdeleClassGroup R F)
+    (hu : ∀ i ∈ s, detClass (u i) * π⁻¹ ∈ η.ker)
+    (hf : ∀ g, ∑ i ∈ s, f (g*u i) = a * f g) (g : GL₂A R F) :
+    ∑ i ∈ s, twistForm η f (g*u i) = ((η π : ℂ)*a) * twistForm η f g := by
+  refine twist_hecke_sum s u η f (η π) a ?_ hf g
+  intro i hi
+  have h : η (detClass (u i) * π⁻¹) = 1 := hu i hi
+  rw [map_mul,map_inv] at h
+  exact mul_inv_eq_one.mp h
+
 end PaperIII.Adelic28
