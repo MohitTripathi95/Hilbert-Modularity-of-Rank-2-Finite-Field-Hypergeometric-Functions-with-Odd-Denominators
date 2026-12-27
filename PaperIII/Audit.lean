@@ -1908,3 +1908,6 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Adelic28.twist_semisimplification
 #print axioms PaperIII.Adelic28.twisted_residual_witness
 #print axioms PaperIII.Inert51.normalized_inert_geometric_fibre_count
+
+-- Dual strict replays: 52102905058 (Track07).
+#print axioms PaperIII.Inert51.inert_norm_fibre_arithmetic

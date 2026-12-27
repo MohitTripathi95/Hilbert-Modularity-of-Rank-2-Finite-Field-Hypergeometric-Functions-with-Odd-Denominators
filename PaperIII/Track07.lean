@@ -172,4 +172,65 @@ theorem inert_norm_fibre_arithmetic {F : Type*} [Field F] [Fintype F]
   rw [← pow_mul, show m*d*N = (p^r+1)*m by rw [hQ]; ring,
     pow_mul, hnorm, one_pow]
 
+
+/-- Horizontal coordinates of the inert fixed-point sum in the chosen finite
+field (for the arithmetic specialization this is the quadratic residue
+extension). The vertical roots are still geometric. -/
+noncomputable def inertHorizontal {F : Type*} [Field F] [Fintype F]
+    (Q : ℕ) (t : F) : Finset F := by
+  classical
+  exact Finset.univ.filter (fun x => x^(Q+1) = t⁻¹)
+
+/-- Actual deck coordinates, with no separate membership hypothesis on the
+value selected by the vertical fixed-point equation. -/
+noncomputable def inertDeck {F : Type*} [Field F] [Fintype F]
+    (N : ℕ) : Finset F := by
+  classical
+  exact Finset.univ.filter (fun z => z^N = 1)
+
+/-- Project the actual geometric fixed-point count onto a deck weight.
+All branch and deck-membership conditions follow from the horizontal
+norm equation. This is the full point-count sum over the selected finite
+field, not the cohomological Lefschetz or arithmetic descent formula. -/
+theorem inert_geometric_projected_sum {F L : Type*}
+    [Field F] [Fintype F] [Field L]
+    (p r N d m : ℕ) [ExpChar F p]
+    (hQ : p^r+1 = N*d) (hn : (N : F) ≠ 0) (hl : (N : L) ≠ 0)
+    (t : F) (ht : t ≠ 0) (ht1 : t ≠ 1) (htQ : t^(p^r) = t)
+    (w : F → L) :
+    -((N : L)⁻¹ * ∑ x ∈ inertHorizontal (p^r) t,
+      ∑ z ∈ (inertDeck N : Finset F),
+        w z * (normalizedInertFixedCount N (p^r) m t x z : L)) =
+      -(∑ x ∈ inertHorizontal (p^r) t,
+        w ((GPRVInversionChart.eulerRatio t x)^(m*d))) := by
+  classical
+  rw [Finset.mul_sum]
+  apply congrArg Neg.neg
+  apply Finset.sum_congr rfl
+  intro x hx
+  have hxnorm : x^(p^r+1) = t⁻¹ := by
+    simpa [inertHorizontal] using hx
+  obtain ⟨hx0,h1,h2,_,hzroot⟩ :=
+    inert_norm_fibre_arithmetic p r N d m hQ t x ht ht1 htQ hxnorm
+  let v := (GPRVInversionChart.eulerRatio t x)^(m*d)
+  have hv : v ∈ (inertDeck N : Finset F) := by
+    simpa [inertDeck,v] using hzroot
+  have hc (z : F) :
+      normalizedInertFixedCount N (p^r) m t x z =
+        @ite ℕ (z = v) (Classical.propDecidable _) N 0 := by
+    rw [normalized_inert_geometric_fibre_count N (p^r) d m hQ hn t x z ht hx0 h1 h2]
+    change (@ite ℕ (x^(p^r+1) = t⁻¹ ∧ z = v) (Classical.propDecidable _) N 0) = _
+    simp [hxnorm]
+  have hsum :
+      (∑ z ∈ (inertDeck N : Finset F),
+        w z * (normalizedInertFixedCount N (p^r) m t x z : L)) =
+          w v * (N : L) := by
+    rw [Finset.sum_eq_single v]
+    · rw [hc v,if_pos rfl]
+    · intro z _ hne
+      rw [hc z,if_neg hne,Nat.cast_zero,mul_zero]
+    · intro hnot
+      exact (hnot hv).elim
+  rw [hsum,mul_comm (w v),inv_mul_cancel_left₀ hl]
+
 end PaperIII.Inert51
