@@ -209,6 +209,11 @@ theorem twist_semisimplification {G k : Type*} [Group G] [Field k]
     (r s : G →* Matrix (Fin 2) (Fin 2) k) (ν : G →* kˣ)
     (h : IsSemisimplification (matrixRep r) (matrixRep s)) :
     IsSemisimplification (matrixRep (twist ν r)) (matrixRep (twist ν s)) := by
+  -- The order isomorphism was proved in a topological section. These
+  -- local instances let us use its algebraic content over any field.
+  letI : TopologicalSpace G := ⊥
+  letI : TopologicalSpace k := ⊥
+  letI : DiscreteTopology k := ⟨rfl⟩
   let T := twistSubrepresentationOrderIso r ν
   rcases h with ⟨hi,e,he⟩ | ⟨U,hu,hq,e,he⟩
   · refine Or.inl ⟨?_,e,?_⟩
