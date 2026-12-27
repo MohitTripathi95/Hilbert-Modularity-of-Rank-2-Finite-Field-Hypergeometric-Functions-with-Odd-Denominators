@@ -1050,7 +1050,7 @@ private theorem inversion_localized_coordinates {R : Type*} [CommRing R]
       IsUnit (d*(1-d)*(1-t*d)) := by
   have hA : d*(1-t*x) = -(1-d) := by linear_combination -hd
   have hB : x*(1-t*d) = -(1-x) := by linear_combination -hd
-  have hC : 1-t*d = -((1-x)*t*d) := by linear_combination hd
+  have hC : 1-t*d = -((1-x)*t*d) := by linear_combination -hd
   have hpair : d*(1-t*d)*x*(1-t*x) = (1-d)*(1-x) := by
     calc
       _ = (d*(1-t*x))*(x*(1-t*d)) := by ring
