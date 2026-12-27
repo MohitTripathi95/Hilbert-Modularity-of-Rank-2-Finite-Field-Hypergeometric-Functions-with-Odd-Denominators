@@ -1934,3 +1934,18 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Effective21.split_deck_fixed
 #print axioms PaperIII.Effective21.faithful_deck_character
 #print axioms PaperIII.Effective21.split_euler_action
+
+-- Dual strict replays: 52157403699 (Tracks 03, 04 and 05).
+#print axioms PaperIII.RankOne23.real_place_square
+#print axioms PaperIII.RankOne23.open_kernel_of_local_formula
+#print axioms PaperIII.RankOne23.open_kernel_away
+#print axioms PaperIII.Adelic28.finite_hecke_pullback
+#print axioms PaperIII.Adelic28.double_coset_scalar
+#print axioms PaperIII.Adelic28.twist_double_coset_iff
+#print axioms PaperIII.Effective21.root_deck_transport
+#print axioms PaperIII.Effective21.open_deck_transport
+#print axioms PaperIII.Effective21.geometric_deck_transport
+#print axioms PaperIII.Effective21.transport_eigenvector
+#print axioms PaperIII.Effective21.euler_character_transport
+#print axioms PaperIII.Effective21.real_deck_orbit
+#print axioms PaperIII.Effective21.real_euler_action
