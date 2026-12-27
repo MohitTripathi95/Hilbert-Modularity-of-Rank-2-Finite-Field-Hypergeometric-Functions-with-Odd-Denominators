@@ -283,4 +283,47 @@ theorem inert_horizontal_card {F : Type*} [Field F] [Fintype F]
     ← hsplit.natDegree_eq_card_roots]
   exact Polynomial.natDegree_X_pow_sub_C _
 
+
+open Polynomial in
+/-- The horizontal norm equation over any extension of the quadratic
+residue field has exactly the horizontal coordinates already counted
+in that finite field. In particular there are no missing geometric
+horizontal coordinates in the projected sum. -/
+theorem inert_horizontal_geometric_iff {F E : Type*} [Field F] [Fintype F]
+    [Field E] [Algebra F E] (q : ℕ) (hq : 1 < q)
+    (hcard : Fintype.card F = q*q) (t : F) (ht : t ≠ 0)
+    (htq : t^q = t) (x : E) :
+    x^(q+1) = algebraMap F E t⁻¹ ↔
+      ∃! u : F, u ∈ inertHorizontal q t ∧ algebraMap F E u = x := by
+  classical
+  constructor
+  · intro hx
+    have hpow : (t⁻¹)^(q-1) = 1 := by
+      apply mul_right_cancel₀ (inv_ne_zero ht)
+      rw [← pow_succ, Nat.sub_add_cancel (by omega : 1 ≤ q), inv_pow, htq, one_mul]
+    have hexp : q*q = (q+1)*(q-1)+1 := by
+      obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : q ≠ 0)
+      simp [Nat.succ_eq_add_one] <;> ring
+    have hxQ : x^(q*q) = x := by
+      rw [hexp, pow_succ, pow_mul, hx, ← map_pow, hpow, map_one, one_mul]
+    have hfull : ((X : F[X])^Fintype.card F - X).Splits := by
+      rw [Polynomial.splits_iff_card_roots, FiniteField.roots_X_pow_card_sub_X,
+        Polynomial.natDegree_X_pow_sub_X (Fintype.one_lt_card)]
+      simp
+    have hroot : (Polynomial.map (algebraMap F E)
+        ((X : F[X])^Fintype.card F - X)).IsRoot x := by
+      simp [Polynomial.IsRoot, hcard, hxQ]
+    obtain ⟨u,hu⟩ := hfull.mem_range_of_isRoot
+      (Polynomial.X_pow_sub_X_ne_zero Fintype.one_lt_card) hroot
+    have hnorm : u^(q+1) = t⁻¹ := by
+      apply (algebraMap F E).injective
+      rw [map_pow, hu]
+      exact hx
+    refine ⟨u, ⟨by simpa [inertHorizontal] using hnorm, hu⟩, ?_⟩
+    intro v hv
+    exact (algebraMap F E).injective (hv.2.trans hu.symm)
+  · rintro ⟨u, ⟨hu, hux⟩, _⟩
+    have hnorm : u^(q+1) = t⁻¹ := by simpa [inertHorizontal] using hu
+    rw [← hux, ← map_pow, hnorm]
+
 end PaperIII.Inert51

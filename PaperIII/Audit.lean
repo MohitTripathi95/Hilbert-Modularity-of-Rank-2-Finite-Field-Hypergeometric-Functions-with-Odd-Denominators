@@ -1912,3 +1912,6 @@ import PaperIII.RevisedArbitraryRankLattices
 -- Dual strict replays: 52102905058 (Track07).
 #print axioms PaperIII.Inert51.inert_norm_fibre_arithmetic
 #print axioms PaperIII.Inert51.inert_geometric_projected_sum
+
+-- Dual strict replays: 52116167580 (Track07).
+#print axioms PaperIII.Inert51.inert_horizontal_card
