@@ -1856,3 +1856,8 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedModularity.reflection_twist_of_dense_euler_traces
 #print axioms PaperIII.RevisedModularity.reflectionPair_mem
 #print axioms PaperIII.RevisedModularity.eulerReflectionPointEquiv
+#print axioms PaperIII.Triple61.levelt_conjugacy
+#print axioms PaperIII.Triple61.labelled_levelt
+#print axioms PaperIII.Advance29.reduce_integral_twist
+#print axioms PaperIII.Advance29.twist_intertwiner
+#print axioms PaperIII.Terminal.quarter_terminal_point_counts
