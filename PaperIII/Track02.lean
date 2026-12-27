@@ -513,7 +513,13 @@ theorem transition_kernel_of_sheaf_cokernel
     change (F).map (r n) ≫ ((F).map i.hom ≫ (k.hom ≫ l.hom)) = _
     rw [← Category.assoc, ← (F).map_comp, hi, ← Category.assoc]
     change (F).map (cokernel.π μ) ≫ k.hom ≫ l.hom = _
-    rw [stalkReduction_quotient, ModuleCat.cokernel_π_cokernelIsoRangeQuotient_hom]
+    have hπ : (F).map (cokernel.π μ) ≫ k.hom =
+        cokernel.π ((F).map μ) :=
+      stalkReduction_quotient U Ω R (sectionGeometricPoint U K Ω ξ) μ
+    rw [← Category.assoc, hπ]
+    change cokernel.π ((F).map μ) ≫
+      (ModuleCat.cokernelIsoRangeQuotient ((F).map μ)).hom = _
+    rw [ModuleCat.cokernel_π_cokernelIsoRangeQuotient_hom]
   have hq (x : Fiber U K Ω ξ R S (n+1)) :
       e.hom.hom (stalkTransition U K Ω ξ R S r n x) =
         Submodule.Quotient.mk x :=
