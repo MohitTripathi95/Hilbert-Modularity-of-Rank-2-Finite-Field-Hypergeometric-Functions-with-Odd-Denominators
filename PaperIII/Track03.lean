@@ -155,7 +155,7 @@ theorem coprime_local_image {G H : Type*} [Group G] [Group H]
     [Fintype G] [Fintype H] (f : G →* H)
     (hc : Nat.Coprime (Fintype.card G) (Fintype.card H)) (g : G) : f g = 1 := by
   have h₁ : f g ^ Fintype.card G = 1 := by rw [← map_pow,pow_card_eq_one,map_one]
-  have h₂ : f g ^ Fintype.card H = 1 := pow_card_eq_one _
+  have h₂ : f g ^ Fintype.card H = 1 := pow_card_eq_one
   have hd := Nat.dvd_gcd (orderOf_dvd_of_pow_eq_one h₁) (orderOf_dvd_of_pow_eq_one h₂)
   rw [hc.gcd_eq_one] at hd
   have h := pow_orderOf_eq_one (f g)
