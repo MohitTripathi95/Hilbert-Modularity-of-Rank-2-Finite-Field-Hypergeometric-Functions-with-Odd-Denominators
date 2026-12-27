@@ -1907,3 +1907,4 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Inert51.inert_normalized_fixed_iff
 #print axioms PaperIII.Adelic28.twist_semisimplification
 #print axioms PaperIII.Adelic28.twisted_residual_witness
+#print axioms PaperIII.Inert51.normalized_inert_geometric_fibre_count

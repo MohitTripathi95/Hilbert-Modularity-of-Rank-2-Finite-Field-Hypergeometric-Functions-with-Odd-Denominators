@@ -1,4 +1,5 @@
 import PaperIII.RevisedInertFibreCount
+import Mathlib.Algebra.CharP.Frobenius
 
 -- Trace formulas | 1.1, 5.1
 -- Remaining manuscript obligations are listed in docs/ten-tracks.json.
@@ -118,5 +119,57 @@ theorem normalized_inert_geometric_fibre_count {F : Type*} [Field F] [Fintype F]
   by_cases h : x^(Q+1) = t⁻¹ ∧ z = (GPRVInversionChart.eulerRatio t x)^(m*d)
   · simp [h,fibre_card N _ hn ha]
   · simp [h]
+
+
+/-- At a genuine prime-power Frobenius, every horizontal norm-fibre
+point is fixed by the square of Frobenius, avoids the branch locus,
+and has a uniquely determined deck value in the N-th roots of unity.
+The count of the horizontal norm fibre and Lefschetz remain separate. -/
+theorem inert_norm_fibre_arithmetic {F : Type*} [Field F] [Fintype F]
+    (p r N d m : ℕ) [ExpChar F p]
+    (hQ : p^r+1 = N*d) (t x : F)
+    (ht : t ≠ 0) (ht1 : t ≠ 1) (htQ : t^(p^r) = t)
+    (hx : x^(p^r+1) = t⁻¹) :
+    x ≠ 0 ∧ 1-x ≠ 0 ∧ 1-t*x ≠ 0 ∧
+    x^((p^r)*(p^r)) = x ∧
+    ((GPRVInversionChart.eulerRatio t x)^(m*d))^N = 1 := by
+  have hx0 : x ≠ 0 := by
+    intro h
+    rw [h, zero_pow (by omega : p^r+1 ≠ 0)] at hx
+    exact (inv_ne_zero ht) hx.symm
+  have hxQ := norm_fibre_frobenius (p^r) t x ht hx
+  have h1 : 1-x ≠ 0 := by
+    intro h
+    have he : x = 1 := (sub_eq_zero.mp h).symm
+    rw [he, one_pow] at hx
+    exact ht1 (by simpa using congrArg Inv.inv hx.symm)
+  have h2 : 1-t*x ≠ 0 := by
+    intro h
+    have he : t*x = 1 := (sub_eq_zero.mp h).symm
+    have hv : x^(p^r) = 1 := by rw [hxQ, he, inv_one]
+    have hp := congrArg (fun a : F => a^(p^r)) he
+    change (t*x)^(p^r) = 1^(p^r) at hp
+    rw [mul_pow, htQ, hv, mul_one, one_pow] at hp
+    exact ht1 hp
+  have hsquare : x^((p^r)*(p^r)) = x := by
+    rw [pow_mul, hxQ, inv_pow, mul_pow, htQ, hxQ]
+    exact congrArg Prod.fst
+      (GPRVInversionChart.inversion_twice t x (1 : F) ht hx0)
+  have hr : GPRVInversionChart.eulerRatio t x ≠ 0 :=
+    div_ne_zero (mul_ne_zero hx0 h2) h1
+  have hR : (GPRVInversionChart.eulerRatio t x)^(p^r) =
+      (GPRVInversionChart.eulerRatio t x)⁻¹ := by
+    calc
+      _ = iterateFrobenius F p r (GPRVInversionChart.eulerRatio t x) :=
+        (iterateFrobenius_def p r _).symm
+      _ = GPRVInversionChart.eulerRatio t (x^(p^r)) := by
+        simp only [GPRVInversionChart.eulerRatio, map_div₀, map_mul,
+          map_sub, map_one, iterateFrobenius_def, htQ]
+      _ = _ := norm_fibre_ratio_frobenius (p^r) t x ht ht1 htQ hx
+  have hnorm : (GPRVInversionChart.eulerRatio t x)^(p^r+1) = 1 := by
+    rw [pow_succ, hR, inv_mul_cancel₀ hr]
+  refine ⟨hx0, h1, h2, hsquare, ?_⟩
+  rw [← pow_mul, show m*d*N = (p^r+1)*m by rw [hQ]; ring,
+    pow_mul, hnorm, one_pow]
 
 end PaperIII.Inert51
