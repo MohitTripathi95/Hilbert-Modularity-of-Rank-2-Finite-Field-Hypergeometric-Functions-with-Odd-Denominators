@@ -867,3 +867,84 @@ theorem actualEulerReflectionDeckEquivariant {K : Type*} [Field K]
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open AlgebraicGeometry CategoryTheory ActualEulerGeneralDeck
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+/-- The actual reflection isomorphism of affine schemes intertwines
+the actual deck maps, by contravariance of Spec. -/
+theorem actualEulerReflectionSchemeIso {K : Type*} [Field K]
+    (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K) :
+    ∃ e : branchFreeScheme N m t ≅ branchFreeScheme N m (1-t),
+      ∀ z : rootsOfUnity N K,
+        openDeckMap N m t z ≫ e.hom = e.hom ≫ openDeckMap N m (1-t) z := by
+  obtain ⟨f,g,hfg,hgf,hdeck⟩ := actualEulerReflectionDeckEquivariant N m hm hN t
+  have hfg' : f.toRingHom.comp g.toRingHom = RingHom.id _ :=
+    congrArg AlgHom.toRingHom hfg
+  have hgf' : g.toRingHom.comp f.toRingHom = RingHom.id _ :=
+    congrArg AlgHom.toRingHom hgf
+  let e : branchFreeScheme N m t ≅ branchFreeScheme N m (1-t) :=
+    { hom := Spec.map (CommRingCat.ofHom f.toRingHom)
+      inv := Spec.map (CommRingCat.ofHom g.toRingHom)
+      hom_inv_id := by
+        change Spec.map (CommRingCat.ofHom f.toRingHom) ≫
+          Spec.map (CommRingCat.ofHom g.toRingHom) = 𝟙 _
+        rw [← Spec.map_comp]
+        change Spec.map (CommRingCat.ofHom (f.toRingHom.comp g.toRingHom)) = 𝟙 _
+        rw [hfg']
+        exact Spec.map_id _
+      inv_hom_id := by
+        change Spec.map (CommRingCat.ofHom g.toRingHom) ≫
+          Spec.map (CommRingCat.ofHom f.toRingHom) = 𝟙 _
+        rw [← Spec.map_comp]
+        change Spec.map (CommRingCat.ofHom (g.toRingHom.comp f.toRingHom)) = 𝟙 _
+        rw [hgf']
+        exact Spec.map_id _ }
+  refine ⟨e, ?_⟩
+  intro z
+  change Spec.map (CommRingCat.ofHom (openDeck N m t z)) ≫
+      Spec.map (CommRingCat.ofHom f.toRingHom) =
+    Spec.map (CommRingCat.ofHom f.toRingHom) ≫
+      Spec.map (CommRingCat.ofHom (openDeck N m (1-t) z))
+  rw [← Spec.map_comp, ← Spec.map_comp]
+  change Spec.map (CommRingCat.ofHom ((openDeck N m t z).comp f.toRingHom)) =
+    Spec.map (CommRingCat.ofHom (f.toRingHom.comp (openDeck N m (1-t) z)))
+  rw [hdeck z]
+
+/-- Reflection transports the actual integral pro-étale cohomology,
+intertwining pullback by each deck automorphism. This concerns open
+schemes, not yet the descended smooth proper primitive motive. -/
+theorem actualEulerReflectionIntegralH1 {K : Type*} [Field K]
+    (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K)
+    (ell : ℕ) [Fact ell.Prime] :
+    ∃ F : (branchFreeScheme N m (1-t)).EllAdicCohomology ell 1 ≃ₗ[ℤ_[ell]]
+        (branchFreeScheme N m t).EllAdicCohomology ell 1,
+      ∀ (z : rootsOfUnity N K) (v : (branchFreeScheme N m (1-t)).EllAdicCohomology ell 1),
+        F (Scheme.ellAdicCohomologyEquiv
+          (openDeckAut N m (1-t) z).unop.asIso ell 1 v) =
+        Scheme.ellAdicCohomologyEquiv
+          (openDeckAut N m t z).unop.asIso ell 1 (F v) := by
+  obtain ⟨e,he⟩ := actualEulerReflectionSchemeIso N m hm hN t
+  refine ⟨Scheme.ellAdicCohomologyLinearEquiv e ell 1, ?_⟩
+  intro z v
+  let d := (openDeckAut N m t z).unop.asIso
+  let d' := (openDeckAut N m (1-t) z).unop.asIso
+  have h : d ≪≫ e = e ≪≫ d' := by
+    apply Iso.ext
+    exact he z
+  change Scheme.ellAdicCohomologyEquiv e ell 1
+      (Scheme.ellAdicCohomologyEquiv d' ell 1 v) =
+    Scheme.ellAdicCohomologyEquiv d ell 1
+      (Scheme.ellAdicCohomologyEquiv e ell 1 v)
+  calc
+    _ = Scheme.ellAdicCohomologyEquiv (e ≪≫ d') ell 1 v :=
+      (Scheme.ellAdicCohomologyEquiv_trans ell e d' 1 v).symm
+    _ = Scheme.ellAdicCohomologyEquiv (d ≪≫ e) ell 1 v := by rw [h]
+    _ = _ := Scheme.ellAdicCohomologyEquiv_trans ell d e 1 v
+
+end
+end PaperIII.RevisedModularity
