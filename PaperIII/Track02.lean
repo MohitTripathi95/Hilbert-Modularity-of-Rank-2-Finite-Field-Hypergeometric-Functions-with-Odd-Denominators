@@ -473,3 +473,73 @@ theorem labelled_levelt {N m : ℕ} [NeZero N] (hN : 3 ≤ N) (hm : m.Coprime N)
   · rw [hi]; exact ei
 
 end PaperIII.Triple61
+
+namespace PaperIII.SectionStalkTower
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open EtaleStalkReduction SectionStalkAction SectionStalkGroup
+noncomputable section
+universe u
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] stalkModuleLimits stalkModuleColimits bigSiteSheafify
+local instance (U : Scheme.{u}) (R : Type (u+1)) [CommRing R] :
+    HasFiniteColimits (Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)) := by
+  infer_instance
+variable (U : Scheme.{u}) (K Ω : Type u) [Field K] [Field Ω] [IsSepClosed Ω]
+    [Algebra K Ω] (ξ : Spec (CommRingCat.of K) ⟶ U) (R : Type (u+1)) [CommRing R]
+local notation "F" => stalk U Ω R (sectionGeometricPoint U K Ω ξ)
+variable (S : ℕ → Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R))
+    (r : ∀ n, S (n+1) ⟶ S n)
+
+/-- Derive the canonical adic transition kernel on the actual geometric
+stalk from a sheaf-level cokernel presentation. The presentation and
+scalar action must still be identified for the given lisse adic sheaf. -/
+theorem transition_kernel_of_sheaf_cokernel
+    (π : R) (n : ℕ) (μ : S (n+1) ⟶ S (n+1))
+    (i : S n ≅ cokernel μ) (hi : r n ≫ i.hom = cokernel.π μ)
+    (hμ : ∀ x : Fiber U K Ω ξ R S (n+1),
+      ((F).map μ).hom x = π^(n+1) • x) :
+    Function.Surjective (stalkTransition U K Ω ξ R S r n) ∧
+    ∀ x : Fiber U K Ω ξ R S (n+1),
+      stalkTransition U K Ω ξ R S r n x = 0 ↔
+        ∃ y : Fiber U K Ω ξ R S (n+1), x = π^(n+1) • y := by
+  let j := (F).mapIso i
+  let k := stalkReduction U Ω R (sectionGeometricPoint U K Ω ξ) μ
+  let l := ModuleCat.cokernelIsoRangeQuotient ((F).map μ)
+  let e := j ≪≫ k ≪≫ l
+  have he : (F).map (r n) ≫ e.hom =
+      ModuleCat.ofHom (((F).map μ).hom.range.mkQ) := by
+    change (F).map (r n) ≫ ((F).map i.hom ≫ (k.hom ≫ l.hom)) = _
+    rw [← Category.assoc, ← (F).map_comp, hi, ← Category.assoc]
+    change (F).map (cokernel.π μ) ≫ k.hom ≫ l.hom = _
+    rw [stalkReduction_quotient, ModuleCat.cokernel_π_cokernelIsoRangeQuotient_hom]
+  have hq (x : Fiber U K Ω ξ R S (n+1)) :
+      e.hom.hom (stalkTransition U K Ω ξ R S r n x) =
+        Submodule.Quotient.mk x :=
+    congrArg (fun f => f.hom x) he
+  have hinj : Function.Injective e.hom.hom :=
+    (ModuleCat.mono_iff_injective e.hom).1 inferInstance
+  constructor
+  · intro y
+    obtain ⟨x,hx⟩ := Submodule.Quotient.mk_surjective (((F).map μ).hom.range)
+      (e.hom.hom y)
+    exact ⟨x, hinj ((hq x).trans hx)⟩
+  · intro x
+    have hz : stalkTransition U K Ω ξ R S r n x = 0 ↔
+        (Submodule.Quotient.mk x : _ ⧸ ((F).map μ).hom.range) = 0 := by
+      constructor
+      · intro h
+        rw [← hq x,h,map_zero]
+      · intro h
+        apply hinj
+        rw [hq x,h,map_zero]
+    rw [hz, Submodule.Quotient.mk_eq_zero]
+    constructor
+    · rintro ⟨y,hy⟩
+      exact ⟨y, (hy.symm.trans (hμ y))⟩
+    · rintro ⟨y,hy⟩
+      exact ⟨y,(hμ y).trans hy.symm⟩
+
+end
+end PaperIII.SectionStalkTower

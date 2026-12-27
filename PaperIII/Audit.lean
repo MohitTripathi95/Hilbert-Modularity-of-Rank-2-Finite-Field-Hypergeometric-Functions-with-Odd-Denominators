@@ -1915,3 +1915,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict replays: 52116167580 (Track07).
 #print axioms PaperIII.Inert51.inert_horizontal_card
+
+-- Dual strict replays: 52123976343 (Track07).
+#print axioms PaperIII.Inert51.inert_horizontal_geometric_iff
