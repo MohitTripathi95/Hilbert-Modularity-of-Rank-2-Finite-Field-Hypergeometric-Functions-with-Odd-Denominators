@@ -1901,3 +1901,9 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Effective21.open_galois_mul
 #print axioms PaperIII.Effective21.euler_galois_hom
 #print axioms PaperIII.Effective21.open_euler_representation
+
+-- Dual strict replays: 52072240252 (Track06), 52075841692 (Track07), 52082513784 (Track04).
+#print axioms PaperIII.RevisedModularity.actualEulerReflectionCharacterSpace
+#print axioms PaperIII.Inert51.inert_normalized_fixed_iff
+#print axioms PaperIII.Adelic28.twist_semisimplification
+#print axioms PaperIII.Adelic28.twisted_residual_witness
