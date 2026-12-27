@@ -35,3 +35,4 @@ import PaperIII.Track02
 #print axioms PaperIII.SectionStalkTower.transition_kernel_of_sheaf_cokernel
 #print axioms PaperIII.SectionStalkTower.first_stalk_quotient_of_adic_cokernels
 #print axioms PaperIII.SectionStalkTower.stalk_map_scalar_of_sectionwise
+#print axioms PaperIII.SectionStalkTower.first_stalk_quotient_of_sectionwise_adic_presentations

@@ -1924,3 +1924,13 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict replays: 52145742304 (Track02).
 #print axioms PaperIII.SectionStalkTower.first_stalk_quotient_of_adic_cokernels
+#print axioms PaperIII.SectionStalkTower.stalk_map_scalar_of_sectionwise
+#print axioms PaperIII.RankOne23.compact_unit_exponent
+#print axioms PaperIII.RankOne23.local_to_global_exponent
+#print axioms PaperIII.RankOne23.hecke_of_local_units
+#print axioms PaperIII.Adelic28.eigenvalue_of_twisted_form
+#print axioms PaperIII.Adelic28.compare_hecke_twist
+#print axioms PaperIII.Effective21.deck_scalar_lift
+#print axioms PaperIII.Effective21.split_deck_fixed
+#print axioms PaperIII.Effective21.faithful_deck_character
+#print axioms PaperIII.Effective21.split_euler_action

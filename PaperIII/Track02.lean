@@ -670,3 +670,70 @@ theorem stalk_map_scalar_of_sectionwise
 
 end
 end PaperIII.SectionStalkTower
+
+namespace PaperIII.SectionStalkTower
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open EtaleStalkReduction SectionStalkAction SectionStalkGroup
+noncomputable section
+universe u
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] stalkModuleLimits stalkModuleColimits bigSiteSheafify
+local instance (U : Scheme.{u}) (R : Type (u+1)) [CommRing R] :
+    HasFiniteColimits (Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)) := by
+  infer_instance
+variable (U : Scheme.{u}) (K Ω : Type u) [Field K] [Field Ω] [IsSepClosed Ω]
+    [Algebra K Ω] (ξ : Spec (CommRingCat.of K) ⟶ U) (R : Type (u+1)) [CommRing R]
+variable (S : ℕ → Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R))
+    (r : ∀ n, S (n+1) ⟶ S n)
+
+/-- Derive the annihilator and scalar compatibility requirements from
+independent torsion-free presentations of each geometric stalk and the
+sectionwise scalar formula. No compatibility of the presentation
+modules or separately assumed transition kernels is needed. The actual
+lisse sheaf must still supply these presentations and canonical cokernels. -/
+theorem first_stalk_quotient_of_sectionwise_adic_presentations
+    (π : R)
+    {M : ℕ → Type (u+1)} [∀ n, AddCommGroup (M n)] [∀ n, Module R (M n)]
+    (hinj : ∀ n, Function.Injective (fun m : M n => π • m))
+    (f : ∀ n, M n →ₗ[R] Fiber U K Ω ξ R S n)
+    (hsur : ∀ n, Function.Surjective (f n))
+    (hk : ∀ n m, f n m = 0 ↔ ∃ y : M n, m = π^(n+1) • y)
+    (μ : ∀ n, S (n+1) ⟶ S (n+1))
+    (i : ∀ n, S n ≅ cokernel (μ n))
+    (hi : ∀ n, r n ≫ (i n).hom = cokernel.π (μ n))
+    (hμ : ∀ n X (z : ↥(((sheafToPresheaf (Scheme.etaleTopology.over U)
+        (ModuleCat.{u+1} R)).obj (S (n+1))).obj X)),
+      (((sheafToPresheaf (Scheme.etaleTopology.over U)
+        (ModuleCat.{u+1} R)).map (μ n)).app X).hom z = π^(n+1) • z) :
+    let p := limitProjection U K Ω ξ R S r 0
+    let Q := LinearMap.range (π • (LinearMap.id :
+      stalkLimit U K Ω ξ R S r →ₗ[R] stalkLimit U K Ω ξ R S r))
+    ∃ e : (↥(stalkLimit U K Ω ξ R S r) ⧸ Q) ≃ₗ[R] Fiber U K Ω ξ R S 0,
+      (∀ x, e (Submodule.Quotient.mk x) = p x) ∧
+      ∀ σ x, e (Submodule.Quotient.mk (limitRepresentation U K Ω ξ R S r σ x)) =
+        sectionStalkRepresentation U K Ω ξ R (S 0) σ (e (Submodule.Quotient.mk x)) := by
+  apply first_stalk_quotient_of_adic_cokernels U K Ω ξ R S r π μ i hi
+  · intro n x
+    exact stalk_map_scalar_of_sectionwise U K Ω ξ R (S (n+1)) (μ n)
+      (π^(n+1)) (hμ n) x
+  · intro x
+    obtain ⟨m,rfl⟩ := hsur 0 x
+    rw [← map_smul]
+    exact (hk 0 (π • m)).2 ⟨m, by simp⟩
+  · intro n x hx
+    obtain ⟨m,hm⟩ := hsur (n+1) x
+    have hz : f (n+1) (π • m) = 0 := by
+      rw [map_smul,hm,hx]
+    obtain ⟨y,hy⟩ := (hk (n+1) (π • m)).1 hz
+    have hmy : m = π^(n+1) • y := by
+      apply hinj (n+1)
+      change π • m = π • (π^(n+1) • y)
+      rw [← mul_smul, ← pow_succ']
+      exact hy
+    refine ⟨f (n+1) y,?_⟩
+    rw [← hm,hmy,map_smul]
+
+end
+end PaperIII.SectionStalkTower
