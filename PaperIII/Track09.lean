@@ -179,6 +179,7 @@ noncomputable section
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 
+set_option maxHeartbeats 2000000 in
 /-- The actual Mathlib Weierstrass point counts of the two quarter-point
 level-three terminal curves at the good primes 5 and 7.  Here
 μ = t/27, so the two coefficients are 1/108 and 3/108.
@@ -191,11 +192,17 @@ theorem quarter_terminal_point_counts :
     Nat.card (bcmWeierstrass ((1 : ZMod 7)/108)).toAffine.Point = 9 ∧
     Nat.card (bcmWeierstrass ((3 : ZMod 5)/108)).toAffine.Point = 9 ∧
     Nat.card (bcmWeierstrass ((3 : ZMod 7)/108)).toAffine.Point = 9 := by
+  have h5 : (108 : ZMod 5) ≠ 0 := by decide +kernel
+  have h7 : (108 : ZMod 7) ≠ 0 := by decide +kernel
+  rw [show (1 : ZMod 5)/108 = 2 from (div_eq_iff h5).2 (by decide +kernel),
+      show (1 : ZMod 7)/108 = 5 from (div_eq_iff h7).2 (by decide +kernel),
+      show (3 : ZMod 5)/108 = 1 from (div_eq_iff h5).2 (by decide +kernel),
+      show (3 : ZMod 7)/108 = 1 from (div_eq_iff h7).2 (by decide +kernel)]
   refine ⟨?_, ?_, ?_, ?_⟩
   all_goals
-    rw [bcm_actual_point_card _ (by decide) (by decide),
+    rw [bcm_actual_point_card _ (by decide +kernel) (by decide +kernel),
       Nat.card_eq_fintype_card]
-    decide
+    decide +kernel
 
 end
 end PaperIII.Terminal

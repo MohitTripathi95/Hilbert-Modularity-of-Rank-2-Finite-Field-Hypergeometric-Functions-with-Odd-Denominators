@@ -588,33 +588,15 @@ def ReflectionCoordinateIdentities {R : Type*} [CommRing R]
     (m : ℕ) (x y d u v : R) : Prop :=
   (1-x)*d = 1 ∧ u = -x*d ∧ v = (-1)^m*y*d^2
 
-/-- Construct the actual reflection homomorphism of localized Euler
-coordinate rings by the universal properties of AdjoinRoot and Away.
-The inverse and deck/cohomology compatibility are separate targets. -/
-theorem actualEulerReflectionRingHom {K : Type*} [Field K]
-    (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K) :
-    ∃ (d : openRootRing N m t)
-      (f : openRootRing N m (1-t) →ₐ[K] openRootRing N m t),
-      ReflectionCoordinateIdentities (R := openRootRing N m t) m
-        (xCoordinate N m t) (yCoordinate N m t) d
-        (f (xCoordinate N m (1-t))) (f (yCoordinate N m (1-t))) := by
-  let A := openRootRing N m t
-  let x : A := xCoordinate N m t
-  let y : A := yCoordinate N m t
-  let P : K[X] →ₐ[K] A := IsScalarTower.toAlgHom K K[X] A
-  have hP : P = aeval x := by
-    apply Polynomial.algHom_ext
-    rw [aeval_X]
-    rfl
-  have hy0 := congrArg (algebraMap (RootRing N m t) A) (root_equation N m t)
-  rw [map_pow] at hy0
-  change y^N = P (radicand N m t) at hy0
-  rw [hP] at hy0
+private theorem reflection_to_algebra {K A : Type*} [Field K] [CommRing A] [Algebra K A]
+    (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K) (x y : A)
+    (hy0 : y^N = (aeval x) (radicand N m t))
+    (hb0 : IsUnit ((aeval x) (ArchiveEulerScheme.branchProduct t))) :
+    ∃ (d : A) (g : openRootRing N m (1-t) →ₐ[K] A),
+      ReflectionCoordinateIdentities m x y d
+        (g (xCoordinate N m (1-t))) (g (yCoordinate N m (1-t))) := by
   have hy : y^N = x^m*(1-x)^(N-m)*(1-algebraMap K A t*x)^m := by
     simpa only [radicand,map_mul,map_pow,map_sub,map_one,aeval_X,aeval_C] using hy0
-  have hb0 := IsLocalization.Away.algebraMap_isUnit (S := A) (denominator N m t)
-  change IsUnit (P (ArchiveEulerScheme.branchProduct t)) at hb0
-  rw [hP] at hb0
   have hb : IsUnit (x*(1-x)*(1-algebraMap K A t*x)) := by
     simpa only [ArchiveEulerScheme.branchProduct,map_mul,map_sub,map_one,aeval_X,aeval_C] using hb0
   obtain ⟨u,hu⟩ := hb
@@ -637,7 +619,7 @@ theorem actualEulerReflectionRingHom {K : Type*} [Field K]
       rw [Polynomial.eval₂_sub,Polynomial.eval₂_X_pow,Polynomial.eval₂_C]
       change y'^N - (aeval x') (radicand N m (1-t)) = 0
       simp only [radicand,map_mul,map_pow,map_sub,map_one,aeval_X,aeval_C]
-      exact sub_eq_zero.mpr he)
+      simpa only [map_sub,map_one] using (sub_eq_zero.mpr he))
   have hf (p : K[X]) : f (AdjoinRoot.of (eulerPolynomial N m (1-t)) p) = (aeval x') p :=
     AdjoinRoot.liftAlgHom_of _ _ _ _ _
   have hfu : IsUnit (f (denominator N m (1-t))) := by
@@ -654,10 +636,36 @@ theorem actualEulerReflectionRingHom {K : Type*} [Field K]
   refine ⟨d,g,?_⟩
   unfold ReflectionCoordinateIdentities
   refine ⟨hd,?_,?_⟩
-  · rw [xCoordinate,hg,hf,aeval_X]
-    rfl
+  · rw [xCoordinate,hg,hf,aeval_X] <;> rfl
   · rw [yCoordinate,hg]
     exact AdjoinRoot.liftAlgHom_root _ _ _ _
+
+/-- Construct the actual reflection homomorphism of localized Euler
+coordinate rings by the universal properties of AdjoinRoot and Away.
+The inverse and deck/cohomology compatibility are separate targets. -/
+theorem actualEulerReflectionRingHom {K : Type*} [Field K]
+    (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K) :
+    ∃ (d : openRootRing N m t)
+      (f : openRootRing N m (1-t) →ₐ[K] openRootRing N m t),
+      ReflectionCoordinateIdentities (R := openRootRing N m t) m
+        (xCoordinate N m t) (yCoordinate N m t) d
+        (f (xCoordinate N m (1-t))) (f (yCoordinate N m (1-t))) := by
+  let A := openRootRing N m t
+  let x : A := xCoordinate N m t
+  let y : A := yCoordinate N m t
+  let P : K[X] →ₐ[K] A := IsScalarTower.toAlgHom K K[X] A
+  have hP : P = aeval x := by
+    apply Polynomial.algHom_ext
+    rw [aeval_X]
+    rfl
+  have hy0 := congrArg (algebraMap (RootRing N m t) A) (root_equation N m t)
+  rw [map_pow] at hy0
+  change y^N = P (radicand N m t) at hy0
+  rw [hP] at hy0
+  have hb0 := IsLocalization.Away.algebraMap_isUnit (S := A) (denominator N m t)
+  change IsUnit (P (ArchiveEulerScheme.branchProduct t)) at hb0
+  rw [hP] at hb0
+  exact reflection_to_algebra N m hm hN t x y hy0 hb0
 
 end
 end PaperIII.RevisedModularity
