@@ -1011,7 +1011,13 @@ theorem actualEulerReflectionCharacterSpace {K : Type*} [Field K]
   refine ⟨F₂,h₂,?_⟩
   have hp : 0 < Fintype.card (rootsOfUnity N K) := Fintype.card_pos
   have hc : (Fintype.card (rootsOfUnity N K) : L) ≠ 0 := by
-    exact_mod_cast (Nat.ne_of_gt hp)
+    have hbase : (Fintype.card (rootsOfUnity N K) : ℚ_[ell]) ≠ 0 :=
+      Nat.cast_ne_zero.mpr (Nat.ne_of_gt hp)
+    intro hzero
+    apply hbase
+    apply (algebraMap ℚ_[ell] L).injective
+    rw [map_natCast,map_zero]
+    exact hzero
   intro χ v
   rw [mem_characterSpace N m (1-t) ell L χ hc,
       mem_characterSpace N m t ell L χ hc]
