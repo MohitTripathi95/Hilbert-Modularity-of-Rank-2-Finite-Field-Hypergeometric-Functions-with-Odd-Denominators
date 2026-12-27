@@ -581,6 +581,13 @@ theorem reflection_localized_coordinates {R : Type*} [CommRing R]
     rw [hp]
     exact (hb.mul (ud.pow 4)).neg
 
+/-- State the three coordinate identities in a single abstract
+commutative ring, so elaboration does not search through the concrete
+AdjoinRoot/localization scalar towers for homogeneous multiplication. -/
+def ReflectionCoordinateIdentities {R : Type*} [CommRing R]
+    (m : ℕ) (x y d u v : R) : Prop :=
+  (1-x)*d = 1 ∧ u = -x*d ∧ v = (-1)^m*y*d^2
+
 /-- Construct the actual reflection homomorphism of localized Euler
 coordinate rings by the universal properties of AdjoinRoot and Away.
 The inverse and deck/cohomology compatibility are separate targets. -/
@@ -588,11 +595,9 @@ theorem actualEulerReflectionRingHom {K : Type*} [Field K]
     (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K) :
     ∃ (d : openRootRing N m t)
       (f : openRootRing N m (1-t) →ₐ[K] openRootRing N m t),
-      Mul.mul (1 - xCoordinate N m t) d = 1 ∧
-      f (xCoordinate N m (1-t)) =
-        Mul.mul (Neg.neg (xCoordinate N m t)) d ∧
-      f (yCoordinate N m (1-t)) =
-        Mul.mul (Mul.mul ((-1 : openRootRing N m t)^m) (yCoordinate N m t)) (d^2) := by
+      ReflectionCoordinateIdentities (R := openRootRing N m t) m
+        (xCoordinate N m t) (yCoordinate N m t) d
+        (f (xCoordinate N m (1-t))) (f (yCoordinate N m (1-t))) := by
   let A := openRootRing N m t
   let x : A := xCoordinate N m t
   let y : A := yCoordinate N m t
@@ -646,7 +651,9 @@ theorem actualEulerReflectionRingHom {K : Type*} [Field K]
     dsimp only [g]
     rw [IsLocalization.Away.liftAlgHom_apply,IsLocalization.Away.lift_eq]
     rfl
-  refine ⟨d,g,hd,?_,?_⟩
+  refine ⟨d,g,?_⟩
+  unfold ReflectionCoordinateIdentities
+  refine ⟨hd,?_,?_⟩
   · rw [xCoordinate,hg,hf,aeval_X]
     rfl
   · rw [yCoordinate,hg]
