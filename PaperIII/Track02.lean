@@ -737,3 +737,103 @@ theorem first_stalk_quotient_of_sectionwise_adic_presentations
 
 end
 end PaperIII.SectionStalkTower
+
+namespace PaperIII.SectionStalkTower
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open EtaleStalkReduction SectionStalkAction SectionStalkGroup
+noncomputable section
+universe u
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] stalkModuleLimits stalkModuleColimits bigSiteSheafify
+local instance (U : Scheme.{u}) (R : Type (u+1)) [CommRing R] :
+    HasFiniteColimits (Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)) := by
+  infer_instance
+variable (U : Scheme.{u}) (K Ω : Type u) [Field K] [Field Ω] [IsSepClosed Ω]
+    [Algebra K Ω] (ξ : Spec (CommRingCat.of K) ⟶ U) (R : Type (u+1)) [CommRing R]
+variable (S : ℕ → Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R))
+    (r : ∀ n, S (n+1) ⟶ S n)
+
+/-- Use independent bases over the actual truncated coefficient rings.
+Construct the integral free presentations and their exact kernels by
+coordinatewise reduction, instead of assuming them as separate inputs.
+The geometric lisse system must still supply its stalk bases and
+canonical sheaf cokernels; this is not a manuscript certificate. -/
+theorem first_stalk_quotient_of_free_truncated_stalks
+    (π : R) (hπ : Function.Injective (fun x : R => π * x))
+    (d : ℕ → ℕ)
+    (e : ∀ n, (Fin (d n) → R ⧸ Ideal.span ({π^(n+1)} : Set R)) ≃ₗ[R]
+      Fiber U K Ω ξ R S n)
+    (μ : ∀ n, S (n+1) ⟶ S (n+1))
+    (i : ∀ n, S n ≅ cokernel (μ n))
+    (hi : ∀ n, r n ≫ (i n).hom = cokernel.π (μ n))
+    (hμ : ∀ n X (z : ↥(((sheafToPresheaf (Scheme.etaleTopology.over U)
+        (ModuleCat.{u+1} R)).obj (S (n+1))).obj X)),
+      (((sheafToPresheaf (Scheme.etaleTopology.over U)
+        (ModuleCat.{u+1} R)).map (μ n)).app X).hom z = π^(n+1) • z) :
+    let p := limitProjection U K Ω ξ R S r 0
+    let Q := LinearMap.range (π • (LinearMap.id :
+      stalkLimit U K Ω ξ R S r →ₗ[R] stalkLimit U K Ω ξ R S r))
+    ∃ E : (↥(stalkLimit U K Ω ξ R S r) ⧸ Q) ≃ₗ[R] Fiber U K Ω ξ R S 0,
+      (∀ x, E (Submodule.Quotient.mk x) = p x) ∧
+      ∀ σ x, E (Submodule.Quotient.mk (limitRepresentation U K Ω ξ R S r σ x)) =
+        sectionStalkRepresentation U K Ω ξ R (S 0) σ (E (Submodule.Quotient.mk x)) := by
+  classical
+  let I (n : ℕ) : Ideal R := Ideal.span ({π^(n+1)} : Set R)
+  let q (n : ℕ) : (Fin (d n) → R) →ₗ[R] (Fin (d n) → R ⧸ I n) :=
+    { toFun := fun x j => (I n).mkQ (x j)
+      map_add' := by
+        intro x y
+        funext j
+        exact map_add (I n).mkQ (x j) (y j)
+      map_smul' := by
+        intro a x
+        funext j
+        exact map_smul (I n).mkQ a (x j) }
+  let f (n : ℕ) : (Fin (d n) → R) →ₗ[R] Fiber U K Ω ξ R S n :=
+    (e n).toLinearMap.comp (q n)
+  have hs (n : ℕ) : Function.Surjective (q n) := by
+    intro z
+    have hz : ∀ j, ∃ x : R, (I n).mkQ x = z j := by
+      intro j
+      exact Submodule.Quotient.mk_surjective (I n) (z j)
+    choose x hx using hz
+    exact ⟨x, funext hx⟩
+  have hf (n : ℕ) : Function.Surjective (f n) :=
+    (e n).surjective.comp (hs n)
+  have hk (n : ℕ) (x : Fin (d n) → R) :
+      f n x = 0 ↔ ∃ y : Fin (d n) → R, x = π^(n+1) • y := by
+    have hz : f n x = 0 ↔ q n x = 0 := by
+      change e n (q n x) = 0 ↔ q n x = 0
+      rw [← (e n).map_zero]
+      exact (e n).injective.eq_iff
+    rw [hz]
+    constructor
+    · intro h
+      have hm : ∀ j, ∃ a : R, a * π^(n+1) = x j := by
+        intro j
+        have hj := congrFun h j
+        change (Submodule.Quotient.mk (x j) : R ⧸ I n) = 0 at hj
+        rw [Submodule.Quotient.mk_eq_zero] at hj
+        exact Ideal.mem_span_singleton'.mp hj
+      choose y hy using hm
+      refine ⟨y, ?_⟩
+      funext j
+      change x j = π^(n+1) * y j
+      rw [mul_comm]
+      exact (hy j).symm
+    · rintro ⟨y,rfl⟩
+      funext j
+      change (Submodule.Quotient.mk (π^(n+1) * y j) : R ⧸ I n) = 0
+      rw [Submodule.Quotient.mk_eq_zero]
+      exact Ideal.mem_span_singleton'.mpr ⟨y j,mul_comm _ _⟩
+  apply first_stalk_quotient_of_sectionwise_adic_presentations U K Ω ξ R S r
+    π (M := fun n => Fin (d n) → R) (fun n => ?_) f hf hk μ i hi hμ
+  intro x y h
+  funext j
+  apply hπ
+  exact congrFun h j
+
+end
+end PaperIII.SectionStalkTower
