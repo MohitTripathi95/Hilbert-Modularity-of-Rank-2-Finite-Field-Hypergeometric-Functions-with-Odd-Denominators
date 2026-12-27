@@ -19,3 +19,6 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.eulerReflectionPointEquiv
 #print axioms PaperIII.RevisedModularity.reflection_localized_coordinates
 #print axioms PaperIII.RevisedModularity.actualEulerReflectionRingHom
+#print axioms PaperIII.RevisedModularity.reflection_composite_coordinates
+#print axioms PaperIII.RevisedModularity.actualEulerOpenAlgHom_ext
+#print axioms PaperIII.RevisedModularity.actualEulerReflectionAlgEquiv

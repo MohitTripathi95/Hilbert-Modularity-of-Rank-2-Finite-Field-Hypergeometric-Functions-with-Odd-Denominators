@@ -1862,3 +1862,9 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Advance29.twist_intertwiner
 #print axioms PaperIII.Terminal.quarter_terminal_point_counts
 #print axioms PaperIII.Triple61.labelled_triple_order
+#print axioms PaperIII.RevisedModularity.reflection_localized_coordinates
+#print axioms PaperIII.RevisedModularity.actualEulerReflectionRingHom
+#print axioms PaperIII.Compatible24.jacobi_nontrivial_pair
+#print axioms PaperIII.Compatible24.jacobi_trivial_first
+#print axioms PaperIII.Compatible24.ray_character_of_kernel
+#print axioms PaperIII.Compatible24.coprime_local_image

@@ -685,3 +685,85 @@ theorem actualEulerReflectionRingHom {K : Type*} [Field K]
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open Polynomial EulerOpenPointRealization Manuscript16Parameters ActualEulerGeneralDeck
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+-- The inverse identities on the two coordinate generators.
+theorem reflection_composite_coordinates {R S : Type*} [CommRing R] [CommRing S]
+    (m : ℕ) (x y d : R) (u v e : S)
+    (f : S →+* R) (g : R →+* S)
+    (hf : ReflectionCoordinateIdentities m x y d (f u) (f v))
+    (hg : ReflectionCoordinateIdentities m u v e (g x) (g y)) :
+    f (g x) = x ∧ f (g y) = y := by
+  rcases hf with ⟨hd,hfu,hfv⟩
+  rcases hg with ⟨he,hgu,hgv⟩
+  have h1 : 1-f u = d := by
+    rw [hfu]
+    linear_combination -hd
+  have he' : d * f e = 1 := by
+    have hh := congrArg f he
+    simp only [map_mul,map_sub,map_one] at hh
+    rwa [h1] at hh
+  have heq : f e = 1-x := by
+    calc
+      f e = ((1-x)*d)*f e := by rw [hd,one_mul]
+      _ = (1-x)*(d*f e) := by ring
+      _ = 1-x := by rw [he',mul_one]
+  have hs : (-1:R)^m * (-1)^m = 1 := by rw [← mul_pow]; norm_num
+  constructor
+  · simp only [hgu,map_neg,map_mul,hfu,heq]
+    calc
+      _ = x*((1-x)*d) := by ring
+      _ = x := by rw [hd,mul_one]
+  · simp only [hgv,map_mul,map_pow,map_neg,map_one,hfv,heq]
+    calc
+      _ = ((-1:R)^m*(-1)^m)*y*((1-x)*d)^2 := by ring
+      _ = y := by rw [hs,hd,one_pow,one_mul,mul_one]
+
+-- The Away/AdjoinRoot extensionality chain already used for field
+-- points in EulerOpenPointRealization applies to every target algebra.
+theorem actualEulerOpenAlgHom_ext {K A : Type*} [Field K] [CommRing A] [Algebra K A]
+    (N m : ℕ) (t : K) (f g : openRootRing N m t →ₐ[K] A)
+    (hx : f (xCoordinate N m t) = g (xCoordinate N m t))
+    (hy : f (yCoordinate N m t) = g (yCoordinate N m t)) : f = g := by
+  let P : K[X] →ₐ[K] openRootRing N m t := IsScalarTower.toAlgHom K K[X] _
+  have hp : f.comp P = g.comp P := by
+    apply Polynomial.algHom_ext
+    exact hx
+  apply AlgHom.toRingHom_injective
+  apply IsLocalization.ringHom_ext (Submonoid.powers (denominator N m t))
+  apply AdjoinRoot.ringHom_ext
+  · apply RingHom.ext
+    intro p
+    exact AlgHom.congr_fun hp p
+  · exact hy
+
+/-- Isomorphism of the actual localized Euler coordinate rings. -/
+theorem actualEulerReflectionAlgEquiv {K : Type*} [Field K]
+    (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K) :
+    Nonempty (openRootRing N m t ≃ₐ[K] openRootRing N m (1-t)) := by
+  obtain ⟨d,f,hf⟩ := actualEulerReflectionRingHom N m hm hN t
+  have back := actualEulerReflectionRingHom N m hm hN (1-t)
+  rw [show 1-(1-t) = t by ring] at back
+  obtain ⟨e,g,hg⟩ := back
+  have hfg := reflection_composite_coordinates m
+    (xCoordinate N m t) (yCoordinate N m t) d
+    (xCoordinate N m (1-t)) (yCoordinate N m (1-t)) e
+    f.toRingHom g.toRingHom hf hg
+  have hgf := reflection_composite_coordinates m
+    (xCoordinate N m (1-t)) (yCoordinate N m (1-t)) e
+    (xCoordinate N m t) (yCoordinate N m t) d
+    g.toRingHom f.toRingHom hg hf
+  have hleft : f.comp g = AlgHom.id K (openRootRing N m t) :=
+    actualEulerOpenAlgHom_ext N m t _ _ hfg.1 hfg.2
+  have hright : g.comp f = AlgHom.id K (openRootRing N m (1-t)) :=
+    actualEulerOpenAlgHom_ext N m (1-t) _ _ hgf.1 hgf.2
+  exact ⟨AlgEquiv.ofAlgHom g f hright hleft⟩
+
+end
+end PaperIII.RevisedModularity
