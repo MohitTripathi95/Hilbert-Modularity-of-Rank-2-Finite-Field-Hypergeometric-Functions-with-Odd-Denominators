@@ -1861,3 +1861,4 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Advance29.reduce_integral_twist
 #print axioms PaperIII.Advance29.twist_intertwiner
 #print axioms PaperIII.Terminal.quarter_terminal_point_counts
+#print axioms PaperIII.Triple61.labelled_triple_order
