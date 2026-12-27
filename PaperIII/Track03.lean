@@ -104,3 +104,61 @@ theorem lattice_projector_split_of_unit_order
   rw [map_mul,hi,hgi]
 
 end PaperIII.Compatible24
+
+namespace PaperIII.Compatible24
+
+theorem jacobi_nontrivial_pair (q : ℕ) (u v : ℚ)
+    (hu : u ∉ Set.range (Int.cast : ℤ → ℚ))
+    (hv : v ∉ Set.range (Int.cast : ℤ → ℚ)) :
+    jacobiPower q u v = q := by
+  simp [jacobiPower, hu, hv]
+
+theorem jacobi_trivial_first (q : ℕ) (v : ℚ) (z : ℤ) :
+    jacobiPower q z v = 1 := by
+  have hz : (z : ℚ) ∈ Set.range (Int.cast : ℤ → ℚ) := ⟨z,rfl⟩
+  simp [jacobiPower, hz]
+
+-- The finite quotient is supplied by reciprocity. Construct its character
+-- directly from the kernel containment, without assuming a factorization.
+theorem ray_character_of_kernel {G C L : Type*} [Group G] [Group C] [Fintype C] [Field L]
+    (χ : G →* Lˣ) (q : G →* C) (hs : Function.Surjective q)
+    (hk : ∀ g, q g = 1 → χ g = 1) :
+    ∃ ψ : C →* Lˣ, ψ.comp q = χ ∧ ψ ^ Fintype.card C = 1 ∧
+      χ ^ Fintype.card C = 1 := by
+  choose s h using hs
+  have same (x y : G) (e : q x = q y) : χ x = χ y := by
+    have a := hk (x*y⁻¹) (by rw [map_mul,map_inv,e,mul_inv_cancel])
+    rw [map_mul,map_inv] at a
+    exact mul_inv_eq_one.mp a
+  let ψ : C →* Lˣ :=
+    { toFun := fun c => χ (s c)
+      map_one' := hk _ (h 1)
+      map_mul' := fun a b => by
+        rw [← map_mul]
+        exact same _ _ (by rw [h,map_mul,h,h]) }
+  have he (g : G) : ψ (q g) = χ g := same _ _ (h (q g))
+  have hp (c : C) : ψ c ^ Fintype.card C = 1 := by
+    rw [← map_pow,pow_card_eq_one,map_one]
+  refine ⟨ψ,MonoidHom.ext he,?_,?_⟩
+  · apply MonoidHom.ext
+    intro c
+    exact hp c
+  · apply MonoidHom.ext
+    intro g
+    change χ g ^ Fintype.card C = 1
+    rw [← he g]
+    exact hp _
+
+-- The image of a common open subgroup in two finite quotients of
+-- relatively prime orders is trivial.
+theorem coprime_local_image {G H : Type*} [Group G] [Group H]
+    [Fintype G] [Fintype H] (f : G →* H)
+    (hc : Nat.Coprime (Fintype.card G) (Fintype.card H)) (g : G) : f g = 1 := by
+  have h₁ : f g ^ Fintype.card G = 1 := by rw [← map_pow,pow_card_eq_one,map_one]
+  have h₂ : f g ^ Fintype.card H = 1 := pow_card_eq_one _
+  have hd := Nat.dvd_gcd (orderOf_dvd_of_pow_eq_one h₁) (orderOf_dvd_of_pow_eq_one h₂)
+  rw [hc.gcd_eq_one] at hd
+  have h := pow_orderOf_eq_one (f g)
+  rwa [Nat.eq_one_of_dvd_one hd,pow_one] at h
+
+end PaperIII.Compatible24

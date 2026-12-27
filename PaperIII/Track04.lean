@@ -61,3 +61,28 @@ theorem promote_from_local_factors
 
 end
 end PaperIII.Advance29
+
+namespace PaperIII.Advance29
+
+-- A stable integral model of a scalar twist reduces entry by entry.
+theorem reduce_integral_twist {R k G : Type*} [CommRing R] [Field k] [Group G]
+    (red : R →+* k) (χ : G →* Rˣ) (ν : G →* kˣ)
+    (M : G → Matrix (Fin 2) (Fin 2) R)
+    (r : G →* Matrix (Fin 2) (Fin 2) k)
+    (hχ : ∀ g, red (χ g : R) = (ν g : k)) (hr : ∀ g, (M g).map red = r g)
+    (g : G) :
+    ((χ g : R) • M g).map red = TrackCTwists.twist ν r g := by
+  change _ = (ν g : k) • r g
+  rw [← hr g]
+  ext i j
+  simp only [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul, hχ]
+
+-- The same change of basis intertwines the twisted representations.
+theorem twist_intertwiner {G K : Type*} [Group G] [Field K]
+    (ν : G →* Kˣ) (r s : G →* Matrix (Fin 2) (Fin 2) K)
+    (P : Matrix (Fin 2) (Fin 2) K) (h : ∀ g, P * r g = s g * P) (g : G) :
+    P * TrackCTwists.twist ν r g = TrackCTwists.twist ν s g * P := by
+  change P * ((ν g : K) • r g) = ((ν g : K) • s g) * P
+  rw [mul_smul_comm, smul_mul_assoc, h]
+
+end PaperIII.Advance29

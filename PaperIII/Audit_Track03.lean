@@ -7,3 +7,7 @@ import PaperIII.Track03
 #print axioms PaperIII.Manuscript14Normalization.exact_mccarthy_gprv
 
 #print axioms PaperIII.Compatible24.lattice_projector_split_of_unit_order
+#print axioms PaperIII.Compatible24.jacobi_nontrivial_pair
+#print axioms PaperIII.Compatible24.jacobi_trivial_first
+#print axioms PaperIII.Compatible24.ray_character_of_kernel
+#print axioms PaperIII.Compatible24.coprime_local_image

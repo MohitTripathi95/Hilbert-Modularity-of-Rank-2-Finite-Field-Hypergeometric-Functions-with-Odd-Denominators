@@ -422,3 +422,54 @@ theorem normal_form_of_infinity_eigenbasis {K : Type*} [Field K]
   exact hv.symm
 
 end PaperIII.Triple61
+
+namespace PaperIII.Triple61
+open LemmaMonodromy Matrix
+
+-- Levelt companion for X² - tX + 1 and its inverse.
+def companion61 {R : Type*} [CommRing R] (t : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![0,-1;1,t]
+
+def inverse61 {R : Type*} [CommRing R] (t : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![t,1;-1,0]
+
+-- In the order 0,1,∞ the middle loop is A (A⁻¹ B) A⁻¹.
+-- The same integral P intertwines all three operators.
+theorem levelt_conjugacy {R : Type*} [CommRing R] (t : R) :
+    let A := companion61 t
+    let B := companion61 (2 : R)
+    let D := inverse61 t
+    let E := inverse61 (2 : R)
+    let P : Matrix (Fin 2) (Fin 2) R := !![1,0;-1,1]
+    P.det = 1 ∧ A*D = 1 ∧ D*A = 1 ∧ B*E = 1 ∧ E*B = 1 ∧
+    A*(D*B)*D = B*D ∧ E*P = P*U0 ∧
+    (B*D)*P = P*U1 t ∧ A*P = P*Uinf t := by
+  dsimp only
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  · simp [Matrix.det_fin_two_of]
+  all_goals
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [companion61,inverse61,U0,U1,Uinf,Matrix.mul_apply,Fin.sum_univ_two,
+        Matrix.one_apply] <;> ring
+
+theorem labelled_levelt {N m : ℕ} [NeZero N] (hN : 3 ≤ N) (hm : m.Coprime N) :
+    let f := (ActualCyclotomicLabels.labelledEmbedding N m hm).toRingHom
+    let t := ManuscriptFields.root N ^ m + (ManuscriptFields.root N)⁻¹ ^ m
+    let r := Manuscript15IntegralTriple.realTrace N 1
+    let P : Matrix (Fin 2) (Fin 2) (ManuscriptFields.full N) := !![1,0;-1,1]
+    P.det = 1 ∧
+    inverse61 2 * P = P * (U0 : Matrix (Fin 2) (Fin 2) (ManuscriptFields.real N)).map f ∧
+    companion61 2 * inverse61 t * P = P * (U1 r).map f ∧
+    companion61 t * P = P * (Uinf r).map f ∧
+    orderOf ((Uinf r).map f) = N := by
+  dsimp only
+  obtain ⟨_,h0,h1,hi,ho⟩ := labelled_triple_order N m hN hm
+  obtain ⟨hp,_,_,_,_,_,e0,e1,ei⟩ :=
+    levelt_conjugacy (ManuscriptFields.root N ^ m + (ManuscriptFields.root N)⁻¹ ^ m)
+  refine ⟨hp,?_,?_,?_,ho⟩
+  · rw [h0]; exact e0
+  · rw [h1]; exact e1
+  · rw [hi]; exact ei
+
+end PaperIII.Triple61
