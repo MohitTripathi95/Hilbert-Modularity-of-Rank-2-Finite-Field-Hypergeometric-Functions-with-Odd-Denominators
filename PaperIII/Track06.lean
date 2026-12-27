@@ -1072,9 +1072,9 @@ private theorem inversion_localized_coordinates {R : Type*} [CommRing R]
   have heN : y^N*e^N = 1 := by rw [← mul_pow,he,one_pow]
   constructor
   · calc
-      _ = ((((1-d)*(1-x))*e)^N*y^N)*e^N := by rw [mul_assoc,heN,mul_one]
+      _ = ((((1-d)*(1-x))*e)^N*y^N)*e^N := by simp only [mul_assoc,heN,mul_one]
       _ = ((d^m*(1-d)^(N-m)*(1-t*d)^m)*y^N)*e^N := by rw [hprod',hprod]
-      _ = _ := by rw [mul_assoc,heN,mul_one]
+      _ = _ := by simp only [mul_assoc,heN,mul_one]
   · have ud : IsUnit d := ⟨⟨d,t*x,by rw [mul_comm,hd],hd⟩,rfl⟩
     have u1 : IsUnit (1-d) := by
       have h : 1-d = -(d*(1-t*x)) := by rw [hA,neg_neg]
@@ -1085,32 +1085,22 @@ private theorem inversion_localized_coordinates {R : Type*} [CommRing R]
       exact ((ub.mul ut).mul ud).neg
     exact (ud.mul u1).mul u2
 
-/-- Construct the actual inversion morphism on the localized polynomial
-Euler coordinate ring, not just a permutation of geometric points.
-Its square, deck conjugation and proper extension remain separate gates. -/
-theorem actualEulerInversionRingHom {K : Type*} [Field K]
-    (N m : ℕ) (hN : 0 < N) (hm : m ≤ N) (t : K) (ht : t ≠ 0) :
-    ∃ (d e : openRootRing N m t) (f : openRootRing N m t →ₐ[K] openRootRing N m t),
-      let x := xCoordinate N m t
-      let y := yCoordinate N m t
-      (algebraMap K (openRootRing N m t) t*x)*d = 1 ∧ y*e = 1 ∧
-        f x = d ∧ f y = ((1-d)*(1-x))*e := by
-  let A := openRootRing N m t
-  let x : A := xCoordinate N m t
-  let y : A := yCoordinate N m t
+
+-- Keep the polynomial-ring calculation generic so elaboration does not
+-- repeatedly unfold the iterated AdjoinRoot/Away ring instances.
+def InversionCoordinateIdentities {R : Type*} [CommRing R]
+    (T x y d e u v : R) : Prop :=
+  (T*x)*d = 1 ∧ y*e = 1 ∧ u = d ∧ v = ((1-d)*(1-x))*e
+
+private theorem inversion_to_algebra {K A : Type*} [Field K]
+    [CommRing A] [Algebra K A] (N m : ℕ) (hN : 0 < N)
+    (hm : m ≤ N) (t : K) (ht : t ≠ 0) (x y : A)
+    (hy0 : y^N = (aeval x) (radicand N m t))
+    (hb0 : IsUnit ((aeval x) (ArchiveEulerScheme.branchProduct t))) :
+    ∃ (d e : A) (f : openRootRing N m t →ₐ[K] A),
+      InversionCoordinateIdentities (algebraMap K A t) x y d e
+        (f (xCoordinate N m t)) (f (yCoordinate N m t)) := by
   let T : A := algebraMap K A t
-  let P : K[X] →ₐ[K] A := IsScalarTower.toAlgHom K K[X] A
-  have hP : P = aeval x := by
-    apply Polynomial.algHom_ext
-    rw [aeval_X]
-    rfl
-  have hy0 := congrArg (algebraMap (RootRing N m t) A) (root_equation N m t)
-  rw [map_pow] at hy0
-  change y^N = P (radicand N m t) at hy0
-  rw [hP] at hy0
-  have hb0 := IsLocalization.Away.algebraMap_isUnit (S := A) (denominator N m t)
-  change IsUnit (P (ArchiveEulerScheme.branchProduct t)) at hb0
-  rw [hP] at hb0
   obtain ⟨hr,hb'⟩ := reflection_evals N m t x
   have hy : y^N = x^m*(1-x)^(N-m)*(1-T*x)^m := hy0.trans hr
   have hb : IsUnit (x*(1-x)*(1-T*x)) := by rw [← hb']; exact hb0
@@ -1150,6 +1140,34 @@ theorem actualEulerInversionRingHom {K : Type*} [Field K]
   obtain ⟨f,hfx,hfy⟩ := reflection_lift_point N m t d (((1-d)*(1-x))*e)
     (hE.trans hR.symm) (by rw [hB]; exact hU)
   exact ⟨d,e,f,hd,he,hfx,hfy⟩
+
+/-- Construct the actual inversion morphism on the localized polynomial
+Euler coordinate ring, not just a permutation of geometric points.
+Its square, deck conjugation and proper extension remain separate gates. -/
+theorem actualEulerInversionRingHom {K : Type*} [Field K]
+    (N m : ℕ) (hN : 0 < N) (hm : m ≤ N) (t : K) (ht : t ≠ 0) :
+    ∃ (d e : openRootRing N m t)
+      (f : openRootRing N m t →ₐ[K] openRootRing N m t),
+      InversionCoordinateIdentities (R := openRootRing N m t)
+        (algebraMap K (openRootRing N m t) t)
+        (xCoordinate N m t) (yCoordinate N m t) d e
+        (f (xCoordinate N m t)) (f (yCoordinate N m t)) := by
+  let A := openRootRing N m t
+  let x : A := xCoordinate N m t
+  let y : A := yCoordinate N m t
+  let P : K[X] →ₐ[K] A := IsScalarTower.toAlgHom K K[X] A
+  have hP : P = aeval x := by
+    apply Polynomial.algHom_ext
+    rw [aeval_X]
+    rfl
+  have hy0 := congrArg (algebraMap (RootRing N m t) A) (root_equation N m t)
+  rw [map_pow] at hy0
+  change y^N = P (radicand N m t) at hy0
+  rw [hP] at hy0
+  have hb0 := IsLocalization.Away.algebraMap_isUnit (S := A) (denominator N m t)
+  change IsUnit (P (ArchiveEulerScheme.branchProduct t)) at hb0
+  rw [hP] at hb0
+  exact inversion_to_algebra N m hN hm t ht x y hy0 hb0
 
 end
 end PaperIII.RevisedModularity
