@@ -23,3 +23,7 @@ import PaperIII.Track05
 #print axioms PaperIII.Mixed31.mixedEuler_congruence
 #print axioms PaperIII.Mixed31.effective_jacobi_quotient
 #print axioms PaperIII.Mixed31.jacobi_dense_identification
+#print axioms PaperIII.Effective21.root_galois_mul
+#print axioms PaperIII.Effective21.open_galois_mul
+#print axioms PaperIII.Effective21.euler_galois_hom
+#print axioms PaperIII.Effective21.open_euler_representation

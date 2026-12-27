@@ -229,3 +229,71 @@ theorem jacobi_dense_identification {G K : Type*} [Group G] [TopologicalSpace G]
     norm_num at h
 
 end PaperIII.Mixed31
+
+namespace PaperIII.Effective21
+open AlgebraicGeometry CategoryTheory ActualEulerGeneralDeck EulerArithmeticFrobeniusRoot
+open EulerOpenFrobenius EulerPrimitiveFrobenius EulerCharacterCohomologyAction
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+variable (F Ω : Type*) [Field F] [Field Ω] [Algebra F Ω] (N m : ℕ) (t : F)
+
+theorem root_galois_mul (σ τ : Ω ≃ₐ[F] Ω) :
+    (rootCoefficientMap F Ω N m t σ).comp (rootCoefficientMap F Ω N m t τ) =
+      rootCoefficientMap F Ω N m t (σ*τ) := by
+  apply AdjoinRoot.ringHom_ext
+  · apply RingHom.ext
+    intro a
+    simp only [RingHom.comp_apply,rootCoefficient_of]
+    have h : (a.map τ.toRingHom).map σ.toRingHom = a.map (σ*τ).toRingHom := by
+      ext i
+      rw [Polynomial.coeff_map,Polynomial.coeff_map,Polynomial.coeff_map]
+      rfl
+    rw [h]
+  · simp only [RingHom.comp_apply,rootCoefficient_root]
+
+theorem open_galois_mul (σ τ : Ω ≃ₐ[F] Ω) :
+    (openCoefficientMap F Ω N m t σ).comp (openCoefficientMap F Ω N m t τ) =
+      openCoefficientMap F Ω N m t (σ*τ) := by
+  apply IsLocalization.ringHom_ext (Submonoid.powers (denominator N m (algebraMap F Ω t)))
+  apply RingHom.ext
+  intro x
+  simp only [RingHom.comp_apply, openCoefficient_base]
+  exact congrArg (algebraMap (RootRing N m (algebraMap F Ω t)) (openRootRing N m (algebraMap F Ω t)))
+    (RingHom.congr_fun (root_galois_mul F Ω N m t σ τ) x)
+
+-- Over a field containing the deck roots each coefficient automorphism
+-- acts on the same summand of the geometric cohomology.
+def euler_galois_hom
+    (fix : ∀ σ : Ω ≃ₐ[F] Ω, ∀ z : rootsOfUnity N Ω, σ ((z : Ωˣ) : Ω) = ((z : Ωˣ) : Ω)) :
+    (Ω ≃ₐ[F] Ω) →* DeckCentralizer (branchFreeScheme N m (algebraMap F Ω t))
+      (openDeckAut N m (algebraMap F Ω t)) := by
+  let f := fun σ : Ω ≃ₐ[F] Ω => centralizingAut F Ω N m t σ (fix σ)
+  have hm (σ τ : Ω ≃ₐ[F] Ω) : f (σ*τ) = f σ * f τ := by
+    apply Subtype.ext
+    apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
+    apply Iso.ext
+    change Spec.map (CommRingCat.ofHom (openCoefficientMap F Ω N m t (σ*τ))) =
+      Spec.map (CommRingCat.ofHom (openCoefficientMap F Ω N m t σ)) ≫
+        Spec.map (CommRingCat.ofHom (openCoefficientMap F Ω N m t τ))
+    rw [spec_comp,open_galois_mul]
+  exact { toFun := f, map_mul' := hm, map_one' := by
+            have h : f 1 * f 1 = f 1 * 1 := by rw [← hm,one_mul,mul_one]
+            exact mul_left_cancel h }
+
+def open_euler_representation
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity N Ω)]
+    (chi : rootsOfUnity N Ω →* Lˣ)
+    (hcard : (Fintype.card (rootsOfUnity N Ω) : L) ≠ 0)
+    (fix : ∀ σ : Ω ≃ₐ[F] Ω, ∀ z : rootsOfUnity N Ω, σ ((z : Ωˣ) : Ω) = ((z : Ωˣ) : Ω)) :
+    Representation L (Ω ≃ₐ[F] Ω)
+      (EulerPrimitiveFrobenius.characterSpace (branchFreeScheme N m (algebraMap F Ω t))
+        ell L (openDeckAut N m (algebraMap F Ω t)) chi) :=
+  (characterRepresentation (branchFreeScheme N m (algebraMap F Ω t)) ell L
+    (openDeckAut N m (algebraMap F Ω t)) chi hcard).comp (euler_galois_hom F Ω N m t fix)
+
+end
+end PaperIII.Effective21
