@@ -1,5 +1,7 @@
 import PaperIII.RevisedInertFibreCount
 import Mathlib.Algebra.CharP.Frobenius
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.Algebra.Ring.GeomSum
 
 -- Trace formulas | 1.1, 5.1
 -- Remaining manuscript obligations are listed in docs/ten-tracks.json.
@@ -232,5 +234,53 @@ theorem inert_geometric_projected_sum {F L : Type*}
     · intro hnot
       exact (hnot hv).elim
   rw [hsum,mul_comm (w v),inv_mul_cancel_left₀ hl]
+
+
+open Polynomial in
+/-- The horizontal norm fibre over the quadratic finite field has exactly
+q+1 points. The Kummer polynomial divides the polynomial of all elements
+of the finite field, so all of its distinct geometric roots are rational
+over this quadratic field. No assertion about Lefschetz is made. -/
+theorem inert_horizontal_card {F : Type*} [Field F] [Fintype F]
+    (q : ℕ) (hq : 1 < q) (hcard : Fintype.card F = q*q)
+    (t : F) (ht : t ≠ 0) (htq : t^q = t) :
+    (inertHorizontal q t).card = q+1 := by
+  classical
+  let f : F[X] := X^(q+1) - C t⁻¹
+  have hf0 : f ≠ 0 := Polynomial.X_pow_sub_C_ne_zero (by omega) _
+  have hchar : (Fintype.card F : F) = 0 := by
+    first | exact Nat.cast_card_eq_zero F | exact FiniteField.cast_card_eq_zero F
+  rw [hcard, Nat.cast_mul] at hchar
+  have hq0 : (q : F) = 0 := (mul_eq_zero.mp hchar).elim id id
+  have hn : ((q+1 : ℕ) : F) ≠ 0 := by simp [Nat.cast_add, hq0]
+  have hs : f.Separable := Polynomial.separable_X_pow_sub_C _ hn (inv_ne_zero ht)
+  have hpow : (t⁻¹)^(q-1) = 1 := by
+    apply mul_right_cancel₀ (inv_ne_zero ht)
+    rw [← pow_succ, Nat.sub_add_cancel (by omega : 1 ≤ q), inv_pow, htq, one_mul]
+  have hd : f ∣ (X : F[X])^((q+1)*(q-1)) - 1 := by
+    have h := (Commute.all (X^(q+1) : F[X]) (C t⁻¹)).sub_dvd_pow_sub_pow (q-1)
+    rw [← pow_mul, ← map_pow, hpow, map_one] at h
+    exact h
+  have hexp : q*q = (q+1)*(q-1)+1 := by
+    obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : q ≠ 0)
+    simp [Nat.succ_eq_add_one] <;> ring
+  have hdiv : f ∣ (X : F[X])^Fintype.card F - X := by
+    obtain ⟨g,hg⟩ := hd
+    refine ⟨g*X,?_⟩
+    rw [hcard, hexp, pow_succ, ← mul_assoc, ← hg]
+    ring
+  have hfull : ((X : F[X])^Fintype.card F - X).Splits := by
+    rw [Polynomial.splits_iff_card_roots, FiniteField.roots_X_pow_card_sub_X,
+      Polynomial.natDegree_X_pow_sub_X (Fintype.one_lt_card)]
+    simp
+  have hsplit : f.Splits :=
+    hfull.of_dvd (Polynomial.X_pow_sub_X_ne_zero Fintype.one_lt_card) hdiv
+  have hroots : inertHorizontal q t = f.roots.toFinset := by
+    ext x
+    simp [inertHorizontal, Multiset.mem_toFinset, Polynomial.mem_roots hf0,
+      Polynomial.IsRoot, f, sub_eq_zero]
+  rw [hroots, Multiset.toFinset_card_of_nodup (Polynomial.nodup_roots hs),
+    ← hsplit.natDegree_eq_card_roots]
+  exact Polynomial.natDegree_X_pow_sub_C _
 
 end PaperIII.Inert51
