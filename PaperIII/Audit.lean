@@ -1891,3 +1891,13 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedModularity.actualEulerReflectionDeckEquivariant
 #print axioms PaperIII.RevisedModularity.actualEulerReflectionSchemeIso
 #print axioms PaperIII.RevisedModularity.actualEulerReflectionIntegralH1
+
+-- Dual strict replays: 52070530242 (Tracks 03 and 05), 52070661831 (Track 05).
+#print axioms PaperIII.RankOne23.finite_complex_character
+#print axioms PaperIII.RankOne23.hecke_of_open_reciprocity
+#print axioms PaperIII.Mixed31.effective_jacobi_quotient
+#print axioms PaperIII.Mixed31.jacobi_dense_identification
+#print axioms PaperIII.Effective21.root_galois_mul
+#print axioms PaperIII.Effective21.open_galois_mul
+#print axioms PaperIII.Effective21.euler_galois_hom
+#print axioms PaperIII.Effective21.open_euler_representation
