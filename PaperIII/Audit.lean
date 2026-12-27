@@ -1868,3 +1868,9 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Compatible24.jacobi_trivial_first
 #print axioms PaperIII.Compatible24.ray_character_of_kernel
 #print axioms PaperIII.Compatible24.coprime_local_image
+
+#print axioms PaperIII.Effective21.dual_extension_equivariant
+#print axioms PaperIII.Effective21.dual_multiplier
+#print axioms PaperIII.Effective21.dual_weight
+#print axioms PaperIII.RankOne23.finite_values_of_open_kernel
+#print axioms PaperIII.RankOne23.finite_idele_pullback
