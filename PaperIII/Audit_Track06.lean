@@ -22,3 +22,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.reflection_composite_coordinates
 #print axioms PaperIII.RevisedModularity.actualEulerOpenAlgHom_ext
 #print axioms PaperIII.RevisedModularity.actualEulerReflectionAlgEquiv
+#print axioms PaperIII.RevisedModularity.actualEulerReflectionDeckEquivariant

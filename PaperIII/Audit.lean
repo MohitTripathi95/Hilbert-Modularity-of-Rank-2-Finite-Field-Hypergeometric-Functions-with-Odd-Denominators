@@ -1874,3 +1874,17 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Effective21.dual_weight
 #print axioms PaperIII.RankOne23.finite_values_of_open_kernel
 #print axioms PaperIII.RankOne23.finite_idele_pullback
+
+#print axioms PaperIII.RevisedModularity.reflection_composite_coordinates
+#print axioms PaperIII.RevisedModularity.actualEulerOpenAlgHom_ext
+#print axioms PaperIII.RevisedModularity.actualEulerReflectionAlgEquiv
+#print axioms PaperIII.Adelic28.inverse_twist
+#print axioms PaperIII.Adelic28.principal_invariance
+#print axioms PaperIII.Adelic28.twist_constant_term
+#print axioms PaperIII.Adelic28.twist_hecke_sum
+#print axioms PaperIII.Adelic28.compare_twisted_attachments
+#print axioms PaperIII.Adelic28.twist_hecke_at_class
+#print axioms PaperIII.RankOne23.residue_geom
+#print axioms PaperIII.RankOne23.principal_powers
+#print axioms PaperIII.RankOne23.remove_unit_power
+#print axioms PaperIII.RankOne23.away_principal_kernel

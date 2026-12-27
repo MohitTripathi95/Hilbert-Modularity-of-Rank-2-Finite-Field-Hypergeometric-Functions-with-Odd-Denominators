@@ -767,3 +767,103 @@ theorem actualEulerReflectionAlgEquiv {K : Type*} [Field K]
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open Polynomial EulerOpenPointRealization Manuscript16Parameters ActualEulerGeneralDeck
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+-- The actual deck map fixes the base field, so it is an algebra map.
+private def reflectionDeckAlg {K : Type*} [Field K]
+    (N m : ℕ) (t : K) (z : rootsOfUnity N K) :
+    openRootRing N m t →ₐ[K] openRootRing N m t where
+  toRingHom := openDeck N m t z
+  commutes' k := by
+    change openDeck N m t z
+      (algebraMap (RootRing N m t) (openRootRing N m t)
+        (AdjoinRoot.of (eulerPolynomial N m t) (C k))) = _
+    rw [openDeck_base, rootDeck_of] <;> rfl
+
+private theorem reflectionDeck_x {K : Type*} [Field K]
+    (N m : ℕ) (t : K) (z : rootsOfUnity N K) :
+    reflectionDeckAlg N m t z (xCoordinate N m t) = xCoordinate N m t := by
+  change openDeck N m t z (xCoordinate N m t) = _
+  rw [xCoordinate, openDeck_base, rootDeck_of]
+
+private theorem reflectionDeck_y {K : Type*} [Field K]
+    (N m : ℕ) (t : K) (z : rootsOfUnity N K) :
+    reflectionDeckAlg N m t z (yCoordinate N m t) =
+      (algebraMap K (openRootRing N m t) ((z : Kˣ) : K)) *
+        yCoordinate N m t := by
+  change openDeck N m t z (yCoordinate N m t) = _
+  rw [yCoordinate, openDeck_base, rootDeck_root, map_mul]
+  rfl
+
+-- If the deck transformations fix x and scale y by the same scalar,
+-- the reflection commutes on the two generators, including the
+-- inverse of 1-x.  Work over generic algebras to control elaboration.
+private theorem reflection_deck_coordinates
+    {K A B : Type*} [Field K] [CommRing A] [CommRing B]
+    [Algebra K A] [Algebra K B]
+    (m : ℕ) (x y d : A) (u v : B) (c : K)
+    (f : B →ₐ[K] A) (D : A →ₐ[K] A) (E : B →ₐ[K] B)
+    (hf : ReflectionCoordinateIdentities m x y d (f u) (f v))
+    (hDx : D x = x) (hDy : D y = algebraMap K A c * y)
+    (hEu : E u = u) (hEv : E v = algebraMap K B c * v) :
+    D (f u) = f (E u) ∧ D (f v) = f (E v) := by
+  rcases hf with ⟨hd,hfu,hfv⟩
+  have hD : (1-x)*D d = 1 := by
+    have hh := congrArg D hd
+    simpa only [map_mul,map_sub,map_one,hDx] using hh
+  have hdD : D d = d := by
+    calc
+      D d = ((1-x)*d)*D d := by rw [hd,one_mul]
+      _ = d*((1-x)*D d) := by ring
+      _ = d := by rw [hD,mul_one]
+  constructor
+  · simp only [hfu,hEu,map_mul,map_neg,hDx,hdD]
+  · simp only [hfv,hEv,map_mul,map_pow,map_neg,map_one,hDy,hdD,AlgHom.commutes]
+    ring
+
+/-- Actual inverse reflection homomorphisms, with the forward map
+intertwining the actual roots-of-unity deck actions. -/
+theorem actualEulerReflectionDeckEquivariant {K : Type*} [Field K]
+    (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K) :
+    ∃ (f : openRootRing N m (1-t) →ₐ[K] openRootRing N m t)
+      (g : openRootRing N m t →ₐ[K] openRootRing N m (1-t)),
+      f.comp g = AlgHom.id K (openRootRing N m t) ∧
+      g.comp f = AlgHom.id K (openRootRing N m (1-t)) ∧
+      ∀ z : rootsOfUnity N K,
+        (openDeck N m t z).comp f.toRingHom =
+          f.toRingHom.comp (openDeck N m (1-t) z) := by
+  obtain ⟨d,f,hf⟩ := actualEulerReflectionRingHom N m hm hN t
+  have back := actualEulerReflectionRingHom N m hm hN (1-t)
+  rw [show 1-(1-t) = t by ring] at back
+  obtain ⟨e,g,hg⟩ := back
+  have hfg := reflection_composite_coordinates m
+    (xCoordinate N m t) (yCoordinate N m t) d
+    (xCoordinate N m (1-t)) (yCoordinate N m (1-t)) e
+    f.toRingHom g.toRingHom hf hg
+  have hgf := reflection_composite_coordinates m
+    (xCoordinate N m (1-t)) (yCoordinate N m (1-t)) e
+    (xCoordinate N m t) (yCoordinate N m t) d
+    g.toRingHom f.toRingHom hg hf
+  refine ⟨f,g,actualEulerOpenAlgHom_ext N m t _ _ hfg.1 hfg.2,
+    actualEulerOpenAlgHom_ext N m (1-t) _ _ hgf.1 hgf.2,?_⟩
+  intro z
+  let D := reflectionDeckAlg N m t z
+  let E := reflectionDeckAlg N m (1-t) z
+  have h := reflection_deck_coordinates m
+    (xCoordinate N m t) (yCoordinate N m t) d
+    (xCoordinate N m (1-t)) (yCoordinate N m (1-t)) ((z : Kˣ) : K)
+    f D E hf (reflectionDeck_x N m t z) (reflectionDeck_y N m t z)
+    (reflectionDeck_x N m (1-t) z) (reflectionDeck_y N m (1-t) z)
+  have hh : D.comp f = f.comp E :=
+    actualEulerOpenAlgHom_ext N m (1-t) _ _ h.1 h.2
+  exact congrArg AlgHom.toRingHom hh
+
+end
+end PaperIII.RevisedModularity
