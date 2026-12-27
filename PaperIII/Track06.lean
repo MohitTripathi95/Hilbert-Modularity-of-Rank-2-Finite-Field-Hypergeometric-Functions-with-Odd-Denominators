@@ -588,6 +588,43 @@ def ReflectionCoordinateIdentities {R : Type*} [CommRing R]
     (m : ℕ) (x y d u v : R) : Prop :=
   (1-x)*d = 1 ∧ u = -x*d ∧ v = (-1)^m*y*d^2
 
+private theorem reflection_lift_point {K A : Type*} [Field K] [CommRing A] [Algebra K A]
+    (N m : ℕ) (t : K) (x y : A)
+    (he : y^N = (aeval x) (radicand N m t))
+    (hunit : IsUnit ((aeval x) (ArchiveEulerScheme.branchProduct t))) :
+    ∃ g : openRootRing N m t →ₐ[K] A,
+      g (xCoordinate N m t) = x ∧ g (yCoordinate N m t) = y := by
+  let f : RootRing N m t →ₐ[K] A :=
+    AdjoinRoot.liftAlgHom (eulerPolynomial N m t) (aeval x) y (by
+      change Polynomial.eval₂ (aeval x).toRingHom y (X^N-C (radicand N m t)) = 0
+      rw [Polynomial.eval₂_sub,Polynomial.eval₂_X_pow,Polynomial.eval₂_C]
+      change y^N - (aeval x) (radicand N m t) = 0
+      exact sub_eq_zero.mpr he)
+  have hf (p : K[X]) : f (AdjoinRoot.of (eulerPolynomial N m t) p) = (aeval x) p :=
+    AdjoinRoot.liftAlgHom_of _ _ _ _ _
+  have hfu : IsUnit (f (denominator N m t)) := by
+    change IsUnit (f (AdjoinRoot.of (eulerPolynomial N m t) (ArchiveEulerScheme.branchProduct t)))
+    rw [hf]
+    exact hunit
+  let g : openRootRing N m t →ₐ[K] A :=
+    IsLocalization.Away.liftAlgHom (denominator N m t) (f := f) hfu
+  have hg (a : RootRing N m t) :
+      g (algebraMap (RootRing N m t) (openRootRing N m t) a) = f a := by
+    dsimp only [g]
+    rw [IsLocalization.Away.liftAlgHom_apply,IsLocalization.Away.lift_eq]
+    rfl
+  refine ⟨g,?_,?_⟩
+  · rw [xCoordinate,hg,hf,aeval_X] <;> rfl
+  · rw [yCoordinate,hg]
+    exact AdjoinRoot.liftAlgHom_root _ _ _ _
+
+private theorem reflection_evals {K A : Type*} [Field K] [CommRing A] [Algebra K A]
+    (N m : ℕ) (t : K) (x : A) :
+    (aeval x) (radicand N m t) = x^m*(1-x)^(N-m)*(1-algebraMap K A t*x)^m ∧
+    (aeval x) (ArchiveEulerScheme.branchProduct t) = x*(1-x)*(1-algebraMap K A t*x) := by
+  constructor <;> simp only [radicand,ArchiveEulerScheme.branchProduct,map_mul,map_pow,map_sub,
+    map_one,aeval_X,aeval_C]
+
 private theorem reflection_to_algebra {K A : Type*} [Field K] [CommRing A] [Algebra K A]
     (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K) (x y : A)
     (hy0 : y^N = (aeval x) (radicand N m t))
@@ -613,32 +650,11 @@ private theorem reflection_to_algebra {K A : Type*} [Field K] [CommRing A] [Alge
     (algebraMap K A t) x y d hd hy ⟨u,hu⟩
   change y'^N = x'^m*(1-x')^(N-m)*(1-(1-algebraMap K A t)*x')^m at he
   change IsUnit (x'*(1-x')*(1-(1-algebraMap K A t)*x')) at hunit
-  let f : RootRing N m (1-t) →ₐ[K] A :=
-    AdjoinRoot.liftAlgHom (eulerPolynomial N m (1-t)) (aeval x') y' (by
-      change Polynomial.eval₂ (aeval x').toRingHom y' (X^N-C (radicand N m (1-t))) = 0
-      rw [Polynomial.eval₂_sub,Polynomial.eval₂_X_pow,Polynomial.eval₂_C]
-      change y'^N - (aeval x') (radicand N m (1-t)) = 0
-      simp only [radicand,map_mul,map_pow,map_sub,map_one,aeval_X,aeval_C]
-      simpa only [map_sub,map_one] using (sub_eq_zero.mpr he))
-  have hf (p : K[X]) : f (AdjoinRoot.of (eulerPolynomial N m (1-t)) p) = (aeval x') p :=
-    AdjoinRoot.liftAlgHom_of _ _ _ _ _
-  have hfu : IsUnit (f (denominator N m (1-t))) := by
-    change IsUnit (f (AdjoinRoot.of (eulerPolynomial N m (1-t)) (ArchiveEulerScheme.branchProduct (1-t))))
-    rw [hf]
-    simpa only [ArchiveEulerScheme.branchProduct,map_mul,map_sub,map_one,aeval_X,aeval_C] using hunit
-  let g : openRootRing N m (1-t) →ₐ[K] A :=
-    IsLocalization.Away.liftAlgHom (denominator N m (1-t)) (f := f) hfu
-  have hg (a : RootRing N m (1-t)) :
-      g (algebraMap (RootRing N m (1-t)) (openRootRing N m (1-t)) a) = f a := by
-    dsimp only [g]
-    rw [IsLocalization.Away.liftAlgHom_apply,IsLocalization.Away.lift_eq]
-    rfl
-  refine ⟨d,g,?_⟩
-  unfold ReflectionCoordinateIdentities
-  refine ⟨hd,?_,?_⟩
-  · rw [xCoordinate,hg,hf,aeval_X] <;> rfl
-  · rw [yCoordinate,hg]
-    exact AdjoinRoot.liftAlgHom_root _ _ _ _
+  obtain ⟨hr,hb'⟩ := reflection_evals N m (1-t) x'
+  rw [map_sub,map_one] at hr hb'
+  obtain ⟨g,hxg,hyg⟩ := reflection_lift_point N m (1-t) x' y' (he.trans hr.symm)
+    (by rw [hb']; exact hunit)
+  exact ⟨d,g,hd,hxg,hyg⟩
 
 /-- Construct the actual reflection homomorphism of localized Euler
 coordinate rings by the universal properties of AdjoinRoot and Away.
