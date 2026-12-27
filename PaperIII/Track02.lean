@@ -624,3 +624,49 @@ theorem first_stalk_quotient_of_adic_cokernels
 
 end
 end PaperIII.SectionStalkTower
+
+namespace PaperIII.SectionStalkTower
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open EtaleStalkReduction SectionStalkAction SectionStalkGroup
+noncomputable section
+universe u
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] stalkModuleLimits stalkModuleColimits bigSiteSheafify
+variable (U : Scheme.{u}) (K Ω : Type u) [Field K] [Field Ω] [IsSepClosed Ω]
+    [Algebra K Ω] (ξ : Spec (CommRingCat.of K) ⟶ U) (R : Type (u+1)) [CommRing R]
+local notation "F" => stalk U Ω R (sectionGeometricPoint U K Ω ξ)
+
+/-- Scalar multiplication on an actual module-valued sheaf induces the
+same scalar multiplication on its geometric stalk. Prove this on the
+canonical germs using the defining colimit, not a stalk-level assumption. -/
+theorem stalk_map_scalar_of_sectionwise
+    (T : Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R))
+    (μ : T ⟶ T) (a : R)
+    (hμ : ∀ X (z : ↥(((sheafToPresheaf (Scheme.etaleTopology.over U)
+        (ModuleCat.{u+1} R)).obj T).obj X)),
+      (((sheafToPresheaf (Scheme.etaleTopology.over U)
+        (ModuleCat.{u+1} R)).map μ).app X).hom z = a • z) :
+    ∀ v : ↥((F).obj T), ((F).map μ).hom v = a • v := by
+  let Φ := point U Ω (sectionGeometricPoint U K Ω ξ)
+  let P := (sheafToPresheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)).obj T
+  let g := (sheafToPresheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)).map μ
+  change ∀ v : ↥(Φ.presheafFiber.obj P), (Φ.presheafFiber.map g).hom v = a • v
+  have he : Φ.presheafFiber.map g =
+      ModuleCat.ofHom (a • (LinearMap.id : ↥(Φ.presheafFiber.obj P) →ₗ[R]
+        ↥(Φ.presheafFiber.obj P))) := by
+    apply Φ.presheafFiber_hom_ext
+    intro X x
+    rw [Φ.toPresheafFiber_naturality]
+    apply ConcreteCategory.hom_ext
+    intro z
+    change (Φ.toPresheafFiber X x P).hom ((g.app (Opposite.op X)).hom z) =
+      a • (Φ.toPresheafFiber X x P).hom z
+    have hz : (g.app (Opposite.op X)).hom z = a • z := hμ _ z
+    rw [hz, map_smul]
+  intro v
+  exact congrArg (fun f => f.hom v) he
+
+end
+end PaperIII.SectionStalkTower

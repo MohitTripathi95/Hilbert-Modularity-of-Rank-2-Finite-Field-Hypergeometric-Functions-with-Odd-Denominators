@@ -1921,3 +1921,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict replays: 52138400886 (Track02).
 #print axioms PaperIII.SectionStalkTower.transition_kernel_of_sheaf_cokernel
+
+-- Dual strict replays: 52145742304 (Track02).
+#print axioms PaperIII.SectionStalkTower.first_stalk_quotient_of_adic_cokernels
