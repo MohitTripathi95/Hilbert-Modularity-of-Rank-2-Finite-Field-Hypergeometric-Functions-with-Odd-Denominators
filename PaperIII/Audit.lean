@@ -1918,3 +1918,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict replays: 52123976343 (Track07).
 #print axioms PaperIII.Inert51.inert_horizontal_geometric_iff
+
+-- Dual strict replays: 52138400886 (Track02).
+#print axioms PaperIII.SectionStalkTower.transition_kernel_of_sheaf_cokernel

@@ -549,3 +549,78 @@ theorem transition_kernel_of_sheaf_cokernel
 
 end
 end PaperIII.SectionStalkTower
+
+namespace PaperIII.SectionStalkTower
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open EtaleStalkReduction SectionStalkAction SectionStalkGroup
+noncomputable section
+universe u
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] stalkModuleLimits stalkModuleColimits bigSiteSheafify
+local instance (U : Scheme.{u}) (R : Type (u+1)) [CommRing R] :
+    HasFiniteColimits (Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R)) := by
+  infer_instance
+variable (U : Scheme.{u}) (K Ω : Type u) [Field K] [Field Ω] [IsSepClosed Ω]
+    [Algebra K Ω] (ξ : Spec (CommRingCat.of K) ⟶ U) (R : Type (u+1)) [CommRing R]
+local notation "F" => stalk U Ω R (sectionGeometricPoint U K Ω ξ)
+variable (S : ℕ → Sheaf (Scheme.etaleTopology.over U) (ModuleCat.{u+1} R))
+    (r : ∀ n, S (n+1) ⟶ S n)
+
+/-- For an actual geometric stalk tower with canonical adic cokernels,
+derive compatible divisions by induction using the transition kernels,
+without assuming a simultaneous presentation by a common free module.
+The finite-level annihilator and the sheaf-level adic presentations
+still require identification from the given lisse system. -/
+theorem first_stalk_quotient_of_adic_cokernels
+    (π : R)
+    (μ : ∀ n, S (n+1) ⟶ S (n+1))
+    (i : ∀ n, S n ≅ cokernel (μ n))
+    (hi : ∀ n, r n ≫ (i n).hom = cokernel.π (μ n))
+    (hμ : ∀ n (x : Fiber U K Ω ξ R S (n+1)),
+      ((F).map (μ n)).hom x = π^(n+1) • x)
+    (hkill : ∀ x : Fiber U K Ω ξ R S 0, π • x = 0)
+    (hann : ∀ n (x : Fiber U K Ω ξ R S (n+1)), π • x = 0 →
+      ∃ y : Fiber U K Ω ξ R S (n+1), x = π^(n+1) • y) :
+    let p := limitProjection U K Ω ξ R S r 0
+    let Q := LinearMap.range (π • (LinearMap.id :
+      stalkLimit U K Ω ξ R S r →ₗ[R] stalkLimit U K Ω ξ R S r))
+    ∃ e : (↥(stalkLimit U K Ω ξ R S r) ⧸ Q) ≃ₗ[R] Fiber U K Ω ξ R S 0,
+      (∀ x, e (Submodule.Quotient.mk x) = p x) ∧
+      ∀ σ x, e (Submodule.Quotient.mk (limitRepresentation U K Ω ξ R S r σ x)) =
+        sectionStalkRepresentation U K Ω ξ R (S 0) σ (e (Submodule.Quotient.mk x)) := by
+  have h (n : ℕ) := transition_kernel_of_sheaf_cokernel U K Ω ξ R S r
+    π n (μ n) (i n) (hi n) (hμ n)
+  have hker := first_stalk_kernel_uniformizer U K Ω ξ R S r π hkill
+    (by
+      intro x hx n
+      induction n with
+      | zero =>
+        have hz : stalkTransition U K Ω ξ R S r 0 (x.1 1) = 0 :=
+          (x.2 0).trans hx
+        obtain ⟨y,hy⟩ := ((h 0).2 _).1 hz
+        exact ⟨y, by simpa using hy.symm⟩
+      | succ n ih =>
+        obtain ⟨a,ha⟩ := ih
+        obtain ⟨b,hb⟩ := (h (n+1)).1 a
+        have hz : stalkTransition U K Ω ξ R S r (n+1)
+            (x.1 (n+2) - π • b) = 0 := by
+          rw [map_sub, x.2 (n+1), map_smul, hb, ha, sub_self]
+        obtain ⟨y,hy⟩ := ((h (n+1)).2 _).1 hz
+        refine ⟨b + π^(n+1) • y, ?_⟩
+        rw [smul_add, ← mul_smul, ← pow_succ', ← hy]
+        abel)
+    (by
+      intro n a b hab
+      have hz : π • (a-b) = 0 := by rw [smul_sub, hab, sub_self]
+      obtain ⟨y,hy⟩ := hann n (a-b) hz
+      have he := ((h n).2 (a-b)).2 ⟨y,hy⟩
+      rw [map_sub] at he
+      exact sub_eq_zero.mp he)
+  dsimp only
+  rw [← hker]
+  exact first_stalk_quotient U K Ω ξ R S r (fun n => (h n).1)
+
+end
+end PaperIII.SectionStalkTower
