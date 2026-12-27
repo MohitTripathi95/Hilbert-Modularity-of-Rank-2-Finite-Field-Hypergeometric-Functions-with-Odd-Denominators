@@ -2,3 +2,4 @@ import PaperIII.Track07
 #print axioms PaperIII.RevisedInertFibreCount.inert_weighted_fibre
 #print axioms PaperIII.Inert51.inert_projected_sum
 #print axioms PaperIII.Inert51.inert_power_step
+#print axioms PaperIII.Inert51.inert_normalized_fixed_iff
