@@ -948,3 +948,79 @@ theorem actualEulerReflectionIntegralH1 {K : Type*} [Field K]
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open AlgebraicGeometry CategoryTheory ActualEulerGeneralDeck
+open scoped TensorProduct
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+-- Extend an actual intertwining equivalence over a coefficient algebra.
+private theorem reflection_baseChange_intertwines
+    {R S V W : Type*} [CommRing R] [CommRing S] [Algebra R S]
+    [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
+    (F : V ≃ₗ[R] W) (A : V →ₗ[R] V) (B : W →ₗ[R] W)
+    (h : ∀ v, F (A v) = B (F v)) (v : S ⊗[R] V) :
+    (F.baseChange R S V W) (A.baseChange S v) =
+      B.baseChange S ((F.baseChange R S V W) v) := by
+  induction v using TensorProduct.induction_on with
+  | zero => simp only [map_zero]
+  | tmul a v =>
+      change a ⊗ₜ[R] F (A v) = a ⊗ₜ[R] B (F v)
+      rw [h v]
+  | add v w hv hw =>
+      simp only [map_add, hv, hw]
+
+/-- Transport the actual coefficient-extended open Euler cohomology
+and its character projector range, using the verified integral
+reflection. No smooth proper or arithmetic descent comparison is
+asserted here. -/
+theorem actualEulerReflectionCharacterSpace {K : Type*} [Field K]
+    (N m : ℕ) (hm : m ≤ N) (hN : N % 2 = 1) (t : K)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity N K)] :
+    ∃ F : (L ⊗[ℚ_[ell]] (branchFreeScheme N m (1-t)).RationalEllAdicCohomology ell 1)
+        ≃ₗ[L] (L ⊗[ℚ_[ell]] (branchFreeScheme N m t).RationalEllAdicCohomology ell 1),
+      (∀ z v, F (deckCoefficientH1 N m (1-t) ell L z v) =
+        deckCoefficientH1 N m t ell L z (F v)) ∧
+      ∀ (χ : rootsOfUnity N K →* Lˣ) v,
+        v ∈ characterSpace N m (1-t) ell L χ ↔
+          F v ∈ characterSpace N m t ell L χ := by
+  obtain ⟨F₀,h₀⟩ := actualEulerReflectionIntegralH1 N m hm hN t ell
+  let F₁ := F₀.baseChange ℤ_[ell] ℚ_[ell] _ _
+  let F₂ := F₁.baseChange ℚ_[ell] L _ _
+  have h₁ (z : rootsOfUnity N K)
+      (v : (branchFreeScheme N m (1-t)).RationalEllAdicCohomology ell 1) :
+      F₁ (deckRationalH1 N m (1-t) ell z v) =
+        deckRationalH1 N m t ell z (F₁ v) := by
+    let A := (branchFreeScheme N m (1-t)).ellAdicCohomologyAutRepresentation ell 1
+      (openDeckAut N m (1-t) z)
+    let B := (branchFreeScheme N m t).ellAdicCohomologyAutRepresentation ell 1
+      (openDeckAut N m t z)
+    have h (w : (branchFreeScheme N m (1-t)).EllAdicCohomology ell 1) :
+        F₀ (A w) = B (F₀ w) := h₀ z w
+    exact reflection_baseChange_intertwines (S := ℚ_[ell]) F₀ A B h v
+  have h₂ (z : rootsOfUnity N K)
+      (v : L ⊗[ℚ_[ell]] (branchFreeScheme N m (1-t)).RationalEllAdicCohomology ell 1) :
+      F₂ (deckCoefficientH1 N m (1-t) ell L z v) =
+        deckCoefficientH1 N m t ell L z (F₂ v) :=
+    reflection_baseChange_intertwines (S := L) F₁
+      (deckRationalH1 N m (1-t) ell z) (deckRationalH1 N m t ell z) (h₁ z) v
+  refine ⟨F₂,h₂,?_⟩
+  have hp : 0 < Fintype.card (rootsOfUnity N K) := Fintype.card_pos
+  have hc : (Fintype.card (rootsOfUnity N K) : L) ≠ 0 := by
+    exact_mod_cast (Nat.ne_of_gt hp)
+  intro χ v
+  rw [mem_characterSpace N m (1-t) ell L χ hc,
+      mem_characterSpace N m t ell L χ hc]
+  constructor
+  · intro h z
+    rw [← h₂ z v, h z, map_smul]
+  · intro h z
+    apply F₂.injective
+    rw [h₂ z v, h z, map_smul]
+
+end
+end PaperIII.RevisedModularity

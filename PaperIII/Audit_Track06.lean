@@ -25,3 +25,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.actualEulerReflectionDeckEquivariant
 #print axioms PaperIII.RevisedModularity.actualEulerReflectionSchemeIso
 #print axioms PaperIII.RevisedModularity.actualEulerReflectionIntegralH1
+#print axioms PaperIII.RevisedModularity.actualEulerReflectionCharacterSpace
