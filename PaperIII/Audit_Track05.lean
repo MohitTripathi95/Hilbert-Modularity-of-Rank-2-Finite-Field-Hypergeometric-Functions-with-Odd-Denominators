@@ -31,3 +31,10 @@ import PaperIII.Track05
 #print axioms PaperIII.Effective21.split_deck_fixed
 #print axioms PaperIII.Effective21.faithful_deck_character
 #print axioms PaperIII.Effective21.split_euler_action
+#print axioms PaperIII.Effective21.root_deck_transport
+#print axioms PaperIII.Effective21.open_deck_transport
+#print axioms PaperIII.Effective21.geometric_deck_transport
+#print axioms PaperIII.Effective21.transport_eigenvector
+#print axioms PaperIII.Effective21.euler_character_transport
+#print axioms PaperIII.Effective21.real_deck_orbit
+#print axioms PaperIII.Effective21.real_euler_action

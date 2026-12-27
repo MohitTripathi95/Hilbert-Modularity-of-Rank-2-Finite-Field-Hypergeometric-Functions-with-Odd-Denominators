@@ -320,3 +320,76 @@ theorem compare_hecke_twist {R F J E G k : Type*}
   exact ⟨d,hd⟩
 
 end PaperIII.Adelic28
+
+namespace PaperIII.Adelic28
+open NumberField
+noncomputable section
+set_option maxHeartbeats 4000000
+variable {R F : Type*} [CommRing R] [IsDedekindDomain R] [Field F]
+  [Algebra R F] [IsFractionRing R F]
+
+-- The target G can be the abelianized Galois group. The finite-order
+-- character is given the discrete coefficient topology.
+theorem finite_hecke_pullback {G E : Type*} [Group G] [TopologicalSpace G]
+    [Field E] [TopologicalSpace Eˣ] [DiscreteTopology Eˣ]
+    (recip : IdeleClassGroup R F →* G) (hr : Continuous recip)
+    (ν : G →* Eˣ) (hν : Continuous ν) (hf : IsOfFinOrder ν) (j : E →+* ℂ) :
+    ∃ η : IdeleClassGroup R F →* ℂˣ, Continuous η ∧ IsOfFinOrder η ∧
+      ∀ x, (η x : ℂ) = j (ν (recip x) : E) := by
+  let e : Eˣ →* ℂˣ := Units.map j.toMonoidHom
+  let η := e.comp (ν.comp recip)
+  have he : Continuous e := continuous_of_discreteTopology
+  refine ⟨η,he.comp (hν.comp hr),?_,fun _ => rfl⟩
+  obtain ⟨n,hn,h⟩ := isOfFinOrder_iff_pow_eq_one.mp hf
+  apply isOfFinOrder_iff_pow_eq_one.mpr
+  refine ⟨n,hn,?_⟩
+  apply MonoidHom.ext
+  intro x
+  have hx : ν (recip x) ^ n = 1 := by
+    rw [← MonoidHom.pow_apply,h,MonoidHom.one_apply]
+  rw [MonoidHom.pow_apply,MonoidHom.one_apply]
+  change e (ν (recip x)) ^ n = 1
+  rw [← map_pow,hx,map_one]
+
+-- No determinant congruence is needed as a separate input at an
+-- unramified double coset. Both compact factors have trivial character.
+theorem double_coset_scalar (η : IdeleClassGroup R F →* ℂˣ)
+    (K : Subgroup (GL₂A R F)) (hK : K ≤ (η.comp (detClass (R := R) (F := F))).ker)
+    (d u : GL₂A R F) (hu : ∃ a ∈ K, ∃ b ∈ K, u = a*d*b) :
+    detClass u * (detClass d)⁻¹ ∈ η.ker := by
+  obtain ⟨a,ha,b,hb,rfl⟩ := hu
+  have h₁ : η (detClass a) = 1 := hK ha
+  have h₂ : η (detClass b) = 1 := hK hb
+  change η (detClass (a*d*b) * (detClass d)⁻¹) = 1
+  simp only [map_mul,map_inv,h₁,h₂,one_mul,mul_one,mul_inv_cancel]
+
+theorem twist_double_coset_iff {J : Type*}
+    (η : IdeleClassGroup R F →* ℂˣ) (K : Subgroup (GL₂A R F))
+    (hK : K ≤ (η.comp (detClass (R := R) (F := F))).ker)
+    (s : Finset J) (u : J → GL₂A R F) (d : GL₂A R F)
+    (hu : ∀ i ∈ s, ∃ a ∈ K, ∃ b ∈ K, u i = a*d*b)
+    (f : GL₂A R F → ℂ) (a : ℂ) :
+    (∀ g, ∑ i ∈ s, f (g*u i) = a * f g) ↔
+      (∀ g, ∑ i ∈ s, twistForm η f (g*u i) =
+        ((η (detClass d) : ℂ)*a) * twistForm η f g) := by
+  have hdet : ∀ i ∈ s, detClass (u i) * (detClass d)⁻¹ ∈ η.ker :=
+    fun i hi => double_coset_scalar η K hK d (u i) (hu i hi)
+  refine ⟨twist_hecke_at_class s u η f a (detClass d) hdet,?_⟩
+  intro ht g
+  have hinv : ∀ i ∈ s, detClass (u i) * (detClass d)⁻¹ ∈ (η⁻¹).ker := by
+    intro i hi
+    let x := detClass (u i) * (detClass d)⁻¹
+    have hx : η x = 1 := hdet i hi
+    change (η x)⁻¹ = 1
+    rw [hx,inv_one]
+  have h := twist_hecke_at_class s u η⁻¹ (twistForm η f) ((η (detClass d) : ℂ)*a)
+    (detClass d) hinv ht g
+  rw [inverse_twist] at h
+  have cancel : ((η⁻¹) (detClass d) : ℂ) * ((η (detClass d) : ℂ)*a) = a := by
+    change ((η (detClass d))⁻¹ : ℂˣ).val * ((η (detClass d) : ℂ)*a) = a
+    rw [← mul_assoc,Units.inv_mul,one_mul]
+  rw [cancel] at h
+  exact h
+
+end
+end PaperIII.Adelic28

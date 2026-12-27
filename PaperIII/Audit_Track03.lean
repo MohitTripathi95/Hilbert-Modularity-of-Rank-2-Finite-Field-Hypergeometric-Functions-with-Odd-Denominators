@@ -25,3 +25,6 @@ import PaperIII.Track03
 #print axioms PaperIII.RankOne23.compact_unit_exponent
 #print axioms PaperIII.RankOne23.local_to_global_exponent
 #print axioms PaperIII.RankOne23.hecke_of_local_units
+#print axioms PaperIII.RankOne23.real_place_square
+#print axioms PaperIII.RankOne23.open_kernel_of_local_formula
+#print axioms PaperIII.RankOne23.open_kernel_away

@@ -1,3 +1,5 @@
+import PaperIII.ManuscriptFields
+import Mathlib.Tactic.LinearCombination
 import PaperIII.FullOrthogonality
 import PaperIII.MixedJacobi31
 
@@ -356,6 +358,154 @@ def split_euler_action (hζ : IsPrimitiveRoot ζ N) (m : ℕ) (t : F)
         ell L (openDeckAut N m (algebraMap F Ω t)) (faithful_deck_character Ω hζ ι).choose) :=
   open_euler_representation F Ω N m t ell L (faithful_deck_character Ω hζ ι).choose
     (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) (split_deck_fixed Ω hζ)
+
+end
+end PaperIII.Effective21
+
+namespace PaperIII.Effective21
+open AlgebraicGeometry CategoryTheory ActualEulerGeneralDeck EulerArithmeticFrobeniusRoot
+open EulerOpenFrobenius EulerPrimitiveFrobenius
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+variable (F Ω : Type*) [Field F] [Field Ω] [Algebra F Ω] (N m : ℕ) (t : F)
+
+-- Without a splitting assumption the deck transformation on the left
+-- must be relabelled by the inverse coefficient automorphism.
+theorem root_deck_transport (σ : Ω ≃ₐ[F] Ω) (z : rootsOfUnity N Ω) :
+    (rootCoefficientMap F Ω N m t σ).comp
+      (rootDeck N m (algebraMap F Ω t) (restrictRootsOfUnity σ.symm N z)) =
+    (rootDeck N m (algebraMap F Ω t) z).comp (rootCoefficientMap F Ω N m t σ) := by
+  apply AdjoinRoot.ringHom_ext
+  · apply RingHom.ext
+    intro a
+    simp only [RingHom.comp_apply, rootDeck_of, rootCoefficient_of]
+  · have hz : σ.toRingHom (((restrictRootsOfUnity σ.symm N z) : Ωˣ) : Ω) =
+        ((z : Ωˣ) : Ω) := σ.apply_symm_apply _
+    simp only [RingHom.comp_apply,rootDeck_root,rootCoefficient_root,map_mul,scale,
+      rootCoefficient_of,Polynomial.map_C,hz]
+
+theorem open_deck_transport (σ : Ω ≃ₐ[F] Ω) (z : rootsOfUnity N Ω) :
+    (openCoefficientMap F Ω N m t σ).comp
+      (openDeck N m (algebraMap F Ω t) (restrictRootsOfUnity σ.symm N z)) =
+    (openDeck N m (algebraMap F Ω t) z).comp (openCoefficientMap F Ω N m t σ) := by
+  apply IsLocalization.ringHom_ext (Submonoid.powers (denominator N m (algebraMap F Ω t)))
+  apply RingHom.ext
+  intro x
+  simp only [RingHom.comp_apply, openCoefficient_base, openDeck_base]
+  exact congrArg (algebraMap (RootRing N m (algebraMap F Ω t)) (openRootRing N m (algebraMap F Ω t)))
+    (RingHom.congr_fun (root_deck_transport F Ω N m t σ z) x)
+
+theorem geometric_deck_transport (σ : Ω ≃ₐ[F] Ω) (z : rootsOfUnity N Ω) :
+    openDeckAut N m (algebraMap F Ω t) z * openCoefficientAut F Ω N m t σ =
+      openCoefficientAut F Ω N m t σ *
+        openDeckAut N m (algebraMap F Ω t) (restrictRootsOfUnity σ.symm N z) := by
+  apply MulOpposite.unop_injective
+  apply CategoryTheory.Aut.ext
+  apply Iso.ext
+  change Spec.map (CommRingCat.ofHom (openDeck N m (algebraMap F Ω t) z)) ≫
+      Spec.map (CommRingCat.ofHom (openCoefficientMap F Ω N m t σ)) =
+    Spec.map (CommRingCat.ofHom (openCoefficientMap F Ω N m t σ)) ≫
+      Spec.map (CommRingCat.ofHom
+        (openDeck N m (algebraMap F Ω t) (restrictRootsOfUnity σ.symm N z)))
+  rw [spec_comp,spec_comp,open_deck_transport F Ω N m t σ z]
+
+theorem transport_eigenvector {X : Scheme} (ell : ℕ) [Fact ell.Prime]
+    (L : Type*) [Field L] [Algebra ℚ_[ell] L] {D : Type*} [CommGroup D] [Fintype D]
+    (deck : D →* (Aut X)ᵐᵒᵖ) (χ : D →* Lˣ) (a : (Aut X)ᵐᵒᵖ) (τ : D →* D)
+    (ha : ∀ z, deck z * a = a * deck (τ z)) (hc : (Fintype.card D : L) ≠ 0)
+    (v : CoefficientH1 X ell L) (hv : v ∈ EulerPrimitiveFrobenius.characterSpace X ell L deck χ) :
+    coefficientAutH1 X ell L a v ∈
+      EulerPrimitiveFrobenius.characterSpace X ell L deck (χ.comp τ) := by
+  apply (EulerPrimitiveFrobenius.mem_characterSpace X ell L deck _ hc _).mpr
+  intro z
+  have h := (EulerPrimitiveFrobenius.mem_characterSpace X ell L deck χ hc v).mp hv (τ z)
+  have he : (deckH1 X ell L deck z).comp (coefficientAutH1 X ell L a) =
+      (coefficientAutH1 X ell L a).comp (deckH1 X ell L deck (τ z)) := by
+    change coefficientAutH1 X ell L (deck z) * coefficientAutH1 X ell L a =
+      coefficientAutH1 X ell L a * coefficientAutH1 X ell L (deck (τ z))
+    rw [← map_mul,← map_mul,ha z]
+  have hv' := congrArg (fun u : CoefficientH1 X ell L →ₗ[L] CoefficientH1 X ell L => u v) he
+  simp only [LinearMap.comp_apply,h,map_smul] at hv'
+  exact hv'
+
+theorem euler_character_transport (σ : Ω ≃ₐ[F] Ω)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity N Ω)] (χ : rootsOfUnity N Ω →* Lˣ)
+    (v : CoefficientH1 (branchFreeScheme N m (algebraMap F Ω t)) ell L)
+    (hv : v ∈ EulerPrimitiveFrobenius.characterSpace (branchFreeScheme N m (algebraMap F Ω t))
+      ell L (openDeckAut N m (algebraMap F Ω t)) χ) :
+    coefficientAutH1 _ ell L (openCoefficientAut F Ω N m t σ) v ∈
+      EulerPrimitiveFrobenius.characterSpace (branchFreeScheme N m (algebraMap F Ω t))
+        ell L (openDeckAut N m (algebraMap F Ω t)) (χ.comp (restrictRootsOfUnity σ.symm N)) :=
+  transport_eigenvector ell L _ χ _ _ (geometric_deck_transport F Ω N m t σ)
+    (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) v hv
+
+-- One primitive generator controls the sign simultaneously on every
+-- root. This is the real cyclotomic base condition.
+theorem real_deck_orbit [NeZero N] (σ : Ω ≃ₐ[F] Ω)
+    (x : Ω) (hx : IsPrimitiveRoot x N) (a : F)
+    (ha : algebraMap F Ω a = x + x⁻¹) {L : Type*} [Field L]
+    (χ : rootsOfUnity N Ω →* Lˣ) :
+    χ.comp (restrictRootsOfUnity σ.symm N) = χ ∨
+    χ.comp (restrictRootsOfUnity σ.symm N) = χ⁻¹ := by
+  have h₀ : x ≠ 0 := (hx.isUnit (NeZero.ne N)).ne_zero
+  have h₁ : σ.symm x ≠ 0 := by
+    intro h
+    exact h₀ (σ.symm.injective (h.trans (map_zero σ.symm).symm))
+  have hsum : σ.symm x + (σ.symm x)⁻¹ = x + x⁻¹ := by
+    rw [← map_inv₀,← map_add,← ha,σ.symm.commutes]
+  have hp : (σ.symm x - x) * (σ.symm x - x⁻¹) = 0 := by
+    linear_combination (σ.symm x) * hsum + mul_inv_cancel₀ h₀ - mul_inv_cancel₀ h₁
+  rcases mul_eq_zero.mp hp with h | h
+  · left
+    apply MonoidHom.ext
+    intro z
+    have hz : restrictRootsOfUnity σ.symm N z = z := by
+      apply Subtype.ext
+      apply Units.ext
+      change σ.symm ((z : Ωˣ) : Ω) = ((z : Ωˣ) : Ω)
+      obtain ⟨i,_,hi⟩ := hx.eq_pow_of_pow_eq_one ((mem_rootsOfUnity' N (z : Ωˣ)).mp z.property)
+      rw [← hi,map_pow,sub_eq_zero.mp h]
+    rw [MonoidHom.comp_apply,hz]
+  · right
+    apply MonoidHom.ext
+    intro z
+    have hz : restrictRootsOfUnity σ.symm N z = z⁻¹ := by
+      apply mul_eq_one_iff_eq_inv.mp
+      apply Subtype.ext
+      apply Units.ext
+      change σ.symm ((z : Ωˣ) : Ω) * ((z : Ωˣ) : Ω) = 1
+      obtain ⟨i,_,hi⟩ := hx.eq_pow_of_pow_eq_one ((mem_rootsOfUnity' N (z : Ωˣ)).mp z.property)
+      rw [← hi,map_pow,sub_eq_zero.mp h,← mul_pow,inv_mul_cancel₀ h₀,one_pow]
+    change χ (restrictRootsOfUnity σ.symm N z) = (χ z)⁻¹
+    rw [hz,map_inv]
+
+open ManuscriptFields
+
+theorem real_euler_action (n : ℕ) [NeZero n] (r : ℕ) (u : ManuscriptFields.real n)
+    (σ : Qbar ≃ₐ[ManuscriptFields.real n] Qbar)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity n Qbar)] (χ : rootsOfUnity n Qbar →* Lˣ)
+    (v : CoefficientH1 (branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u)) ell L)
+    (hv : v ∈ EulerPrimitiveFrobenius.characterSpace
+      (branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u)) ell L
+      (openDeckAut n r (algebraMap (ManuscriptFields.real n) Qbar u)) χ) :
+    coefficientAutH1 _ ell L (openCoefficientAut (ManuscriptFields.real n) Qbar n r u σ) v ∈
+      (EulerPrimitiveFrobenius.characterSpace (branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u))
+        ell L (openDeckAut n r (algebraMap (ManuscriptFields.real n) Qbar u)) χ ⊔
+       EulerPrimitiveFrobenius.characterSpace (branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u))
+        ell L (openDeckAut n r (algebraMap (ManuscriptFields.real n) Qbar u)) χ⁻¹) := by
+  let a : ManuscriptFields.real n := ⟨ManuscriptFields.zeta n + (ManuscriptFields.zeta n)⁻¹,
+    IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)⟩
+  have h := euler_character_transport (ManuscriptFields.real n) Qbar n r u σ ell L χ v hv
+  rcases real_deck_orbit (ManuscriptFields.real n) Qbar n σ (ManuscriptFields.zeta n) (zeta_primitive n) a rfl χ with e | e
+  · rw [e] at h
+    exact Submodule.mem_sup_left h
+  · rw [e] at h
+    exact Submodule.mem_sup_right h
 
 end
 end PaperIII.Effective21

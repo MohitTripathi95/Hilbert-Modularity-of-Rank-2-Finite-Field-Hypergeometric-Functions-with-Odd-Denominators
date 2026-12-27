@@ -515,3 +515,58 @@ theorem hecke_of_local_units {R F G L V C : Type*}
 
 end
 end PaperIII.RankOne23
+
+namespace PaperIII.RankOne23
+open IsLocalRing
+set_option maxHeartbeats 3000000
+
+-- At real places a continuous character into a totally disconnected
+-- group kills the positive half-line. Thus only the sign can remain.
+theorem real_place_square {D : Type*} [Group D] [TopologicalSpace D]
+    [TotallyDisconnectedSpace D] (ψ : ℝˣ →* D) (hψ : Continuous ψ) (x : ℝˣ) :
+    ψ x ^ 2 = 1 := by
+  let e (t : ℝ) : ℝˣ := Units.mk0 (Real.exp t) (Real.exp_pos t).ne'
+  have he : Continuous e := by
+    apply Units.continuous_iff.mpr
+    exact ⟨Real.continuous_exp,Real.continuous_exp.inv₀ (fun t => (Real.exp_pos t).ne')⟩
+  have h : e (Real.log ((x : ℝ)^2)) = x ^ 2 := by
+    apply Units.ext
+    rw [Units.val_pow_eq_pow_val]
+    exact Real.exp_log (sq_pos_of_ne_zero x.ne_zero)
+  have h₀ : e 0 = 1 := Units.ext Real.exp_zero
+  have hs := (isPreconnected_range (hψ.comp he)).subsingleton
+  have hh : ψ (e (Real.log ((x : ℝ)^2))) = ψ (e 0) :=
+    hs ⟨Real.log ((x : ℝ)^2),rfl⟩ ⟨0,rfl⟩
+  rw [h,h₀,map_pow,map_one] at hh
+  exact hh
+
+-- The algebraic formula need hold only on a small open subgroup.
+theorem open_kernel_of_local_formula {I U L : Type*} [Fintype I]
+    [Group U] [TopologicalSpace U] [IsTopologicalGroup U] [Field L]
+    (χ : U →* Lˣ) (H : Subgroup U) (ho : IsOpen (H : Set U))
+    (τ : I → H → Lˣ) (w : I → ℤ)
+    (loc : ∀ u : H, χ u = ∏ i, τ i u ^ (- w i)) (hw : ∀ i, w i = 0) :
+    IsOpen (χ.ker : Set U) := by
+  have h := Compatible24.zero_weights_on_units (χ.comp H.subtype) τ w loc hw
+  refine Subgroup.isOpen_mono ?_ ho
+  intro x hx
+  have he := DFunLike.congr_fun h (⟨x,hx⟩ : H)
+  exact he
+
+theorem open_kernel_away {R S : Type*} [CommRing R] [CommRing S]
+    [IsLocalRing R] [IsLocalRing S] [TopologicalSpace R] [IsTopologicalRing R]
+    (χ : Rˣ →* Sˣ) (p : ℕ) (hp : (p : ResidueField R) = 0)
+    (hp' : (p : ResidueField S) ≠ 0)
+    (sep : ∀ z : S, (∀ n : ℕ, z ∈ maximalIdeal S ^ n) → z = 0)
+    (hop : ∀ m : ℕ, IsOpen ((maximalIdeal R ^ m : Ideal R) : Set R))
+    (cont : ∀ n : ℕ, ∃ m : ℕ, ∀ u : Rˣ, (u:R)-1 ∈ maximalIdeal R ^ m →
+      (χ u:S)-1 ∈ maximalIdeal S ^ n) :
+    IsOpen (χ.ker : Set Rˣ) := by
+  obtain ⟨m,hm⟩ := away_principal_kernel χ p hp hp' sep cont
+  have ho : IsOpen {u : Rˣ | (u:R)-1 ∈ maximalIdeal R ^ m} :=
+    (hop m).preimage (Units.continuous_val.sub continuous_const)
+  have h1 : (1 : Rˣ) ∈ {u : Rˣ | (u:R)-1 ∈ maximalIdeal R ^ m} := by simp
+  apply χ.ker.isOpen_of_mem_nhds (g := 1)
+  exact Filter.mem_of_superset (ho.mem_nhds h1) (fun u hu => hm u hu)
+
+end PaperIII.RankOne23

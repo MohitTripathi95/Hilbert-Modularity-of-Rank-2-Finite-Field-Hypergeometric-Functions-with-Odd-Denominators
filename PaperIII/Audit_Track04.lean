@@ -15,3 +15,6 @@ import PaperIII.Track04
 #print axioms PaperIII.Adelic28.twisted_residual_witness
 #print axioms PaperIII.Adelic28.eigenvalue_of_twisted_form
 #print axioms PaperIII.Adelic28.compare_hecke_twist
+#print axioms PaperIII.Adelic28.finite_hecke_pullback
+#print axioms PaperIII.Adelic28.double_coset_scalar
+#print axioms PaperIII.Adelic28.twist_double_coset_iff
