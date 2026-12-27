@@ -320,3 +320,89 @@ theorem away_principal_kernel {R S : Type*} [CommRing R] [CommRing S]
   exact remove_unit_power _ hu₂ (p^m) (by rw [Nat.cast_pow]; exact pow_ne_zero _ hp') _ h'
 
 end PaperIII.RankOne23
+
+namespace PaperIII.RankOne23
+open NumberField Polynomial
+noncomputable section
+
+-- Convert the actual L-valued character into a continuous complex
+-- character, embedding only the relative algebraic closure of Q in L.
+theorem finite_complex_character {I L : Type*} [Group I] [TopologicalSpace I]
+    [IsTopologicalGroup I] [Field L] [CharZero L]
+    (χ : I →* Lˣ) (ho : IsOpen (χ.ker : Set I)) (hf : (Set.range χ).Finite) :
+    ∃ (η : I →* ℂˣ) (ι : algebraicClosure ℚ L →ₐ[ℚ] ℂ),
+      Continuous η ∧ IsOfFinOrder η ∧
+      ∀ x, ∃ a : algebraicClosure ℚ L, (a : L) = (χ x : L) ∧ ι a = (η x : ℂ) := by
+  classical
+  have hr : (χ.range : Set Lˣ).Finite := hf
+  letI : Fintype χ.range := hr.fintype
+  let n := Fintype.card χ.range
+  have hn : 0 < n := Fintype.card_pos
+  have hp (x : I) : (χ x : L)^n = 1 := by
+    let y : χ.range := ⟨χ x,x,rfl⟩
+    have h : y ^ n = 1 := pow_card_eq_one
+    have h' : χ x ^ n = 1 := congrArg (fun u : χ.range => (u : Lˣ)) h
+    rw [← Units.val_pow_eq_pow_val,h',Units.val_one]
+  have ha (x : I) : (χ x : L) ∈ algebraicClosure ℚ L := by
+    apply mem_algebraicClosure_iff.mpr
+    refine ⟨X^n-C (1:ℚ),X_pow_sub_C_ne_zero hn 1,?_⟩
+    simp [hp]
+  let b (x : I) : algebraicClosure ℚ L := ⟨χ x,ha x⟩
+  let ι : algebraicClosure ℚ L →ₐ[ℚ] ℂ := IsAlgClosed.lift
+  have bmul (x y : I) : b (x*y) = b x * b y := by
+    apply Subtype.ext
+    change (χ (x*y) : L) = (χ x : L) * (χ y : L)
+    rw [map_mul,Units.val_mul]
+  have b1 : b 1 = 1 := by
+    apply Subtype.ext
+    change (χ 1 : L) = 1
+    rw [map_one,Units.val_one]
+  let η : I →* ℂˣ :=
+    { toFun := fun x => ⟨ι (b x),ι (b x⁻¹),by rw [← map_mul,← bmul,mul_inv_cancel,b1,map_one],
+        by rw [← map_mul,← bmul,inv_mul_cancel,b1,map_one]⟩
+      map_one' := Units.ext (show ι (b 1) = 1 by rw [b1,map_one])
+      map_mul' := fun x y => Units.ext (show ι (b (x*y)) = ι (b x) * ι (b y) by
+        rw [bmul,map_mul]) }
+  refine ⟨η,ι,?_,?_,fun x => ⟨b x,rfl,rfl⟩⟩
+  · rw [continuous_def]
+    intro V _
+    rw [isOpen_iff_forall_mem_open]
+    intro x hx
+    refine ⟨(fun y : I => y*x⁻¹) ⁻¹' (χ.ker : Set I),?_,
+      ho.preimage (continuous_id.mul continuous_const),?_⟩
+    · intro y hy
+      change χ (y*x⁻¹) = 1 at hy
+      rw [map_mul,map_inv] at hy
+      have he : b y = b x := Subtype.ext (congrArg Units.val (mul_inv_eq_one.mp hy))
+      have hη : η y = η x := Units.ext (congrArg ι he)
+      change η y ∈ V
+      rw [hη]
+      exact hx
+    · change x*x⁻¹ ∈ χ.ker
+      rw [mul_inv_cancel]
+      exact χ.ker.one_mem
+  · apply isOfFinOrder_iff_pow_eq_one.mpr
+    refine ⟨n,hn,?_⟩
+    apply MonoidHom.ext
+    intro x
+    rw [MonoidHom.pow_apply,MonoidHom.one_apply]
+    apply Units.ext
+    rw [Units.val_pow_eq_pow_val,Units.val_one]
+    change ι (b x)^n = 1
+    have hb : b x ^ n = 1 := Subtype.ext (hp x)
+    rw [← map_pow,hb,map_one]
+
+theorem hecke_of_open_reciprocity {R F G L : Type*}
+    [CommRing R] [IsDedekindDomain R] [Field F] [Algebra R F] [IsFractionRing R F]
+    [Group G] [Field L] [CharZero L] (recip : IdeleClassGroup R F →* G) (χ : G →* Lˣ)
+    (ho : IsOpen ((χ.comp recip).ker : Set (IdeleClassGroup R F)))
+    (C : Set (IdeleClassGroup R F)) (hc : IsCompact C)
+    (hrep : ∀ x, ∃ y ∈ C, x*y⁻¹ ∈ (χ.comp recip).ker) :
+    ∃ (η : IdeleClassGroup R F →* ℂˣ) (ι : algebraicClosure ℚ L →ₐ[ℚ] ℂ),
+      Continuous η ∧ IsOfFinOrder η ∧
+      ∀ x, ∃ a : algebraicClosure ℚ L, (a : L) = (χ (recip x) : L) ∧ ι a = (η x : ℂ) :=
+  finite_complex_character (χ.comp recip) ho
+    (finite_values_of_open_kernel _ ho C hc hrep)
+
+end
+end PaperIII.RankOne23

@@ -178,3 +178,54 @@ theorem mixedEuler_congruence [CharZero K] (ι : R →+* K) (red : R →+* k)
 
 end
 end PaperIII.Mixed31
+
+namespace PaperIII.Mixed31
+open scoped Classical
+
+-- Definition 2.1, including the two cases of one trivial character.
+theorem effective_jacobi_quotient {F K : Type*} [Field F] [Fintype F] [Field K]
+    [CharZero K] (A C : MulChar F K) (ψ : AddChar F K)
+    (hp : ψ.IsPrimitive) (hψ : ψ ≠ 1) (hne : A ≠ C)
+    (n m : ℕ) (hn : Odd n) (hm : Odd m) (ha : A^n = 1) (hc : C^m = 1) :
+    (gaussSum A⁻¹ ψ * gaussSum A ψ * gaussSum C⁻¹ ψ * gaussSum C ψ) /
+      (gaussSum (A*C⁻¹) ψ * gaussSum (A⁻¹*C) ψ) =
+      (Fintype.card F : K) ^ (if A ≠ 1 ∧ C ≠ 1 then 1 else 0 : ℕ) := by
+  have sa := odd_order_character_neg_one A n hn ha
+  have sc := odd_order_character_neg_one C m hm hc
+  have hd : A*C⁻¹ ≠ 1 := fun h => hne (mul_inv_eq_one.mp h)
+  have hsign : (A*C⁻¹) (-1) = 1 := by
+    rw [MulChar.mul_apply,MulChar.inv_apply',inv_neg_one,sa,sc,one_mul]
+  have hq : (Fintype.card F : K) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  have hnum := mixed_denominator A C ψ hp hψ hne sa sc
+  have hden : gaussSum (A*C⁻¹) ψ * gaussSum (A⁻¹*C) ψ = (Fintype.card F : K) := by
+    rw [show A⁻¹*C = (A*C⁻¹)⁻¹ by rw [mul_inv_rev,inv_inv,mul_comm],
+        gauss_reflection_actual _ ψ hd hp,hsign,one_mul]
+  rw [hden,div_eq_iff hq]
+  calc
+    _ = gaussSum A ψ * gaussSum A⁻¹ ψ * gaussSum C ψ * gaussSum C⁻¹ ψ := by ring
+    _ = _ := by rw [hnum]; by_cases h : A ≠ 1 ∧ C ≠ 1 <;> simp [h]
+
+-- Continuity fixes the global sign and the character on the entire group.
+theorem jacobi_dense_identification {G K : Type*} [Group G] [TopologicalSpace G]
+    [Field K] [CharZero K] [TopologicalSpace K] [T2Space K] [IsTopologicalRing K]
+    (J ε : G →* Kˣ) (d : ℕ) (S : Set G) (hS : Dense S)
+    (hJ : Continuous (fun g => (J g : K)))
+    (hε : Continuous (fun g => (((ε g)⁻¹ : Kˣ) : K)^d))
+    (good : ∀ g ∈ S, (J g : K) = (((ε g)⁻¹ : Kˣ) : K)^d) :
+    J = (ε⁻¹)^d ∧ ¬ (∀ g ∈ S, (J g : K) = -((((ε g)⁻¹ : Kˣ) : K)^d)) := by
+  have all (g : G) : (J g : K) = (((ε g)⁻¹ : Kˣ) : K)^d :=
+    (closure_minimal (show S ⊆ {g | (J g : K) = (((ε g)⁻¹ : Kˣ) : K)^d} from
+      fun x hx => good x hx) (isClosed_eq hJ hε)) (hS g)
+  constructor
+  · apply MonoidHom.ext
+    intro g
+    apply Units.ext
+    rw [MonoidHom.pow_apply,MonoidHom.inv_apply,Units.val_pow_eq_pow_val]
+    exact all g
+  · intro bad
+    have h := closure_minimal (show S ⊆ {g | (J g : K) = -((((ε g)⁻¹ : Kˣ) : K)^d)} from
+      fun x hx => bad x hx) (isClosed_eq hJ hε.neg) (hS (1:G))
+    change (J 1 : K) = -((((ε 1)⁻¹ : Kˣ) : K)^d) at h
+    norm_num at h
+
+end PaperIII.Mixed31

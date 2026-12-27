@@ -199,3 +199,53 @@ theorem twist_hecke_at_class {R F J : Type*}
   exact mul_inv_eq_one.mp h
 
 end PaperIII.Adelic28
+
+namespace PaperIII.Adelic28
+open RankTwoSemisimplification ArithmeticContinuityAndTwists FinalOddness TrackCTwists
+
+-- Scalar twists commute with the actual rank-two associated graded,
+-- including reducible reductions in residue characteristic two.
+theorem twist_semisimplification {G k : Type*} [Group G] [Field k]
+    (r s : G →* Matrix (Fin 2) (Fin 2) k) (ν : G →* kˣ)
+    (h : IsSemisimplification (matrixRep r) (matrixRep s)) :
+    IsSemisimplification (matrixRep (twist ν r)) (matrixRep (twist ν s)) := by
+  let T := twistSubrepresentationOrderIso r ν
+  rcases h with ⟨hi,e,he⟩ | ⟨U,hu,hq,e,he⟩
+  · refine Or.inl ⟨?_,e,?_⟩
+    · letI := hi
+      letI : Nontrivial (Subrepresentation (matrixRep (twist ν r))) :=
+        ⟨⟨T ⊥, T ⊤, fun h => bot_ne_top (T.injective h)⟩⟩
+      refine ⟨fun W => ?_⟩
+      obtain ⟨V,rfl⟩ := T.surjective W
+      rcases eq_bot_or_eq_top V with hV | hV
+      · left; rw [hV,T.map_bot]
+      · right; rw [hV,T.map_top]
+    · intro g v
+      rw [twist_matrix_action,twist_matrix_action,map_smul,he g v]
+  · refine Or.inr ⟨T U,hu,hq,e,?_⟩
+    intro g v
+    have hg : gradedRep (matrixRep (twist ν r)) (T U) g v =
+        (ν g : k) • gradedRep (matrixRep r) U g v := by
+      rcases v with ⟨x,y⟩
+      obtain ⟨w,rfl⟩ := Submodule.Quotient.mk_surjective U.toSubmodule y
+      apply Prod.ext
+      · apply Subtype.ext
+        exact twist_matrix_action r ν g x.val
+      · change U.toSubmodule.mkQ (matrixRep (twist ν r) g w) =
+          (ν g : k) • U.toSubmodule.mkQ (matrixRep r g w)
+        rw [twist_matrix_action,map_smul]
+    rw [hg,map_smul,he g v,twist_matrix_action]
+
+theorem twisted_residual_witness {G R k : Type*} [Group G] [CommRing R] [Field k]
+    (red : R →+* k) (χ : G →* Rˣ) (ν : G →* kˣ)
+    (M : G → Matrix (Fin 2) (Fin 2) R)
+    (r s : G →* Matrix (Fin 2) (Fin 2) k)
+    (hχ : ∀ g, red (χ g : R) = (ν g : k)) (hr : ∀ g, (M g).map red = r g)
+    (h : IsSemisimplification (matrixRep r) (matrixRep s)) :
+    ∃ r' : G →* Matrix (Fin 2) (Fin 2) k,
+      (∀ g, ((χ g : R) • M g).map red = r' g) ∧
+      IsSemisimplification (matrixRep r') (matrixRep (twist ν s)) :=
+  ⟨twist ν r, Advance29.reduce_integral_twist red χ ν M r hχ hr,
+    twist_semisimplification r s ν h⟩
+
+end PaperIII.Adelic28

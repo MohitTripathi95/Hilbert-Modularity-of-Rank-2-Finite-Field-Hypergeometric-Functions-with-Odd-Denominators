@@ -21,3 +21,5 @@ import PaperIII.Track05
 #print axioms PaperIII.Mixed31.map_integralEuler
 #print axioms PaperIII.Mixed31.reduce_ratio
 #print axioms PaperIII.Mixed31.mixedEuler_congruence
+#print axioms PaperIII.Mixed31.effective_jacobi_quotient
+#print axioms PaperIII.Mixed31.jacobi_dense_identification

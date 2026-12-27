@@ -20,3 +20,5 @@ import PaperIII.Track03
 #print axioms PaperIII.RankOne23.principal_powers
 #print axioms PaperIII.RankOne23.remove_unit_power
 #print axioms PaperIII.RankOne23.away_principal_kernel
+#print axioms PaperIII.RankOne23.finite_complex_character
+#print axioms PaperIII.RankOne23.hecke_of_open_reciprocity

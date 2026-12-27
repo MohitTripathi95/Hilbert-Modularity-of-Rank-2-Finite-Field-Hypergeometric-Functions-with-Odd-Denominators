@@ -11,3 +11,5 @@ import PaperIII.Track04
 #print axioms PaperIII.Adelic28.twist_hecke_sum
 #print axioms PaperIII.Adelic28.compare_twisted_attachments
 #print axioms PaperIII.Adelic28.twist_hecke_at_class
+#print axioms PaperIII.Adelic28.twist_semisimplification
+#print axioms PaperIII.Adelic28.twisted_residual_witness
