@@ -1,3 +1,4 @@
+import Mathlib
 import PaperIII.TrackDRankOne
 import PaperIII.ArchivePrimitiveProjectors
 import PaperIII.Manuscript14Normalization
@@ -162,3 +163,95 @@ theorem coprime_local_image {G H : Type*} [Group G] [Group H]
   rwa [Nat.eq_one_of_dvd_one hd,pow_one] at h
 
 end PaperIII.Compatible24
+
+namespace PaperIII.Effective21
+open Module TensorProduct
+noncomputable section
+
+variable {K E V W : Type*} [Field K] [Field E] [Algebra K E]
+  [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+  [AddCommGroup W] [Module K W] [Module E W] [IsScalarTower K E W]
+  {j : V →ₗ[K] W}
+
+-- The scalar extension of the dual intertwines the contragredient actions.
+theorem dual_extension_equivariant (h : IsBaseChange E j)
+    (σ : V ≃ₗ[K] V) (τ : W ≃ₗ[E] W) (compat : ∀ v, τ (j v) = j (σ v))
+    (a : E) (f : Dual K V) (v : V) :
+    h.toDualBaseChange (a ⊗ₜ[K] (f.comp σ.symm.toLinearMap)) (j v) =
+      h.toDualBaseChange (a ⊗ₜ[K] f) (τ.symm (j v)) := by
+  have hi : τ.symm (j v) = j (σ.symm v) := by
+    apply τ.injective
+    rw [τ.apply_symm_apply, compat, σ.apply_symm_apply]
+  rw [hi, h.toDualBaseChange_tmul, h.toDualBaseChange_tmul]
+  rfl
+
+-- An eigenfunctional on the Tate side has reciprocal multiplier on the dual.
+theorem dual_multiplier (σ : V ≃ₗ[K] V) (f : Dual K V) (c : Kˣ)
+    (hf : ∀ v, f (σ v) = (c : K) * f v) :
+    f.comp σ.symm.toLinearMap = ((c⁻¹ : Kˣ) : K) • f := by
+  apply LinearMap.ext
+  intro v
+  change f (σ.symm v) = ((c⁻¹ : Kˣ) : K) * f v
+  have hv := hf (σ.symm v)
+  rw [σ.apply_symm_apply] at hv
+  conv_rhs => rw [hv, ← mul_assoc, Units.inv_mul, one_mul]
+
+theorem dual_weight (σ : V ≃ₗ[K] V) (f : Dual K V) (ε : Kˣ) (w : ℤ)
+    (hf : ∀ v, f (σ v) = ((ε ^ w : Kˣ) : K) * f v) :
+    f.comp σ.symm.toLinearMap = ((ε ^ (-w) : Kˣ) : K) • f := by
+  rw [zpow_neg]
+  exact dual_multiplier σ f (ε ^ w) hf
+
+end
+end PaperIII.Effective21
+
+namespace PaperIII.RankOne23
+open NumberField
+noncomputable section
+
+-- Finiteness from compact representatives modulo the kernel. This also
+-- applies to the full idèle class group, which need not be compact.
+theorem finite_values_of_open_kernel {I D : Type*} [Group I] [Group D]
+    [TopologicalSpace I] [IsTopologicalGroup I] (χ : I →* D)
+    (ho : IsOpen (χ.ker : Set I)) (C : Set I) (hc : IsCompact C)
+    (hrep : ∀ x : I, ∃ y ∈ C, x * y⁻¹ ∈ χ.ker) :
+    (Set.range χ).Finite := by
+  classical
+  let U := fun y : I => (fun x : I => x * y⁻¹) ⁻¹' (χ.ker : Set I)
+  have hu (y : I) : IsOpen (U y) := ho.preimage (continuous_id.mul continuous_const)
+  have cover : C ⊆ ⋃ y, U y := by
+    intro x _
+    apply Set.mem_iUnion.mpr
+    exact ⟨x, show x * x⁻¹ ∈ χ.ker by rw [mul_inv_cancel]; exact χ.ker.one_mem⟩
+  obtain ⟨s,hs⟩ := hc.elim_finite_subcover U hu cover
+  apply (s.finite_toSet.image χ).subset
+  rintro _ ⟨x,rfl⟩
+  obtain ⟨y,hy,hxy⟩ := hrep x
+  obtain ⟨z,hz,hyz⟩ := Set.mem_iUnion₂.mp (hs hy)
+  have eq (a b : I) (h : a*b⁻¹ ∈ χ.ker) : χ a = χ b := by
+    change χ (a*b⁻¹) = 1 at h
+    rw [map_mul,map_inv] at h
+    exact mul_inv_eq_one.mp h
+  exact ⟨z,hz,((eq x y hxy).trans (eq y z hyz)).symm⟩
+
+-- A continuous character on the abelian Galois group is determined
+-- by its values on the dense image of geometric reciprocity.
+theorem finite_idele_pullback {R F G D : Type*}
+    [CommRing R] [IsDedekindDomain R] [Field F] [Algebra R F] [IsFractionRing R F]
+    [CommGroup G] [TopologicalSpace G] [CommGroup D] [TopologicalSpace D] [T2Space D]
+    (recip : IdeleClassGroup R F →* G) (hd : DenseRange recip)
+    (χ : G →* D) (hχ : Continuous χ)
+    (ho : IsOpen ((χ.comp recip).ker : Set (IdeleClassGroup R F)))
+    (C : Set (IdeleClassGroup R F)) (hc : IsCompact C)
+    (hrep : ∀ x, ∃ y ∈ C, x*y⁻¹ ∈ (χ.comp recip).ker) :
+    ∃ η : IdeleClassGroup R F →* D, (∀ x, η x = χ (recip x)) ∧
+      (Set.range η).Finite ∧ (Set.range χ).Finite := by
+  let η := χ.comp recip
+  have hfin : (Set.range η).Finite := finite_values_of_open_kernel η ho C hc hrep
+  refine ⟨η,fun _ => rfl,hfin,hfin.subset ?_⟩
+  rintro _ ⟨g,rfl⟩
+  exact hd.induction_on (p := fun g => χ g ∈ Set.range η) g
+    (hfin.isClosed.preimage hχ) (fun x => ⟨x,rfl⟩)
+
+end
+end PaperIII.RankOne23

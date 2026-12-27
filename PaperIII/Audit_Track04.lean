@@ -5,3 +5,7 @@ import PaperIII.Track04
 #print axioms PaperIII.Advance29.promote_from_local_factors
 #print axioms PaperIII.Advance29.reduce_integral_twist
 #print axioms PaperIII.Advance29.twist_intertwiner
+#print axioms PaperIII.Adelic28.inverse_twist
+#print axioms PaperIII.Adelic28.principal_invariance
+#print axioms PaperIII.Adelic28.twist_constant_term
+#print axioms PaperIII.Adelic28.twist_hecke_sum

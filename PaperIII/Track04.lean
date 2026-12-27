@@ -1,3 +1,4 @@
+import Mathlib
 import PaperIII.AlgebraicTracePromotion
 
 -- Automorphic inputs | 2.8, 2.9, 7.8, 7.10, B.1, B.2
@@ -86,3 +87,65 @@ theorem twist_intertwiner {G K : Type*} [Group G] [Field K]
   rw [mul_smul_comm, smul_mul_assoc, h]
 
 end PaperIII.Advance29
+
+namespace PaperIII.Adelic28
+open NumberField MeasureTheory
+noncomputable section
+variable {R F : Type*} [CommRing R] [IsDedekindDomain R] [Field F]
+  [Algebra R F] [IsFractionRing R F]
+
+abbrev GL₂A (R F : Type*) [CommRing R] [IsDedekindDomain R] [Field F]
+    [Algebra R F] [IsFractionRing R F] :=
+  Matrix.GeneralLinearGroup (Fin 2) (AdeleRing R F)
+
+def detClass : GL₂A R F →* IdeleClassGroup R F :=
+  (QuotientGroup.mk' (IdeleGroup.principalSubgroup R F)).comp
+    Matrix.GeneralLinearGroup.det
+
+def twistForm (η : IdeleClassGroup R F →* ℂˣ) (f : GL₂A R F → ℂ) (g : GL₂A R F) :=
+  (η (detClass g) : ℂ) * f g
+
+theorem inverse_twist (η : IdeleClassGroup R F →* ℂˣ) (f : GL₂A R F → ℂ) :
+    twistForm η⁻¹ (twistForm η f) = f := by
+  funext g
+  change ((η (detClass g))⁻¹ : ℂˣ).val * ((η (detClass g) : ℂ) * f g) = f g
+  rw [← mul_assoc, Units.inv_mul, one_mul]
+
+theorem principal_invariance (η : IdeleClassGroup R F →* ℂˣ) (f : GL₂A R F → ℂ)
+    (γ : GL₂A R F) (hγ : Matrix.GeneralLinearGroup.det γ ∈ IdeleGroup.principalSubgroup R F)
+    (hf : ∀ g, f (γ*g) = f g) (g : GL₂A R F) :
+    twistForm η f (γ*g) = twistForm η f g := by
+  have h : detClass γ = 1 := QuotientGroup.eq_one_iff.mpr hγ
+  unfold twistForm
+  rw [map_mul, h, one_mul, hf]
+
+-- Vanishing of the constant term survives twisting on any measured
+-- parametrization of the unipotent quotient.
+theorem twist_constant_term {X : Type*} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+    (η : IdeleClassGroup R F →* ℂˣ) (f : GL₂A R F → ℂ)
+    (n : X → GL₂A R F) (hn : ∀ x, Matrix.GeneralLinearGroup.det (n x) = 1)
+    (g : GL₂A R F) (hf : (∫ x, f (n x*g) ∂μ) = 0) :
+    (∫ x, twistForm η f (n x*g) ∂μ) = 0 := by
+  have h (x : X) : detClass (n x) = 1 := by
+    unfold detClass
+    rw [MonoidHom.comp_apply, hn, map_one]
+  simp only [twistForm,map_mul,h,one_mul,MeasureTheory.integral_const_mul,hf,mul_zero]
+
+-- For an unramified double coset all representatives have the same
+-- determinant character. Its common value multiplies the eigenvalue.
+theorem twist_hecke_sum {J : Type*} (s : Finset J) (u : J → GL₂A R F)
+    (η : IdeleClassGroup R F →* ℂˣ) (f : GL₂A R F → ℂ) (c : ℂˣ) (a : ℂ)
+    (hu : ∀ i ∈ s, η (detClass (u i)) = c)
+    (hf : ∀ g, ∑ i ∈ s, f (g*u i) = a * f g) (g : GL₂A R F) :
+    ∑ i ∈ s, twistForm η f (g*u i) = ((c : ℂ)*a) * twistForm η f g := by
+  calc
+    _ = ((η (detClass g) : ℂ) * (c : ℂ)) * ∑ i ∈ s, f (g*u i) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i hi
+      unfold twistForm
+      rw [map_mul,map_mul,hu i hi,Units.val_mul]
+    _ = _ := by rw [hf]; unfold twistForm; ring
+
+end
+end PaperIII.Adelic28
