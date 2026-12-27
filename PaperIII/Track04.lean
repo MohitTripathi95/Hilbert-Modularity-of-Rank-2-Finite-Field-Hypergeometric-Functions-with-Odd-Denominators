@@ -116,9 +116,12 @@ theorem principal_invariance (η : IdeleClassGroup R F →* ℂˣ) (f : GL₂A R
     (γ : GL₂A R F) (hγ : Matrix.GeneralLinearGroup.det γ ∈ IdeleGroup.principalSubgroup R F)
     (hf : ∀ g, f (γ*g) = f g) (g : GL₂A R F) :
     twistForm η f (γ*g) = twistForm η f g := by
-  have h : detClass γ = 1 := QuotientGroup.eq_one_iff.mpr hγ
+  have h : detClass γ = 1 := (QuotientGroup.eq_one_iff (N := IdeleGroup.principalSubgroup R F) (Matrix.GeneralLinearGroup.det γ)).mpr hγ
   unfold twistForm
-  rw [map_mul, h, one_mul, hf]
+  have e : detClass (γ*g) = detClass g := by
+    rw [map_mul, h]
+    exact one_mul (detClass g)
+  rw [e, hf]
 
 -- Vanishing of the constant term survives twisting on any measured
 -- parametrization of the unipotent quotient.
