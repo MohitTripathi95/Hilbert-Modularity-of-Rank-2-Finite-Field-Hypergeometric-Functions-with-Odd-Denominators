@@ -297,3 +297,65 @@ def open_euler_representation
 
 end
 end PaperIII.Effective21
+
+namespace PaperIII.Effective21
+open ActualEulerGeneralDeck EulerPrimitiveFrobenius
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+variable {F : Type*} [Field F] (Ω : Type*) [Field Ω] [Algebra F Ω]
+  {N : ℕ} [NeZero N] {ζ : F}
+
+theorem deck_scalar_lift (hζ : IsPrimitiveRoot ζ N) (z : rootsOfUnity N Ω) :
+    ∃ u : F, algebraMap F Ω u = ((z : Ωˣ) : Ω) := by
+  have hz : ((z : Ωˣ) : Ω)^N = 1 := by
+    exact (mem_rootsOfUnity' N (z : Ωˣ)).mp z.property
+  obtain ⟨i,_,hi⟩ := (hζ.map_of_injective (algebraMap F Ω).injective).eq_pow_of_pow_eq_one hz
+  exact ⟨ζ^i,by rw [map_pow]; exact hi⟩
+
+theorem split_deck_fixed (hζ : IsPrimitiveRoot ζ N) (σ : Ω ≃ₐ[F] Ω)
+    (z : rootsOfUnity N Ω) : σ ((z : Ωˣ) : Ω) = ((z : Ωˣ) : Ω) := by
+  obtain ⟨u,hu⟩ := deck_scalar_lift Ω hζ z
+  rw [← hu]
+  exact σ.commutes u
+
+-- Descend the actual geometric roots and transport them to the coefficient field.
+theorem faithful_deck_character (hζ : IsPrimitiveRoot ζ N)
+    {L : Type*} [Field L] (ι : F →+* L) :
+    ∃ χ : rootsOfUnity N Ω →* Lˣ, Function.Injective χ ∧
+      ∀ (z : rootsOfUnity N Ω) (u : F), algebraMap F Ω u = ((z : Ωˣ) : Ω) →
+        (χ z : L) = ι u := by
+  choose b hb using deck_scalar_lift Ω hζ
+  have bmul (x y : rootsOfUnity N Ω) : b (x*y) = b x * b y := by
+    apply (algebraMap F Ω).injective
+    rw [hb,map_mul,hb,hb] <;> rfl
+  have b1 : b 1 = 1 := by
+    apply (algebraMap F Ω).injective
+    rw [hb,map_one] <;> rfl
+  let χ : rootsOfUnity N Ω →* Lˣ :=
+    { toFun := fun x => ⟨ι (b x),ι (b x⁻¹),by rw [← map_mul,← bmul,mul_inv_cancel,b1,map_one],
+        by rw [← map_mul,← bmul,inv_mul_cancel,b1,map_one]⟩
+      map_one' := Units.ext (show ι (b 1) = 1 by rw [b1,map_one])
+      map_mul' := fun x y => Units.ext (show ι (b (x*y)) = ι (b x) * ι (b y) by
+        rw [bmul,map_mul]) }
+  refine ⟨χ,?_,?_⟩
+  · intro x y he
+    have he' : ι (b x) = ι (b y) := congrArg (fun w : Lˣ => (w : L)) he
+    exact Subtype.ext (Units.ext ((hb x).symm.trans
+      ((congrArg (algebraMap F Ω) (ι.injective he')).trans (hb y))))
+  · intro z u hu
+    exact congrArg ι ((algebraMap F Ω).injective ((hb z).trans hu.symm))
+
+def split_euler_action (hζ : IsPrimitiveRoot ζ N) (m : ℕ) (t : F)
+    (ell : ℕ) [Fact ell.Prime] {L : Type*} [Field L] [CharZero L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity N Ω)] (ι : F →+* L) :
+    Representation L (Ω ≃ₐ[F] Ω)
+      (EulerPrimitiveFrobenius.characterSpace (branchFreeScheme N m (algebraMap F Ω t))
+        ell L (openDeckAut N m (algebraMap F Ω t)) (faithful_deck_character Ω hζ ι).choose) :=
+  open_euler_representation F Ω N m t ell L (faithful_deck_character Ω hζ ι).choose
+    (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) (split_deck_fixed Ω hζ)
+
+end
+end PaperIII.Effective21

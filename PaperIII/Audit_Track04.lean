@@ -13,3 +13,5 @@ import PaperIII.Track04
 #print axioms PaperIII.Adelic28.twist_hecke_at_class
 #print axioms PaperIII.Adelic28.twist_semisimplification
 #print axioms PaperIII.Adelic28.twisted_residual_witness
+#print axioms PaperIII.Adelic28.eigenvalue_of_twisted_form
+#print axioms PaperIII.Adelic28.compare_hecke_twist

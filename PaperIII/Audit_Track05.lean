@@ -27,3 +27,7 @@ import PaperIII.Track05
 #print axioms PaperIII.Effective21.open_galois_mul
 #print axioms PaperIII.Effective21.euler_galois_hom
 #print axioms PaperIII.Effective21.open_euler_representation
+#print axioms PaperIII.Effective21.deck_scalar_lift
+#print axioms PaperIII.Effective21.split_deck_fixed
+#print axioms PaperIII.Effective21.faithful_deck_character
+#print axioms PaperIII.Effective21.split_euler_action

@@ -22,3 +22,6 @@ import PaperIII.Track03
 #print axioms PaperIII.RankOne23.away_principal_kernel
 #print axioms PaperIII.RankOne23.finite_complex_character
 #print axioms PaperIII.RankOne23.hecke_of_open_reciprocity
+#print axioms PaperIII.RankOne23.compact_unit_exponent
+#print axioms PaperIII.RankOne23.local_to_global_exponent
+#print axioms PaperIII.RankOne23.hecke_of_local_units

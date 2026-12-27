@@ -260,3 +260,63 @@ theorem twisted_residual_witness {G R k : Type*} [Group G] [CommRing R] [Field k
     twist_semisimplification r s ν h⟩
 
 end PaperIII.Adelic28
+
+namespace PaperIII.Adelic28
+open NumberField ArithmeticContinuityAndTwists
+set_option maxHeartbeats 4000000
+
+-- Identify the scalar from the two Hecke equations by evaluation at one
+-- point. The coefficient field may have different complex and local embeddings.
+theorem eigenvalue_of_twisted_form {R F J E : Type*}
+    [CommRing R] [IsDedekindDomain R] [Field F] [Algebra R F] [IsFractionRing R F]
+    [Field E] (j : E →+* ℂ) (a b c : E)
+    (s : Finset J) (u : J → GL₂A R F)
+    (η : IdeleClassGroup R F →* ℂˣ) (π : IdeleClassGroup R F)
+    (f : GL₂A R F → ℂ) (hn : ∃ g, f g ≠ 0)
+    (hu : ∀ i ∈ s, detClass (u i) * π⁻¹ ∈ η.ker)
+    (hc : (η π : ℂ) = j c)
+    (hf : ∀ g, ∑ i ∈ s, f (g*u i) = j a * f g)
+    (ht : ∀ g, ∑ i ∈ s, twistForm η f (g*u i) = j b * twistForm η f g) :
+    b = c * a := by
+  obtain ⟨g,hg⟩ := hn
+  have hne : twistForm η f g ≠ 0 := mul_ne_zero (Units.ne_zero _) hg
+  have eq := (ht g).symm.trans (twist_hecke_at_class s u η f (j a) π hu hf g)
+  apply j.injective
+  rw [map_mul,← hc]
+  exact mul_right_cancel₀ hne eq
+
+theorem compare_hecke_twist {R F J E G k : Type*}
+    [CommRing R] [IsDedekindDomain R] [Field F] [Algebra R F] [IsFractionRing R F]
+    [Field E] [Group G] [TopologicalSpace G]
+    [Field k] [TopologicalSpace k] [T2Space k] [IsTopologicalRing k]
+    (j : E →+* ℂ) (ι : E →+* k)
+    (r s : G →* Matrix (Fin 2) (Fin 2) k) (ν : G →* kˣ)
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep r)]
+    [Representation.IsSemisimpleRepresentation (FinalOddness.matrixRep s)]
+    (S : Set G) (dense : Dense (DenseFrobeniusPromotion.conjugates S))
+    (h2 : (2:k) ≠ 0) (hr : Continuous r) (hs : Continuous s)
+    (hν : Continuous (fun g => (ν g : k))) (a b c : G → E)
+    (T : G → Finset J) (u : G → J → GL₂A R F)
+    (η : IdeleClassGroup R F →* ℂˣ) (π : G → IdeleClassGroup R F)
+    (f : GL₂A R F → ℂ) (hn : ∃ x, f x ≠ 0)
+    (hu : ∀ g ∈ S, ∀ i ∈ T g, detClass (u g i) * (π g)⁻¹ ∈ η.ker)
+    (hc : ∀ g ∈ S, (η (π g) : ℂ) = j (c g))
+    (hv : ∀ g ∈ S, (ν g : k) = ι (c g))
+    (hf : ∀ g ∈ S, ∀ x, ∑ i ∈ T g, f (x*u g i) = j (a g) * f x)
+    (ht : ∀ g ∈ S, ∀ x, ∑ i ∈ T g, twistForm η f (x*u g i) = j (b g) * twistForm η f x)
+    (orig : ∀ g ∈ S, ∃ d : k, (r g).charpoly =
+      Polynomial.X^2 - Polynomial.C (ι (a g)) * Polynomial.X + Polynomial.C d)
+    (att : ∀ g ∈ S, ∃ d : k, (s g).charpoly =
+      Polynomial.X^2 - Polynomial.C (ι (b g)) * Polynomial.X + Polynomial.C d) :
+    Nonempty (Representation.Equiv (FinalOddness.matrixRep (TrackCTwists.twist ν r))
+      (FinalOddness.matrixRep s)) := by
+  refine compare_twisted_attachments r s ν S dense h2 hr hs hν
+    (fun g => ι (a g)) (fun g => ι (c g)) hv orig ?_
+  intro g hg
+  have he := eigenvalue_of_twisted_form j (a g) (b g) (c g) (T g) (u g) η (π g)
+    f hn (hu g hg) (hc g hg) (hf g hg) (ht g hg)
+  obtain ⟨d,hd⟩ := att g hg
+  rw [he,map_mul] at hd
+  exact ⟨d,hd⟩
+
+end PaperIII.Adelic28

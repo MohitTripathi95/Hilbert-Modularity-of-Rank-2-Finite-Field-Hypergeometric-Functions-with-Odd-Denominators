@@ -406,3 +406,112 @@ theorem hecke_of_open_reciprocity {R F G L : Type*}
 
 end
 end PaperIII.RankOne23
+
+namespace PaperIII.RankOne23
+open NumberField
+noncomputable section
+set_option maxHeartbeats 3000000
+
+-- Local compactness is used only on the exceptional unit groups.
+theorem compact_unit_exponent {U D : Type*} [Group U] [Group D]
+    [TopologicalSpace U] [IsTopologicalGroup U] (ψ : U →* D)
+    (hc : IsCompact (Set.univ : Set U)) (ho : IsOpen (ψ.ker : Set U)) :
+    ∃ n : ℕ, 0 < n ∧ ∀ x, ψ x ^ n = 1 := by
+  classical
+  have hf : (ψ.range : Set D).Finite := finite_values_of_open_kernel ψ ho Set.univ hc
+    (fun x => ⟨x,Set.mem_univ x,by rw [mul_inv_cancel]; exact ψ.ker.one_mem⟩)
+  letI : Fintype ψ.range := hf.fintype
+  refine ⟨Fintype.card ψ.range,Fintype.card_pos,?_⟩
+  intro x
+  let y : ψ.range := ⟨ψ x,x,rfl⟩
+  have h : y ^ Fintype.card ψ.range = 1 := pow_card_eq_one
+  exact congrArg (fun z : ψ.range => (z : D)) h
+
+-- A finite class quotient suffices. No finite ray quotient, global open
+-- kernel or compact system of global representatives is assumed.
+theorem local_to_global_exponent {I V C D : Type*} [Group I] [TopologicalSpace I]
+    [IsTopologicalGroup I] [Group C] [Fintype C]
+    [CommGroup D] [TopologicalSpace D] [T2Space D] [IsTopologicalGroup D]
+    (ψ : I →* D) (hψ : Continuous ψ) (cl : I →* C)
+    (U : V → Subgroup I) (S : Finset V)
+    (hgen : (cl.ker : Set I) ⊆ closure ((⨆ v, U v : Subgroup I) : Set I))
+    (hun : ∀ v ∉ S, U v ≤ ψ.ker)
+    (hram : ∀ v ∈ S, IsCompact (Set.univ : Set (U v)) ∧
+      IsOpen ((ψ.comp (U v).subtype).ker : Set (U v))) :
+    ∃ n : ℕ, 0 < n ∧ ψ ^ n = 1 := by
+  classical
+  have aux (T : Finset V) (hT : T ⊆ S) :
+      ∃ n : ℕ, 0 < n ∧ ∀ v ∈ T, ∀ x ∈ U v, ψ x ^ n = 1 := by
+    induction T using Finset.induction_on with
+    | empty => exact ⟨1,Nat.one_pos,by simp⟩
+    | @insert v T _ ih =>
+      obtain ⟨n,hn,h⟩ := ih (fun _ hw => hT (Finset.mem_insert_of_mem hw))
+      obtain ⟨hc,ho⟩ := hram v (hT (Finset.mem_insert_self v T))
+      obtain ⟨m,hm,he⟩ := compact_unit_exponent (ψ.comp (U v).subtype) hc ho
+      refine ⟨m*n,Nat.mul_pos hm hn,?_⟩
+      intro w hw x hx
+      rcases Finset.mem_insert.mp hw with rfl | hw'
+      · have hx' : ψ x ^ m = 1 := he ⟨x,hx⟩
+        rw [pow_mul,hx',one_pow]
+      · rw [Nat.mul_comm,pow_mul,h w hw' x hx,one_pow]
+  obtain ⟨n,hn,h⟩ := aux S (Finset.Subset.refl S)
+  have hsub : (⨆ v, U v) ≤ (ψ ^ n).ker := by
+    apply iSup_le
+    intro v x hx
+    change (ψ ^ n) x = 1
+    rw [MonoidHom.pow_apply]
+    by_cases hv : v ∈ S
+    · exact h v hv x hx
+    · rw [show ψ x = 1 from hun v hv hx,one_pow]
+  have hcl : IsClosed ((ψ ^ n).ker : Set I) := by
+    have hcont : Continuous (fun x => (ψ ^ n) x) := by
+      simp only [MonoidHom.pow_apply]
+      exact hψ.pow n
+    exact isClosed_eq hcont continuous_const
+  refine ⟨Fintype.card C * n,Nat.mul_pos Fintype.card_pos hn,?_⟩
+  apply MonoidHom.ext
+  intro x
+  have hx : x ^ Fintype.card C ∈ cl.ker := by
+    change cl (x ^ Fintype.card C) = 1
+    rw [map_pow,pow_card_eq_one]
+  have he : (ψ ^ n) (x ^ Fintype.card C) = 1 :=
+    closure_minimal (show ((⨆ v, U v : Subgroup I) : Set I) ⊆ ((ψ ^ n).ker : Set I)
+      from fun _ ha => hsub ha) hcl (hgen hx)
+  rw [MonoidHom.pow_apply,map_pow] at he
+  rw [MonoidHom.pow_apply,MonoidHom.one_apply,pow_mul]
+  exact he
+
+theorem hecke_of_local_units {R F G L V C : Type*}
+    [CommRing R] [IsDedekindDomain R] [Field F] [Algebra R F] [IsFractionRing R F]
+    [Group G] [Field L] [CharZero L] [TopologicalSpace L] [T2Space L] [IsTopologicalRing L]
+    [Group C] [Fintype C] (recip : IdeleClassGroup R F →* G) (χ : G →* Lˣ)
+    (hχ : Continuous (χ.comp recip)) (cl : IdeleClassGroup R F →* C)
+    (U : V → Subgroup (IdeleClassGroup R F)) (S : Finset V)
+    (hgen : (cl.ker : Set (IdeleClassGroup R F)) ⊆
+      closure ((⨆ v, U v : Subgroup (IdeleClassGroup R F)) : Set (IdeleClassGroup R F)))
+    (hun : ∀ v ∉ S, U v ≤ (χ.comp recip).ker)
+    (hram : ∀ v ∈ S, IsCompact (Set.univ : Set (U v)) ∧
+      IsOpen (((χ.comp recip).comp (U v).subtype).ker : Set (U v))) :
+    ∃ (η : IdeleClassGroup R F →* ℂˣ) (ι : algebraicClosure ℚ L →ₐ[ℚ] ℂ),
+      Continuous η ∧ IsOfFinOrder η ∧
+      ∀ x, ∃ a : algebraicClosure ℚ L, (a : L) = (χ (recip x) : L) ∧ ι a = (η x : ℂ) := by
+  let ψ := χ.comp recip
+  obtain ⟨n,hn,he⟩ := local_to_global_exponent ψ hχ cl U S hgen hun hram
+  have hval := TrackDRankOne.bounded_exponent_finite_values ψ n hn he
+  have hf : (Set.range ψ).Finite := by
+    refine Set.Finite.of_finite_image (f := fun u : Lˣ => (u : L)) ?_ (fun _ _ _ _ h => Units.ext h)
+    apply hval.subset
+    rintro _ ⟨_,⟨x,rfl⟩,rfl⟩
+    exact ⟨x,rfl⟩
+  have ho : IsOpen (ψ.ker : Set (IdeleClassGroup R F)) := by
+    have heq : (ψ.ker : Set (IdeleClassGroup R F)) = ψ ⁻¹' (Set.range ψ \ {1})ᶜ := by
+      ext x
+      change ψ x = 1 ↔ ¬ (ψ x ∈ Set.range ψ ∧ ψ x ≠ 1)
+      simp [Set.mem_range_self]
+    rw [heq]
+    have hf' : (Set.range ψ \ {1}).Finite := hf.subset Set.sdiff_subset
+    exact hf'.isClosed.isOpen_compl.preimage hχ
+  exact finite_complex_character ψ ho hf
+
+end
+end PaperIII.RankOne23
