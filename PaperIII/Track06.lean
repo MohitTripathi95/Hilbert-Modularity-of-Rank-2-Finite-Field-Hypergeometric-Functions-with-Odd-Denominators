@@ -1171,3 +1171,57 @@ theorem actualEulerInversionRingHom {K : Type*} [Field K]
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open Polynomial EulerOpenPointRealization Manuscript16Parameters ActualEulerGeneralDeck
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+private theorem inversion_square_coordinates
+    {K A : Type*} [Field K] [CommRing A] [Algebra K A]
+    (t : K) (x y d e : A) (f : A →ₐ[K] A)
+    (hf : InversionCoordinateIdentities (algebraMap K A t) x y d e
+      (f x) (f y)) : f (f x) = x ∧ f (f y) = y := by
+  rcases hf with ⟨hd,he,hx,hy⟩
+  have hfd : (algebraMap K A t * d) * f d = 1 := by
+    have hh := congrArg f hd
+    simpa only [map_mul, map_one, AlgHom.commutes, hx] using hh
+  have hdx : f d = x := by
+    calc
+      f d = ((algebraMap K A t * x)*d)*f d := by rw [hd,one_mul]
+      _ = x*((algebraMap K A t*d)*f d) := by ring
+      _ = x := by rw [hfd,mul_one]
+  have hfe : (((1-d)*(1-x))*e)*f e = 1 := by
+    have hh := congrArg f he
+    simpa only [map_mul, map_one, hy] using hh
+  constructor
+  · rw [hx,hdx]
+  · calc
+      f (f y) = ((1-x)*(1-d))*f e := by
+        rw [hy,map_mul,map_mul,map_sub,map_sub,map_one,hdx,hx]
+      _ = y*((((1-d)*(1-x))*e)*f e) := by
+        calc
+          _ = ((1-x)*(1-d))*f e*(y*e) := by rw [he,mul_one]
+          _ = _ := by ring
+      _ = y := by rw [hfe,mul_one]
+
+/-- The actual localized Euler inversion is an involution on its coordinate
+ring. This is an identity of algebra maps, before taking cohomology. -/
+theorem actualEulerInversionInvolutive {K : Type*} [Field K]
+    (N m : ℕ) (hN : 0 < N) (hm : m ≤ N) (t : K) (ht : t ≠ 0) :
+    ∃ (d e : openRootRing N m t)
+      (f : openRootRing N m t →ₐ[K] openRootRing N m t),
+      InversionCoordinateIdentities (R := openRootRing N m t)
+        (algebraMap K (openRootRing N m t) t)
+        (xCoordinate N m t) (yCoordinate N m t) d e
+        (f (xCoordinate N m t)) (f (yCoordinate N m t)) ∧
+      f.comp f = AlgHom.id K (openRootRing N m t) := by
+  obtain ⟨d,e,f,hf⟩ := actualEulerInversionRingHom N m hN hm t ht
+  have h := inversion_square_coordinates t
+    (xCoordinate N m t) (yCoordinate N m t) d e f hf
+  exact ⟨d,e,f,hf,actualEulerOpenAlgHom_ext N m t _ _ h.1 h.2⟩
+
+end
+end PaperIII.RevisedModularity

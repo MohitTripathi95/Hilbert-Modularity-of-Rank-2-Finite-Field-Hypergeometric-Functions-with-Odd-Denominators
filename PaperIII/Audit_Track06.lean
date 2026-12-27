@@ -27,3 +27,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.actualEulerReflectionIntegralH1
 #print axioms PaperIII.RevisedModularity.actualEulerReflectionCharacterSpace
 #print axioms PaperIII.RevisedModularity.actualEulerInversionRingHom
+#print axioms PaperIII.RevisedModularity.actualEulerInversionInvolutive
