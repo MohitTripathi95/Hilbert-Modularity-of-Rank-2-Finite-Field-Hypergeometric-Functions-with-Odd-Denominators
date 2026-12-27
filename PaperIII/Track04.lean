@@ -239,7 +239,13 @@ theorem twist_semisimplification {G k : Type*} [Group G] [Field k]
       · change U.toSubmodule.mkQ (matrixRep (twist ν r) g w) =
           (ν g : k) • U.toSubmodule.mkQ (matrixRep r g w)
         rw [twist_matrix_action,map_smul]
-    rw [hg,map_smul,he g v,twist_matrix_action]
+    -- Work in the original graded space explicitly, so rewriting sees
+    -- the domain of the original linear equivalence at default transparency.
+    let v₀ : U.toSubmodule × ((Fin 2 → k) ⧸ U.toSubmodule) := v
+    rw [hg]
+    change e ((ν g : k) • gradedRep (matrixRep r) U g v₀) =
+      matrixRep (twist ν s) g (e v₀)
+    rw [map_smul,he g v₀,twist_matrix_action]
 
 theorem twisted_residual_witness {G R k : Type*} [Group G] [CommRing R] [Field k]
     (red : R →+* k) (χ : G →* Rˣ) (ν : G →* kˣ)
