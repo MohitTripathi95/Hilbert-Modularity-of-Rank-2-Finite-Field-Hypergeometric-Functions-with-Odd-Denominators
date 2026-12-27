@@ -1030,3 +1030,126 @@ theorem actualEulerReflectionCharacterSpace {K : Type*} [Field K]
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open Polynomial EulerOpenPointRealization Manuscript16Parameters ActualEulerGeneralDeck
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+-- Work in the polynomial Euler chart Y^N = x^m (1-x)^(N-m) (1-t*x)^m.
+-- In normalized coordinates y=Y/(1-x), the involution is
+-- (x,y) ↦ ((t*x)⁻¹,y⁻¹). The next calculation constructs it in rings.
+private theorem inversion_localized_coordinates {R : Type*} [CommRing R]
+    (N m : ℕ) (hm : m ≤ N) (t x y d e : R)
+    (hd : (t*x)*d = 1) (he : y*e = 1)
+    (hy : y^N = x^m*(1-x)^(N-m)*(1-t*x)^m)
+    (ub : IsUnit (1-x)) (uc : IsUnit (1-t*x)) (ut : IsUnit t) :
+    (((1-d)*(1-x))*e)^N = d^m*(1-d)^(N-m)*(1-t*d)^m ∧
+      IsUnit (d*(1-d)*(1-t*d)) := by
+  have hA : d*(1-t*x) = -(1-d) := by linear_combination -hd
+  have hB : x*(1-t*d) = -(1-x) := by linear_combination -hd
+  have hC : 1-t*d = -((1-x)*t*d) := by linear_combination hd
+  have hpair : d*(1-t*d)*x*(1-t*x) = (1-d)*(1-x) := by
+    calc
+      _ = (d*(1-t*x))*(x*(1-t*d)) := by ring
+      _ = (-(1-d))*(-(1-x)) := by rw [hA,hB]
+      _ = _ := by ring
+  have hprod : (d^m*(1-d)^(N-m)*(1-t*d)^m)*y^N =
+      ((1-d)*(1-x))^N := by
+    rw [hy]
+    calc
+      _ = (d*(1-t*d)*x*(1-t*x))^m*((1-d)*(1-x))^(N-m) := by
+        simp only [mul_pow]
+        ring
+      _ = _ := by rw [hpair, ← pow_add, Nat.add_sub_of_le hm]
+  have hprod' : (((1-d)*(1-x))*e)^N*y^N = ((1-d)*(1-x))^N := by
+    rw [← mul_pow, show ((1-d)*(1-x)*e)*y = (1-d)*(1-x) by
+      calc
+        _ = (1-d)*(1-x)*(y*e) := by ring
+        _ = _ := by rw [he,mul_one]]
+  have heN : y^N*e^N = 1 := by rw [← mul_pow,he,one_pow]
+  constructor
+  · calc
+      _ = ((((1-d)*(1-x))*e)^N*y^N)*e^N := by rw [mul_assoc,heN,mul_one]
+      _ = ((d^m*(1-d)^(N-m)*(1-t*d)^m)*y^N)*e^N := by rw [hprod',hprod]
+      _ = _ := by rw [mul_assoc,heN,mul_one]
+  · have ud : IsUnit d := ⟨⟨d,t*x,by rw [mul_comm,hd],hd⟩,rfl⟩
+    have u1 : IsUnit (1-d) := by
+      have h : 1-d = -(d*(1-t*x)) := by rw [hA,neg_neg]
+      rw [h]
+      exact (ud.mul uc).neg
+    have u2 : IsUnit (1-t*d) := by
+      rw [hC]
+      exact ((ub.mul ut).mul ud).neg
+    exact (ud.mul u1).mul u2
+
+/-- Construct the actual inversion morphism on the localized polynomial
+Euler coordinate ring, not just a permutation of geometric points.
+Its square, deck conjugation and proper extension remain separate gates. -/
+theorem actualEulerInversionRingHom {K : Type*} [Field K]
+    (N m : ℕ) (hN : 0 < N) (hm : m ≤ N) (t : K) (ht : t ≠ 0) :
+    ∃ (d e : openRootRing N m t) (f : openRootRing N m t →ₐ[K] openRootRing N m t),
+      let x := xCoordinate N m t
+      let y := yCoordinate N m t
+      (algebraMap K (openRootRing N m t) t*x)*d = 1 ∧ y*e = 1 ∧
+        f x = d ∧ f y = ((1-d)*(1-x))*e := by
+  let A := openRootRing N m t
+  let x : A := xCoordinate N m t
+  let y : A := yCoordinate N m t
+  let T : A := algebraMap K A t
+  let P : K[X] →ₐ[K] A := IsScalarTower.toAlgHom K K[X] A
+  have hP : P = aeval x := by
+    apply Polynomial.algHom_ext
+    rw [aeval_X]
+    rfl
+  have hy0 := congrArg (algebraMap (RootRing N m t) A) (root_equation N m t)
+  rw [map_pow] at hy0
+  change y^N = P (radicand N m t) at hy0
+  rw [hP] at hy0
+  have hb0 := IsLocalization.Away.algebraMap_isUnit (S := A) (denominator N m t)
+  change IsUnit (P (ArchiveEulerScheme.branchProduct t)) at hb0
+  rw [hP] at hb0
+  obtain ⟨hr,hb'⟩ := reflection_evals N m t x
+  have hy : y^N = x^m*(1-x)^(N-m)*(1-T*x)^m := hy0.trans hr
+  have hb : IsUnit (x*(1-x)*(1-T*x)) := by rw [← hb']; exact hb0
+  obtain ⟨u,hu⟩ := hb
+  let w : A := ((u⁻¹ : Aˣ) : A)
+  have hw : x*(1-x)*(1-T*x)*w = 1 := by rw [← hu]; simp [w]
+  have hxw : x*((1-x)*(1-T*x)*w) = 1 := by
+    calc
+      _ = x*(1-x)*(1-T*x)*w := by ring
+      _ = 1 := hw
+  have hbw : (1-x)*(x*(1-T*x)*w) = 1 := by
+    calc
+      _ = x*(1-x)*(1-T*x)*w := by ring
+      _ = 1 := hw
+  have hcw : (1-T*x)*(x*(1-x)*w) = 1 := by
+    calc
+      _ = x*(1-x)*(1-T*x)*w := by ring
+      _ = 1 := hw
+  have ux : IsUnit x := ⟨⟨x,(1-x)*(1-T*x)*w,hxw,by rw [mul_comm,hxw]⟩,rfl⟩
+  have ub : IsUnit (1-x) := ⟨⟨1-x,x*(1-T*x)*w,hbw,by rw [mul_comm,hbw]⟩,rfl⟩
+  have uc : IsUnit (1-T*x) := ⟨⟨1-T*x,x*(1-x)*w,hcw,by rw [mul_comm,hcw]⟩,rfl⟩
+  have ut : IsUnit T := (isUnit_iff_ne_zero.mpr ht).map (algebraMap K A)
+  obtain ⟨v,hv⟩ := ut.mul ux
+  let d : A := ((v⁻¹ : Aˣ) : A)
+  have hd : (T*x)*d = 1 := by rw [← hv]; simp [d]
+  have uyN : IsUnit (y^N) := by rw [hy]; exact ((ux.pow m).mul (ub.pow (N-m))).mul (uc.pow m)
+  obtain ⟨z,hz⟩ := uyN
+  let e : A := y^(N-1)*((z⁻¹ : Aˣ) : A)
+  have he : y*e = 1 := by
+    calc
+      _ = y^N*((z⁻¹ : Aˣ) : A) := by
+        dsimp only [e]
+        rw [← mul_assoc, ← pow_succ', show N-1+1=N by omega]
+      _ = 1 := by rw [← hz]; simp
+  obtain ⟨hE,hU⟩ := inversion_localized_coordinates N m hm T x y d e hd he hy ub uc ut
+  obtain ⟨hR,hB⟩ := reflection_evals N m t d
+  obtain ⟨f,hfx,hfy⟩ := reflection_lift_point N m t d (((1-d)*(1-x))*e)
+    (hE.trans hR.symm) (by rw [hB]; exact hU)
+  exact ⟨d,e,f,hd,he,hfx,hfy⟩
+
+end
+end PaperIII.RevisedModularity

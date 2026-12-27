@@ -1950,3 +1950,4 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Effective21.real_deck_orbit
 #print axioms PaperIII.Effective21.real_euler_action
 #print axioms PaperIII.SectionStalkTower.first_stalk_quotient_of_sectionwise_adic_presentations
+#print axioms PaperIII.SectionStalkTower.first_stalk_quotient_of_free_truncated_stalks
