@@ -16,3 +16,7 @@ import PaperIII.Track03
 #print axioms PaperIII.Effective21.dual_weight
 #print axioms PaperIII.RankOne23.finite_values_of_open_kernel
 #print axioms PaperIII.RankOne23.finite_idele_pullback
+#print axioms PaperIII.RankOne23.residue_geom
+#print axioms PaperIII.RankOne23.principal_powers
+#print axioms PaperIII.RankOne23.remove_unit_power
+#print axioms PaperIII.RankOne23.away_principal_kernel

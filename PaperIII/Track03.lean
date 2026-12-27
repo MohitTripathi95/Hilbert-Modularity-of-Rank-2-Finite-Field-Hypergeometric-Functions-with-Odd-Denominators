@@ -255,3 +255,68 @@ theorem finite_idele_pullback {R F G D : Type*}
 
 end
 end PaperIII.RankOne23
+
+namespace PaperIII.RankOne23
+open IsLocalRing
+
+-- Geometric sums detect the two different residue characteristics.
+theorem residue_geom {R : Type*} [CommRing R] [IsLocalRing R]
+    (x : R) (hx : x-1 ∈ maximalIdeal R) (n : ℕ) :
+    residue R (∑ i ∈ Finset.range n, x^i) = n := by
+  have h := (residue_eq_zero_iff _).mpr hx
+  rw [map_sub,map_one,sub_eq_zero] at h
+  simp [map_sum,map_pow,h]
+
+theorem principal_powers {R : Type*} [CommRing R] [IsLocalRing R]
+    (p : ℕ) (hp : (p : ResidueField R) = 0)
+    (x : R) (hx : x-1 ∈ maximalIdeal R) (n : ℕ) :
+    x^(p^n)-1 ∈ maximalIdeal R ^ (n+1) := by
+  induction n with
+  | zero => simpa using hx
+  | succ n ih =>
+    have hu : x^(p^n)-1 ∈ maximalIdeal R := Ideal.pow_le_self (by omega) ih
+    have hz : (∑ i ∈ Finset.range p, (x^(p^n))^i) ∈ maximalIdeal R :=
+      (residue_eq_zero_iff _).mp ((residue_geom _ hu p).trans hp)
+    rw [pow_succ p n, pow_mul, ← geom_sum_mul, pow_succ' (maximalIdeal R) (n+1)]
+    exact Ideal.mul_mem_mul hz ih
+
+-- Removing a power prime to the residue characteristic loses no precision.
+theorem remove_unit_power {S : Type*} [CommRing S] [IsLocalRing S]
+    (x : S) (hx : x-1 ∈ maximalIdeal S) (d : ℕ) (hd : (d : ResidueField S) ≠ 0)
+    (I : Ideal S) (h : x^d-1 ∈ I) : x-1 ∈ I := by
+  have hu : IsUnit (∑ i ∈ Finset.range d, x^i) :=
+    (residue_ne_zero_iff_isUnit _).mp (by rw [residue_geom _ hx]; exact hd)
+  obtain ⟨u,hu⟩ := hu
+  rw [← geom_sum_mul, ← hu] at h
+  have hh := I.mul_mem_left ((u⁻¹ : Sˣ) : S) h
+  rwa [← mul_assoc, Units.inv_mul,one_mul] at hh
+
+-- Continuity at 1 in the ideal-adic bases implies a principal kernel away
+-- from ℓ. No bounded-exponent or finite-image assumption on χ is needed.
+theorem away_principal_kernel {R S : Type*} [CommRing R] [CommRing S]
+    [IsLocalRing R] [IsLocalRing S] (χ : Rˣ →* Sˣ)
+    (p : ℕ) (hp : (p : ResidueField R) = 0) (hp' : (p : ResidueField S) ≠ 0)
+    (sep : ∀ z : S, (∀ n : ℕ, z ∈ maximalIdeal S ^ n) → z = 0)
+    (cont : ∀ n : ℕ, ∃ m : ℕ, ∀ u : Rˣ, (u:R)-1 ∈ maximalIdeal R ^ m →
+      (χ u:S)-1 ∈ maximalIdeal S ^ n) :
+    ∃ m : ℕ, ∀ u : Rˣ, (u:R)-1 ∈ maximalIdeal R ^ m → χ u = 1 := by
+  obtain ⟨k,hk⟩ := cont 1
+  refine ⟨k+1,fun u hu => ?_⟩
+  have hu₁ : (u:R)-1 ∈ maximalIdeal R := Ideal.pow_le_self (by omega) hu
+  have hu₂ := hk u (Ideal.pow_le_pow_right (by omega : k ≤ k+1) hu)
+  rw [pow_one] at hu₂
+  apply Units.ext
+  change (χ u : S) = 1
+  apply sub_eq_zero.mp
+  apply sep
+  intro n
+  obtain ⟨m,hm⟩ := cont n
+  have h := principal_powers p hp (u:R) hu₁ m
+  have he : ((u^(p^m) : Rˣ) : R)-1 ∈ maximalIdeal R ^ m := by
+    rw [Units.val_pow_eq_pow_val]
+    exact Ideal.pow_le_pow_right (by omega : m ≤ m+1) h
+  have h' := hm _ he
+  rw [map_pow, Units.val_pow_eq_pow_val] at h'
+  exact remove_unit_power _ hu₂ (p^m) (by rw [Nat.cast_pow]; exact pow_ne_zero _ hp') _ h'
+
+end PaperIII.RankOne23
