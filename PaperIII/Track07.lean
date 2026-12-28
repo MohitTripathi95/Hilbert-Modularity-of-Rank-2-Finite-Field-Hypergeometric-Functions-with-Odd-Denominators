@@ -513,7 +513,7 @@ theorem actual_inert_twisted_coordinate_test {K : Type*} [Field K] [Fintype K]
     dsimp only [y]
     rw [inv_div]
     field_simp [hu1,hY,h1] <;> ring
-  rw [hX',hu',hnorm']
+  rw [hnorm',hX',hu']
   exact inert_normalized_fixed_iff N Q d m hQ (Nat.ne_of_gt hN)
     t x y c ht hx h1 h2 hy
 
