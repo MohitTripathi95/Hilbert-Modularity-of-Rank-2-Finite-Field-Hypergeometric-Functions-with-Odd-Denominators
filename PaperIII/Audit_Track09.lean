@@ -8,3 +8,4 @@ import PaperIII.Track09
 #print axioms PaperIII.Terminal.bcm_point_card_dvd_three
 #print axioms PaperIII.Terminal.quarter_terminal_point_counts
 #print axioms PaperIII.Terminal.quarter_terminal_no_common_squareclass
+#print axioms PaperIII.Terminal.quarter_terminal_nonsingular_trace_test

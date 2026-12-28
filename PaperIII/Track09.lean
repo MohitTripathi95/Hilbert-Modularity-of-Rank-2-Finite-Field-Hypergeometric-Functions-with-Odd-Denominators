@@ -257,3 +257,30 @@ theorem quarter_terminal_no_common_squareclass :
     exact ⟨d, u, v, hu, hv⟩
 
 end PaperIII.Terminal
+
+namespace PaperIII.Terminal
+open WeierstrassCurve
+local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
+
+/-- The actual quarter-terminal reductions are nonsingular and their
+point-count traces are nonzero in the residue field. These are the
+numerical hypotheses for the ordinary-reduction criterion, not a
+formalization of that criterion or of endomorphism specialization. -/
+theorem quarter_terminal_nonsingular_trace_test :
+    (bcmWeierstrass ((1 : ZMod 5)/108)).Δ ≠ 0 ∧
+    (bcmWeierstrass ((1 : ZMod 7)/108)).Δ ≠ 0 ∧
+    (bcmWeierstrass ((3 : ZMod 5)/108)).Δ ≠ 0 ∧
+    (bcmWeierstrass ((3 : ZMod 7)/108)).Δ ≠ 0 ∧
+    (6 - (Nat.card (bcmWeierstrass ((1 : ZMod 5)/108)).toAffine.Point : ZMod 5)) ≠ 0 ∧
+    (8 - (Nat.card (bcmWeierstrass ((1 : ZMod 7)/108)).toAffine.Point : ZMod 7)) ≠ 0 ∧
+    (6 - (Nat.card (bcmWeierstrass ((3 : ZMod 5)/108)).toAffine.Point : ZMod 5)) ≠ 0 ∧
+    (8 - (Nat.card (bcmWeierstrass ((3 : ZMod 7)/108)).toAffine.Point : ZMod 7)) ≠ 0 := by
+  obtain ⟨h1,h2,h3,h4⟩ := quarter_terminal_point_counts
+  rw [h1,h2,h3,h4]
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_⟩
+  all_goals
+    try rw [bcm_discriminant]
+    decide +kernel
+
+end PaperIII.Terminal
