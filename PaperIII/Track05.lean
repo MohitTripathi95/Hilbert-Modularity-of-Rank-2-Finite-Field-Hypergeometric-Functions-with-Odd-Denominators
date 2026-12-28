@@ -591,6 +591,17 @@ theorem fixed_pair_equiv {L V : Type*} [Field L] [AddCommGroup V] [Module L V]
     rw [hax,hxy]
   exact ⟨LinearEquiv.ofBijective b ⟨hi,ho⟩⟩
 
+private theorem inverse_label_twice {D L : Type*} [CommGroup D] [Field L]
+    (χ : D →* Lˣ) : (χ⁻¹)⁻¹ = χ := by
+  apply MonoidHom.ext
+  intro z
+  exact inv_inv (χ z)
+
+private theorem scalar_eq_on_nonzero {L V : Type*} [Field L] [AddCommGroup V] [Module L V]
+    (a b : L) (v : V) (hn : v ≠ 0) (h : a • v = b • v) : a = b := by
+  have hz : (a-b) • v = 0 := (sub_smul a b v).trans (sub_eq_zero.mpr h)
+  exact sub_eq_zero.mp ((smul_eq_zero.mp hz).resolve_right hn)
+
 theorem inversion_fixed_character {X : Scheme}
     (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [Algebra ℚ_[ell] L]
     {D : Type*} [CommGroup D] [Fintype D] (deck : D →* (Aut X)ᵐᵒᵖ)
@@ -620,7 +631,9 @@ theorem inversion_fixed_character {X : Scheme}
     have h : A * A = 1 := by unfold A; rw [← map_mul,hs,map_one]
     exact congrArg (fun B : Module.End L (CoefficientH1 X ell L) => B v) h
   · intro v hv
-    simpa only [inv_inv] using swap χ⁻¹ v hv
+    have h := swap χ⁻¹ v hv
+    rw [inverse_label_twice χ] at h
+    exact h
   · intro v hv hw
     by_contra hn
     apply hne
@@ -629,8 +642,7 @@ theorem inversion_fixed_character {X : Scheme}
     apply Units.ext
     have eq := ((EulerPrimitiveFrobenius.mem_characterSpace X ell L deck χ hc v).mp hv z).symm.trans
       ((EulerPrimitiveFrobenius.mem_characterSpace X ell L deck χ⁻¹ hc v).mp hw z)
-    have hzero : ((χ z : L) - ((χ⁻¹) z : L)) • v = 0 := by rw [sub_smul,eq,sub_self]
-    exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_right hn)
+    exact scalar_eq_on_nonzero (χ z : L) ((χ⁻¹) z : L) v hn eq
 
 theorem euler_fixed_character {K : Type*} [Field K]
     (N m : ℕ) (hN : 0 < N) (hm : m ≤ N) (t : K) (ht : t ≠ 0)
@@ -736,7 +748,7 @@ theorem real_euler_stable_summand (n : ℕ) [NeZero n] (r : ℕ) (hr : r ≤ n)
     have h₁ : B x ∈ U ⊔ W := real_euler_action n r u σ ell L χ x hx
     have h₂ : B y ∈ W ⊔ U := by
       have h := real_euler_action n r u σ ell L χ⁻¹ y hy
-      rw [inv_inv] at h
+      rw [inverse_label_twice χ] at h
       exact h
     rw [sup_comm] at h₂
     change B v ∈ U ⊔ W
