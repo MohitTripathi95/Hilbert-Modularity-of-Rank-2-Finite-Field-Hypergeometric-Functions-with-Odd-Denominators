@@ -2005,3 +2005,4 @@ import PaperIII.RevisedArbitraryRankLattices
 -- Dual strict replays: 52305670778 (Track07).
 #print axioms PaperIII.Inert51.inert_open_twisted_character_trace
 #print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_fibre_card
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_card
