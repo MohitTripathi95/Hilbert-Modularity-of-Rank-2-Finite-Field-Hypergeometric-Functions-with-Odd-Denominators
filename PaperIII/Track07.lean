@@ -936,7 +936,7 @@ theorem actual_inert_arithmetic_fixed_fibre_card
       @ite ℕ good (Classical.propDecidable good) N 0
   by_cases hg : good
   · rw [if_pos hg]
-    let a := (Manuscript16Parameters.radicand N m s).eval x
+    let a : K := (Manuscript16Parameters.radicand N m s).eval x
     have ha : a ≠ 0 := by
       change (Manuscript16Parameters.radicand N m s).eval x ≠ 0
       simp only [Manuscript16Parameters.radicand, Polynomial.eval_mul,
@@ -948,10 +948,10 @@ theorem actual_inert_arithmetic_fixed_fibre_card
     let P : K[X] := X^N - C a
     have hP : P ≠ 0 := Polynomial.X_pow_sub_C_ne_zero hN _
     have hroot (y : K) : y ∈ P.rootSet K ↔ y^N = a := by
-      have hP' : (X^N - C a : K[X]) ≠ 0 := hP
-      have hC : (aeval y) (C a) = a := by simp
-      simp only [Polynomial.mem_rootSet,P,map_sub,map_pow,aeval_X,sub_eq_zero]
-      simp only [hP',hC,true_and]
+      have heval : (aeval y) P = y^N - a := by
+        change (aeval y) (X^N - C a : K[X]) = y^N - a
+        rw [map_sub, map_pow, aeval_X, aeval_C] <;> rfl
+      rw [Polynomial.mem_rootSet_of_ne hP, heval, sub_eq_zero]
     have hb : (ArchiveEulerScheme.branchProduct s).eval x ≠ 0 := by
       simp only [ArchiveEulerScheme.branchProduct,Polynomial.eval_mul,
         Polynomial.eval_sub,Polynomial.eval_one,Polynomial.eval_X,Polynomial.eval_C]
