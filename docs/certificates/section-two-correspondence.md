@@ -4,7 +4,33 @@ Private revised source SHA-256 `deed86961f07927dd81adb7e6d15c2a4fae01edb6c8261cb
 
 These are clause-by-clause audits. They separate the written arguments from the named Lean results. No external result is added as a Lean axiom. The three entries remain open for end-to-end verification.
 
-## December 27 verification update
+## Follow-up verification for the revised manuscript
+
+### Definition 2.1
+
+The two Track 06 replays in [run 85](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/52219943421) verified `actualEulerInversionGaloisEquivariant`. The inversion is defined on the localized Euler ring, reverses the deck action, and commutes with coefficient automorphisms. [Run 87](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/52228063196) verified the Track 05 application to the open scheme and its first cohomology.
+
+For a faithful character $\chi$ of order $N>2$, the $\chi$ and $\chi^{-1}$ subspaces are disjoint. The map $v\mapsto v+Av$, where $A$ is the inversion operator, identifies the first subspace with the fixed part of their sum. The real cyclotomic Galois group preserves this fixed part. `cyclotomic_euler_representation` constructs its action for an embedding of the full cyclotomic field into the coefficient field.
+
+The equivalence preserves the dimension of the chosen summand. Proving that this dimension is two, comparing this open cohomology construction with the effective GPRV realization, and establishing continuity, the labelled Hodge–Tate weights and the normalization comparisons remain separate obligations.
+
+### Lemma 2.3
+
+[Run 80](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/52203232077) checked the quotient map and [run 81](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/52203492146) checked the construction below twice on Track 03. Both Track 05 jobs in run 81 stopped in the earlier Track 06 dependency. Each Track 03 replay in run 81 passed 39 declarations, including 11 added after run 70.
+
+For an idele $x$, the exponent at a finite place is the negative of the additive exponent of its multiplicative valuation. With this convention a uniformizer has exponent one. The product of prime ideals with these exponents is finite because the components have valuation one almost everywhere. `idele_divisor_principal` computes the image of a principal idele. `idele_divisor_kernel` identifies the kernel with ideles having valuation one at every finite place. `class_map_of_divisor` descends the map to the ordinary ideal class group of the ring of integers. The proof uses the finiteness of that group.
+
+The conclusion of `hecke_of_local_approximation` includes an actual continuous finite-order complex character, with its values matched through an embedding of the algebraic coefficient subfield. The input still includes a continuous pullback along reciprocity, local approximation for the kernel, and suitable unramified and compact local subgroups with open kernels. To certify the manuscript, instantiate these data using actual local and global reciprocity and prove local algebraicity at the places above ℓ from the de Rham hypothesis.
+
+### Lemma 2.8
+
+The two Track 04 replays in [run 78](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/52201946676) and [run 81](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/52203492146) checked the integral and residual constructions. Each final Track 04 replay passed 26 declarations, including seven added after run 70.
+
+`finite_twist_lattice` lifts finite-order scalars to units in an integrally closed coefficient ring and constructs a single twisted integral matrix representation. Its scalar extension and reduction give the prescribed twists. In the opposite direction, `residual_twist_via_teichmuller` uses the multiplicative Teichmüller section over a complete coefficient ring with perfect residue field. The construction is compatible with semisimplification, including reducible reductions.
+
+These results start from an integral matrix model. A full certificate still requires the actual automorphic realization and attachments over the coefficient places, reciprocity compatibility and the integral model of the residual automorphic witness.
+
+## Earlier December 27 verification update
 
 [Run 69](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/52156333822) and [run 70](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/52157403699) each passed two replays per track. Run 70 checked 28 names in Track 03, 19 in Track 04 and 38 in Track 05 on each replay. The two runs overlap. Together they add 22 distinct declarations to the earlier 1,709-name baseline. The counts below describe supporting results. All three manuscript entries remain open.
 

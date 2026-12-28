@@ -1973,3 +1973,19 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Adelic28.residual_character_lift
 #print axioms PaperIII.Adelic28.residual_twist_via_teichmuller
 #print axioms PaperIII.Inert51.actual_normalized_euler_points
+
+-- Dual strict replays: 52219943421 (Track06).
+#print axioms PaperIII.RevisedModularity.actualEulerInversionGaloisEquivariant
+
+-- Dual strict replays: 52228063196 (Track05).
+#print axioms PaperIII.Effective21.inversion_on_scheme
+#print axioms PaperIII.Effective21.fixed_pair_equiv
+#print axioms PaperIII.Effective21.inversion_fixed_character
+#print axioms PaperIII.Effective21.euler_fixed_character
+#print axioms PaperIII.Effective21.rational_euler_inversion
+#print axioms PaperIII.Effective21.real_euler_stable_summand
+#print axioms PaperIII.Effective21.unsplit_galois_hom
+#print axioms PaperIII.Effective21.stable_action
+#print axioms PaperIII.Effective21.real_euler_representation
+#print axioms PaperIII.Effective21.faithful_label_distinct
+#print axioms PaperIII.Effective21.cyclotomic_euler_representation
