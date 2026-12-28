@@ -1953,3 +1953,4 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.SectionStalkTower.first_stalk_quotient_of_free_truncated_stalks
 #print axioms PaperIII.RevisedModularity.actualEulerInversionRingHom
 #print axioms PaperIII.RevisedModularity.actualEulerInversionInvolutive
+#print axioms PaperIII.RevisedModularity.actualEulerInversionDeckAntiequivariant

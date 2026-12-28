@@ -4,6 +4,7 @@ import PaperIII.ActualEuler
 import PaperIII.AlgebraicTwistPromotion
 import PaperIII.RevisedSemisimpleRestriction
 import PaperIII.EulerOpenPointRealization
+import PaperIII.EulerOpenFrobenius
 
 -- Unconditional modularity | 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7
 -- Remaining manuscript obligations are listed in docs/ten-tracks.json.
@@ -1296,6 +1297,97 @@ theorem actualEulerInversionDeckAntiequivariant {K : Type*} [Field K]
     (reflectionDeck_x N m t z⁻¹) (reflectionDeck_y N m t z⁻¹)
   have hh : D.comp f = f.comp E := actualEulerOpenAlgHom_ext N m t _ _ h.1 h.2
   exact congrArg AlgHom.toRingHom hh
+
+end
+end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open Polynomial EulerOpenPointRealization Manuscript16Parameters ActualEulerGeneralDeck
+open EulerArithmeticFrobeniusRoot EulerOpenFrobenius
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+/-- The actual Euler inversion over an extended coefficient field commutes
+with every coefficient automorphism fixing the parameter's base field.
+The same involution also reverses the actual deck action. -/
+theorem actualEulerInversionGaloisEquivariant
+    (F Ω : Type*) [Field F] [Field Ω] [Algebra F Ω]
+    (N m : ℕ) (hN : 0 < N) (hm : m ≤ N) (t : F) (ht : t ≠ 0) :
+    ∃ f : openRootRing N m (algebraMap F Ω t) →ₐ[Ω]
+        openRootRing N m (algebraMap F Ω t),
+      f.comp f = AlgHom.id Ω _ ∧
+      (∀ z : rootsOfUnity N Ω,
+        (openDeck N m (algebraMap F Ω t) z).comp f.toRingHom =
+          f.toRingHom.comp (openDeck N m (algebraMap F Ω t) z⁻¹)) ∧
+      ∀ σ : Ω ≃ₐ[F] Ω,
+        (openCoefficientMap F Ω N m t σ).comp f.toRingHom =
+          f.toRingHom.comp (openCoefficientMap F Ω N m t σ) := by
+  let s := algebraMap F Ω t
+  let A := openRootRing N m s
+  let x : A := xCoordinate N m s
+  let y : A := yCoordinate N m s
+  obtain ⟨d,e,f,hf,hs,hdeck⟩ :=
+    actualEulerInversionDeckAntiequivariant N m hN hm s
+      (map_ne_zero (algebraMap F Ω) ht)
+  refine ⟨f,hs,hdeck,?_⟩
+  intro σ
+  let Cσ : A →+* A := openCoefficientMap F Ω N m t σ
+  have hCx : Cσ x = x := by
+    change openCoefficientMap F Ω N m t σ (xCoordinate N m s) = _
+    rw [xCoordinate,openCoefficient_base,rootCoefficient_of,Polynomial.map_X]
+  have hCy : Cσ y = y := by
+    change openCoefficientMap F Ω N m t σ (yCoordinate N m s) = _
+    rw [yCoordinate,openCoefficient_base,rootCoefficient_root]
+  have hCk (k : Ω) : Cσ (algebraMap Ω A k) = algebraMap Ω A (σ k) := by
+    change openCoefficientMap F Ω N m t σ
+      (algebraMap (RootRing N m s) A (AdjoinRoot.of (eulerPolynomial N m s) (Polynomial.C k))) = _
+    rw [openCoefficient_base,rootCoefficient_of,Polynomial.map_C]
+    rfl
+  have hCs : Cσ (algebraMap Ω A s) = algebraMap Ω A s := by
+    rw [hCk]
+    congr 1
+    exact σ.commutes t
+  rcases hf with ⟨hd,he,hx,hy⟩
+  have hCd0 : (algebraMap Ω A s*x)*Cσ d = 1 := by
+    simpa only [map_mul,map_one,hCs,hCx] using congrArg Cσ hd
+  have hCd : Cσ d = d := by
+    calc
+      Cσ d = ((algebraMap Ω A s*x)*d)*Cσ d := by rw [hd,one_mul]
+      _ = d*((algebraMap Ω A s*x)*Cσ d) := by ring
+      _ = d := by rw [hCd0,mul_one]
+  have hCe0 : y*Cσ e = 1 := by
+    simpa only [map_mul,map_one,hCy] using congrArg Cσ he
+  have hCe : Cσ e = e := by
+    calc
+      Cσ e = (y*e)*Cσ e := by rw [he,one_mul]
+      _ = e*(y*Cσ e) := by ring
+      _ = e := by rw [hCe0,mul_one]
+  have hX : Cσ (f x) = f (Cσ x) := by
+    simp only [hx,hCd,hCx]
+  have hY : Cσ (f y) = f (Cσ y) := by
+    simp only [hy,map_mul,map_sub,map_one,hCd,hCx,hCe,hCy]
+  let P : Ω[X] →+* A :=
+    (algebraMap (RootRing N m s) A).comp (AdjoinRoot.of (eulerPolynomial N m s))
+  let l := (Cσ.comp f.toRingHom).comp P
+  let r := (f.toRingHom.comp Cσ).comp P
+  have hconst (k : Ω) : l (Polynomial.C k) = r (Polynomial.C k) := by
+    change Cσ (f (algebraMap Ω A k)) = f (Cσ (algebraMap Ω A k))
+    simp only [AlgHom.commutes,hCk]
+  have hvar : l X = r X := hX
+  have hp (p : Ω[X]) : l p = r p := by
+    induction p using Polynomial.induction_on' with
+    | add p q hp hq => simp only [map_add,hp,hq]
+    | monomial n k =>
+      simp only [Polynomial.monomial_eq_C_mul_X,map_mul,map_pow,hconst,hvar]
+  change Cσ.comp f.toRingHom = f.toRingHom.comp Cσ
+  apply IsLocalization.ringHom_ext (Submonoid.powers (denominator N m s))
+  apply AdjoinRoot.ringHom_ext
+  · apply RingHom.ext
+    intro p
+    exact hp p
+  · exact hY
 
 end
 end PaperIII.RevisedModularity
