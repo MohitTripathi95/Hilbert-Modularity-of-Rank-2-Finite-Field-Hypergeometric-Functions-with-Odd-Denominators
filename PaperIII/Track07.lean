@@ -685,11 +685,9 @@ theorem actual_inert_arithmetic_point_action
   have hCx : C (xCoordinate N m s) = xCoordinate N m s := by
     change openCoefficientMap F K N m t σ.symm (xCoordinate N m s) = _
     rw [xCoordinate,openCoefficient_base,rootCoefficient_of,Polynomial.map_X]
-    rfl
   have hCy : C (yCoordinate N m s) = yCoordinate N m s := by
     change openCoefficientMap F K N m t σ.symm (yCoordinate N m s) = _
     rw [yCoordinate,openCoefficient_base,rootCoefficient_root]
-    rfl
   have hx : ψ (xCoordinate N m s) = σ (φ (xCoordinate N m s)) := by
     change σ (φ (C (xCoordinate N m s))) = _
     rw [hCx]
