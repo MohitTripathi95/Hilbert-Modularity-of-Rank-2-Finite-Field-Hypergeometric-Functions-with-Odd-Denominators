@@ -1390,3 +1390,80 @@ theorem actualEulerInversionGaloisEquivariant
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open Polynomial EulerOpenPointRealization Manuscript16Parameters ActualEulerGeneralDeck
+open EulerArithmeticFrobeniusRoot EulerOpenFrobenius
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Retain the coordinate identities of the existing Galois-equivariant
+inversion witness. This makes its agreement with the geometric point
+action provable, rather than comparing two unrelated existential maps. -/
+theorem actualEulerInversionGaloisEquivariant_with_coordinates
+    (F Ω : Type*) [Field F] [Field Ω] [Algebra F Ω]
+    (N m : ℕ) (hN : 0 < N) (hm : m ≤ N) (t : F) (ht : t ≠ 0) :
+    ∃ (d e : openRootRing N m (algebraMap F Ω t))
+      (f : openRootRing N m (algebraMap F Ω t) →ₐ[Ω]
+        openRootRing N m (algebraMap F Ω t)),
+      InversionCoordinateIdentities
+        (algebraMap Ω (openRootRing N m (algebraMap F Ω t)) (algebraMap F Ω t))
+        (xCoordinate N m (algebraMap F Ω t)) (yCoordinate N m (algebraMap F Ω t))
+        d e (f (xCoordinate N m (algebraMap F Ω t)))
+        (f (yCoordinate N m (algebraMap F Ω t))) ∧
+      f.comp f = AlgHom.id Ω _ ∧
+      (∀ z : rootsOfUnity N Ω,
+        (openDeck N m (algebraMap F Ω t) z).comp f.toRingHom =
+          f.toRingHom.comp (openDeck N m (algebraMap F Ω t) z⁻¹)) ∧
+      ∀ σ : Ω ≃ₐ[F] Ω,
+        (openCoefficientMap F Ω N m t σ).comp f.toRingHom =
+          f.toRingHom.comp (openCoefficientMap F Ω N m t σ) := by
+  let s := algebraMap F Ω t
+  let A := openRootRing N m s
+  let x : A := xCoordinate N m s
+  let y : A := yCoordinate N m s
+  obtain ⟨d,e,f,hf,hs,hdeck⟩ :=
+    actualEulerInversionDeckAntiequivariant N m hN hm s
+      (fun h => ht ((algebraMap F Ω).injective (h.trans (map_zero (algebraMap F Ω)).symm)))
+  refine ⟨d,e,f,hf,hs,hdeck,?_⟩
+  intro σ
+  let Cσ : A →+* A := openCoefficientMap F Ω N m t σ
+  have hCx : Cσ x = x := by
+    change openCoefficientMap F Ω N m t σ (xCoordinate N m s) = _
+    rw [xCoordinate,openCoefficient_base,rootCoefficient_of,Polynomial.map_X]
+    rfl
+  have hCy : Cσ y = y := by
+    change openCoefficientMap F Ω N m t σ (yCoordinate N m s) = _
+    rw [yCoordinate,openCoefficient_base,rootCoefficient_root]
+    rfl
+  have hCk (k : Ω) : Cσ (algebraMap Ω A k) = algebraMap Ω A (σ k) := by
+    change openCoefficientMap F Ω N m t σ
+      (algebraMap (RootRing N m s) A (AdjoinRoot.of (eulerPolynomial N m s) (Polynomial.C k))) = _
+    rw [openCoefficient_base,rootCoefficient_of,Polynomial.map_C]
+    rfl
+  have hCs : Cσ (algebraMap Ω A s) = algebraMap Ω A s := by
+    rw [hCk]
+    congr 1
+    exact σ.commutes t
+  obtain ⟨hX,hY⟩ := inversion_commutes_coordinates Cσ (algebraMap Ω A s) x y d e f hf hCs hCx hCy
+  let P : Polynomial Ω →+* A :=
+    (algebraMap (RootRing N m s) A).comp (AdjoinRoot.of (eulerPolynomial N m s))
+  let l := (Cσ.comp f.toRingHom).comp P
+  let r := (f.toRingHom.comp Cσ).comp P
+  have hconst (k : Ω) : l (Polynomial.C k) = r (Polynomial.C k) := by
+    change Cσ (f (algebraMap Ω A k)) = f (Cσ (algebraMap Ω A k))
+    rw [AlgHom.commutes,hCk,AlgHom.commutes]
+  have hvar : l X = r X := hX
+  have hp : l = r := Polynomial.ringHom_ext (f := l) (g := r) hconst hvar
+  change Cσ.comp f.toRingHom = f.toRingHom.comp Cσ
+  apply IsLocalization.ringHom_ext (Submonoid.powers (denominator N m s))
+  apply AdjoinRoot.ringHom_ext
+  · apply RingHom.ext
+    intro p
+    exact RingHom.congr_fun hp p
+  · exact hY
+
+end
+end PaperIII.RevisedModularity

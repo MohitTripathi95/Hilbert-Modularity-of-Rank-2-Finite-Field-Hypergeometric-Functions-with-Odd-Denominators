@@ -1151,3 +1151,347 @@ theorem actual_inert_arithmetic_fixed_card
 
 end
 end PaperIII.Inert51
+
+namespace PaperIII.Inert51
+open Polynomial EulerOpenPointRealization ActualEulerGeneralDeck RevisedModularity
+open EulerArithmeticFrobeniusRoot EulerOpenFrobenius
+open AlgebraicGeometry CategoryTheory EulerPrimitiveFrobenius EulerCharacterCohomologyAction
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1500000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Point test for a specified inversion with the verified coordinate identities. -/
+theorem actual_inert_twisted_geometric_coordinate_test_of_coordinates {K : Type*} [Field K]
+    (N Q d m : ℕ) (hQ : Q+1 = N*d) (hN : 0 < N) (hm : m ≤ N)
+    (t : K) (ht : t ≠ 0)
+    (u v : openRootRing N m t)
+    (f : openRootRing N m t →ₐ[K] openRootRing N m t)
+    (hcoord : InversionCoordinateIdentities
+      (algebraMap K (openRootRing N m t) t)
+      (xCoordinate N m t) (yCoordinate N m t) u v
+      (f (xCoordinate N m t)) (f (yCoordinate N m t))) :
+      ∀ (φ : openRootRing N m t →ₐ[K] K) (z : rootsOfUnity N K),
+        let x := φ (xCoordinate N m t)
+        let y := φ (yCoordinate N m t) / (1-x)
+        let x' := φ (f (openDeck N m t z (xCoordinate N m t)))
+        let y' := φ (f (openDeck N m t z (yCoordinate N m t))) / (1-x')
+        (x^Q = x' ∧ y^Q = y') ↔
+          (x^(Q+1) = t⁻¹ ∧ ((z : Kˣ) : K) =
+            (GPRVInversionChart.eulerRatio t x)^(m*d)) := by
+  rcases hcoord with ⟨hu,hv,hfx,hfy⟩
+  intro φ z
+  dsimp only
+  let x := φ (xCoordinate N m t)
+  let Y := φ (yCoordinate N m t)
+  let y := Y / (1-x)
+  let c : K := ((z : Kˣ) : K)
+  let X' := φ (f (openDeck N m t z (xCoordinate N m t)))
+  let Y' := φ (f (openDeck N m t z (yCoordinate N m t)))
+  change (x^Q = X' ∧ y^Q = Y'/(1-X')) ↔
+    (x^(Q+1) = t⁻¹ ∧ c = (GPRVInversionChart.eulerRatio t x)^(m*d))
+  have hp := (pointDataOf N m t φ).property
+  change Y^N = (Manuscript16Parameters.radicand N m t).eval x ∧
+    (ArchiveEulerScheme.branchProduct t).eval x ≠ 0 at hp
+  have hb : x*(1-x)*(1-t*x) ≠ 0 := by
+    simpa only [ArchiveEulerScheme.branchProduct, Polynomial.eval_mul,
+      Polynomial.eval_sub, Polynomial.eval_one, Polynomial.eval_X,
+      Polynomial.eval_C] using hp.2
+  have hx : x ≠ 0 := by
+    intro h
+    apply hb
+    simp [h]
+  have h1 : 1-x ≠ 0 := by
+    intro h
+    apply hb
+    rw [h,mul_zero,zero_mul]
+  have h2 : 1-t*x ≠ 0 := by
+    intro h
+    apply hb
+    rw [h,mul_zero]
+  have heq : Y^N = x^m*(1-x)^(N-m)*(1-t*x)^m := by
+    simpa only [Manuscript16Parameters.radicand, Polynomial.eval_mul,
+      Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_one,
+      Polynomial.eval_X, Polynomial.eval_C] using hp.1
+  have hy : y^N = (GPRVInversionChart.eulerRatio t x)^m :=
+    (GPRVInversionChart.normalized_euler_equation N m hm t x Y h1).mp heq
+  have hU : (t*x)*φ u = 1 := by
+    simpa only [map_mul,map_one,AlgHom.commutes,Algebra.algebraMap_self,
+      RingHom.id_apply,x] using congrArg φ hu
+  have hV : Y*φ v = 1 := by
+    simpa only [map_mul,map_one,Y] using congrArg φ hv
+  have hY : Y ≠ 0 := by
+    intro h
+    rw [h,zero_mul] at hV
+    exact zero_ne_one hV
+  have hu' : φ u = (t*x)⁻¹ := by
+    apply mul_left_cancel₀ (mul_ne_zero ht hx)
+    rw [hU,mul_inv_cancel₀ (mul_ne_zero ht hx)]
+  have hv' : φ v = Y⁻¹ := by
+    apply mul_left_cancel₀ hY
+    rw [hV,mul_inv_cancel₀ hY]
+  have hu1 : 1-φ u ≠ 0 := by
+    intro h
+    have h' : φ u = 1 := (sub_eq_zero.mp h).symm
+    rw [h',mul_one] at hU
+    exact h2 (by rw [hU,sub_self])
+  have hDx : openDeck N m t z (xCoordinate N m t) = xCoordinate N m t := by
+    rw [xCoordinate,openDeck_base,rootDeck_of]
+  have hDy : openDeck N m t z (yCoordinate N m t) =
+      algebraMap K (openRootRing N m t) c * yCoordinate N m t := by
+    rw [yCoordinate,openDeck_base,rootDeck_root,map_mul]
+    rfl
+  have hX' : X' = φ u := by
+    dsimp only [X']
+    rw [hDx,hfx]
+  have hY' : Y' = c * (((1-φ u)*(1-x))*φ v) := by
+    dsimp only [Y']
+    rw [hDy,map_mul,AlgHom.commutes,hfy,map_mul,AlgHom.commutes]
+    simp only [map_mul,map_sub,map_one,Algebra.algebraMap_self,RingHom.id_apply,x]
+  have hnorm' : Y'/(1-X') = c*y⁻¹ := by
+    rw [hX',hY',hv']
+    dsimp only [y]
+    rw [inv_div]
+    field_simp [hu1,hY,h1] <;> ring
+  rw [hnorm',hX',hu']
+  have hr : GPRVInversionChart.eulerRatio t x ≠ 0 :=
+    div_ne_zero (mul_ne_zero hx h2) h1
+  have hynz : y ≠ 0 := div_ne_zero hY h1
+  have hvpow : y^(Q+1) = (GPRVInversionChart.eulerRatio t x)^(m*d) := by
+    rw [hQ,pow_mul,hy,← pow_mul]
+  constructor
+  · rintro ⟨hxq,hyq⟩
+    constructor
+    · rw [pow_succ,hxq,mul_inv,mul_assoc,inv_mul_cancel₀ hx,mul_one]
+    · calc
+        c = y^Q * y := by rw [hyq,mul_assoc,inv_mul_cancel₀ hynz,mul_one]
+        _ = _ := by rw [← pow_succ,hvpow]
+  · rintro ⟨hnorm,hc⟩
+    constructor
+    · rw [pow_succ] at hnorm
+      apply mul_right_cancel₀ hx
+      rw [hnorm,mul_inv,mul_assoc,inv_mul_cancel₀ hx,mul_one]
+    · rw [hc]
+      apply mul_right_cancel₀ hynz
+      rw [← pow_succ,hvpow,mul_assoc,inv_mul_cancel₀ hynz,mul_one]
+
+/-- The semilinear fixed point test for the same specified inversion. -/
+theorem actual_inert_arithmetic_twisted_fixed_iff_of_coordinates
+    (F : Type*) [Field F] [Fintype F] (N d m : ℕ)
+    (hQ : Fintype.card F + 1 = N*d) (hN : 0 < N) (hm : m ≤ N)
+    (t : F) (ht : t ≠ 0)
+    (u v : openRootRing N m (algebraMap F (AlgebraicClosure F) t))
+    (f : openRootRing N m (algebraMap F (AlgebraicClosure F) t) →ₐ[AlgebraicClosure F]
+      openRootRing N m (algebraMap F (AlgebraicClosure F) t))
+    (hcoord : InversionCoordinateIdentities
+      (algebraMap (AlgebraicClosure F) _ (algebraMap F (AlgebraicClosure F) t))
+      (xCoordinate N m (algebraMap F (AlgebraicClosure F) t))
+      (yCoordinate N m (algebraMap F (AlgebraicClosure F) t)) u v
+      (f (xCoordinate N m (algebraMap F (AlgebraicClosure F) t)))
+      (f (yCoordinate N m (algebraMap F (AlgebraicClosure F) t)))) :
+    let K := AlgebraicClosure F
+    let s := algebraMap F K t
+    let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+      ∀ φ : openRootRing N m s →ₐ[K] K,
+        ∃ ψ : openRootRing N m s →ₐ[K] K,
+          ψ.toRingHom = σ.toRingHom.comp
+            (φ.toRingHom.comp (openCoefficientMap F K N m t σ.symm)) ∧
+          ∀ z : rootsOfUnity N K,
+            (ψ.toRingHom = φ.toRingHom.comp
+                (f.toRingHom.comp (openDeck N m s z))) ↔
+            (φ (xCoordinate N m s) ^ (Fintype.card F + 1) = s⁻¹ ∧
+              ((z : Kˣ) : K) =
+                (GPRVInversionChart.eulerRatio s (φ (xCoordinate N m s)))^(m*d)) := by
+  dsimp only
+  let K := AlgebraicClosure F
+  let s := algebraMap F K t
+  have hs : s ≠ 0 := by
+    intro h
+    apply ht
+    exact (algebraMap F K).injective (h.trans (map_zero (algebraMap F K)).symm)
+  have hf := actual_inert_twisted_geometric_coordinate_test_of_coordinates
+    N (Fintype.card F) d m hQ hN hm s hs u v f hcoord
+  intro φ
+  obtain ⟨ψ, hψ, hx, hy⟩ := actual_inert_arithmetic_point_action F N m t φ
+  refine ⟨ψ, hψ, ?_⟩
+  intro z
+  let A := openRootRing N m s
+  let D : A →ₐ[K] A :=
+    { toRingHom := openDeck N m s z
+      commutes' := by
+        intro k
+        change openDeck N m s z (algebraMap (RootRing N m s) A
+          (AdjoinRoot.of (eulerPolynomial N m s) (Polynomial.C k))) = _
+        rw [openDeck_base, rootDeck_of] <;> rfl }
+  let ω : A →ₐ[K] K := φ.comp (f.comp D)
+  have hcoord :
+      (ψ.toRingHom = ω.toRingHom) ↔
+      (ψ (xCoordinate N m s) = ω (xCoordinate N m s) ∧
+        ψ (yCoordinate N m s) / (1 - ψ (xCoordinate N m s)) =
+        ω (yCoordinate N m s) / (1 - ω (xCoordinate N m s))) := by
+    constructor
+    · intro h
+      exact ⟨congrArg (fun a : A →+* K => a (xCoordinate N m s)) h,
+        congrArg (fun a : A →+* K => a (yCoordinate N m s) /
+          (1 - a (xCoordinate N m s))) h⟩
+    · rintro ⟨hx',hy'⟩
+      have hb := (pointDataOf N m s ω).property.2
+      change (ArchiveEulerScheme.branchProduct s).eval (ω (xCoordinate N m s)) ≠ 0 at hb
+      have hb' : ω (xCoordinate N m s) *
+          (1 - ω (xCoordinate N m s)) *
+          (1 - s * ω (xCoordinate N m s)) ≠ 0 := by
+        simpa only [ArchiveEulerScheme.branchProduct, Polynomial.eval_mul,
+          Polynomial.eval_sub, Polynomial.eval_one, Polynomial.eval_X,
+          Polynomial.eval_C] using hb
+      have hnonzero : 1 - ω (xCoordinate N m s) ≠ 0 := by
+        intro h
+        apply hb'
+        rw [h,mul_zero,zero_mul]
+      rw [hx'] at hy'
+      have hraw := congrArg (fun v : K => v * (1 - ω (xCoordinate N m s))) hy'
+      rw [div_mul_cancel₀ _ hnonzero, div_mul_cancel₀ _ hnonzero] at hraw
+      obtain ⟨p,hp⟩ := open_point_surjective N m s ψ
+      obtain ⟨q,hq⟩ := open_point_surjective N m s ω
+      have he : p = q := by
+        apply Subtype.ext
+        apply Prod.ext
+        · rw [← hp, ← hq, open_point_x, open_point_x] at hx'
+          exact hx'
+        · rw [← hp, ← hq, open_point_y, open_point_y] at hraw
+          exact hraw
+      rw [← hp, ← hq, he]
+  change (ψ.toRingHom = ω.toRingHom) ↔ _
+  rw [hcoord,hy,hx]
+  exact hf φ z
+
+/-- One inversion witness simultaneously determines the actual geometric
+point equation and the scheme automorphism used in the character trace.
+This is the common-witness bridge, not a Lefschetz formula. -/
+theorem inert_shared_geometric_cohomological_action
+    (F : Type*) [Field F] [Fintype F] (N d m : ℕ)
+    (hQ : Fintype.card F + 1 = N*d) (hN : 0 < N) (hm : m ≤ N)
+    (t : F) (ht : t ≠ 0)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L]
+    [Algebra ℚ_[ell] L] [Fintype (rootsOfUnity N (AlgebraicClosure F))]
+    [FiniteDimensional L (CoefficientH1
+      (branchFreeScheme N m (algebraMap F (AlgebraicClosure F) t)) ell L)]
+    (χ : rootsOfUnity N (AlgebraicClosure F) →* Lˣ) :
+    let K := AlgebraicClosure F
+    let X := branchFreeScheme N m (algebraMap F K t)
+    let deck := openDeckAut N m (algebraMap F K t)
+    let b := openCoefficientAut F K N m t (geometricCoefficient F)
+    ∃ f : openRootRing N m (algebraMap F K t) →ₐ[K]
+        openRootRing N m (algebraMap F K t),
+      ∃ a : (Aut X)ᵐᵒᵖ,
+      a.unop.asIso.hom = Spec.map (CommRingCat.ofHom f.toRingHom) ∧
+      (∀ (φ : openRootRing N m (algebraMap F K t) →ₐ[K] K)
+          (z : rootsOfUnity N K),
+        let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+        (σ.toRingHom.comp (φ.toRingHom.comp
+          (openCoefficientMap F K N m t σ.symm)) =
+            φ.toRingHom.comp (f.toRingHom.comp (openDeck N m (algebraMap F K t) z))) ↔
+          (φ (xCoordinate N m (algebraMap F K t)) ^ (Fintype.card F + 1) =
+            (algebraMap F K t)⁻¹ ∧
+            ((z : Kˣ) : K) =
+              (GPRVInversionChart.eulerRatio (algebraMap F K t)
+                (φ (xCoordinate N m (algebraMap F K t)) ))^(m*d))) ∧
+      a*a = 1 ∧
+      (∀ z, deck z * a = a * deck z⁻¹) ∧
+      (∀ σ : K ≃ₐ[F] K,
+        openCoefficientAut F K N m t σ * a =
+          a * openCoefficientAut F K N m t σ) ∧
+      ∃ c : DeckCentralizer X deck,
+        (c : (Aut X)ᵐᵒᵖ) = a*b ∧
+        LinearMap.trace L (characterSpace X ell L deck χ)
+          (characterRepresentation X ell L deck χ
+            (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) c) =
+          (Fintype.card (rootsOfUnity N K) : L)⁻¹ *
+            ∑ z, (χ z : L)⁻¹ * LinearMap.trace L (CoefficientH1 X ell L)
+              ((coefficientAutH1 X ell L c).comp (deckH1 X ell L deck z)) := by
+  dsimp only
+  let K := AlgebraicClosure F
+  let X := branchFreeScheme N m (algebraMap F K t)
+  let deck := openDeckAut N m (algebraMap F K t)
+  let b := openCoefficientAut F K N m t (geometricCoefficient F)
+  obtain ⟨u,v,f,hcoord,hsq,hdeck,hcommRing⟩ :=
+    actualEulerInversionGaloisEquivariant_with_coordinates F K N m hN hm t ht
+  have hpoint (φ : openRootRing N m (algebraMap F K t) →ₐ[K] K)
+      (z : rootsOfUnity N K) :
+      let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+      (σ.toRingHom.comp (φ.toRingHom.comp
+        (openCoefficientMap F K N m t σ.symm)) =
+          φ.toRingHom.comp (f.toRingHom.comp (openDeck N m (algebraMap F K t) z))) ↔
+        (φ (xCoordinate N m (algebraMap F K t)) ^ (Fintype.card F + 1) =
+          (algebraMap F K t)⁻¹ ∧
+          ((z : Kˣ) : K) =
+            (GPRVInversionChart.eulerRatio (algebraMap F K t)
+              (φ (xCoordinate N m (algebraMap F K t))))^(m*d)) := by
+    obtain ⟨ψ,hψ,he⟩ := actual_inert_arithmetic_twisted_fixed_iff_of_coordinates
+      F N d m hQ hN hm t ht u v f hcoord φ
+    dsimp only
+    rw [← hψ]
+    exact he z
+  have hsqRing : f.toRingHom.comp f.toRingHom = RingHom.id _ :=
+    congrArg AlgHom.toRingHom hsq
+  have h : Spec.map (CommRingCat.ofHom f.toRingHom) ≫
+      Spec.map (CommRingCat.ofHom f.toRingHom) = 𝟙 _ := by
+    rw [spec_comp,hsqRing]
+    exact Spec.map_id _
+  let a : (Aut X)ᵐᵒᵖ := MulOpposite.op (CategoryTheory.Aut.of
+    { hom := Spec.map (CommRingCat.ofHom f.toRingHom)
+      inv := Spec.map (CommRingCat.ofHom f.toRingHom)
+      hom_inv_id := h
+      inv_hom_id := h })
+  have hs : a*a = 1 := by
+    apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
+    apply Iso.ext
+    exact h
+  have ha (z : rootsOfUnity N K) : deck z * a = a * deck z⁻¹ := by
+    apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
+    apply Iso.ext
+    change Spec.map (CommRingCat.ofHom (openDeck N m (algebraMap F K t) z)) ≫
+        Spec.map (CommRingCat.ofHom f.toRingHom) =
+      Spec.map (CommRingCat.ofHom f.toRingHom) ≫
+        Spec.map (CommRingCat.ofHom (openDeck N m (algebraMap F K t) z⁻¹))
+    rw [spec_comp,spec_comp,hdeck z]
+  have hcomm (σ : K ≃ₐ[F] K) :
+      openCoefficientAut F K N m t σ * a = a * openCoefficientAut F K N m t σ := by
+    apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
+    apply Iso.ext
+    change Spec.map (CommRingCat.ofHom (openCoefficientMap F K N m t σ)) ≫
+        Spec.map (CommRingCat.ofHom f.toRingHom) =
+      Spec.map (CommRingCat.ofHom f.toRingHom) ≫
+        Spec.map (CommRingCat.ofHom (openCoefficientMap F K N m t σ))
+    rw [spec_comp,spec_comp,hcommRing σ]
+  have hlabel (z : rootsOfUnity N K) :
+      restrictRootsOfUnity (geometricCoefficient F).symm N z = z⁻¹ := by
+    apply mul_eq_one_iff_eq_inv.mp
+    apply Subtype.ext
+    apply Units.ext
+    change ((z : Kˣ) : K)^Fintype.card F * ((z : Kˣ) : K) = 1
+    have hz : ((z : Kˣ) : K)^N = 1 :=
+      (mem_rootsOfUnity' N (z : Kˣ)).mp z.property
+    rw [← pow_succ, hQ, pow_mul, hz, one_pow]
+  have hb (z : rootsOfUnity N K) : deck z * b = b * deck z⁻¹ := by
+    have h := Effective21.geometric_deck_transport F K N m t (geometricCoefficient F) z
+    rw [hlabel z] at h
+    exact h
+  have hc (z : rootsOfUnity N K) : deck z * (a*b) = (a*b) * deck z := by
+    calc
+      deck z * (a*b) = (deck z*a)*b := (mul_assoc _ _ _).symm
+      _ = (a*deck z⁻¹)*b := by rw [ha z]
+      _ = a*(deck z⁻¹*b) := mul_assoc _ _ _
+      _ = a*(b*deck z) := by rw [hb z⁻¹, inv_inv]
+      _ = (a*b)*deck z := (mul_assoc _ _ _).symm
+  let c : DeckCentralizer X deck := ⟨a*b, Subgroup.mem_centralizer_iff.mpr (by
+    rintro _ ⟨z,rfl⟩
+    exact hc z)⟩
+  refine ⟨f,a,rfl,hpoint,hs,ha,hcomm,c,rfl,?_⟩
+  exact character_representation_trace X ell L deck χ
+    (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) c
+
+end
+end PaperIII.Inert51

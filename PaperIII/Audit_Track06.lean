@@ -30,3 +30,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.actualEulerInversionInvolutive
 #print axioms PaperIII.RevisedModularity.actualEulerInversionDeckAntiequivariant
 #print axioms PaperIII.RevisedModularity.actualEulerInversionGaloisEquivariant
+#print axioms PaperIII.RevisedModularity.actualEulerInversionGaloisEquivariant_with_coordinates
