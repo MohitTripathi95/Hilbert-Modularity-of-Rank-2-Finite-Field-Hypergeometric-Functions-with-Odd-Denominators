@@ -477,7 +477,8 @@ theorem actual_inert_twisted_coordinate_test {K : Type*} [Field K] [Fintype K]
   have hy : y^N = (GPRVInversionChart.eulerRatio t x)^m :=
     (GPRVInversionChart.normalized_euler_equation N m hm t x Y h1).mp heq
   have hU : (t*x)*φ u = 1 := by
-    simpa only [map_mul,map_one,AlgHom.commutes,x] using congrArg φ hu
+    simpa only [map_mul,map_one,AlgHom.commutes,Algebra.algebraMap_self,
+      RingHom.id_apply,x] using congrArg φ hu
   have hV : Y*φ v = 1 := by
     simpa only [map_mul,map_one,Y] using congrArg φ hv
   have hY : Y ≠ 0 := by
@@ -507,7 +508,7 @@ theorem actual_inert_twisted_coordinate_test {K : Type*} [Field K] [Fintype K]
   have hY' : Y' = c * (((1-φ u)*(1-x))*φ v) := by
     dsimp only [Y']
     rw [hDy,map_mul,AlgHom.commutes,hfy,map_mul,AlgHom.commutes]
-    simp only [map_mul,map_sub,map_one,x]
+    simp only [map_mul,map_sub,map_one,Algebra.algebraMap_self,RingHom.id_apply,x]
   have hnorm' : Y'/(1-X') = c*y⁻¹ := by
     rw [hX',hY',hv']
     dsimp only [y]
