@@ -393,3 +393,70 @@ theorem twist_double_coset_iff {J : Type*}
 
 end
 end PaperIII.Adelic28
+
+namespace PaperIII.Adelic28
+open RankTwoSemisimplification ArithmeticContinuityAndTwists FinalOddness TrackCTwists
+noncomputable section
+set_option maxHeartbeats 4000000
+variable {G : Type*} [Group G] {K : Type*} [Field K]
+
+-- A finite-order scalar and its inverse both preserve the lattice.
+-- No choice of a lift of the residue character is needed.
+theorem integral_finite_character (R : Type*) [CommRing R] [IsDomain R]
+    [IsIntegrallyClosed R] [Algebra R K] [IsFractionRing R K]
+    (ν : G →* Kˣ) (hf : IsOfFinOrder ν) :
+    ∃ χ : G →* Rˣ, ∀ g, algebraMap R K (χ g : R) = (ν g : K) := by
+  obtain ⟨n,hn,h⟩ := isOfFinOrder_iff_pow_eq_one.mp hf
+  have hval (g : G) : ∃ b : R, algebraMap R K b = (ν g : K) := by
+    have hg : ν g ^ n = 1 := by rw [← MonoidHom.pow_apply,h,MonoidHom.one_apply]
+    apply IsIntegrallyClosed.exists_algebraMap_eq_of_isIntegral_pow hn
+    rw [← Units.val_pow_eq_pow_val,hg,Units.val_one]
+    exact isIntegral_one
+  choose b hb using hval
+  have b1 : b 1 = 1 := by
+    apply IsFractionRing.injective R K
+    rw [hb,map_one,Units.val_one,map_one]
+  have bmul (x y : G) : b (x*y) = b x * b y := by
+    apply IsFractionRing.injective R K
+    rw [hb,map_mul,Units.val_mul,map_mul,hb,hb]
+  let χ : G →* Rˣ :=
+    { toFun := fun g => ⟨b g,b g⁻¹,by rw [← bmul,mul_inv_cancel,b1],
+        by rw [← bmul,inv_mul_cancel,b1]⟩
+      map_one' := Units.ext b1
+      map_mul' := fun x y => Units.ext (bmul x y) }
+  exact ⟨χ,hb⟩
+
+def integral_matrix_twist {R : Type*} [CommRing R] (χ : G →* Rˣ)
+    (M : G →* Matrix (Fin 2) (Fin 2) R) : G →* Matrix (Fin 2) (Fin 2) R where
+  toFun g := (χ g : R) • M g
+  map_one' := by simp
+  map_mul' g h := by
+    ext i j
+    simp only [map_mul,Units.val_mul,Matrix.smul_apply,smul_eq_mul,Matrix.mul_apply,Fin.sum_univ_two]
+    ring
+
+-- The same integral matrices give the prescribed twist on the fraction
+-- field and the reduction, including the reducible residual case.
+theorem finite_twist_lattice {R k : Type*} [CommRing R] [IsDomain R]
+    [IsIntegrallyClosed R] [Algebra R K] [IsFractionRing R K] [Field k]
+    (red : R →+* k) (ν : G →* Kˣ) (hf : IsOfFinOrder ν)
+    (ρ : G →* Matrix (Fin 2) (Fin 2) K) (M : G →* Matrix (Fin 2) (Fin 2) R)
+    (r s : G →* Matrix (Fin 2) (Fin 2) k)
+    (hM : ∀ g, (M g).map (algebraMap R K) = ρ g)
+    (hr : ∀ g, (M g).map red = r g)
+    (hs : IsSemisimplification (matrixRep r) (matrixRep s)) :
+    ∃ (χ : G →* Rˣ) (μ : G →* kˣ) (T : G →* Matrix (Fin 2) (Fin 2) R),
+      (∀ g, algebraMap R K (χ g : R) = (ν g : K)) ∧
+      (∀ g, red (χ g : R) = (μ g : k)) ∧
+      (∀ g, (T g).map (algebraMap R K) = twist ν ρ g) ∧
+      (∀ g, (T g).map red = twist μ r g) ∧
+      IsSemisimplification (matrixRep (twist μ r)) (matrixRep (twist μ s)) := by
+  obtain ⟨χ,hχ⟩ := integral_finite_character R ν hf
+  let μ := (Units.map red.toMonoidHom).comp χ
+  have hμ : ∀ g, red (χ g : R) = (μ g : k) := fun _ => rfl
+  exact ⟨χ,μ,integral_matrix_twist χ M,hχ,hμ,
+    Advance29.reduce_integral_twist (algebraMap R K) χ ν M ρ hχ hM,
+    Advance29.reduce_integral_twist red χ μ M r hμ hr,twist_semisimplification r s μ hs⟩
+
+end
+end PaperIII.Adelic28

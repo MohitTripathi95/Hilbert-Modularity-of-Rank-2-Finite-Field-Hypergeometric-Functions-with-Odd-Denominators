@@ -570,3 +570,81 @@ theorem open_kernel_away {R S : Type*} [CommRing R] [CommRing S]
   exact Filter.mem_of_superset (ho.mem_nhds h1) (fun u hu => hm u hu)
 
 end PaperIII.RankOne23
+
+namespace PaperIII.RankOne23
+open NumberField
+open scoped nonZeroDivisors
+noncomputable section
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+variable {F : Type*} [Field F] [NumberField F]
+
+-- Descend an idelic divisor homomorphism through principal ideles.
+-- In particular the target already has the number field class number.
+theorem class_map_of_divisor
+    (d : IdeleGroup (𝓞 F) F →* (FractionalIdeal (𝓞 F)⁰ F)ˣ)
+    (hd : ∀ u : Fˣ, d (IdeleGroup.unitEmbedding (𝓞 F) F u) =
+      toPrincipalIdeal (𝓞 F) F u) :
+    ∃ cl : IdeleClassGroup (𝓞 F) F →* ClassGroup (𝓞 F),
+      ∀ x, cl x = 1 ↔ ∃ y : IdeleGroup (𝓞 F) F, d y = 1 ∧
+        QuotientGroup.mk' (IdeleGroup.principalSubgroup (𝓞 F) F) y = x := by
+  let P := (toPrincipalIdeal (𝓞 F) F).range
+  let H := IdeleGroup.principalSubgroup (𝓞 F) F
+  let q := QuotientGroup.mk' H
+  let e : ClassGroup (𝓞 F) ≃* (FractionalIdeal (𝓞 F)⁰ F)ˣ ⧸ P := ClassGroup.equiv F
+  let φ := (QuotientGroup.mk' P).comp d
+  have hp : H ≤ φ.ker := by
+    rintro _ ⟨u,rfl⟩
+    change (QuotientGroup.mk' P) (d (IdeleGroup.unitEmbedding (𝓞 F) F u)) = 1
+    rw [hd]
+    exact (QuotientGroup.eq_one_iff (N := P) _).mpr ⟨u,rfl⟩
+  let f := QuotientGroup.lift H φ hp
+  let cl := e.symm.toMonoidHom.comp f
+  have hcl (y : IdeleGroup (𝓞 F) F) : cl (q y) = 1 ↔ d y ∈ P := by
+    change e.symm (QuotientGroup.mk' P (d y)) = 1 ↔ _
+    rw [← map_one e.symm,e.symm.injective.eq_iff]
+    exact QuotientGroup.eq_one_iff (N := P) (d y)
+  refine ⟨cl,?_⟩
+  intro x
+  constructor
+  · obtain ⟨y,rfl⟩ := QuotientGroup.mk'_surjective H x
+    intro h
+    obtain ⟨u,hu⟩ := (hcl y).mp h
+    let a := IdeleGroup.unitEmbedding (𝓞 F) F u
+    have ha : q a = 1 := (QuotientGroup.eq_one_iff (N := H) a).mpr ⟨u,rfl⟩
+    have he : d a = d y := (hd u).trans hu
+    refine ⟨y*a⁻¹,by rw [map_mul,map_inv,he,mul_inv_cancel],?_⟩
+    change q (y*a⁻¹) = q y
+    rw [map_mul,map_inv,ha,inv_one,mul_one]
+  · rintro ⟨y,hy,rfl⟩
+    apply (hcl y).mpr
+    rw [hy]
+    exact P.one_mem
+
+-- Only ideles of divisor one need local approximation. No assumption
+-- about the generation of a class group kernel is needed here.
+theorem hecke_of_idelic_divisor {G L V : Type*}
+    [Group G] [Field L] [CharZero L] [TopologicalSpace L] [T2Space L] [IsTopologicalRing L]
+    (recip : IdeleClassGroup (𝓞 F) F →* G) (χ : G →* Lˣ)
+    (hχ : Continuous (χ.comp recip))
+    (d : IdeleGroup (𝓞 F) F →* (FractionalIdeal (𝓞 F)⁰ F)ˣ)
+    (hd : ∀ u : Fˣ, d (IdeleGroup.unitEmbedding (𝓞 F) F u) =
+      toPrincipalIdeal (𝓞 F) F u)
+    (U : V → Subgroup (IdeleClassGroup (𝓞 F) F)) (S : Finset V)
+    (hu : ∀ y, d y = 1 → QuotientGroup.mk' (IdeleGroup.principalSubgroup (𝓞 F) F) y ∈
+      closure ((⨆ v, U v : Subgroup (IdeleClassGroup (𝓞 F) F)) : Set (IdeleClassGroup (𝓞 F) F)))
+    (hun : ∀ v ∉ S, U v ≤ (χ.comp recip).ker)
+    (hram : ∀ v ∈ S, IsCompact (Set.univ : Set (U v)) ∧
+      IsOpen (((χ.comp recip).comp (U v).subtype).ker : Set (U v))) :
+    ∃ (η : IdeleClassGroup (𝓞 F) F →* ℂˣ) (ι : algebraicClosure ℚ L →ₐ[ℚ] ℂ),
+      Continuous η ∧ IsOfFinOrder η ∧
+      ∀ x, ∃ a : algebraicClosure ℚ L, (a : L) = (χ (recip x) : L) ∧ ι a = (η x : ℂ) := by
+  obtain ⟨cl,hcl⟩ := class_map_of_divisor d hd
+  refine hecke_of_local_units recip χ hχ cl U S ?_ hun hram
+  intro x hx
+  obtain ⟨y,hy,rfl⟩ := (hcl x).mp hx
+  exact hu y hy
+
+end
+end PaperIII.RankOne23

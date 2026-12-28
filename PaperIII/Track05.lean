@@ -1,3 +1,4 @@
+import PaperIII.Track06
 import PaperIII.ManuscriptFields
 import Mathlib.Tactic.LinearCombination
 import PaperIII.FullOrthogonality
@@ -506,6 +507,145 @@ theorem real_euler_action (n : ℕ) [NeZero n] (r : ℕ) (u : ManuscriptFields.r
     exact Submodule.mem_sup_left h
   · rw [e] at h
     exact Submodule.mem_sup_right h
+
+end
+end PaperIII.Effective21
+
+namespace PaperIII.Effective21
+open AlgebraicGeometry CategoryTheory ActualEulerGeneralDeck
+open EulerOpenFrobenius EulerPrimitiveFrobenius
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+-- The inversion of the actual open Euler scheme exchanges the two deck labels.
+theorem inversion_on_scheme {K : Type*} [Field K]
+    (N m : ℕ) (hN : 0 < N) (hm : m ≤ N) (t : K) (ht : t ≠ 0) :
+    ∃ a : (Aut (branchFreeScheme N m t))ᵐᵒᵖ, a * a = 1 ∧
+      ∀ z, openDeckAut N m t z * a = a * openDeckAut N m t z⁻¹ := by
+  obtain ⟨_,_,f,_,hs,hd⟩ :=
+    RevisedModularity.actualEulerInversionDeckAntiequivariant N m hN hm t ht
+  have hsq : f.toRingHom.comp f.toRingHom = RingHom.id _ := congrArg AlgHom.toRingHom hs
+  have h : Spec.map (CommRingCat.ofHom f.toRingHom) ≫
+      Spec.map (CommRingCat.ofHom f.toRingHom) = 𝟙 _ := by
+    rw [spec_comp,hsq]
+    exact Spec.map_id _
+  let a : (Aut (branchFreeScheme N m t))ᵐᵒᵖ := MulOpposite.op (CategoryTheory.Aut.of
+    { hom := Spec.map (CommRingCat.ofHom f.toRingHom)
+      inv := Spec.map (CommRingCat.ofHom f.toRingHom)
+      hom_inv_id := h
+      inv_hom_id := h })
+  refine ⟨a,?_,?_⟩
+  · apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
+    apply Iso.ext
+    exact h
+  · intro z
+    apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
+    apply Iso.ext
+    change Spec.map (CommRingCat.ofHom (openDeck N m t z)) ≫
+        Spec.map (CommRingCat.ofHom f.toRingHom) =
+      Spec.map (CommRingCat.ofHom f.toRingHom) ≫
+        Spec.map (CommRingCat.ofHom (openDeck N m t z⁻¹))
+    rw [spec_comp,spec_comp,hd z]
+
+-- On two disjoint summands interchanged by A, projection to the first
+-- summand inverts v ↦ v + A v on the fixed space. This needs no division by two.
+theorem fixed_pair_equiv {L V : Type*} [Field L] [AddCommGroup V] [Module L V]
+    (U W : Submodule L V) (A : V →ₗ[L] V)
+    (hs : ∀ v, A (A v) = v) (hu : ∀ v ∈ U, A v ∈ W) (hw : ∀ v ∈ W, A v ∈ U)
+    (hd : ∀ v ∈ U, v ∈ W → v = 0) :
+    Nonempty (U ≃ₗ[L] ↥((U ⊔ W) ⊓ LinearMap.ker (A - LinearMap.id))) := by
+  let P := (U ⊔ W) ⊓ LinearMap.ker (A - LinearMap.id)
+  let B : U →ₗ[L] V := U.subtype + A.comp U.subtype
+  have hB (v : U) : B v ∈ P := by
+    refine ⟨Submodule.add_mem_sup v.property (hu v v.property),?_⟩
+    change A (v.val + A v.val) - (v.val + A v.val) = 0
+    rw [map_add,hs,add_comm,sub_self]
+  let b : U →ₗ[L] P := B.codRestrict P hB
+  have hi : Function.Injective b := by
+    intro x y he
+    have hz : b (x-y) = 0 := by rw [map_sub,he,sub_self]
+    have hv : (x-y).val + A (x-y).val = 0 := congrArg Subtype.val hz
+    have hw' : (x-y).val ∈ W := by
+      rw [eq_neg_iff_add_eq_zero.mpr hv]
+      exact W.neg_mem (hu _ (x-y).property)
+    exact sub_eq_zero.mp (Subtype.ext (hd _ (x-y).property hw'))
+  have ho : Function.Surjective b := by
+    intro v
+    obtain ⟨x,hx,y,hy,hxy⟩ := Submodule.mem_sup.mp v.property.1
+    have he : A v.val - v.val = 0 := v.property.2
+    rw [← hxy,map_add] at he
+    have eq : A y - x = y - A x := by
+      apply sub_eq_zero.mp
+      calc
+        _ = (A x + A y) - (x + y) := by abel
+        _ = 0 := he
+    have hy' : A y - x = 0 := hd _ (U.sub_mem (hw _ hy) hx)
+      (by rw [eq]; exact W.sub_mem hy (hu _ hx))
+    refine ⟨⟨x,hx⟩,Subtype.ext ?_⟩
+    change x + A x = v.val
+    have hax : A x = y := by rw [← sub_eq_zero.mp hy',hs]
+    rw [hax,hxy]
+  exact ⟨LinearEquiv.ofBijective b ⟨hi,ho⟩⟩
+
+theorem inversion_fixed_character {X : Scheme}
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [Algebra ℚ_[ell] L]
+    {D : Type*} [CommGroup D] [Fintype D] (deck : D →* (Aut X)ᵐᵒᵖ)
+    (χ : D →* Lˣ) (a : (Aut X)ᵐᵒᵖ) (hs : a*a = 1)
+    (ha : ∀ z, deck z * a = a * deck z⁻¹) (hc : (Fintype.card D : L) ≠ 0)
+    (hne : χ ≠ χ⁻¹) :
+    Nonempty (↥(EulerPrimitiveFrobenius.characterSpace X ell L deck χ) ≃ₗ[L]
+      ↥((EulerPrimitiveFrobenius.characterSpace X ell L deck χ ⊔
+          EulerPrimitiveFrobenius.characterSpace X ell L deck χ⁻¹) ⊓
+        LinearMap.ker (coefficientAutH1 X ell L a - LinearMap.id))) := by
+  let A := coefficientAutH1 X ell L a
+  have swap (ψ : D →* Lˣ) (v : CoefficientH1 X ell L)
+      (hv : v ∈ EulerPrimitiveFrobenius.characterSpace X ell L deck ψ) :
+      A v ∈ EulerPrimitiveFrobenius.characterSpace X ell L deck ψ⁻¹ := by
+    let τ : D →* D := { toFun := fun z => z⁻¹, map_one' := inv_one,
+      map_mul' := fun x y => by rw [mul_inv_rev,mul_comm] }
+    have hτ : ψ.comp τ = ψ⁻¹ := by
+      apply MonoidHom.ext
+      intro z
+      exact map_inv ψ z
+    rw [← hτ]
+    exact transport_eigenvector ell L deck ψ a τ ha hc v hv
+  refine fixed_pair_equiv _ _ A ?_ (swap χ) ?_ ?_
+  · intro v
+    have h : A * A = 1 := by unfold A; rw [← map_mul,hs,map_one]
+    exact congrArg (fun B : Module.End L (CoefficientH1 X ell L) => B v) h
+  · intro v hv
+    simpa only [inv_inv] using swap χ⁻¹ v hv
+  · intro v hv hw
+    by_contra hn
+    apply hne
+    apply MonoidHom.ext
+    intro z
+    apply Units.ext
+    have eq := ((EulerPrimitiveFrobenius.mem_characterSpace X ell L deck χ hc v).mp hv z).symm.trans
+      ((EulerPrimitiveFrobenius.mem_characterSpace X ell L deck χ⁻¹ hc v).mp hw z)
+    have hzero : ((χ z : L) - ((χ⁻¹) z : L)) • v = 0 := by rw [sub_smul,eq,sub_self]
+    exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_right hn)
+
+theorem euler_fixed_character {K : Type*} [Field K]
+    (N m : ℕ) (hN : 0 < N) (hm : m ≤ N) (t : K) (ht : t ≠ 0)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity N K)] (χ : rootsOfUnity N K →* Lˣ) (hne : χ ≠ χ⁻¹) :
+    ∃ a : (Aut (branchFreeScheme N m t))ᵐᵒᵖ, a*a = 1 ∧
+      (∀ z, openDeckAut N m t z * a = a * openDeckAut N m t z⁻¹) ∧
+      Nonempty (↥(EulerPrimitiveFrobenius.characterSpace (branchFreeScheme N m t)
+        ell L (openDeckAut N m t) χ) ≃ₗ[L]
+        ↥((EulerPrimitiveFrobenius.characterSpace (branchFreeScheme N m t)
+             ell L (openDeckAut N m t) χ ⊔
+           EulerPrimitiveFrobenius.characterSpace (branchFreeScheme N m t)
+             ell L (openDeckAut N m t) χ⁻¹) ⊓
+          LinearMap.ker (coefficientAutH1 _ ell L a - LinearMap.id))) := by
+  obtain ⟨a,hs,ha⟩ := inversion_on_scheme N m hN hm t ht
+  exact ⟨a,hs,ha,inversion_fixed_character ell L _ χ a hs ha
+    (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) hne⟩
 
 end
 end PaperIII.Effective21

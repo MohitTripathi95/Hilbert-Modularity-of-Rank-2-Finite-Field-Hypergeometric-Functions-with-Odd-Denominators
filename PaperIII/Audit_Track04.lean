@@ -18,3 +18,6 @@ import PaperIII.Track04
 #print axioms PaperIII.Adelic28.finite_hecke_pullback
 #print axioms PaperIII.Adelic28.double_coset_scalar
 #print axioms PaperIII.Adelic28.twist_double_coset_iff
+#print axioms PaperIII.Adelic28.integral_finite_character
+#print axioms PaperIII.Adelic28.integral_matrix_twist
+#print axioms PaperIII.Adelic28.finite_twist_lattice

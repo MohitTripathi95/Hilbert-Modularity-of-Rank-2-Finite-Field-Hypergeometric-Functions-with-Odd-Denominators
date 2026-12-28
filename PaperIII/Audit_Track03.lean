@@ -28,3 +28,5 @@ import PaperIII.Track03
 #print axioms PaperIII.RankOne23.real_place_square
 #print axioms PaperIII.RankOne23.open_kernel_of_local_formula
 #print axioms PaperIII.RankOne23.open_kernel_away
+#print axioms PaperIII.RankOne23.class_map_of_divisor
+#print axioms PaperIII.RankOne23.hecke_of_idelic_divisor

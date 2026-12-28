@@ -38,3 +38,7 @@ import PaperIII.Track05
 #print axioms PaperIII.Effective21.euler_character_transport
 #print axioms PaperIII.Effective21.real_deck_orbit
 #print axioms PaperIII.Effective21.real_euler_action
+#print axioms PaperIII.Effective21.inversion_on_scheme
+#print axioms PaperIII.Effective21.fixed_pair_equiv
+#print axioms PaperIII.Effective21.inversion_fixed_character
+#print axioms PaperIII.Effective21.euler_fixed_character
