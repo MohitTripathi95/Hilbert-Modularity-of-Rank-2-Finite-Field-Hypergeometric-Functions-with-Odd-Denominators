@@ -5,6 +5,7 @@ import PaperIII.EulerOpenPointRealization
 import Mathlib.Algebra.CharP.Frobenius
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.SetTheory.Cardinal.Finite
 
 -- Trace formulas | 1.1, 5.1
 -- Remaining manuscript obligations are listed in docs/ten-tracks.json.
@@ -999,6 +1000,153 @@ theorem actual_inert_arithmetic_fixed_fibre_card
     letI : IsEmpty {φ : A →ₐ[K] K //
         φ (xCoordinate N m s) = x ∧ fixed φ} :=
       ⟨fun φ => hg ((hfixed φ.val φ.property.1).mp φ.property.2)⟩
+    simp
+
+end
+end PaperIII.Inert51
+
+namespace PaperIII.Inert51
+open Polynomial EulerOpenPointRealization ActualEulerGeneralDeck EulerOpenFrobenius
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Assemble the verified individual geometric fibres into the entire
+fixed-point set of the actual twisted arithmetic action. The horizontal
+index consists of all geometric roots of the norm polynomial, with no
+finite-field rationality assumption on the geometric points. Finiteness
+is proved, so an infinite set cannot spuriously contribute Nat.card = 0.
+The branch conditions are kept explicit in the summand. -/
+theorem actual_inert_arithmetic_fixed_card
+    (F : Type*) [Field F] [Fintype F] (N d m : ℕ)
+    (hQ : Fintype.card F + 1 = N*d) (hN : 0 < N)
+    (hn : (N : AlgebraicClosure F) ≠ 0) (hm : m ≤ N)
+    (t : F) (ht : t ≠ 0) :
+    let K := AlgebraicClosure F
+    let s := algebraMap F K t
+    let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+    let P : K[X] := X^(Fintype.card F+1) - C s⁻¹
+    ∃ f : openRootRing N m s →ₐ[K] openRootRing N m s,
+      ∀ z : rootsOfUnity N K,
+      let S := {φ : openRootRing N m s →ₐ[K] K //
+        σ.toRingHom.comp (φ.toRingHom.comp
+          (openCoefficientMap F K N m t σ.symm)) =
+          φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z))}
+      Finite S ∧ Nat.card S =
+        ∑ x : P.rootSet K, @ite ℕ
+          ((x : K) ≠ 0 ∧ 1-(x : K) ≠ 0 ∧ 1-s*(x : K) ≠ 0 ∧
+            ((z : Kˣ) : K) = (GPRVInversionChart.eulerRatio s (x : K))^(m*d))
+          (Classical.propDecidable _) N 0 := by
+  classical
+  dsimp only
+  let K := AlgebraicClosure F
+  let s := algebraMap F K t
+  let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+  let P : K[X] := X^(Fintype.card F+1) - C s⁻¹
+  let H := P.rootSet K
+  let A := openRootRing N m s
+  obtain ⟨f,hf⟩ := actual_inert_arithmetic_fixed_fibre_card F N d m hQ hN hn hm t ht
+  refine ⟨f,?_⟩
+  intro z
+  let fixed (φ : A →ₐ[K] K) : Prop :=
+    σ.toRingHom.comp (φ.toRingHom.comp
+      (openCoefficientMap F K N m t σ.symm)) =
+        φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z))
+  let S := {φ : A →ₐ[K] K // fixed φ}
+  let V (x : K) := {φ : A →ₐ[K] K // φ (xCoordinate N m s) = x ∧ fixed φ}
+  have hP : P ≠ 0 := Polynomial.X_pow_sub_C_ne_zero (by omega) _
+  have hroot (x : K) : x ∈ H ↔ x^(Fintype.card F+1) = s⁻¹ := by
+    have heval : (aeval x) P = x^(Fintype.card F+1) - s⁻¹ := by
+      change (aeval x) (X^(Fintype.card F+1) - C s⁻¹ : K[X]) = _
+      rw [map_sub, map_pow, aeval_X, aeval_C] <;> rfl
+    change x ∈ P.rootSet K ↔ _
+    rw [Polynomial.mem_rootSet_of_ne hP, heval, sub_eq_zero]
+  have branch (φ : A →ₐ[K] K) :
+      φ (xCoordinate N m s) ≠ 0 ∧ 1-φ (xCoordinate N m s) ≠ 0 ∧
+        1-s*φ (xCoordinate N m s) ≠ 0 := by
+    have hb := (pointDataOf N m s φ).property.2
+    change (ArchiveEulerScheme.branchProduct s).eval (φ (xCoordinate N m s)) ≠ 0 at hb
+    have hb' : φ (xCoordinate N m s) * (1-φ (xCoordinate N m s)) *
+        (1-s*φ (xCoordinate N m s)) ≠ 0 := by
+      simpa only [ArchiveEulerScheme.branchProduct, Polynomial.eval_mul,
+        Polynomial.eval_sub, Polynomial.eval_one, Polynomial.eval_X,
+        Polynomial.eval_C] using hb
+    exact ⟨(mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hb').1).1,
+      (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hb').1).2, (mul_ne_zero_iff.mp hb').2⟩
+  have vfinite (x : K) : Finite (V x) := by
+    let a : K := (Manuscript16Parameters.radicand N m s).eval x
+    let Q : K[X] := X^N - C a
+    have hQ0 : Q ≠ 0 := Polynomial.X_pow_sub_C_ne_zero hN _
+    have hQr (y : K) : y ∈ Q.rootSet K ↔ y^N = a := by
+      have heval : (aeval y) Q = y^N - a := by
+        change (aeval y) (X^N - C a : K[X]) = _
+        rw [map_sub,map_pow,aeval_X,aeval_C] <;> rfl
+      rw [Polynomial.mem_rootSet_of_ne hQ0,heval,sub_eq_zero]
+    let g (v : V x) : Q.rootSet K := ⟨v.val (yCoordinate N m s), by
+      apply (hQr _).mpr
+      have hy := (pointDataOf N m s v.val).property.1
+      change v.val (yCoordinate N m s)^N =
+        (Manuscript16Parameters.radicand N m s).eval (v.val (xCoordinate N m s)) at hy
+      rw [v.property.1] at hy
+      exact hy⟩
+    apply Finite.of_injective g
+    intro v w he
+    have hy : v.val (yCoordinate N m s) = w.val (yCoordinate N m s) :=
+      congrArg (fun y : Q.rootSet K => (y : K)) he
+    have hx : v.val (xCoordinate N m s) = w.val (xCoordinate N m s) :=
+      v.property.1.trans w.property.1.symm
+    apply Subtype.ext
+    obtain ⟨a,ha⟩ := open_point_surjective N m s v.val
+    obtain ⟨b,hb⟩ := open_point_surjective N m s w.val
+    rw [← ha,← hb,open_point_x,open_point_x] at hx
+    rw [← ha,← hb,open_point_y,open_point_y] at hy
+    have hab : a = b := Subtype.ext (Prod.ext hx hy)
+    rw [← ha,← hb,hab]
+  have toH (v : S) : v.val (xCoordinate N m s) ∈ H := by
+    let x := v.val (xCoordinate N m s)
+    obtain ⟨hx,h1,h2⟩ := branch v.val
+    have hcard : Nat.card (V x) ≠ 0 :=
+      Nat.card_ne_zero.mpr ⟨⟨⟨v.val,rfl,v.property⟩⟩,vfinite x⟩
+    have good : x^(Fintype.card F+1) = s⁻¹ ∧
+        ((z : Kˣ) : K) = (GPRVInversionChart.eulerRatio s x)^(m*d) := by
+      by_contra bad
+      apply hcard
+      exact (hf x z hx h1 h2).trans (if_neg bad)
+    exact (hroot x).mpr good.1
+  let g (v : Σ x : H, V (x : K)) : S := ⟨v.2.val,v.2.property.2⟩
+  have gi : Function.Injective g := by
+    rintro ⟨x,v⟩ ⟨y,w⟩ h
+    have he : v.val = w.val := congrArg (fun a : S => a.val) h
+    have hxy : x = y := by
+      apply Subtype.ext
+      exact v.property.1.symm.trans
+        ((congrArg (fun a : A →ₐ[K] K => a (xCoordinate N m s)) he).trans w.property.1)
+    subst y
+    have hvw : v = w := Subtype.ext he
+    subst w
+    rfl
+  have gs : Function.Surjective g := by
+    intro v
+    exact ⟨⟨⟨v.val (xCoordinate N m s),toH v⟩,⟨v.val,rfl,v.property⟩⟩,rfl⟩
+  letI : ∀ x : H, Finite (V (x : K)) := fun x => vfinite x
+  letI : Finite (Σ x : H, V (x : K)) := inferInstance
+  change Finite S ∧ Nat.card S = _
+  refine ⟨Finite.of_surjective g gs,?_⟩
+  rw [← Nat.card_congr (Equiv.ofBijective g ⟨gi,gs⟩),Nat.card_sigma]
+  apply Finset.sum_congr rfl
+  intro x _
+  have hxnorm := (hroot (x : K)).mp x.property
+  by_cases hb : (x : K) ≠ 0 ∧ 1-(x : K) ≠ 0 ∧ 1-s*(x : K) ≠ 0
+  · rw [hf (x : K) z hb.1 hb.2.1 hb.2.2]
+    by_cases hz : ((z : Kˣ) : K) = (GPRVInversionChart.eulerRatio s (x : K))^(m*d)
+    · rw [if_pos ⟨hxnorm,hz⟩,if_pos ⟨hb.1,hb.2.1,hb.2.2,hz⟩]
+    · rw [if_neg (fun h => hz h.2),if_neg (fun h => hz h.2.2.2)]
+  · letI : IsEmpty (V (x : K)) := ⟨fun v => hb (by
+      have h := branch v.val
+      rw [v.property.1] at h
+      exact h)⟩
+    rw [if_neg (fun h => hb ⟨h.1,h.2.1,h.2.2.1⟩)]
     simp
 
 end
