@@ -706,3 +706,93 @@ theorem actual_inert_arithmetic_point_action
 end
 end PaperIII.Inert51
 
+namespace PaperIII.Inert51
+open Polynomial EulerOpenPointRealization ActualEulerGeneralDeck
+open EulerArithmeticFrobeniusRoot EulerOpenFrobenius
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Identify equality of actual arithmetic and deck-inversion points, not
+merely the two coordinate equations. The trace formula is still separate. -/
+theorem actual_inert_arithmetic_twisted_fixed_iff
+    (F : Type*) [Field F] [Fintype F] (N d m : ℕ)
+    (hQ : Fintype.card F + 1 = N*d) (hN : 0 < N) (hm : m ≤ N)
+    (t : F) (ht : t ≠ 0) :
+    let K := AlgebraicClosure F
+    let s := algebraMap F K t
+    let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+    ∃ f : openRootRing N m s →ₐ[K] openRootRing N m s,
+      ∀ φ : openRootRing N m s →ₐ[K] K,
+        ∃ ψ : openRootRing N m s →ₐ[K] K,
+          ψ.toRingHom = σ.toRingHom.comp
+            (φ.toRingHom.comp (openCoefficientMap F K N m t σ.symm)) ∧
+          ∀ z : rootsOfUnity N K,
+            (ψ.toRingHom = φ.toRingHom.comp
+                (f.toRingHom.comp (openDeck N m s z))) ↔
+            (φ (xCoordinate N m s) ^ (Fintype.card F + 1) = s⁻¹ ∧
+              ((z : Kˣ) : K) =
+                (GPRVInversionChart.eulerRatio s (φ (xCoordinate N m s)))^(m*d)) := by
+  dsimp only
+  let K := AlgebraicClosure F
+  let s := algebraMap F K t
+  have hs : s ≠ 0 := (map_ne_zero_iff (algebraMap F K)).2 ht
+  obtain ⟨f, hf⟩ := actual_inert_twisted_geometric_coordinate_test
+    N (Fintype.card F) d m hQ hN hm s hs
+  refine ⟨f, ?_⟩
+  intro φ
+  obtain ⟨ψ, hψ, hx, hy⟩ := actual_inert_arithmetic_point_action F N m t φ
+  refine ⟨ψ, hψ, ?_⟩
+  intro z
+  let A := openRootRing N m s
+  let D : A →ₐ[K] A :=
+    { toRingHom := openDeck N m s z
+      commutes' := by
+        intro k
+        change openDeck N m s z (algebraMap (RootRing N m s) A
+          (AdjoinRoot.of (eulerPolynomial N m s) (Polynomial.C k))) = _
+        rw [openDeck_base, rootDeck_of] <;> rfl }
+  let ω : A →ₐ[K] K := φ.comp (f.comp D)
+  have hcoord :
+      (ψ.toRingHom = ω.toRingHom) ↔
+      (ψ (xCoordinate N m s) = ω (xCoordinate N m s) ∧
+        ψ (yCoordinate N m s) / (1 - ψ (xCoordinate N m s)) =
+        ω (yCoordinate N m s) / (1 - ω (xCoordinate N m s))) := by
+    constructor
+    · intro h
+      have he := AlgHom.toRingHom_injective h
+      exact ⟨congrArg (fun a : A →ₐ[K] K => a (xCoordinate N m s)) he,
+        congrArg (fun a : A →ₐ[K] K => a (yCoordinate N m s) /
+          (1 - a (xCoordinate N m s))) he⟩
+    · rintro ⟨hx',hy'⟩
+      have hb := (pointDataOf N m s ω).property.2
+      have hb' : ω (xCoordinate N m s) *
+          (1 - ω (xCoordinate N m s)) *
+          (1 - s * ω (xCoordinate N m s)) ≠ 0 := by
+        simpa only [ArchiveEulerScheme.branchProduct, Polynomial.eval_mul,
+          Polynomial.eval_sub, Polynomial.eval_one, Polynomial.eval_X,
+          Polynomial.eval_C] using hb
+      have hnonzero : 1 - ω (xCoordinate N m s) ≠ 0 := by
+        intro h
+        apply hb'
+        rw [h,mul_zero,zero_mul]
+      rw [hx'] at hy'
+      have hraw := congrArg (fun v : K => v * (1 - ω (xCoordinate N m s))) hy'
+      rw [div_mul_cancel₀ _ hnonzero, div_mul_cancel₀ _ hnonzero] at hraw
+      obtain ⟨p,hp⟩ := open_point_surjective N m s ψ
+      obtain ⟨q,hq⟩ := open_point_surjective N m s ω
+      have he : p = q := by
+        apply Subtype.ext
+        apply Prod.ext
+        · rw [← hp, ← hq, open_point_x, open_point_x] at hx'
+          exact hx'
+        · rw [← hp, ← hq, open_point_y, open_point_y] at hraw
+          exact hraw
+      rw [← hp, ← hq, he]
+  change (ψ.toRingHom = ω.toRingHom) ↔ _
+  rw [hcoord,hx,hy]
+  exact hf φ z
+
+end
+end PaperIII.Inert51

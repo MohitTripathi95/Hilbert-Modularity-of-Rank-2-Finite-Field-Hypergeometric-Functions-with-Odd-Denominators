@@ -1995,3 +1995,6 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Terminal.quarter_terminal_nonsingular_trace_test
 #print axioms PaperIII.Inert51.actual_inert_twisted_coordinate_test
 #print axioms PaperIII.Inert51.actual_inert_twisted_geometric_coordinate_test
+
+-- Dual strict replays: 52277086888 (Track07).
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_point_action
