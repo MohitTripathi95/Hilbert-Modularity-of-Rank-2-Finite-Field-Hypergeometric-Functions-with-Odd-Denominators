@@ -10,3 +10,4 @@ import PaperIII.Track07
 #print axioms PaperIII.Inert51.inert_horizontal_geometric_iff
 #print axioms PaperIII.Inert51.actual_normalized_euler_points
 #print axioms PaperIII.Inert51.actual_inert_twisted_coordinate_test
+#print axioms PaperIII.Inert51.actual_inert_twisted_geometric_coordinate_test
