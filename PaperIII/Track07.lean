@@ -948,11 +948,14 @@ theorem actual_inert_arithmetic_fixed_fibre_card
     let P : K[X] := X^N - C a
     have hP : P ≠ 0 := Polynomial.X_pow_sub_C_ne_zero hN _
     have hroot (y : K) : y ∈ P.rootSet K ↔ y^N = a := by
-      simp only [Polynomial.mem_rootSet,hP,true_and,P,map_sub,map_pow,aeval_X,
-        aeval_C,Algebra.algebraMap_self,RingHom.id_apply,sub_eq_zero]
+      have hP' : (X^N - C a : K[X]) ≠ 0 := hP
+      have hC : (aeval y) (C a) = a := by simp
+      simp only [Polynomial.mem_rootSet,P,map_sub,map_pow,aeval_X,sub_eq_zero]
+      simp only [hP',hC,true_and]
     have hb : (ArchiveEulerScheme.branchProduct s).eval x ≠ 0 := by
       simp only [ArchiveEulerScheme.branchProduct,Polynomial.eval_mul,
         Polynomial.eval_sub,Polynomial.eval_one,Polynomial.eval_X,Polynomial.eval_C]
+      rw [Polynomial.eval_C]
       exact mul_ne_zero (mul_ne_zero hx h1) h2
     let point (y : P.rootSet K) : PointData N m s :=
       ⟨(x,(y : K)),(hroot _).mp y.property,hb⟩
