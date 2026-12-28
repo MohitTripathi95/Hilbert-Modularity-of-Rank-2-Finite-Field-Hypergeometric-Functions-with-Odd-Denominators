@@ -1992,3 +1992,4 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict replays: 52225646041 (Track09).
 #print axioms PaperIII.Terminal.quarter_terminal_no_common_squareclass
+#print axioms PaperIII.Terminal.quarter_terminal_nonsingular_trace_test

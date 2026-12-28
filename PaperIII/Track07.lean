@@ -1,4 +1,5 @@
 import PaperIII.RevisedInertFibreCount
+import PaperIII.Track06
 import PaperIII.EulerOpenPointRealization
 import Mathlib.Algebra.CharP.Frobenius
 import Mathlib.FieldTheory.Finite.Basic
@@ -411,4 +412,110 @@ noncomputable def actual_normalized_euler_points {K : Type*} [Field K]
       have h1 := p.property.2.1
       field_simp
 
+end PaperIII.Inert51
+
+namespace PaperIII.Inert51
+open EulerOpenPointRealization ActualEulerGeneralDeck RevisedModularity
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Compare the actual inverted and deck-transformed coordinate-ring point
+with its normalized Frobenius equations.  The order of pullbacks is chosen
+so that the deck map acts AFTER the inversion on points.  The two equations
+are tested over the finite field of coordinates; the subsequent geometric
+and Lefschetz trace comparison is not asserted. -/
+theorem actual_inert_twisted_coordinate_test {K : Type*} [Field K] [Fintype K]
+    (N Q d m : ℕ) (hQ : Q+1 = N*d) (hN : 0 < N) (hm : m ≤ N)
+    (t : K) (ht : t ≠ 0) :
+    ∃ f : openRootRing N m t →ₐ[K] openRootRing N m t,
+      ∀ (φ : openRootRing N m t →ₐ[K] K) (z : rootsOfUnity N K),
+        let x := φ (xCoordinate N m t)
+        let y := φ (yCoordinate N m t) / (1-x)
+        let x' := φ (f (openDeck N m t z (xCoordinate N m t)))
+        let y' := φ (f (openDeck N m t z (yCoordinate N m t))) / (1-x')
+        (x^Q = x' ∧ y^Q = y') ↔
+          (x^(Q+1) = t⁻¹ ∧ ((z : Kˣ) : K) =
+            (GPRVInversionChart.eulerRatio t x)^(m*d)) := by
+  obtain ⟨u,v,f,hu,hv,hfx,hfy⟩ :=
+    actualEulerInversionRingHom N m hN hm t ht
+  refine ⟨f,?_⟩
+  intro φ z
+  dsimp only
+  let x := φ (xCoordinate N m t)
+  let Y := φ (yCoordinate N m t)
+  let y := Y / (1-x)
+  let c : K := ((z : Kˣ) : K)
+  let X' := φ (f (openDeck N m t z (xCoordinate N m t)))
+  let Y' := φ (f (openDeck N m t z (yCoordinate N m t)))
+  change (x^Q = X' ∧ y^Q = Y'/(1-X')) ↔
+    (x^(Q+1) = t⁻¹ ∧ c = (GPRVInversionChart.eulerRatio t x)^(m*d))
+  have hp := (pointDataOf N m t φ).property
+  change Y^N = (Manuscript16Parameters.radicand N m t).eval x ∧
+    (ArchiveEulerScheme.branchProduct t).eval x ≠ 0 at hp
+  have hb : x*(1-x)*(1-t*x) ≠ 0 := by
+    simpa only [ArchiveEulerScheme.branchProduct, Polynomial.eval_mul,
+      Polynomial.eval_sub, Polynomial.eval_one, Polynomial.eval_X,
+      Polynomial.eval_C] using hp.2
+  have hx : x ≠ 0 := by
+    intro h
+    apply hb
+    simp [h]
+  have h1 : 1-x ≠ 0 := by
+    intro h
+    apply hb
+    rw [h,mul_zero,zero_mul]
+  have h2 : 1-t*x ≠ 0 := by
+    intro h
+    apply hb
+    rw [h,mul_zero]
+  have heq : Y^N = x^m*(1-x)^(N-m)*(1-t*x)^m := by
+    simpa only [Manuscript16Parameters.radicand, Polynomial.eval_mul,
+      Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_one,
+      Polynomial.eval_X, Polynomial.eval_C] using hp.1
+  have hy : y^N = (GPRVInversionChart.eulerRatio t x)^m :=
+    (GPRVInversionChart.normalized_euler_equation N m hm t x Y h1).mp heq
+  have hU : (t*x)*φ u = 1 := by
+    simpa only [map_mul,map_one,AlgHom.commutes,x] using congrArg φ hu
+  have hV : Y*φ v = 1 := by
+    simpa only [map_mul,map_one,Y] using congrArg φ hv
+  have hY : Y ≠ 0 := by
+    intro h
+    rw [h,zero_mul] at hV
+    exact zero_ne_one hV
+  have hu' : φ u = (t*x)⁻¹ := by
+    apply mul_left_cancel₀ (mul_ne_zero ht hx)
+    rw [hU,mul_inv_cancel₀ (mul_ne_zero ht hx)]
+  have hv' : φ v = Y⁻¹ := by
+    apply mul_left_cancel₀ hY
+    rw [hV,mul_inv_cancel₀ hY]
+  have hu1 : 1-φ u ≠ 0 := by
+    intro h
+    have h' : φ u = 1 := (sub_eq_zero.mp h).symm
+    rw [h',mul_one] at hU
+    exact h2 (by rw [hU,sub_self])
+  have hDx : openDeck N m t z (xCoordinate N m t) = xCoordinate N m t := by
+    rw [xCoordinate,openDeck_base,rootDeck_of]
+  have hDy : openDeck N m t z (yCoordinate N m t) =
+      algebraMap K (openRootRing N m t) c * yCoordinate N m t := by
+    rw [yCoordinate,openDeck_base,rootDeck_root,map_mul]
+    rfl
+  have hX' : X' = φ u := by
+    dsimp only [X']
+    rw [hDx,hfx]
+  have hY' : Y' = c * (((1-φ u)*(1-x))*φ v) := by
+    dsimp only [Y']
+    rw [hDy,map_mul,AlgHom.commutes,hfy,map_mul,AlgHom.commutes]
+    simp only [map_mul,map_sub,map_one,x]
+  have hnorm' : Y'/(1-X') = c*y⁻¹ := by
+    rw [hX',hY',hv']
+    dsimp only [y]
+    rw [inv_div]
+    field_simp [hu1,hY,h1] <;> ring
+  rw [hX',hu',hnorm']
+  exact inert_normalized_fixed_iff N Q d m hQ (Nat.ne_of_gt hN)
+    t x y c ht hx h1 h2 hy
+
+end
 end PaperIII.Inert51
