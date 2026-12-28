@@ -48,3 +48,4 @@ import PaperIII.Track05
 #print axioms PaperIII.Effective21.stable_action
 #print axioms PaperIII.Effective21.real_euler_representation
 #print axioms PaperIII.Effective21.faithful_label_distinct
+#print axioms PaperIII.Effective21.cyclotomic_euler_representation

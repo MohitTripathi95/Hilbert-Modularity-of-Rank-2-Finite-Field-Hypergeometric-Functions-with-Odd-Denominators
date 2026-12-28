@@ -827,3 +827,30 @@ theorem faithful_label_distinct (n : ℕ) [NeZero n] (hn : 2 < n)
     ((zeta_primitive n).dvd_of_pow_eq_one 2 hp))
 
 end PaperIII.Effective21
+
+namespace PaperIII.Effective21
+open ManuscriptFields ActualEulerGeneralDeck EulerOpenFrobenius EulerPrimitiveFrobenius
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+theorem cyclotomic_euler_representation (n : ℕ) [NeZero n] (hn : 2 < n) (r : ℕ) (hr : r ≤ n)
+    (u : ManuscriptFields.real n) (hu : u ≠ 0)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity n Qbar)] (ι : ManuscriptFields.full n →+* L) :
+    ∃ χ : rootsOfUnity n Qbar →* Lˣ, Function.Injective χ ∧
+    (∀ (z : rootsOfUnity n Qbar) (w : ManuscriptFields.full n),
+      algebraMap (ManuscriptFields.full n) Qbar w = ((z : Qbarˣ) : Qbar) → (χ z : L) = ι w) ∧
+    ∃ (P : Submodule L (CoefficientH1
+        (branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u)) ell L))
+      (ρ : Representation L (Qbar ≃ₐ[ManuscriptFields.real n] Qbar) P),
+      Nonempty (↥(EulerPrimitiveFrobenius.characterSpace
+        (branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u))
+        ell L (openDeckAut n r (algebraMap (ManuscriptFields.real n) Qbar u)) χ) ≃ₗ[L] P) ∧
+      ∀ σ (v : P), (ρ σ v).val =
+        coefficientAutH1 _ ell L (openCoefficientAut (ManuscriptFields.real n) Qbar n r u σ) v.val := by
+  obtain ⟨χ,hi,hval⟩ := faithful_deck_character Qbar (root_primitive n) ι
+  exact ⟨χ,hi,hval,real_euler_representation n r hr u hu ell L χ
+    (faithful_label_distinct n hn χ hi)⟩
+
+end PaperIII.Effective21

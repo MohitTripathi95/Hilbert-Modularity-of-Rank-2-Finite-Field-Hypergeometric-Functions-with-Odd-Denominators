@@ -1349,7 +1349,7 @@ theorem actualEulerInversionGaloisEquivariant
   let y : A := yCoordinate N m s
   obtain ⟨d,e,f,hf,hs,hdeck⟩ :=
     actualEulerInversionDeckAntiequivariant N m hN hm s
-      (map_ne_zero (algebraMap F Ω) ht)
+      (fun h => ht ((algebraMap F Ω).injective (h.trans (map_zero (algebraMap F Ω)).symm)))
   refine ⟨f,hs,hdeck,?_⟩
   intro σ
   let Cσ : A →+* A := openCoefficientMap F Ω N m t σ
@@ -1379,17 +1379,13 @@ theorem actualEulerInversionGaloisEquivariant
     change Cσ (f (algebraMap Ω A k)) = f (Cσ (algebraMap Ω A k))
     rw [AlgHom.commutes,hCk,AlgHom.commutes]
   have hvar : l X = r X := hX
-  have hp (p : Polynomial Ω) : l p = r p := by
-    induction p using Polynomial.induction_on' with
-    | add p q hp hq => simp only [map_add,hp,hq]
-    | monomial n k =>
-      simp only [Polynomial.monomial_eq_C_mul_X,map_mul,map_pow,hconst,hvar]
+  have hp : l = r := Polynomial.ringHom_ext (f := l) (g := r) hconst hvar
   change Cσ.comp f.toRingHom = f.toRingHom.comp Cσ
   apply IsLocalization.ringHom_ext (Submonoid.powers (denominator N m s))
   apply AdjoinRoot.ringHom_ext
   · apply RingHom.ext
     intro p
-    exact hp p
+    exact RingHom.congr_fun hp p
   · exact hY
 
 end
