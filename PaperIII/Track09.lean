@@ -1,5 +1,6 @@
 import PaperIII.LevelFiveCoefficientRealization
 import PaperIII.ActualEllipticCertificates
+import Mathlib.Data.Rat.Sqrt
 
 -- Terminal cases and thin sets | 1.3, 7.4, 7.5, 7.6, 7.7, 7.11, 7.12, 7.13
 -- Remaining manuscript obligations are listed in docs/ten-tracks.json.
@@ -205,4 +206,52 @@ theorem quarter_terminal_point_counts :
     decide +kernel
 
 end
+end PaperIII.Terminal
+
+namespace PaperIII.Terminal
+open WeierstrassCurve
+local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
+
+/-- For each quarter-point terminal curve, the two actual finite-field
+point counts produce Frobenius discriminants which cannot lie in the
+same rational squareclass. The link with ordinary reduction and a
+characteristic-zero CM endomorphism field is a separate obligation. -/
+theorem quarter_terminal_no_common_squareclass :
+    let D5 (μ : ZMod 5) : ℚ :=
+      (6 - (Nat.card (bcmWeierstrass μ).toAffine.Point : ℚ))^2 - 20
+    let D7 (μ : ZMod 7) : ℚ :=
+      (8 - (Nat.card (bcmWeierstrass μ).toAffine.Point : ℚ))^2 - 28
+    (¬ ∃ d u v : ℚ, D5 (1/108) = d*u^2 ∧ D7 (1/108) = d*v^2) ∧
+    (¬ ∃ d u v : ℚ, D5 (3/108) = d*u^2 ∧ D7 (3/108) = d*v^2) := by
+  dsimp only
+  obtain ⟨h1,h2,h3,h4⟩ := quarter_terminal_point_counts
+  rw [h1,h2,h3,h4]
+  have hn : ¬ IsSquare (11/27 : ℚ) := by decide +kernel
+  have aux : ¬ ∃ d u v : ℚ, (-11 : ℚ) = d*u^2 ∧ (-27 : ℚ) = d*v^2 := by
+    rintro ⟨d,u,v,hu,hv⟩
+    have hd : d ≠ 0 := by
+      intro he
+      rw [he,zero_mul] at hv
+      norm_num at hv
+    have hv0 : v ≠ 0 := by
+      intro he
+      rw [he] at hv
+      norm_num at hv
+    apply hn
+    refine ⟨u/v,?_⟩
+    calc
+      (11/27 : ℚ) = (-11)/(-27) := by norm_num
+      _ = (d*u^2)/(d*v^2) := by rw [← hu,← hv]
+      _ = (u/v)*(u/v) := by field_simp <;> ring
+  constructor
+  · intro h
+    apply aux
+    norm_num at h
+    exact h
+  · intro h
+    apply aux
+    norm_num at h
+    exact h
+
 end PaperIII.Terminal
