@@ -1994,3 +1994,4 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Terminal.quarter_terminal_no_common_squareclass
 #print axioms PaperIII.Terminal.quarter_terminal_nonsingular_trace_test
 #print axioms PaperIII.Inert51.actual_inert_twisted_coordinate_test
+#print axioms PaperIII.Inert51.actual_inert_twisted_geometric_coordinate_test

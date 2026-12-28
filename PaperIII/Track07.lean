@@ -636,3 +636,75 @@ theorem actual_inert_twisted_geometric_coordinate_test {K : Type*} [Field K]
 
 end
 end PaperIII.Inert51
+
+namespace PaperIII.Inert51
+open Polynomial EulerOpenPointRealization ActualEulerGeneralDeck
+open EulerArithmeticFrobeniusRoot EulerOpenFrobenius
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+/-- The arithmetic Frobenius action on the actual geometric points is
+conjugation by the coefficient automorphism, not postcomposition alone.
+In normalized coordinates this is the q-power map. This supplies the
+point-action comparison needed before applying a twisted trace formula. -/
+theorem actual_inert_arithmetic_point_action
+    (F : Type*) [Field F] [Fintype F] (N m : ℕ) (t : F)
+    (φ : openRootRing N m (algebraMap F (AlgebraicClosure F) t)
+      →ₐ[AlgebraicClosure F] AlgebraicClosure F) :
+    let K := AlgebraicClosure F
+    let s := algebraMap F K t
+    let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+    ∃ ψ : openRootRing N m s →ₐ[K] K,
+      ψ.toRingHom = σ.toRingHom.comp
+        (φ.toRingHom.comp (openCoefficientMap F K N m t σ.symm)) ∧
+      ψ (xCoordinate N m s) = (φ (xCoordinate N m s)) ^ Fintype.card F ∧
+      ψ (yCoordinate N m s) / (1 - ψ (xCoordinate N m s)) =
+        (φ (yCoordinate N m s) / (1 - φ (xCoordinate N m s))) ^
+          Fintype.card F := by
+  dsimp only
+  let K := AlgebraicClosure F
+  let s := algebraMap F K t
+  let A := openRootRing N m s
+  let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+  let C : A →+* A := openCoefficientMap F K N m t σ.symm
+  have hCk (k : K) : C (algebraMap K A k) = algebraMap K A (σ.symm k) := by
+    change openCoefficientMap F K N m t σ.symm
+      (algebraMap (RootRing N m s) A
+        (AdjoinRoot.of (eulerPolynomial N m s) (Polynomial.C k))) = _
+    rw [openCoefficient_base,rootCoefficient_of,Polynomial.map_C]
+    rfl
+  let ψ : A →ₐ[K] K :=
+    { toRingHom := σ.toRingHom.comp (φ.toRingHom.comp C)
+      commutes' := by
+        intro k
+        change σ (φ (C (algebraMap K A k))) = _
+        rw [hCk,AlgHom.commutes,Algebra.algebraMap_self,RingHom.id_apply]
+        exact σ.apply_symm_apply k }
+  have hCx : C (xCoordinate N m s) = xCoordinate N m s := by
+    change openCoefficientMap F K N m t σ.symm (xCoordinate N m s) = _
+    rw [xCoordinate,openCoefficient_base,rootCoefficient_of,Polynomial.map_X]
+    rfl
+  have hCy : C (yCoordinate N m s) = yCoordinate N m s := by
+    change openCoefficientMap F K N m t σ.symm (yCoordinate N m s) = _
+    rw [yCoordinate,openCoefficient_base,rootCoefficient_root]
+    rfl
+  have hx : ψ (xCoordinate N m s) = σ (φ (xCoordinate N m s)) := by
+    change σ (φ (C (xCoordinate N m s))) = _
+    rw [hCx]
+  have hy : ψ (yCoordinate N m s) = σ (φ (yCoordinate N m s)) := by
+    change σ (φ (C (yCoordinate N m s))) = _
+    rw [hCy]
+  refine ⟨ψ,rfl,?_,?_⟩
+  · rw [hx]
+    rfl
+  · rw [hx,hy]
+    calc
+      _ = σ (φ (yCoordinate N m s) / (1 - φ (xCoordinate N m s))) := by
+        rw [map_div₀,map_sub,map_one]
+      _ = _ := by rfl
+
+end
+end PaperIII.Inert51
+
