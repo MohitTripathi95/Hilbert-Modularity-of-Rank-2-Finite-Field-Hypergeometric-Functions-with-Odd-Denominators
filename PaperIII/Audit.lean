@@ -1998,3 +1998,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict replays: 52277086888 (Track07).
 #print axioms PaperIII.Inert51.actual_inert_arithmetic_point_action
+
+-- Dual strict replays: 52295167914 (Track07).
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_twisted_fixed_iff

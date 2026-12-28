@@ -1,5 +1,6 @@
 import PaperIII.RevisedInertFibreCount
 import PaperIII.Track06
+import PaperIII.Track05
 import PaperIII.EulerOpenPointRealization
 import Mathlib.Algebra.CharP.Frobenius
 import Mathlib.FieldTheory.Finite.Basic
@@ -796,6 +797,81 @@ theorem actual_inert_arithmetic_twisted_fixed_iff
   change (ψ.toRingHom = ω.toRingHom) ↔ _
   rw [hcoord,hy,hx]
   exact hf φ z
+
+end
+end PaperIII.Inert51
+
+namespace PaperIII.Inert51
+open AlgebraicGeometry CategoryTheory ActualEulerGeneralDeck
+open EulerOpenFrobenius EulerPrimitiveFrobenius EulerCharacterCohomologyAction
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+/-- At an inert residue prime the actual coefficient Frobenius and the
+actual Euler inversion each reverse the deck label. Their composite
+centralizes the deck group and has the character-projected trace on
+actual open-scheme cohomology. Finite dimensionality is explicit;
+proper comparison, Lefschetz and arithmetic normalization are separate. -/
+theorem inert_open_twisted_character_trace
+    (F : Type*) [Field F] [Fintype F] (N d m : ℕ)
+    (hQ : Fintype.card F + 1 = N*d) (hN : 0 < N) (hm : m ≤ N)
+    (t : F) (ht : t ≠ 0)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L]
+    [Algebra ℚ_[ell] L] [Fintype (rootsOfUnity N (AlgebraicClosure F))]
+    [FiniteDimensional L (CoefficientH1
+      (branchFreeScheme N m (algebraMap F (AlgebraicClosure F) t)) ell L)]
+    (χ : rootsOfUnity N (AlgebraicClosure F) →* Lˣ) :
+    let K := AlgebraicClosure F
+    let X := branchFreeScheme N m (algebraMap F K t)
+    let deck := openDeckAut N m (algebraMap F K t)
+    let b := openCoefficientAut F K N m t (geometricCoefficient F)
+    ∃ a : (Aut X)ᵐᵒᵖ, a*a = 1 ∧
+      (∀ z, deck z * a = a * deck z⁻¹) ∧
+      (∀ σ : K ≃ₐ[F] K,
+        openCoefficientAut F K N m t σ * a =
+          a * openCoefficientAut F K N m t σ) ∧
+      ∃ c : DeckCentralizer X deck,
+        (c : (Aut X)ᵐᵒᵖ) = a*b ∧
+        LinearMap.trace L (characterSpace X ell L deck χ)
+          (characterRepresentation X ell L deck χ
+            (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) c) =
+          (Fintype.card (rootsOfUnity N K) : L)⁻¹ *
+            ∑ z, (χ z : L)⁻¹ * LinearMap.trace L (CoefficientH1 X ell L)
+              ((coefficientAutH1 X ell L c).comp (deckH1 X ell L deck z)) := by
+  dsimp only
+  let K := AlgebraicClosure F
+  let X := branchFreeScheme N m (algebraMap F K t)
+  let deck := openDeckAut N m (algebraMap F K t)
+  let b := openCoefficientAut F K N m t (geometricCoefficient F)
+  obtain ⟨a, hs, ha, hcomm⟩ := Effective21.rational_euler_inversion F K N m t hN hm ht
+  have hlabel (z : rootsOfUnity N K) :
+      restrictRootsOfUnity (geometricCoefficient F).symm N z = z⁻¹ := by
+    apply mul_eq_one_iff_eq_inv.mp
+    apply Subtype.ext
+    apply Units.ext
+    change ((z : Kˣ) : K)^Fintype.card F * ((z : Kˣ) : K) = 1
+    have hz : ((z : Kˣ) : K)^N = 1 :=
+      (mem_rootsOfUnity' N (z : Kˣ)).mp z.property
+    rw [← pow_succ, hQ, pow_mul, hz, one_pow]
+  have hb (z : rootsOfUnity N K) : deck z * b = b * deck z⁻¹ := by
+    have h := Effective21.geometric_deck_transport F K N m t (geometricCoefficient F) z
+    rw [hlabel z] at h
+    exact h
+  have hc (z : rootsOfUnity N K) : deck z * (a*b) = (a*b) * deck z := by
+    calc
+      deck z * (a*b) = (deck z*a)*b := (mul_assoc _ _ _).symm
+      _ = (a*deck z⁻¹)*b := by rw [ha z]
+      _ = a*(deck z⁻¹*b) := mul_assoc _ _ _
+      _ = a*(b*deck z) := by rw [hb z⁻¹, inv_inv]
+      _ = (a*b)*deck z := (mul_assoc _ _ _).symm
+  let c : DeckCentralizer X deck := ⟨a*b, Subgroup.mem_centralizer_iff.mpr (by
+    rintro _ ⟨z,rfl⟩
+    exact hc z)⟩
+  refine ⟨a,hs,ha,hcomm,c,rfl,?_⟩
+  exact character_representation_trace X ell L deck χ
+    (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) c
 
 end
 end PaperIII.Inert51
