@@ -47,3 +47,4 @@ import PaperIII.Track05
 #print axioms PaperIII.Effective21.unsplit_galois_hom
 #print axioms PaperIII.Effective21.stable_action
 #print axioms PaperIII.Effective21.real_euler_representation
+#print axioms PaperIII.Effective21.faithful_label_distinct

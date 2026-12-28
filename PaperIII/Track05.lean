@@ -804,3 +804,26 @@ theorem real_euler_representation (n : ℕ) [NeZero n] (r : ℕ) (hr : r ≤ n)
 
 end
 end PaperIII.Effective21
+
+namespace PaperIII.Effective21
+open ManuscriptFields
+set_option maxHeartbeats 3000000
+
+-- A faithful deck label and its inverse really are distinct in the
+-- manuscript range. The primitive generator has order strictly above two.
+theorem faithful_label_distinct (n : ℕ) [NeZero n] (hn : 2 < n)
+    {L : Type*} [Field L] (χ : rootsOfUnity n Qbar →* Lˣ)
+    (hi : Function.Injective χ) : χ ≠ χ⁻¹ := by
+  intro he
+  let z := rootsOfUnity.mkOfPowEq (ManuscriptFields.zeta n) (zeta_primitive n).pow_eq_one
+  have h : χ z = (χ z)⁻¹ := DFunLike.congr_fun he z
+  have hz : z = z⁻¹ := hi (h.trans (map_inv χ z).symm)
+  have hsq : z ^ 2 = 1 := by rw [pow_two]; exact mul_eq_one_iff_eq_inv.mpr hz
+  have hp : (ManuscriptFields.zeta n) ^ 2 = 1 := by
+    change ((z : Qbarˣ) : Qbar) ^ 2 = 1
+    rw [← Units.val_pow_eq_pow_val]
+    exact congrArg (fun w : rootsOfUnity n Qbar => ((w : Qbarˣ) : Qbar)) hsq
+  exact (Nat.not_le.mpr hn) (Nat.le_of_dvd (by decide : 0 < 2)
+    ((zeta_primitive n).dvd_of_pow_eq_one 2 hp))
+
+end PaperIII.Effective21

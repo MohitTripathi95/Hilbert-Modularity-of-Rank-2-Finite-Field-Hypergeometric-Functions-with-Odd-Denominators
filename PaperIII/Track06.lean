@@ -1309,6 +1309,25 @@ set_option maxHeartbeats 6000000
 set_option synthInstance.maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 
+private theorem inversion_commutes_coordinates {K A : Type*} [Field K] [CommRing A]
+    [Algebra K A] (C : A →+* A) (T x y d e : A) (f : A →ₐ[K] A)
+    (hf : InversionCoordinateIdentities T x y d e (f x) (f y))
+    (hT : C T = T) (hx : C x = x) (hy : C y = y) :
+    C (f x) = f (C x) ∧ C (f y) = f (C y) := by
+  obtain ⟨hd,he,hfx,hfy⟩ := hf
+  have inv_fixed (b c : A) (hbc : b*c = 1) (hb : C b = b) : C c = c := by
+    have hh := congrArg C hbc
+    rw [map_mul,hb,map_one] at hh
+    calc
+      C c = C c * (b*c) := by rw [hbc,mul_one]
+      _ = (b*C c)*c := by ring
+      _ = c := by rw [hh,one_mul]
+  have hd' := inv_fixed _ _ hd (by rw [map_mul,hT,hx])
+  have he' := inv_fixed _ _ he hy
+  constructor
+  · rw [hx,hfx,hd']
+  · rw [hy,hfy,map_mul,map_mul,map_sub,map_sub,map_one,hd',hx,he']
+
 /-- The actual Euler inversion over an extended coefficient field commutes
 with every coefficient automorphism fixing the parameter's base field.
 The same involution also reverses the actual deck action. -/
@@ -1337,9 +1356,11 @@ theorem actualEulerInversionGaloisEquivariant
   have hCx : Cσ x = x := by
     change openCoefficientMap F Ω N m t σ (xCoordinate N m s) = _
     rw [xCoordinate,openCoefficient_base,rootCoefficient_of,Polynomial.map_X]
+    rfl
   have hCy : Cσ y = y := by
     change openCoefficientMap F Ω N m t σ (yCoordinate N m s) = _
     rw [yCoordinate,openCoefficient_base,rootCoefficient_root]
+    rfl
   have hCk (k : Ω) : Cσ (algebraMap Ω A k) = algebraMap Ω A (σ k) := by
     change openCoefficientMap F Ω N m t σ
       (algebraMap (RootRing N m s) A (AdjoinRoot.of (eulerPolynomial N m s) (Polynomial.C k))) = _
@@ -1349,34 +1370,16 @@ theorem actualEulerInversionGaloisEquivariant
     rw [hCk]
     congr 1
     exact σ.commutes t
-  rcases hf with ⟨hd,he,hx,hy⟩
-  have hCd0 : (algebraMap Ω A s*x)*Cσ d = 1 := by
-    simpa only [map_mul,map_one,hCs,hCx] using congrArg Cσ hd
-  have hCd : Cσ d = d := by
-    calc
-      Cσ d = ((algebraMap Ω A s*x)*d)*Cσ d := by rw [hd,one_mul]
-      _ = d*((algebraMap Ω A s*x)*Cσ d) := by ring
-      _ = d := by rw [hCd0,mul_one]
-  have hCe0 : y*Cσ e = 1 := by
-    simpa only [map_mul,map_one,hCy] using congrArg Cσ he
-  have hCe : Cσ e = e := by
-    calc
-      Cσ e = (y*e)*Cσ e := by rw [he,one_mul]
-      _ = e*(y*Cσ e) := by ring
-      _ = e := by rw [hCe0,mul_one]
-  have hX : Cσ (f x) = f (Cσ x) := by
-    simp only [hx,hCd,hCx]
-  have hY : Cσ (f y) = f (Cσ y) := by
-    simp only [hy,map_mul,map_sub,map_one,hCd,hCx,hCe,hCy]
-  let P : Ω[X] →+* A :=
+  obtain ⟨hX,hY⟩ := inversion_commutes_coordinates Cσ (algebraMap Ω A s) x y d e f hf hCs hCx hCy
+  let P : Polynomial Ω →+* A :=
     (algebraMap (RootRing N m s) A).comp (AdjoinRoot.of (eulerPolynomial N m s))
   let l := (Cσ.comp f.toRingHom).comp P
   let r := (f.toRingHom.comp Cσ).comp P
   have hconst (k : Ω) : l (Polynomial.C k) = r (Polynomial.C k) := by
     change Cσ (f (algebraMap Ω A k)) = f (Cσ (algebraMap Ω A k))
-    simp only [AlgHom.commutes,hCk]
+    rw [AlgHom.commutes,hCk,AlgHom.commutes]
   have hvar : l X = r X := hX
-  have hp (p : Ω[X]) : l p = r p := by
+  have hp (p : Polynomial Ω) : l p = r p := by
     induction p using Polynomial.induction_on' with
     | add p q hp hq => simp only [map_add,hp,hq]
     | monomial n k =>
