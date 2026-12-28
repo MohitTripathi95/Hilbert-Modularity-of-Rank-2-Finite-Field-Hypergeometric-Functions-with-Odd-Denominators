@@ -8,3 +8,4 @@ import PaperIII.Track07
 #print axioms PaperIII.Inert51.inert_geometric_projected_sum
 #print axioms PaperIII.Inert51.inert_horizontal_card
 #print axioms PaperIII.Inert51.inert_horizontal_geometric_iff
+#print axioms PaperIII.Inert51.actual_normalized_euler_points

@@ -1,4 +1,5 @@
 import PaperIII.RevisedInertFibreCount
+import PaperIII.EulerOpenPointRealization
 import Mathlib.Algebra.CharP.Frobenius
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Algebra.Ring.GeomSum
@@ -325,5 +326,89 @@ theorem inert_horizontal_geometric_iff {F E : Type*} [Field F] [Fintype F]
   · rintro ⟨u, ⟨hu, hux⟩, _⟩
     have hnorm : u^(q+1) = t⁻¹ := by simpa [inertHorizontal] using hu
     rw [← hux, ← map_pow, hnorm]
+
+end PaperIII.Inert51
+
+namespace PaperIII.Inert51
+open EulerOpenPointRealization ActualEulerGeneralDeck
+
+/-- Field-valued points of the normalized Euler chart, with the three
+branch factors explicitly invertible. The field can be the algebraic
+closure of the quadratic residue field, not only a finite field. -/
+def NormalizedEulerPointData {K : Type*} [Field K] (N m : ℕ) (t : K) :=
+  {xy : K × K // xy.1 ≠ 0 ∧ 1 - xy.1 ≠ 0 ∧ 1 - t * xy.1 ≠ 0 ∧
+    xy.2^N = (GPRVInversionChart.eulerRatio t xy.1)^m}
+
+/-- The normalized point coordinates used in the inert norm-fibre count
+parametrize the actual localized Euler coordinate-ring points bijectively.
+This removes a chart-identification hypothesis; compatibility with the
+twisted scheme Frobenius and the Lefschetz comparison are separate. -/
+noncomputable def actual_normalized_euler_points {K : Type*} [Field K]
+    (N m : ℕ) (hm : m ≤ N) (t : K) :
+    (openRootRing N m t →ₐ[K] K) ≃ NormalizedEulerPointData N m t := by
+  refine (pointEquiv N m t).symm.trans ?_
+  refine { toFun := ?_, invFun := ?_, left_inv := ?_, right_inv := ?_ }
+  · intro p
+    have hb : p.1.1 * (1 - p.1.1) * (1 - t * p.1.1) ≠ 0 := by
+      simpa only [ArchiveEulerScheme.branchProduct, Polynomial.eval_mul,
+        Polynomial.eval_sub, Polynomial.eval_one, Polynomial.eval_X,
+        Polynomial.eval_C] using p.property.2
+    have hx : p.1.1 ≠ 0 := by
+      intro h
+      apply hb
+      simp [h]
+    have h1 : 1 - p.1.1 ≠ 0 := by
+      intro h
+      apply hb
+      rw [h, mul_zero, zero_mul]
+    have h2 : 1 - t * p.1.1 ≠ 0 := by
+      intro h
+      apply hb
+      rw [h, mul_zero]
+    have he : p.1.2^N =
+        p.1.1^m * (1 - p.1.1)^(N-m) * (1 - t*p.1.1)^m := by
+      simpa only [Manuscript16Parameters.radicand, Polynomial.eval_mul,
+        Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_one,
+        Polynomial.eval_X, Polynomial.eval_C] using p.property.1
+    exact ⟨(p.1.1, p.1.2 / (1 - p.1.1)), hx, h1, h2,
+      (GPRVInversionChart.normalized_euler_equation N m hm t
+        p.1.1 p.1.2 h1).mp he⟩
+  · intro p
+    have h1 := p.property.2.1
+    have hy : (p.1.2 * (1 - p.1.1)) / (1 - p.1.1) = p.1.2 := by
+      field_simp
+    have he := (GPRVInversionChart.normalized_euler_equation N m hm t
+      p.1.1 (p.1.2 * (1 - p.1.1)) h1).mpr (by
+        rw [hy]
+        exact p.property.2.2.2)
+    refine ⟨(p.1.1, p.1.2 * (1 - p.1.1)), ?_, ?_⟩
+    · simpa only [Manuscript16Parameters.radicand, Polynomial.eval_mul,
+        Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_one,
+        Polynomial.eval_X, Polynomial.eval_C] using he
+    · simpa only [ArchiveEulerScheme.branchProduct, Polynomial.eval_mul,
+        Polynomial.eval_sub, Polynomial.eval_one, Polynomial.eval_X,
+        Polynomial.eval_C] using
+          mul_ne_zero (mul_ne_zero p.property.1 h1) p.property.2.2.1
+  · intro p
+    apply Subtype.ext
+    apply Prod.ext
+    · rfl
+    · change p.1.2 / (1 - p.1.1) * (1 - p.1.1) = p.1.2
+      have hb : p.1.1 * (1 - p.1.1) * (1 - t * p.1.1) ≠ 0 := by
+        simpa only [ArchiveEulerScheme.branchProduct, Polynomial.eval_mul,
+          Polynomial.eval_sub, Polynomial.eval_one, Polynomial.eval_X,
+          Polynomial.eval_C] using p.property.2
+      have h1 : 1 - p.1.1 ≠ 0 := by
+        intro h
+        apply hb
+        rw [h, mul_zero, zero_mul]
+      exact div_mul_cancel₀ _ h1
+  · intro p
+    apply Subtype.ext
+    apply Prod.ext
+    · rfl
+    · change (p.1.2 * (1 - p.1.1)) / (1 - p.1.1) = p.1.2
+      have h1 := p.property.2.1
+      field_simp
 
 end PaperIII.Inert51
