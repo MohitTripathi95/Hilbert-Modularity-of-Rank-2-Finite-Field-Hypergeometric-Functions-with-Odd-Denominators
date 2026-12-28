@@ -737,7 +737,10 @@ theorem actual_inert_arithmetic_twisted_fixed_iff
   dsimp only
   let K := AlgebraicClosure F
   let s := algebraMap F K t
-  have hs : s ≠ 0 := (map_ne_zero_iff (algebraMap F K)).2 ht
+  have hs : s ≠ 0 := by
+    intro h
+    apply ht
+    exact (algebraMap F K).injective (h.trans (map_zero (algebraMap F K)).symm)
   obtain ⟨f, hf⟩ := actual_inert_twisted_geometric_coordinate_test
     N (Fintype.card F) d m hQ hN hm s hs
   refine ⟨f, ?_⟩
@@ -761,12 +764,12 @@ theorem actual_inert_arithmetic_twisted_fixed_iff
         ω (yCoordinate N m s) / (1 - ω (xCoordinate N m s))) := by
     constructor
     · intro h
-      have he := AlgHom.toRingHom_injective h
-      exact ⟨congrArg (fun a : A →ₐ[K] K => a (xCoordinate N m s)) he,
-        congrArg (fun a : A →ₐ[K] K => a (yCoordinate N m s) /
-          (1 - a (xCoordinate N m s))) he⟩
+      exact ⟨congrArg (fun a : A →+* K => a (xCoordinate N m s)) h,
+        congrArg (fun a : A →+* K => a (yCoordinate N m s) /
+          (1 - a (xCoordinate N m s))) h⟩
     · rintro ⟨hx',hy'⟩
       have hb := (pointDataOf N m s ω).property.2
+      change (ArchiveEulerScheme.branchProduct s).eval (ω (xCoordinate N m s)) ≠ 0 at hb
       have hb' : ω (xCoordinate N m s) *
           (1 - ω (xCoordinate N m s)) *
           (1 - s * ω (xCoordinate N m s)) ≠ 0 := by
@@ -791,7 +794,7 @@ theorem actual_inert_arithmetic_twisted_fixed_iff
           exact hraw
       rw [← hp, ← hq, he]
   change (ψ.toRingHom = ω.toRingHom) ↔ _
-  rw [hcoord,hx,hy]
+  rw [hcoord,hy,hx]
   exact hf φ z
 
 end
