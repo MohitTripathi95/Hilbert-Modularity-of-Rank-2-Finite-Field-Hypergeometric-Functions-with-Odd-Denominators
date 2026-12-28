@@ -30,3 +30,12 @@ import PaperIII.Track03
 #print axioms PaperIII.RankOne23.open_kernel_away
 #print axioms PaperIII.RankOne23.class_map_of_divisor
 #print axioms PaperIII.RankOne23.hecke_of_idelic_divisor
+#print axioms PaperIII.RankOne23.idele_order
+#print axioms PaperIII.RankOne23.idele_order_cofinite
+#print axioms PaperIII.RankOne23.idele_order_mul
+#print axioms PaperIII.RankOne23.idele_factor
+#print axioms PaperIII.RankOne23.idele_factor_finite
+#print axioms PaperIII.RankOne23.idele_divisor
+#print axioms PaperIII.RankOne23.idele_divisor_principal
+#print axioms PaperIII.RankOne23.idele_divisor_kernel
+#print axioms PaperIII.RankOne23.hecke_of_local_approximation

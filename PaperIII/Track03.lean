@@ -649,3 +649,127 @@ theorem hecke_of_idelic_divisor {G L V : Type*}
 
 end
 end PaperIII.RankOne23
+
+namespace PaperIII.RankOne23
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
+open scoped nonZeroDivisors
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+variable {F : Type*} [Field F] [NumberField F]
+
+-- The multiplicative valuation of a uniformizer is exp (-1).
+def idele_order (x : IdeleGroup (𝓞 F) F) (v : HeightOneSpectrum (𝓞 F)) : ℤ :=
+  -WithZero.log (Valued.v (x.val.2 v))
+
+theorem idele_order_cofinite (x : IdeleGroup (𝓞 F) F) :
+    ∀ᶠ v in Filter.cofinite, idele_order x v = 0 := by
+  filter_upwards [(AdeleRing.isUnit_iff.mp x.isUnit).2.2] with v hv
+  rw [idele_order,hv,WithZero.log_one,neg_zero]
+
+theorem idele_order_mul (x y : IdeleGroup (𝓞 F) F) (v : HeightOneSpectrum (𝓞 F)) :
+    idele_order (x*y) v = idele_order x v + idele_order y v := by
+  have hn (z : IdeleGroup (𝓞 F) F) : Valued.v (z.val.2 v) ≠ 0 :=
+    (Valuation.ne_zero_iff _).mpr ((AdeleRing.isUnit_iff.mp z.isUnit).2.1 v)
+  change -WithZero.log (Valued.v (x.val.2 v * y.val.2 v)) = _
+  rw [map_mul,WithZero.log_mul (hn x) (hn y)]
+  unfold idele_order
+  abel
+
+def idele_factor (x : IdeleGroup (𝓞 F) F) (v : HeightOneSpectrum (𝓞 F)) :
+    FractionalIdeal (𝓞 F)⁰ F :=
+  (v.asIdeal : FractionalIdeal (𝓞 F)⁰ F) ^ idele_order x v
+
+theorem idele_factor_finite (x : IdeleGroup (𝓞 F) F) :
+    Function.HasFiniteMulSupport (idele_factor x) := by
+  have h : ∀ᶠ v in Filter.cofinite, idele_factor x v = 1 := by
+    filter_upwards [idele_order_cofinite x] with v hv
+    rw [idele_factor,hv,zpow_zero]
+  exact h
+
+def idele_divisor (F : Type*) [Field F] [NumberField F] :
+    IdeleGroup (𝓞 F) F →* (FractionalIdeal (𝓞 F)⁰ F)ˣ where
+  toFun x := Units.mk0 (∏ᶠ v, idele_factor x v)
+    (finprod_ne_zero (fun v => zpow_ne_zero _ (FractionalIdeal.coeIdeal_ne_zero.mpr v.ne_bot)))
+  map_one' := by
+    apply Units.ext
+    change (∏ᶠ v, idele_factor (1 : IdeleGroup (𝓞 F) F) v) = 1
+    have he (v : HeightOneSpectrum (𝓞 F)) :
+        idele_order (1 : IdeleGroup (𝓞 F) F) v = 0 := by
+      change -WithZero.log (Valued.v (1 : v.adicCompletion F)) = 0
+      rw [map_one,WithZero.log_one,neg_zero]
+    simp [idele_factor,he]
+  map_mul' x y := by
+    apply Units.ext
+    change (∏ᶠ v, idele_factor (x*y) v) = (∏ᶠ v, idele_factor x v) * (∏ᶠ v, idele_factor y v)
+    rw [← finprod_mul_distrib (idele_factor_finite x) (idele_factor_finite y)]
+    apply finprod_congr
+    intro v
+    have hv : (v.asIdeal : FractionalIdeal (𝓞 F)⁰ F) ≠ 0 :=
+      FractionalIdeal.coeIdeal_ne_zero.mpr v.ne_bot
+    simp only [idele_factor,idele_order_mul,zpow_add₀ hv]
+
+theorem idele_divisor_principal (u : Fˣ) :
+    idele_divisor F (IdeleGroup.unitEmbedding (𝓞 F) F u) = toPrincipalIdeal (𝓞 F) F u := by
+  apply Units.ext
+  rw [coe_toPrincipalIdeal]
+  obtain ⟨n,d,hnd⟩ := IsLocalization.exists_mk'_eq (𝓞 F)⁰ (u : F)
+  have hn : n ≠ 0 := by
+    intro he
+    apply u.ne_zero
+    rw [← hnd,he,IsFractionRing.mk'_eq_div,map_zero,zero_div]
+  have hd : (d : 𝓞 F) ≠ 0 := nonZeroDivisors.ne_zero d.property
+  change (∏ᶠ v, idele_factor (IdeleGroup.unitEmbedding (𝓞 F) F u) v) =
+    FractionalIdeal.spanSingleton (𝓞 F)⁰ (u : F)
+  refine Eq.trans ?_ ((FractionalIdeal.finprod_heightOneSpectrum_factorization_principal_fraction
+    (K := F) hn d).trans (congrArg (FractionalIdeal.spanSingleton (𝓞 F)⁰) hnd))
+  apply finprod_congr
+  intro v
+  unfold idele_factor
+  apply congrArg (fun n : ℤ => (v.asIdeal : FractionalIdeal (𝓞 F)⁰ F)^n)
+  have hv : idele_order (IdeleGroup.unitEmbedding (𝓞 F) F u) v =
+      -WithZero.log (v.valuation F (u : F)) := by
+    change -WithZero.log (Valued.v ((u : F) : v.adicCompletion F)) = _
+    rw [valuedAdicCompletion_eq_valuation']
+  rw [hv,← hnd,valuation_of_mk',intValuation_if_neg _ hn,intValuation_if_neg _ hd,
+    ← WithZero.exp_sub,WithZero.log_exp]
+  abel
+
+theorem idele_divisor_kernel (x : IdeleGroup (𝓞 F) F) :
+    idele_divisor F x = 1 ↔ ∀ v : HeightOneSpectrum (𝓞 F), Valued.v (x.val.2 v) = 1 := by
+  constructor
+  · intro hx v
+    have he : (∏ᶠ w, idele_factor x w) = 1 :=
+      congrArg (fun z : (FractionalIdeal (𝓞 F)⁰ F)ˣ => z.val) hx
+    have hc : FractionalIdeal.count F v (∏ᶠ w, idele_factor x w) = idele_order x v :=
+      FractionalIdeal.count_finprod F v (idele_order x) (idele_order_cofinite x)
+    rw [he,FractionalIdeal.count_one] at hc
+    have hz : WithZero.log (Valued.v (x.val.2 v)) = 0 := neg_eq_zero.mp hc.symm
+    have hn : Valued.v (x.val.2 v) ≠ 0 :=
+      (Valuation.ne_zero_iff _).mpr ((AdeleRing.isUnit_iff.mp x.isUnit).2.1 v)
+    rw [← WithZero.exp_log hn,hz,WithZero.exp_zero]
+  · intro hx
+    apply Units.ext
+    change (∏ᶠ w, idele_factor x w) = 1
+    simp [idele_factor,idele_order,hx]
+
+theorem hecke_of_local_approximation {G L V : Type*}
+    [Group G] [Field L] [CharZero L] [TopologicalSpace L] [T2Space L] [IsTopologicalRing L]
+    (recip : IdeleClassGroup (𝓞 F) F →* G) (χ : G →* Lˣ)
+    (hχ : Continuous (χ.comp recip))
+    (U : V → Subgroup (IdeleClassGroup (𝓞 F) F)) (S : Finset V)
+    (hu : ∀ y : IdeleGroup (𝓞 F) F, (∀ v : HeightOneSpectrum (𝓞 F), Valued.v (y.val.2 v) = 1) → QuotientGroup.mk' (IdeleGroup.principalSubgroup (𝓞 F) F) y ∈
+      closure ((⨆ v, U v : Subgroup (IdeleClassGroup (𝓞 F) F)) : Set (IdeleClassGroup (𝓞 F) F)))
+    (hun : ∀ v ∉ S, U v ≤ (χ.comp recip).ker)
+    (hram : ∀ v ∈ S, IsCompact (Set.univ : Set (U v)) ∧
+      IsOpen (((χ.comp recip).comp (U v).subtype).ker : Set (U v))) :
+    ∃ (η : IdeleClassGroup (𝓞 F) F →* ℂˣ) (ι : algebraicClosure ℚ L →ₐ[ℚ] ℂ),
+      Continuous η ∧ IsOfFinOrder η ∧
+      ∀ x, ∃ a : algebraicClosure ℚ L, (a : L) = (χ (recip x) : L) ∧ ι a = (η x : ℂ) := by
+  exact hecke_of_idelic_divisor recip χ hχ (idele_divisor F) idele_divisor_principal U S
+    (fun y hy => hu y ((idele_divisor_kernel y).mp hy)) hun hram
+
+end
+end PaperIII.RankOne23

@@ -605,8 +605,10 @@ theorem inversion_fixed_character {X : Scheme}
   have swap (ψ : D →* Lˣ) (v : CoefficientH1 X ell L)
       (hv : v ∈ EulerPrimitiveFrobenius.characterSpace X ell L deck ψ) :
       A v ∈ EulerPrimitiveFrobenius.characterSpace X ell L deck ψ⁻¹ := by
-    let τ : D →* D := { toFun := fun z => z⁻¹, map_one' := inv_one,
-      map_mul' := fun x y => by rw [mul_inv_rev,mul_comm] }
+    let τ : D →* D :=
+      { toFun := fun z => z⁻¹
+        map_one' := inv_one
+        map_mul' := fun x y => by rw [mul_inv_rev,mul_comm] }
     have hτ : ψ.comp τ = ψ⁻¹ := by
       apply MonoidHom.ext
       intro z
@@ -646,6 +648,159 @@ theorem euler_fixed_character {K : Type*} [Field K]
   obtain ⟨a,hs,ha⟩ := inversion_on_scheme N m hN hm t ht
   exact ⟨a,hs,ha,inversion_fixed_character ell L _ χ a hs ha
     (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) hne⟩
+
+end
+end PaperIII.Effective21
+
+namespace PaperIII.Effective21
+open AlgebraicGeometry CategoryTheory ActualEulerGeneralDeck EulerArithmeticFrobeniusRoot
+open EulerOpenFrobenius EulerPrimitiveFrobenius EulerOpenPointRealization RevisedModularity
+noncomputable section
+set_option maxHeartbeats 7000000
+set_option synthInstance.maxHeartbeats 1500000
+set_option backward.isDefEq.respectTransparency false
+
+variable (F Ω : Type*) [Field F] [Field Ω] [Algebra F Ω] (N m : ℕ) (t : F)
+
+theorem rational_euler_inversion (hN : 0 < N) (hm : m ≤ N) (ht : t ≠ 0) :
+    ∃ a : (Aut (branchFreeScheme N m (algebraMap F Ω t)))ᵐᵒᵖ, a*a = 1 ∧
+      (∀ z, openDeckAut N m (algebraMap F Ω t) z * a =
+        a * openDeckAut N m (algebraMap F Ω t) z⁻¹) ∧
+      ∀ σ, openCoefficientAut F Ω N m t σ * a = a * openCoefficientAut F Ω N m t σ := by
+  let u := algebraMap F Ω t
+  obtain ⟨f,hs,hd,hcomm⟩ := actualEulerInversionGaloisEquivariant F Ω N m hN hm t ht
+  have hsq : f.toRingHom.comp f.toRingHom = RingHom.id _ := congrArg AlgHom.toRingHom hs
+  have h : Spec.map (CommRingCat.ofHom f.toRingHom) ≫
+      Spec.map (CommRingCat.ofHom f.toRingHom) = 𝟙 _ := by
+    rw [spec_comp,hsq]
+    exact Spec.map_id _
+  let a : (Aut (branchFreeScheme N m u))ᵐᵒᵖ := MulOpposite.op (CategoryTheory.Aut.of
+    { hom := Spec.map (CommRingCat.ofHom f.toRingHom)
+      inv := Spec.map (CommRingCat.ofHom f.toRingHom)
+      hom_inv_id := h
+      inv_hom_id := h })
+  refine ⟨a,?_,?_,?_⟩
+  · apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
+    apply Iso.ext
+    exact h
+  · intro z
+    apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
+    apply Iso.ext
+    change Spec.map (CommRingCat.ofHom (openDeck N m u z)) ≫ Spec.map (CommRingCat.ofHom f.toRingHom) =
+      Spec.map (CommRingCat.ofHom f.toRingHom) ≫ Spec.map (CommRingCat.ofHom (openDeck N m u z⁻¹))
+    rw [spec_comp,spec_comp,hd z]
+  · intro σ
+    apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
+    apply Iso.ext
+    change Spec.map (CommRingCat.ofHom (openCoefficientMap F Ω N m t σ)) ≫
+        Spec.map (CommRingCat.ofHom f.toRingHom) =
+      Spec.map (CommRingCat.ofHom f.toRingHom) ≫
+        Spec.map (CommRingCat.ofHom (openCoefficientMap F Ω N m t σ))
+    rw [spec_comp,spec_comp,hcomm σ]
+
+open ManuscriptFields
+
+-- A stable subspace in actual geometric H¹, with dimension equal to the
+-- chosen character space. Identifying the effective motive requires comparison.
+theorem real_euler_stable_summand (n : ℕ) [NeZero n] (r : ℕ) (hr : r ≤ n)
+    (u : ManuscriptFields.real n) (hu : u ≠ 0)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity n Qbar)] (χ : rootsOfUnity n Qbar →* Lˣ) (hne : χ ≠ χ⁻¹) :
+    ∃ P : Submodule L (CoefficientH1
+        (branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u)) ell L),
+      Nonempty (↥(EulerPrimitiveFrobenius.characterSpace
+        (branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u))
+        ell L (openDeckAut n r (algebraMap (ManuscriptFields.real n) Qbar u)) χ) ≃ₗ[L] P) ∧
+      ∀ (σ : Qbar ≃ₐ[ManuscriptFields.real n] Qbar) v, v ∈ P →
+        coefficientAutH1 _ ell L (openCoefficientAut (ManuscriptFields.real n) Qbar n r u σ) v ∈ P := by
+  obtain ⟨a,hs,ha,hσ⟩ := rational_euler_inversion (ManuscriptFields.real n) Qbar n r u
+    (NeZero.pos n) hr hu
+  let X := branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u)
+  let deck := openDeckAut n r (algebraMap (ManuscriptFields.real n) Qbar u)
+  let U := EulerPrimitiveFrobenius.characterSpace X ell L deck χ
+  let W := EulerPrimitiveFrobenius.characterSpace X ell L deck χ⁻¹
+  let A := coefficientAutH1 X ell L a
+  refine ⟨(U ⊔ W) ⊓ LinearMap.ker (A - LinearMap.id),
+    inversion_fixed_character ell L deck χ a hs ha (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) hne,?_⟩
+  intro σ v hv
+  let b := openCoefficientAut (ManuscriptFields.real n) Qbar n r u σ
+  let B := coefficientAutH1 X ell L b
+  have hc : B * A = A * B := by
+    unfold B A b
+    rw [← map_mul,← map_mul,hσ]
+  constructor
+  · obtain ⟨x,hx,y,hy,hxy⟩ := Submodule.mem_sup.mp hv.1
+    have h₁ : B x ∈ U ⊔ W := real_euler_action n r u σ ell L χ x hx
+    have h₂ : B y ∈ W ⊔ U := by
+      have h := real_euler_action n r u σ ell L χ⁻¹ y hy
+      rw [inv_inv] at h
+      exact h
+    rw [sup_comm] at h₂
+    change B v ∈ U ⊔ W
+    rw [← hxy,map_add]
+    exact (U ⊔ W).add_mem h₁ h₂
+  · have he : A v - v = 0 := hv.2
+    change A (B v) - B v = 0
+    apply sub_eq_zero.mpr
+    have h : A (B v) = B (A v) :=
+      congrArg (fun T : Module.End L (CoefficientH1 X ell L) => T v) hc.symm
+    rw [h,sub_eq_zero.mp he]
+
+def unsplit_galois_hom :
+    (Ω ≃ₐ[F] Ω) →* (Aut (branchFreeScheme N m (algebraMap F Ω t)))ᵐᵒᵖ := by
+  let f := openCoefficientAut F Ω N m t
+  have hm (σ τ : Ω ≃ₐ[F] Ω) : f (σ*τ) = f σ * f τ := by
+    apply MulOpposite.unop_injective
+    apply CategoryTheory.Aut.ext
+    apply Iso.ext
+    change Spec.map (CommRingCat.ofHom (openCoefficientMap F Ω N m t (σ*τ))) =
+      Spec.map (CommRingCat.ofHom (openCoefficientMap F Ω N m t σ)) ≫
+        Spec.map (CommRingCat.ofHom (openCoefficientMap F Ω N m t τ))
+    rw [spec_comp,open_galois_mul]
+  exact { toFun := f, map_mul' := hm, map_one' := by
+            have h : f 1 * f 1 = f 1 * 1 := by rw [← hm,one_mul,mul_one]
+            exact mul_left_cancel h }
+
+theorem stable_action {L V G : Type*} [Field L] [AddCommGroup V] [Module L V] [Group G]
+    (ρ : Representation L G V) (P : Submodule L V)
+    (h : ∀ g v, v ∈ P → ρ g v ∈ P) :
+    ∃ τ : Representation L G P, ∀ g (v : P), (τ g v : V) = ρ g v.val := by
+  let B (g : G) : P →ₗ[L] P :=
+    ((ρ g).comp P.subtype).codRestrict P (fun v => h g v.val v.property)
+  have ho : B 1 = 1 := by
+    apply LinearMap.ext
+    intro v
+    apply Subtype.ext
+    change ρ 1 v.val = v.val
+    rw [map_one] <;> rfl
+  have hm (g k : G) : B (g*k) = B g * B k := by
+    apply LinearMap.ext
+    intro v
+    apply Subtype.ext
+    change ρ (g*k) v.val = ρ g (ρ k v.val)
+    rw [map_mul] <;> rfl
+  exact ⟨{ toFun := B, map_one' := ho, map_mul' := hm },fun _ _ => rfl⟩
+
+theorem real_euler_representation (n : ℕ) [NeZero n] (r : ℕ) (hr : r ≤ n)
+    (u : ManuscriptFields.real n) (hu : u ≠ 0)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity n Qbar)] (χ : rootsOfUnity n Qbar →* Lˣ) (hne : χ ≠ χ⁻¹) :
+    ∃ (P : Submodule L (CoefficientH1
+        (branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u)) ell L))
+      (ρ : Representation L (Qbar ≃ₐ[ManuscriptFields.real n] Qbar) P),
+      Nonempty (↥(EulerPrimitiveFrobenius.characterSpace
+        (branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u))
+        ell L (openDeckAut n r (algebraMap (ManuscriptFields.real n) Qbar u)) χ) ≃ₗ[L] P) ∧
+      ∀ σ (v : P), (ρ σ v).val =
+        coefficientAutH1 _ ell L (openCoefficientAut (ManuscriptFields.real n) Qbar n r u σ) v.val := by
+  obtain ⟨P,he,hP⟩ := real_euler_stable_summand n r hr u hu ell L χ hne
+  let X := branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u)
+  let ρ := (coefficientAutH1 X ell L).comp (unsplit_galois_hom (ManuscriptFields.real n) Qbar n r u)
+  obtain ⟨τ,hτ⟩ := stable_action ρ P hP
+  exact ⟨P,τ,he,hτ⟩
 
 end
 end PaperIII.Effective21

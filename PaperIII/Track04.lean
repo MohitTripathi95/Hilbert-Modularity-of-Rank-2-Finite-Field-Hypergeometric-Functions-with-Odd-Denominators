@@ -460,3 +460,77 @@ theorem finite_twist_lattice {R k : Type*} [CommRing R] [IsDomain R]
 
 end
 end PaperIII.Adelic28
+
+namespace PaperIII.Adelic28
+open RankTwoSemisimplification ArithmeticContinuityAndTwists FinalOddness TrackCTwists
+noncomputable section
+set_option maxHeartbeats 4000000
+set_option backward.isDefEq.respectTransparency false
+
+variable {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] (I : Ideal R)
+  [CharP (R ⧸ I) p] [PerfectRing (R ⧸ I) p] [IsAdicComplete I R]
+
+-- The multiplicative section is obtained from the inverse limit along Frobenius.
+def residue_section : (R ⧸ I) →* R :=
+  (Perfection.teichmuller p I).comp
+    (Perfection.liftMonoidHom p (R ⧸ I) (R ⧸ I) (MonoidHom.id _))
+
+theorem residue_section_spec (x : R ⧸ I) :
+    Ideal.Quotient.mk I (residue_section p I x) = x := by
+  unfold residue_section
+  rw [MonoidHom.comp_apply,Perfection.mk_teichmuller]
+  exact Perfection.coeffMonoidHom_zero_liftMonoidHom p (MonoidHom.id (R ⧸ I)) x
+
+include p in
+theorem residual_character_lift {G : Type*} [Group G] (μ : G →* (R ⧸ I)ˣ)
+    (hf : IsOfFinOrder μ) :
+    ∃ χ : G →* Rˣ, IsOfFinOrder χ ∧
+      ∀ g, Ideal.Quotient.mk I (χ g : R) = (μ g : R ⧸ I) := by
+  let t := Units.map (residue_section p I)
+  refine ⟨t.comp μ,?_,fun g => residue_section_spec p I (μ g : R ⧸ I)⟩
+  obtain ⟨n,hn,h⟩ := isOfFinOrder_iff_pow_eq_one.mp hf
+  refine isOfFinOrder_iff_pow_eq_one.mpr ⟨n,hn,?_⟩
+  apply MonoidHom.ext
+  intro g
+  have hg : μ g ^ n = 1 := by rw [← MonoidHom.pow_apply,h,MonoidHom.one_apply]
+  rw [MonoidHom.pow_apply,MonoidHom.one_apply,MonoidHom.comp_apply,← map_pow,hg,map_one]
+
+attribute [local instance] Ideal.Quotient.field
+
+-- This theorem starts from a residual character and produces the finite
+-- characteristic-zero twist on a given integral model.
+include p in
+theorem residual_twist_via_teichmuller [I.IsMaximal]
+    {G K : Type*} [Group G] [Field K] [CharZero K] [Algebra R K]
+    (μ : G →* (R ⧸ I)ˣ) (hf : IsOfFinOrder μ)
+    (ρ : G →* Matrix (Fin 2) (Fin 2) K) (M : G →* Matrix (Fin 2) (Fin 2) R)
+    (r s : G →* Matrix (Fin 2) (Fin 2) (R ⧸ I))
+    (hM : ∀ g, (M g).map (algebraMap R K) = ρ g)
+    (hr : ∀ g, (M g).map (Ideal.Quotient.mk I) = r g)
+    (hs : IsSemisimplification (matrixRep r) (matrixRep s)) :
+    ∃ (χ : G →* Rˣ) (ν : G →* Kˣ) (T : G →* Matrix (Fin 2) (Fin 2) R),
+      IsOfFinOrder ν ∧
+      (∀ g, algebraMap R K (χ g : R) = (ν g : K)) ∧
+      (∀ g, Ideal.Quotient.mk I (χ g : R) = (μ g : R ⧸ I)) ∧
+      (∀ g, (T g).map (algebraMap R K) = twist ν ρ g) ∧
+      (∀ g, (T g).map (Ideal.Quotient.mk I) = twist μ r g) ∧
+      IsSemisimplification (matrixRep (twist μ r)) (matrixRep (twist μ s)) := by
+  obtain ⟨χ,hχ,hred⟩ := residual_character_lift p I μ hf
+  let e := Units.map (algebraMap R K).toMonoidHom
+  let ν := e.comp χ
+  have hv : ∀ g, algebraMap R K (χ g : R) = (ν g : K) := fun _ => rfl
+  refine ⟨χ,ν,integral_matrix_twist χ M,?_,hv,hred,
+    Advance29.reduce_integral_twist (algebraMap R K) χ ν M ρ hv hM,
+    Advance29.reduce_integral_twist (Ideal.Quotient.mk I) χ μ M r hred hr,
+    twist_semisimplification r s μ hs⟩
+  obtain ⟨n,hn,h⟩ := isOfFinOrder_iff_pow_eq_one.mp hχ
+  refine isOfFinOrder_iff_pow_eq_one.mpr ⟨n,hn,?_⟩
+  apply MonoidHom.ext
+  intro g
+  have hg : χ g ^ n = 1 := by rw [← MonoidHom.pow_apply,h,MonoidHom.one_apply]
+  rw [MonoidHom.pow_apply,MonoidHom.one_apply]
+  change e (χ g) ^ n = 1
+  rw [← map_pow,hg,map_one]
+
+end
+end PaperIII.Adelic28

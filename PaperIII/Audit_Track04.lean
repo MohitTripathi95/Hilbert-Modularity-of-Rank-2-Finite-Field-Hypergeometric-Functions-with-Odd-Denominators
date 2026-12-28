@@ -21,3 +21,7 @@ import PaperIII.Track04
 #print axioms PaperIII.Adelic28.integral_finite_character
 #print axioms PaperIII.Adelic28.integral_matrix_twist
 #print axioms PaperIII.Adelic28.finite_twist_lattice
+#print axioms PaperIII.Adelic28.residue_section
+#print axioms PaperIII.Adelic28.residue_section_spec
+#print axioms PaperIII.Adelic28.residual_character_lift
+#print axioms PaperIII.Adelic28.residual_twist_via_teichmuller

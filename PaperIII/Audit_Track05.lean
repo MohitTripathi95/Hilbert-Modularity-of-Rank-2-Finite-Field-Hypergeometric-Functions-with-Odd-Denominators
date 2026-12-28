@@ -42,3 +42,8 @@ import PaperIII.Track05
 #print axioms PaperIII.Effective21.fixed_pair_equiv
 #print axioms PaperIII.Effective21.inversion_fixed_character
 #print axioms PaperIII.Effective21.euler_fixed_character
+#print axioms PaperIII.Effective21.rational_euler_inversion
+#print axioms PaperIII.Effective21.real_euler_stable_summand
+#print axioms PaperIII.Effective21.unsplit_galois_hom
+#print axioms PaperIII.Effective21.stable_action
+#print axioms PaperIII.Effective21.real_euler_representation
