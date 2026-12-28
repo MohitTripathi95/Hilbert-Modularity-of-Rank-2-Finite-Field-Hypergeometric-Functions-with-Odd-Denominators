@@ -1972,3 +1972,4 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Adelic28.residue_section_spec
 #print axioms PaperIII.Adelic28.residual_character_lift
 #print axioms PaperIII.Adelic28.residual_twist_via_teichmuller
+#print axioms PaperIII.Inert51.actual_normalized_euler_points

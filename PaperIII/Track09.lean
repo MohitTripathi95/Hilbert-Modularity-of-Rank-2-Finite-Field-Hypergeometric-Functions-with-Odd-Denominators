@@ -248,10 +248,12 @@ theorem quarter_terminal_no_common_squareclass :
   · intro h
     apply aux
     norm_num at h
-    exact h
+    obtain ⟨d, ⟨u, hu⟩, ⟨v, hv⟩⟩ := h
+    exact ⟨d, u, v, hu, hv⟩
   · intro h
     apply aux
     norm_num at h
-    exact h
+    obtain ⟨d, ⟨u, hu⟩, ⟨v, hv⟩⟩ := h
+    exact ⟨d, u, v, hu, hv⟩
 
 end PaperIII.Terminal
