@@ -942,10 +942,11 @@ theorem actual_inert_arithmetic_fixed_fibre_card
       simp only [Manuscript16Parameters.radicand, Polynomial.eval_mul,
         Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_one,
         Polynomial.eval_X, Polynomial.eval_C]
+      rw [Polynomial.eval_C]
       exact mul_ne_zero (mul_ne_zero (pow_ne_zero m hx)
         (pow_ne_zero (N-m) h1)) (pow_ne_zero m h2)
     let P : K[X] := X^N - C a
-    have hP : P ≠ 0 := Polynomial.X_pow_sub_C_ne_zero (Nat.ne_of_gt hN) _
+    have hP : P ≠ 0 := Polynomial.X_pow_sub_C_ne_zero hN _
     have hroot (y : K) : y ∈ P.rootSet K ↔ y^N = a := by
       simp only [Polynomial.mem_rootSet,hP,true_and,P,map_sub,map_pow,aeval_X,
         aeval_C,Algebra.algebraMap_self,RingHom.id_apply,sub_eq_zero]
