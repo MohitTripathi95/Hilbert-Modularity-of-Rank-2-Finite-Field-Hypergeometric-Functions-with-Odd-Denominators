@@ -14,3 +14,4 @@ import PaperIII.Track07
 #print axioms PaperIII.Inert51.actual_inert_arithmetic_point_action
 #print axioms PaperIII.Inert51.actual_inert_arithmetic_twisted_fixed_iff
 #print axioms PaperIII.Inert51.inert_open_twisted_character_trace
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_fibre_card

@@ -875,3 +875,126 @@ theorem inert_open_twisted_character_trace
 
 end
 end PaperIII.Inert51
+
+namespace PaperIII.Inert51
+open Polynomial EulerOpenPointRealization ActualEulerGeneralDeck
+open EulerOpenFrobenius
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Count the actual coordinate-ring geometric points in each horizontal
+fibre of twisted arithmetic Frobenius. Unlike the earlier normalized
+count this counts the subtype of algebra homomorphisms satisfying the
+full ring-map fixed-point equation. The branch-free condition is explicit;
+the proper-model and Lefschetz comparisons are separate. -/
+theorem actual_inert_arithmetic_fixed_fibre_card
+    (F : Type*) [Field F] [Fintype F] (N d m : ℕ)
+    (hQ : Fintype.card F + 1 = N*d) (hN : 0 < N)
+    (hn : (N : AlgebraicClosure F) ≠ 0) (hm : m ≤ N)
+    (t : F) (ht : t ≠ 0) :
+    let K := AlgebraicClosure F
+    let s := algebraMap F K t
+    let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+    ∃ f : openRootRing N m s →ₐ[K] openRootRing N m s,
+      ∀ (x : K) (z : rootsOfUnity N K),
+      x ≠ 0 → 1-x ≠ 0 → 1-s*x ≠ 0 →
+      Nat.card {φ : openRootRing N m s →ₐ[K] K //
+        φ (xCoordinate N m s) = x ∧
+        σ.toRingHom.comp (φ.toRingHom.comp
+          (openCoefficientMap F K N m t σ.symm)) =
+          φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z))} =
+      @ite ℕ (x^(Fintype.card F+1) = s⁻¹ ∧
+        ((z : Kˣ) : K) = (GPRVInversionChart.eulerRatio s x)^(m*d))
+        (Classical.propDecidable _) N 0 := by
+  classical
+  dsimp only
+  let K := AlgebraicClosure F
+  let s := algebraMap F K t
+  let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+  obtain ⟨f,hf⟩ := actual_inert_arithmetic_twisted_fixed_iff F N d m hQ hN hm t ht
+  refine ⟨f,?_⟩
+  intro x z hx h1 h2
+  let A := openRootRing N m s
+  let fixed (φ : A →ₐ[K] K) : Prop :=
+    σ.toRingHom.comp (φ.toRingHom.comp
+      (openCoefficientMap F K N m t σ.symm)) =
+        φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z))
+  let good : Prop := x^(Fintype.card F+1) = s⁻¹ ∧
+    ((z : Kˣ) : K) = (GPRVInversionChart.eulerRatio s x)^(m*d)
+  have hfixed (φ : A →ₐ[K] K) (hφ : φ (xCoordinate N m s) = x) :
+      fixed φ ↔ good := by
+    obtain ⟨ψ,hψ,he⟩ := hf φ
+    change σ.toRingHom.comp (φ.toRingHom.comp
+      (openCoefficientMap F K N m t σ.symm)) =
+        φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z)) ↔ _
+    rw [← hψ]
+    exact (he z).trans (by rw [hφ]; rfl)
+  change Nat.card {φ : A →ₐ[K] K //
+    φ (xCoordinate N m s) = x ∧ fixed φ} = @ite ℕ good _ N 0
+  by_cases hg : good
+  · rw [if_pos hg]
+    let a := (Manuscript16Parameters.radicand N m s).eval x
+    have ha : a ≠ 0 := by
+      change (Manuscript16Parameters.radicand N m s).eval x ≠ 0
+      simp only [Manuscript16Parameters.radicand, Polynomial.eval_mul,
+        Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_one,
+        Polynomial.eval_X, Polynomial.eval_C]
+      exact mul_ne_zero (mul_ne_zero (pow_ne_zero m hx)
+        (pow_ne_zero (N-m) h1)) (pow_ne_zero m h2)
+    let P : K[X] := X^N - C a
+    have hP : P ≠ 0 := Polynomial.X_pow_sub_C_ne_zero (Nat.ne_of_gt hN) _
+    have hroot (y : K) : y ∈ P.rootSet K ↔ y^N = a := by
+      simp only [Polynomial.mem_rootSet,hP,true_and,P,map_sub,map_pow,aeval_X,
+        aeval_C,Algebra.algebraMap_self,RingHom.id_apply,sub_eq_zero]
+    have hb : (ArchiveEulerScheme.branchProduct s).eval x ≠ 0 := by
+      simp only [ArchiveEulerScheme.branchProduct,Polynomial.eval_mul,
+        Polynomial.eval_sub,Polynomial.eval_one,Polynomial.eval_X,Polynomial.eval_C]
+      exact mul_ne_zero (mul_ne_zero hx h1) h2
+    let point (y : P.rootSet K) : PointData N m s :=
+      ⟨(x,(y : K)),(hroot _).mp y.property,hb⟩
+    let g (y : P.rootSet K) : {φ : A →ₐ[K] K //
+        φ (xCoordinate N m s) = x ∧ fixed φ} :=
+      ⟨openPoint N m s (point y), open_point_x N m s (point y),
+        (hfixed _ (open_point_x N m s (point y))).mpr hg⟩
+    have gi : Function.Injective g := by
+      intro u v he
+      apply Subtype.ext
+      have hv := congrArg (fun w : {φ : A →ₐ[K] K //
+        φ (xCoordinate N m s) = x ∧ fixed φ} =>
+          w.val (yCoordinate N m s)) he
+      change openPoint N m s (point u) (yCoordinate N m s) =
+        openPoint N m s (point v) (yCoordinate N m s) at hv
+      rw [open_point_y,open_point_y] at hv
+      exact hv
+    have gs : Function.Surjective g := by
+      intro φ
+      obtain ⟨p,hp⟩ := open_point_surjective N m s φ.val
+      have hpx : p.val.1 = x := by
+        rw [← open_point_x N m s p,hp]
+        exact φ.property.1
+      have hpy : p.val.2 ∈ P.rootSet K := by
+        apply (hroot _).mpr
+        change p.val.2^N = (Manuscript16Parameters.radicand N m s).eval x
+        rw [← hpx]
+        exact p.property.1
+      refine ⟨⟨p.val.2,hpy⟩,?_⟩
+      apply Subtype.ext
+      change openPoint N m s (point ⟨p.val.2,hpy⟩) = φ.val
+      rw [← hp]
+      congr 1
+      apply Subtype.ext
+      exact Prod.ext hpx.symm rfl
+    rw [← Nat.card_congr (Equiv.ofBijective g ⟨gi,gs⟩),Nat.card_eq_fintype_card]
+    have hsep : P.Separable := Polynomial.separable_X_pow_sub_C a hn ha
+    rw [Polynomial.card_rootSet_eq_natDegree hsep (IsAlgClosed.splits _)]
+    exact Polynomial.natDegree_X_pow_sub_C a
+  · rw [if_neg hg]
+    letI : IsEmpty {φ : A →ₐ[K] K //
+        φ (xCoordinate N m s) = x ∧ fixed φ} :=
+      ⟨fun φ => hg ((hfixed φ.val φ.property.1).mp φ.property.2)⟩
+    simp
+
+end
+end PaperIII.Inert51
