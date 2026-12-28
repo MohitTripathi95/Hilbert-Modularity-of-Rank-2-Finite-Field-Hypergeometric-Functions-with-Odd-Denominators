@@ -1954,3 +1954,6 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedModularity.actualEulerInversionRingHom
 #print axioms PaperIII.RevisedModularity.actualEulerInversionInvolutive
 #print axioms PaperIII.RevisedModularity.actualEulerInversionDeckAntiequivariant
+#print axioms PaperIII.Adelic28.integral_finite_character
+#print axioms PaperIII.Adelic28.integral_matrix_twist
+#print axioms PaperIII.Adelic28.finite_twist_lattice

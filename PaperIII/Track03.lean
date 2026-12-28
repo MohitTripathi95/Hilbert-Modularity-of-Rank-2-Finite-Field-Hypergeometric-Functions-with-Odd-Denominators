@@ -616,7 +616,8 @@ theorem class_map_of_divisor
     have he : d a = d y := (hd u).trans hu
     refine ⟨y*a⁻¹,by rw [map_mul,map_inv,he,mul_inv_cancel],?_⟩
     change q (y*a⁻¹) = q y
-    rw [map_mul,map_inv,ha,inv_one,mul_one]
+    rw [map_mul,map_inv,ha,inv_one]
+    exact mul_one (q y)
   · rintro ⟨y,hy,rfl⟩
     apply (hcl y).mpr
     rw [hy]
