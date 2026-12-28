@@ -930,9 +930,10 @@ theorem actual_inert_arithmetic_fixed_fibre_card
       (openCoefficientMap F K N m t σ.symm)) =
         φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z)) ↔ _
     rw [← hψ]
-    exact (he z).trans (by rw [hφ]; rfl)
+    exact (he z).trans (by rw [hφ])
   change Nat.card {φ : A →ₐ[K] K //
-    φ (xCoordinate N m s) = x ∧ fixed φ} = @ite ℕ good _ N 0
+    φ (xCoordinate N m s) = x ∧ fixed φ} =
+      @ite ℕ good (Classical.propDecidable good) N 0
   by_cases hg : good
   · rw [if_pos hg]
     let a := (Manuscript16Parameters.radicand N m s).eval x
