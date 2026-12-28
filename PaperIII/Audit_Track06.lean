@@ -28,3 +28,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.actualEulerReflectionCharacterSpace
 #print axioms PaperIII.RevisedModularity.actualEulerInversionRingHom
 #print axioms PaperIII.RevisedModularity.actualEulerInversionInvolutive
+#print axioms PaperIII.RevisedModularity.actualEulerInversionDeckAntiequivariant

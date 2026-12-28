@@ -1225,3 +1225,77 @@ theorem actualEulerInversionInvolutive {K : Type*} [Field K]
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open Polynomial EulerOpenPointRealization Manuscript16Parameters ActualEulerGeneralDeck
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+
+private theorem inversion_deck_coordinates
+    {K A : Type*} [Field K] [CommRing A] [Algebra K A]
+    (t c c' : K) (x y d e : A) (f D E : A →ₐ[K] A)
+    (hf : InversionCoordinateIdentities (algebraMap K A t) x y d e (f x) (f y))
+    (hcc : c * c' = 1)
+    (hDx : D x = x) (hDy : D y = algebraMap K A c * y)
+    (hEx : E x = x) (hEy : E y = algebraMap K A c' * y) :
+    D (f x) = f (E x) ∧ D (f y) = f (E y) := by
+  rcases hf with ⟨hd,he,hx,hy⟩
+  have hD : (algebraMap K A t * x)*D d = 1 := by
+    have hh := congrArg D hd
+    simpa only [map_mul,map_one,AlgHom.commutes,hDx] using hh
+  have hdD : D d = d := by
+    calc
+      D d = ((algebraMap K A t*x)*d)*D d := by rw [hd,one_mul]
+      _ = d*((algebraMap K A t*x)*D d) := by ring
+      _ = d := by rw [hD,mul_one]
+  have hccA : algebraMap K A c * algebraMap K A c' = 1 := by
+    rw [← map_mul,hcc,map_one]
+  have hDe : (algebraMap K A c*y)*D e = 1 := by
+    have hh := congrArg D he
+    simpa only [map_mul,map_one,hDy] using hh
+  have heD : D e = algebraMap K A c' * e := by
+    calc
+      D e = (algebraMap K A c*algebraMap K A c')*(y*e)*D e := by
+        rw [hccA,he,one_mul,one_mul]
+      _ = (algebraMap K A c'*e)*((algebraMap K A c*y)*D e) := by ring
+      _ = algebraMap K A c'*e := by rw [hDe,mul_one]
+  constructor
+  · rw [hx,hdD,hEx,hx]
+  · rw [hy,map_mul,map_mul,map_sub,map_sub,map_one,hdD,hDx,heD,
+        hEy,map_mul,AlgHom.commutes,hy]
+    ring
+
+/-- The actual Euler inversion, already proved involutive, reverses
+the actual deck action on the localized coordinate ring. -/
+theorem actualEulerInversionDeckAntiequivariant {K : Type*} [Field K]
+    (N m : ℕ) (hN : 0 < N) (hm : m ≤ N) (t : K) (ht : t ≠ 0) :
+    ∃ (d e : openRootRing N m t)
+      (f : openRootRing N m t →ₐ[K] openRootRing N m t),
+      InversionCoordinateIdentities (R := openRootRing N m t)
+        (algebraMap K (openRootRing N m t) t)
+        (xCoordinate N m t) (yCoordinate N m t) d e
+        (f (xCoordinate N m t)) (f (yCoordinate N m t)) ∧
+      f.comp f = AlgHom.id K (openRootRing N m t) ∧
+      ∀ z : rootsOfUnity N K,
+        (openDeck N m t z).comp f.toRingHom =
+          f.toRingHom.comp (openDeck N m t z⁻¹) := by
+  obtain ⟨d,e,f,hf,hsq⟩ := actualEulerInversionInvolutive N m hN hm t ht
+  refine ⟨d,e,f,hf,hsq,?_⟩
+  intro z
+  let D := reflectionDeckAlg N m t z
+  let E := reflectionDeckAlg N m t z⁻¹
+  have hcc : (((z : Kˣ) : K) * (((z⁻¹ : rootsOfUnity N K) : Kˣ) : K)) = 1 := by
+    change ((z : Kˣ) : K) * (((z : Kˣ)⁻¹ : Kˣ) : K) = 1
+    simp
+  have h := inversion_deck_coordinates t ((z : Kˣ) : K)
+    (((z⁻¹ : rootsOfUnity N K) : Kˣ) : K)
+    (xCoordinate N m t) (yCoordinate N m t) d e f D E hf hcc
+    (reflectionDeck_x N m t z) (reflectionDeck_y N m t z)
+    (reflectionDeck_x N m t z⁻¹) (reflectionDeck_y N m t z⁻¹)
+  have hh : D.comp f = f.comp E := actualEulerOpenAlgHom_ext N m t _ _ h.1 h.2
+  exact congrArg AlgHom.toRingHom hh
+
+end
+end PaperIII.RevisedModularity
