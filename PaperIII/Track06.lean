@@ -1552,3 +1552,62 @@ theorem quarter_auxiliary_mixed_cyclotomic_ramification
       (p^(k+1)*N) (m := N) (p := p) (k := k) K P rfl hnd
 
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open NumberField
+
+/-- Complete splitting descends to the actual prime-to-p cyclotomic
+subfield, in particular the real original field. The primes are
+related by contraction, and the indices are those of rings of integers. -/
+theorem quarter_auxiliary_prime_to_p_subfield_split
+    (N p : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N])
+    (M K : Type*) [Field M] [NumberField M] [Field K] [NumberField K]
+    [Algebra M K] [IsCyclotomicExtension {N} ℚ K]
+    (P : Ideal (𝓞 M)) (Q : Ideal (𝓞 K)) [Q.IsPrime]
+    [Q.LiesOver P] [Q.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))] :
+    P.inertiaDeg ℤ = 1 ∧ P.ramificationIdx ℤ = 1 := by
+  have hcast : (p : ZMod N) = 1 := by
+    simpa only [Nat.cast_one] using
+      (ZMod.natCast_eq_natCast_iff p 1 N).2 hcong
+  have hf : Q.inertiaDeg ℤ = 1 := by
+    rw [IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd p K Q hnd, hcast]
+    exact orderOf_one
+  have he : Q.ramificationIdx ℤ = 1 :=
+    IsCyclotomicExtension.Rat.ramificationIdx_eq_of_not_dvd p K Q hnd
+  constructor
+  · apply Nat.dvd_one.mp
+    rw [← hf]
+    exact Ideal.inertiaDeg_below_dvd (R := ℤ) P Q
+  · apply Nat.dvd_one.mp
+    rw [← he]
+    exact Ideal.ramificationIdx_below_dvd (R := ℤ) P Q
+
+/-- Relative ramification in the full auxiliary cyclotomic field over
+the original prime-to-p subfield, with actual contracted prime ideals.
+This uses the absolute ramification calculation and multiplicativity,
+not an assumed relative local degree. The real auxiliary intermediate
+completion is still a separate step. -/
+theorem quarter_auxiliary_mixed_over_split_subfield
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N])
+    (M K L : Type*) [Field M] [NumberField M] [Field K] [NumberField K]
+    [Field L] [NumberField L] [Algebra M K] [Algebra M L]
+    [IsCyclotomicExtension {N} ℚ K]
+    [IsCyclotomicExtension {p^(k+1)*N} ℚ L]
+    (P : Ideal (𝓞 M)) (Q : Ideal (𝓞 K)) (S : Ideal (𝓞 L))
+    [Q.IsPrime] [S.IsPrime] [Q.LiesOver P] [S.LiesOver P]
+    [Q.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [S.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))] :
+    S.inertiaDeg (𝓞 M) = 1 ∧ S.ramificationIdx (𝓞 M) = p^k*(p-1) := by
+  obtain ⟨hf, he⟩ :=
+    quarter_auxiliary_prime_to_p_subfield_split N p hnd hcong M K P Q
+  obtain ⟨hf', he'⟩ :=
+    quarter_auxiliary_mixed_cyclotomic_ramification N p k hnd hcong L S
+  have hft := Ideal.inertiaDeg_tower (R := ℤ) P S
+  have het := Ideal.ramificationIdx_tower (R := ℤ) P S
+  rw [hf, one_mul] at hft
+  rw [he, one_mul] at het
+  exact ⟨hft.symm.trans hf', het.symm.trans he'⟩
+
+end PaperIII.RevisedModularity

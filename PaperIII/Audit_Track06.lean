@@ -34,3 +34,5 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_split_prime
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_cyclotomic_split
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_cyclotomic_ramification
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_prime_to_p_subfield_split
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_over_split_subfield
