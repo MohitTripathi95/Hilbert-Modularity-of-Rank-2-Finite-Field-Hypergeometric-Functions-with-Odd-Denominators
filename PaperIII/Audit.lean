@@ -2017,3 +2017,6 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_fibre_card_of_iff
 #print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_card_of_iff
 #print axioms PaperIII.Inert51.inert_shared_geometric_cohomological_count
+
+-- Dual strict Track06 replays at c55e919 (run 52426520234).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_split_prime
