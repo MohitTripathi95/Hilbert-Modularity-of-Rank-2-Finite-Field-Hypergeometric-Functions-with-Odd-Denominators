@@ -1997,7 +1997,11 @@ theorem quarter_auxiliary_mixed_real_degree
       have hm := (full r ⊔ full N).mul_mem
         ((le_sup_left : full r ≤ full r ⊔ full N) hzr)
         ((le_sup_right : full N ≤ full r ⊔ full N) hzN)
-      simpa only [zpow_natCast] using (full r ⊔ full N).pow_mem hm (j : ℤ)
+      change (zeta r * zeta N) ^ j ∈ (full r ⊔ full N : IntermediateField ℚ Qbar)
+      first
+      | exact (full r ⊔ full N).pow_mem hm j
+      | simpa only [zpow_natCast] using (full r ⊔ full N).pow_mem hm (j : ℤ)
+      | exact (full r ⊔ full N).zpow_mem hm j
   -- Work with the actual simple extension, avoiding the compositum-rank
   -- inequality added to Mathlib after the pinned revision.
   have hAK : A ⊔ full r = K := by
@@ -2029,7 +2033,11 @@ theorem quarter_auxiliary_mixed_real_degree
     have hi := inv_mul_cancel₀ hz0
     linear_combination -hi
   have hqcoeff : q.coeff 2 = 1 := by
-    simp [q, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul]
+    have hone : (1 : Polynomial A).coeff 2 = 0 := by
+      simp only [Polynomial.coeff_one, Nat.reduceEqDiff, if_false]
+    change ((Polynomial.X : Polynomial A)^2 - Polynomial.C c * Polynomial.X + 1).coeff 2 = 1
+    rw [Polynomial.coeff_add, hone, add_zero]
+    simp [Polynomial.coeff_X_pow]
   have hqne : q ≠ 0 := by
     intro h
     rw [h, Polynomial.coeff_zero] at hqcoeff
