@@ -1467,3 +1467,29 @@ theorem actualEulerInversionGaloisEquivariant_with_coordinates
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+
+/-- The auxiliary prime in MPVT v1, proof of Theorem A, Case I, can
+be chosen simultaneously congruent to one modulo every original
+denominator prime and the terminal prime 3. Arbitrary lower bounds
+permit exclusion of all finitely many bad rational primes. The
+cyclotomic local-field and motive comparisons are separate. -/
+theorem quarter_auxiliary_split_prime (N bound : ℕ) (hn : 0 < N) :
+    ∃ p : ℕ, p.Prime ∧ bound < p ∧ 5 < p ∧ ¬ p ∣ N ∧
+      p ≡ 1 [MOD (3*N)] ∧
+      (∀ q : ℕ, q ∣ N → p ≡ 1 [MOD q]) ∧ p ≡ 1 [MOD 3] := by
+  have hmod : 3*N ≠ 0 := by positivity
+  obtain ⟨p,hp,hgt,hcong⟩ :=
+    Nat.exists_prime_gt_modEq_one (k := 3*N) (N+bound+5) hmod
+  have hnd : ¬ p ∣ N := by
+    intro hd
+    have he := Nat.le_of_dvd hn hd
+    omega
+  have hNdiv : N ∣ 3*N := ⟨3, by ring⟩
+  have h3div : 3 ∣ 3*N := ⟨N, rfl⟩
+  refine ⟨p,hp,by omega,by omega,hnd,hcong,?_,Nat.ModEq.of_dvd h3div hcong⟩
+  intro q hq
+  exact Nat.ModEq.of_dvd (dvd_trans hq hNdiv) hcong
+
+end PaperIII.RevisedModularity
