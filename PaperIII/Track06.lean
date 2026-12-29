@@ -1944,3 +1944,81 @@ theorem quarter_auxiliary_mixed_real_inertia
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields NumberField
+noncomputable section
+
+/-- The actual mixed auxiliary field is quadratic over the mixed real
+compositum, at every positive prime-power depth with p^k > 2.
+Use the prime-to-p compositum identity and the already proved pure
+cyclotomic quadratic degree. The finite inertia witness rules out
+degree one. Relative ramification and completion comparison follow
+as separate obligations. -/
+theorem quarter_auxiliary_mixed_real_degree
+    (p k N : ℕ) [Fact p.Prime] [NeZero (p^k)] [NeZero N]
+    [NeZero (p^k*N)] (hr : 2 < p^k) (hc : (p^k).Coprime N)
+    (P : Ideal (RingOfIntegers (full (p^k*N)))) [P.IsPrime]
+    (hp : (p : RingOfIntegers (full (p^k*N))) ∈ P) :
+    (full N ⊔ real (p^k)).relfinrank (full (p^k*N)) = 2 := by
+  let r := p^k
+  let A := full N ⊔ real r
+  let K := full (p^k*N)
+  obtain ⟨hA,σ,hfix,hI,hne⟩ :=
+    quarter_auxiliary_mixed_real_inertia p k N hr hc P hp
+  have hN : zeta N ∈ K :=
+    primitive_divisor_mem N (p^k*N) ⟨p^k, Nat.mul_comm (p^k) N⟩
+  have hR : zeta r ∈ K :=
+    primitive_divisor_mem (p^k) (p^k*N) ⟨N,rfl⟩
+  have hcomp : full r ⊔ full N = K := by
+    apply le_antisymm
+    · apply sup_le
+      · apply IntermediateField.adjoin_le_iff.mpr
+        rintro x rfl
+        exact hR
+      · apply IntermediateField.adjoin_le_iff.mpr
+        rintro x rfl
+        exact hN
+    · apply IntermediateField.adjoin_le_iff.mpr
+      rintro x rfl
+      have hz : IsPrimitiveRoot (zeta r * zeta N) (p^k*N) := by
+        apply IsPrimitiveRoot.iff_orderOf.mpr
+        have hc' : (orderOf (zeta r)).Coprime (orderOf (zeta N)) := by
+          rw [← (zeta_primitive r).eq_orderOf, ← (zeta_primitive N).eq_orderOf]
+          exact hc
+        rw [(Commute.all (zeta r) (zeta N)).orderOf_mul_eq_mul_orderOf_of_coprime hc',
+          ← (zeta_primitive r).eq_orderOf, ← (zeta_primitive N).eq_orderOf]
+      obtain ⟨j,_,hj⟩ := hz.eq_pow_of_pow_eq_one (zeta_primitive (p^k*N)).pow_eq_one
+      have hzr : zeta r ∈ full r :=
+        IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)
+      have hzN : zeta N ∈ full N :=
+        IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)
+      rw [← hj]
+      exact (full r ⊔ full N).pow_mem
+        ((full r ⊔ full N).mul_mem
+          ((le_sup_left : full r ≤ full r ⊔ full N) hzr)
+          ((le_sup_right : full N ≤ full r ⊔ full N) hzN)) j
+  have hdeg : (real r).relfinrank (full r) = 2 := by
+    rw [IntermediateField.relfinrank_eq_finrank_of_le (real_le_full r)]
+    exact quadratic_degree r hr
+  have hub := IntermediateField.relfinrank_sup_sup_le
+    (A := real r) (B := full r) (full N) (by rw [hdeg]; decide)
+  rw [hcomp, hdeg, sup_comm (real r) (full N)] at hub
+  have hpos : A.relfinrank K ≠ 0 := by
+    intro hz
+    have he := IntermediateField.finrank_bot_mul_relfinrank hA
+    rw [hz, mul_zero] at he
+    exact (ne_of_gt (Module.finrank_pos (R := ℚ) (M := K))) he.symm
+  have hnotone : A.relfinrank K ≠ 1 := by
+    intro he
+    have hKA : K ≤ A := IntermediateField.relfinrank_eq_one_iff.mp he
+    let x : K := root (p^k*N)^N
+    let y : A := ⟨x,hKA x.property⟩
+    have hxy : IntermediateField.inclusion hA y = x := rfl
+    exact hne (by simpa only [hxy] using hfix y)
+  change A.relfinrank K = 2
+  change A.relfinrank K ≤ 2 at hub
+  omega
+
+end
+end PaperIII.RevisedModularity
