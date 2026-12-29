@@ -1692,9 +1692,9 @@ theorem quarter_auxiliary_partial_conjugation (r N : ℕ)
   have hmin : minpoly ℚ (hz.powerBasis ℚ).gen = minpoly ℚ (hw.powerBasis ℚ).gen := by
     simp only [IsPrimitiveRoot.powerBasis_gen]
     exact (hz.minpoly_eq_cyclotomic_of_irreducible
-      (Polynomial.cyclotomic.irreducible_rat (NeZero.pos (r*N)))).trans
+      (Polynomial.cyclotomic.irreducible_rat (NeZero.pos (r*N)))).symm.trans
       (hw.minpoly_eq_cyclotomic_of_irreducible
-        (Polynomial.cyclotomic.irreducible_rat (NeZero.pos (r*N)))).symm
+        (Polynomial.cyclotomic.irreducible_rat (NeZero.pos (r*N))))
   have hσz : σ z = z^a := by
     simpa only [σ,z,rootEquiv,IsPrimitiveRoot.powerBasis_gen] using
       PowerBasis.equivOfMinpoly_gen (hz.powerBasis ℚ) (hw.powerBasis ℚ) hmin
@@ -1711,7 +1711,11 @@ theorem quarter_auxiliary_partial_conjugation (r N : ℕ)
     rw [reducePow x d b hx,reducePow x d c hx]
     exact congrArg (fun j : ℕ => x^j) h
   have fixN (x : full (r*N)) (hx : x^N = 1) : σ x = x := by
-    have hx' : x^(r*N) = 1 := by rw [mul_comm,pow_mul,hx,one_pow]
+    have hx' : x^(r*N) = 1 := by
+      calc
+        x^(r*N) = x^(N*r) := congrArg (fun n : ℕ => x^n) (Nat.mul_comm r N)
+        _ = (x^N)^r := pow_mul x N r
+        _ = 1 := by rw [hx, one_pow]
     rw [hσ x hx',samePow x N a 1 hx haN,pow_one]
   have invR (x : full (r*N)) (hx : x^r = 1) : σ x = x⁻¹ := by
     have hx' : x^(r*N) = 1 := by rw [pow_mul,hx,one_pow]
