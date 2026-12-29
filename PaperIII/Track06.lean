@@ -1794,3 +1794,68 @@ theorem quarter_auxiliary_partial_conjugation_inertia
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields NumberField
+noncomputable section
+
+/-- At an actual prime containing p, partial conjugation belongs to
+the elementwise inertia subgroup and acts nontrivially on the
+primitive prime-power factor. No characteristic assumption on the
+residue ring is supplied: it follows from primality and containment.
+This is the finite cyclotomic witness, not yet the local character
+comparison on the absolute Galois group. -/
+theorem quarter_auxiliary_nontrivial_inertia_at_prime
+    (p k N : ℕ) [Fact p.Prime] [NeZero (p^k)] [NeZero N]
+    [NeZero (p^k*N)] (hr : 2 < p^k) (hc : (p^k).Coprime N)
+    (P : Ideal (RingOfIntegers (full (p^k*N)))) [P.IsPrime]
+    (hp : (p : RingOfIntegers (full (p^k*N))) ∈ P) :
+    ∃ σ : full (p^k*N) ≃ₐ[ℚ] full (p^k*N),
+      (∀ x : full (p^k*N), x^N = 1 → σ x = x) ∧
+      (∀ x : full (p^k*N), x^(p^k) = 1 → σ x = x⁻¹) ∧
+      (∀ x : full (p^k*N), x^(p^k) = 1 →
+        σ (x+x⁻¹) = x+x⁻¹) ∧
+      (∀ a : RingOfIntegers (full (p^k*N)),
+        RingOfIntegers.mapRingHom σ.toRingHom a - a ∈ P) ∧
+      σ (root (p^k*N)^N) ≠ root (p^k*N)^N := by
+  let S := RingOfIntegers (full (p^k*N))
+  have hpzero : (p : S ⧸ P) = 0 := by
+    rw [← map_natCast (Ideal.Quotient.mk P)]
+    exact Ideal.Quotient.eq_zero_iff_mem.mpr hp
+  letI : CharP (S ⧸ P) p :=
+    (CharP.charP_iff_prime_eq_zero (R := S ⧸ P) (Fact.out : p.Prime)).2 hpzero
+  obtain ⟨σ,hfix,hinv,hreal,hI⟩ :=
+    quarter_auxiliary_partial_conjugation_inertia p k N hr hc P
+  refine ⟨σ,hfix,hinv,hreal,hI,?_⟩
+  let z := root (p^k*N)
+  have hz : IsPrimitiveRoot z (p^k*N) := root_primitive _
+  let y := z^N
+  have hy : y^(p^k) = 1 := by
+    calc
+      y^(p^k) = z^(N*p^k) := (pow_mul z N (p^k)).symm
+      _ = z^(p^k*N) := congrArg (fun n : ℕ => z^n) (Nat.mul_comm N (p^k))
+      _ = 1 := hz.pow_eq_one
+  have hy0 : y ≠ 0 := by
+    intro he
+    rw [he,zero_pow (NeZero.ne (p^k))] at hy
+    exact zero_ne_one hy
+  change σ y ≠ y
+  intro he
+  have hin : y = y⁻¹ := he.symm.trans (hinv y hy)
+  have h2 : y^2 = 1 := by
+    calc
+      y^2 = y*y := pow_two y
+      _ = y*y⁻¹ := congrArg (fun a => y*a) hin
+      _ = 1 := mul_inv_cancel₀ hy0
+  have hd : p^k*N ∣ N*2 := hz.dvd_of_pow_eq_one (N*2) (by
+    rw [pow_mul]
+    exact h2)
+  have hlt : N*2 < p^k*N := by
+    calc
+      N*2 = 2*N := Nat.mul_comm N 2
+      _ < p^k*N := Nat.mul_lt_mul_of_pos_right hr (NeZero.pos N)
+  exact (Nat.not_le_of_lt hlt)
+    (Nat.le_of_dvd (Nat.mul_pos (NeZero.pos N) (by decide)) hd)
+
+end
+end PaperIII.RevisedModularity

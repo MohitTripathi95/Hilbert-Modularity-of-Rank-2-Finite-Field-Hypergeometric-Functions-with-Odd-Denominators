@@ -39,3 +39,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_over_prime_power
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_partial_conjugation
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_partial_conjugation_inertia
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_nontrivial_inertia_at_prime
