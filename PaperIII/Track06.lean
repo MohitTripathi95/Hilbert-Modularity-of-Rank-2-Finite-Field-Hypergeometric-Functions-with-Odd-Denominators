@@ -1493,3 +1493,35 @@ theorem quarter_auxiliary_split_prime (N bound : ℕ) (hn : 0 < N) :
   exact Nat.ModEq.of_dvd (dvd_trans hq hNdiv) hcong
 
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open NumberField
+
+/-- At the auxiliary primes chosen for the quarter-point chain, the
+prime-to-p cyclotomic field has actual residue degree and ramification
+index one at every prime over p. Use Mathlib's cyclotomic ideal
+theorems, not merely the congruence on rational integers.
+The completion identification and the mixed p-power real subfield
+are subsequent obligations. -/
+theorem quarter_auxiliary_cyclotomic_split
+    (N bound : ℕ) [NeZero N] (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {N} ℚ K] :
+    ∃ p : ℕ, p.Prime ∧ bound < p ∧ 5 < p ∧ ¬ p ∣ N ∧
+      p ≡ 1 [MOD (3*N)] ∧
+      ∀ (P : Ideal (𝓞 K)) [P.IsPrime]
+        [P.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))],
+        P.inertiaDeg ℤ = 1 ∧ P.ramificationIdx ℤ = 1 := by
+  obtain ⟨p,hp,hb,h5,hnd,hcong,hdiv,h3⟩ :=
+    quarter_auxiliary_split_prime N bound (Nat.pos_of_ne_zero (NeZero.ne N))
+  letI : Fact p.Prime := ⟨hp⟩
+  have hcast : (p : ZMod N) = 1 := by
+    simpa only [Nat.cast_one] using
+      (ZMod.natCast_eq_natCast_iff p 1 N).2 (hdiv N (dvd_refl N))
+  refine ⟨p,hp,hb,h5,hnd,hcong,?_⟩
+  intro P hP hOver
+  constructor
+  · rw [IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd p K P hnd, hcast]
+    exact orderOf_one
+  · exact IsCyclotomicExtension.Rat.ramificationIdx_eq_of_not_dvd p K P hnd
+
+end PaperIII.RevisedModularity
