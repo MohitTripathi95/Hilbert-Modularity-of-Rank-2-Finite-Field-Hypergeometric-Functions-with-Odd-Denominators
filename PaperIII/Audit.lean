@@ -2044,3 +2044,6 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_nontrivial_inertia_at_prime
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_inertia
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_degree
+
+-- Dual strict Track06 replays at 2526013 (run 52628310961).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_inertia_card
