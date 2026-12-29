@@ -1859,3 +1859,88 @@ theorem quarter_auxiliary_nontrivial_inertia_at_prime
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields NumberField
+noncomputable section
+
+/-- The finite inertia witness fixes the entire mixed real auxiliary
+compositum, realized in the same algebraic closure as the original
+cyclotomic fields. This is the field-level bridge needed for the
+integral-lower-parameter case of MPVT Remark 4.4(a); it does not
+assert the comparison of absolute local Galois characters. -/
+theorem quarter_auxiliary_mixed_real_inertia
+    (p k N : ℕ) [Fact p.Prime] [NeZero (p^k)] [NeZero N]
+    [NeZero (p^k*N)] (hr : 2 < p^k) (hc : (p^k).Coprime N)
+    (P : Ideal (RingOfIntegers (full (p^k*N)))) [P.IsPrime]
+    (hp : (p : RingOfIntegers (full (p^k*N))) ∈ P) :
+    ∃ h : full N ⊔ real (p^k) ≤ full (p^k*N),
+      ∃ σ : full (p^k*N) ≃ₐ[ℚ] full (p^k*N),
+        (∀ x : ↥(full N ⊔ real (p^k)),
+          σ (IntermediateField.inclusion h x) =
+            IntermediateField.inclusion h x) ∧
+        (∀ a : RingOfIntegers (full (p^k*N)),
+          RingOfIntegers.mapRingHom σ.toRingHom a - a ∈ P) ∧
+        σ (root (p^k*N)^N) ≠ root (p^k*N)^N := by
+  let K := full (p^k*N)
+  let r := p^k
+  have hN : zeta N ∈ K :=
+    primitive_divisor_mem N (p^k*N) ⟨p^k, Nat.mul_comm (p^k) N⟩
+  have hr' : zeta r ∈ K :=
+    primitive_divisor_mem (p^k) (p^k*N) ⟨N,rfl⟩
+  have hNle : full N ≤ K := by
+    apply IntermediateField.adjoin_le_iff.mpr
+    rintro x rfl
+    exact hN
+  have hRle : real r ≤ K := by
+    apply IntermediateField.adjoin_le_iff.mpr
+    rintro x rfl
+    exact K.add_mem hr' (K.inv_mem hr')
+  have hA : full N ⊔ real r ≤ K := sup_le hNle hRle
+  obtain ⟨σ,hfix,hinv,hreal,hI,hne⟩ :=
+    quarter_auxiliary_nontrivial_inertia_at_prime p k N hr hc P hp
+  refine ⟨hA,σ,?_,hI,hne⟩
+  let A := full N ⊔ real r
+  let S : Set Qbar := {zeta N, zeta r + (zeta r)⁻¹}
+  have hAS : A = IntermediateField.adjoin ℚ S := by
+    apply le_antisymm
+    · apply sup_le
+      · apply IntermediateField.adjoin_le_iff.mpr
+        rintro x rfl
+        exact IntermediateField.subset_adjoin ℚ S (by simp [S])
+      · apply IntermediateField.adjoin_le_iff.mpr
+        rintro x rfl
+        exact IntermediateField.subset_adjoin ℚ S (by simp [S])
+    · apply IntermediateField.adjoin_le_iff.mpr
+      intro x hx
+      simp only [S,Set.mem_insert_iff,Set.mem_singleton_iff] at hx
+      rcases hx with rfl | rfl
+      · exact (le_sup_left : full N ≤ A)
+          (IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _))
+      · exact (le_sup_right : real r ≤ A)
+          (IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _))
+  have hS : IntermediateField.adjoin ℚ S ≤ K := hAS ▸ hA
+  let i := IntermediateField.inclusion hS
+  let xN : K := ⟨zeta N,hN⟩
+  let xr : K := ⟨zeta r,hr'⟩
+  have hxN : xN^N = 1 := by
+    apply Subtype.ext
+    exact (zeta_primitive N).pow_eq_one
+  have hxr : xr^(p^k) = 1 := by
+    apply Subtype.ext
+    exact (zeta_primitive r).pow_eq_one
+  have he : σ.toAlgHom.comp i = i := by
+    apply IntermediateField.adjoin_algHom_ext ℚ
+    intro x hx
+    simp only [S,Set.mem_insert_iff,Set.mem_singleton_iff] at hx
+    rcases hx with rfl | rfl
+    · change σ xN = xN
+      exact hfix _ hxN
+    · change σ (xr+xr⁻¹) = xr+xr⁻¹
+      exact hreal _ hxr
+  intro x
+  let y : IntermediateField.adjoin ℚ S := ⟨x,hAS ▸ x.property⟩
+  exact AlgHom.congr_fun he y
+
+end
+end PaperIII.RevisedModularity
