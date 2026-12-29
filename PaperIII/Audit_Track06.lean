@@ -33,3 +33,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.actualEulerInversionGaloisEquivariant_with_coordinates
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_split_prime
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_cyclotomic_split
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_cyclotomic_ramification

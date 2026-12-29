@@ -2020,3 +2020,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at c55e919 (run 52426520234).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_split_prime
+
+-- Dual strict Track06 replays at 5ed7890 (run 52434124191).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_cyclotomic_split

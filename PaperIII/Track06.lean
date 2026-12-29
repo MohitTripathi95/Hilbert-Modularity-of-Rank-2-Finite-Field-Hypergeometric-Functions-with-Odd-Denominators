@@ -1525,3 +1525,30 @@ theorem quarter_auxiliary_cyclotomic_split
   · exact IsCyclotomicExtension.Rat.ramificationIdx_eq_of_not_dvd p K P hnd
 
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open NumberField
+
+/-- Ramification and inertia in the full mixed auxiliary cyclotomic
+field, at every prime over the chosen rational prime p. This retains
+arbitrary positive p-power depth (written k+1), as required by MPVT
+Theorem 4.3. It does not yet identify the real intermediate completion
+or its quadratic character. -/
+theorem quarter_auxiliary_mixed_cyclotomic_ramification
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (P : Ideal (𝓞 K)) [P.IsPrime]
+    [P.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))] :
+    P.inertiaDeg ℤ = 1 ∧ P.ramificationIdx ℤ = p^k*(p-1) := by
+  have hcast : (p : ZMod N) = 1 := by
+    simpa only [Nat.cast_one] using
+      (ZMod.natCast_eq_natCast_iff p 1 N).2 hcong
+  constructor
+  · rw [IsCyclotomicExtension.Rat.inertiaDeg_eq
+      (p^(k+1)*N) (m := N) (p := p) (k := k) K P rfl hnd, hcast]
+    exact orderOf_one
+  · exact IsCyclotomicExtension.Rat.ramificationIdx_eq
+      (p^(k+1)*N) (m := N) (p := p) (k := k) K P rfl hnd
+
+end PaperIII.RevisedModularity
