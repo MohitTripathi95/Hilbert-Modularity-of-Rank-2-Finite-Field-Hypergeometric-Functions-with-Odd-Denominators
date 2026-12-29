@@ -2036,3 +2036,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at ec50dfe (run 52511680195).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_partial_conjugation
+
+-- Dual strict Track06 replays at c241653 (run 52542291749).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_partial_conjugation_inertia
