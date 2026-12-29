@@ -2154,3 +2154,89 @@ theorem quarter_auxiliary_mixed_real_inertia_card
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields NumberField
+noncomputable section
+
+/-- The actual mixed auxiliary extension is totally ramified at every
+prime above p. Apply the ideal-theoretic inertia cardinality comparison
+to the canonical ring-of-integers algebra, not an assumed local index. -/
+theorem quarter_auxiliary_mixed_real_ramification
+    (p k N : ℕ) [Fact p.Prime] [NeZero (p^k)] [NeZero N]
+    [NeZero (p^k*N)] (hr : 2 < p^k) (hc : (p^k).Coprime N)
+    (P : Ideal (RingOfIntegers (full (p^k*N)))) [P.IsPrime]
+    (hp : (p : RingOfIntegers (full (p^k*N))) ∈ P) :
+    ∃ h : full N ⊔ real (p^k) ≤ full (p^k*N),
+      letI : Algebra ↥(full N ⊔ real (p^k)) ↥(full (p^k*N)) :=
+        (IntermediateField.inclusion h).toRingHom.toAlgebra
+      P.ramificationIdx (RingOfIntegers ↥(full N ⊔ real (p^k))) = 2 ∧
+      P.inertiaDeg (RingOfIntegers ↥(full N ⊔ real (p^k))) = 1 := by
+  classical
+  let A := full N ⊔ real (p^k)
+  let K := full (p^k*N)
+  obtain ⟨hA,hI⟩ := quarter_auxiliary_mixed_real_inertia_card p k N hr hc P hp
+  refine ⟨hA,?_⟩
+  letI : Algebra A K := (IntermediateField.inclusion hA).toRingHom.toAlgebra
+  change P.ramificationIdx (RingOfIntegers A) = 2 ∧
+    P.inertiaDeg (RingOfIntegers A) = 1
+  haveI : IsScalarTower ℚ A K := by
+    first
+    | exact IsScalarTower.of_algebraMap_eq' rfl
+    | apply IsScalarTower.of_algebraMap_eq
+      intro x
+      rfl
+  have hd : Module.finrank A K = 2 := by
+    have h := quarter_auxiliary_mixed_real_degree p k N hr hc P hp
+    rw [IntermediateField.relfinrank_eq_finrank_of_le hA] at h
+    exact h
+  letI : FiniteDimensional A K := by
+    first
+    | exact FiniteDimensional.of_finrank_pos (by rw [hd]; decide)
+    | exact FiniteDimensional.right ℚ A K
+    | infer_instance
+  letI : IsGalois ℚ K :=
+    IsCyclotomicExtension.isGalois ({p^k*N} : Set ℕ) ℚ K
+  letI : IsGalois A K := IsGalois.tower_top_of_isGalois ℚ A K
+  let R := RingOfIntegers A
+  let S := RingOfIntegers K
+  let G := K ≃ₐ[A] K
+  have hG : Nat.card G = 2 := by
+    rw [IsGalois.card_aut_eq_finrank A K, hd]
+  letI : Finite G := Nat.finite_of_card_ne_zero (by rw [hG]; decide)
+  let q : Ideal R := P.under R
+  letI : P.LiesOver q := ⟨rfl⟩
+  letI : q.IsPrime := by
+    change (P.comap (algebraMap R S)).IsPrime
+    infer_instance
+  have hpq : (p : R) ∈ q := by
+    change algebraMap R S (p : R) ∈ P
+    rw [map_natCast]
+    exact hp
+  have hq : q ≠ ⊥ := by
+    intro hz
+    rw [hz] at hpq
+    have hz' : (p : R) = 0 := by simpa using hpq
+    exact (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero) hz'
+  letI : NeZero q := ⟨hq⟩
+  have hcI : Nat.card ↥(Ideal.inertia G P) = 2 := hI
+  have heIn : q.ramificationIdxIn S = 2 :=
+    (Ideal.card_inertia_eq_ramificationIdxIn (G := G) q P).symm.trans hcI
+  have he : P.ramificationIdx R = 2 :=
+    (Ideal.ramificationIdxIn_eq_ramificationIdx q P G).symm.trans heIn
+  have hprod := Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn q S G
+  rw [heIn, hG, Ideal.inertiaDegIn_eq_inertiaDeg q P G] at hprod
+  have hf : P.inertiaDeg R = 1 := by
+    have hmul : (q.primesOver S).ncard * P.inertiaDeg R = 1 := by
+      have hh : 2 * ((q.primesOver S).ncard * P.inertiaDeg R) = 2 := by
+        calc
+          2 * ((q.primesOver S).ncard * P.inertiaDeg R) =
+              (q.primesOver S).ncard * (2 * P.inertiaDeg R) := by ac_rfl
+          _ = 2 := hprod
+      omega
+    exact Nat.dvd_one.mp ⟨(q.primesOver S).ncard, by simpa [Nat.mul_comm] using hmul.symm⟩
+  exact ⟨he,hf⟩
+
+end
+end PaperIII.RevisedModularity
