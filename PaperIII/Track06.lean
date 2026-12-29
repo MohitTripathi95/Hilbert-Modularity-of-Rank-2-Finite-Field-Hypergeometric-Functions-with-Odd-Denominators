@@ -1994,16 +1994,64 @@ theorem quarter_auxiliary_mixed_real_degree
       have hzN : zeta N ∈ full N :=
         IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)
       rw [← hj]
-      exact (full r ⊔ full N).pow_mem
-        ((full r ⊔ full N).mul_mem
-          ((le_sup_left : full r ≤ full r ⊔ full N) hzr)
-          ((le_sup_right : full N ≤ full r ⊔ full N) hzN)) j
-  have hdeg : (real r).relfinrank (full r) = 2 := by
-    rw [IntermediateField.relfinrank_eq_finrank_of_le (real_le_full r)]
-    exact quadratic_degree r hr
-  have hub := IntermediateField.relfinrank_sup_sup_le
-    (A := real r) (B := full r) (full N) (by rw [hdeg]; decide)
-  rw [hcomp, hdeg, sup_comm (real r) (full N)] at hub
+      have hm := (full r ⊔ full N).mul_mem
+        ((le_sup_left : full r ≤ full r ⊔ full N) hzr)
+        ((le_sup_right : full N ≤ full r ⊔ full N) hzN)
+      simpa only [zpow_natCast] using (full r ⊔ full N).pow_mem hm (j : ℤ)
+  -- Work with the actual simple extension, avoiding the compositum-rank
+  -- inequality added to Mathlib after the pinned revision.
+  have hAK : A ⊔ full r = K := by
+    change (full N ⊔ real r) ⊔ full r = K
+    rw [sup_assoc, sup_eq_right.mpr (real_le_full r), sup_comm]
+    exact hcomp
+  have hJ : IntermediateField.adjoin A ({zeta r} : Set Qbar) =
+      IntermediateField.extendScalars hA := by
+    have hres : (IntermediateField.adjoin A ({zeta r} : Set Qbar)).restrictScalars ℚ = K := by
+      rw [IntermediateField.restrictScalars_adjoin_eq_sup]
+      exact hAK
+    ext x
+    change x ∈ (IntermediateField.adjoin A ({zeta r} : Set Qbar)).restrictScalars ℚ ↔ x ∈ K
+    rw [hres]
+  have hsum : zeta r + (zeta r)⁻¹ ∈ A := by
+    apply (le_sup_right : real r ≤ A)
+    exact IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)
+  let c : A := ⟨zeta r + (zeta r)⁻¹, hsum⟩
+  let q : Polynomial A := Polynomial.X^2 - Polynomial.C c * Polynomial.X + 1
+  have hz0 : zeta r ≠ 0 := by
+    intro hz
+    have hh := (zeta_primitive r).pow_eq_one
+    rw [hz, zero_pow (NeZero.ne r)] at hh
+    exact zero_ne_one hh
+  have hqroot : Polynomial.aeval (zeta r) q = 0 := by
+    simp only [q, map_add, map_sub, map_mul, map_pow, map_one,
+      Polynomial.aeval_X, Polynomial.aeval_C]
+    change (zeta r)^2 - (zeta r + (zeta r)⁻¹) * zeta r + 1 = 0
+    have hi := inv_mul_cancel₀ hz0
+    linear_combination -hi
+  have hqcoeff : q.coeff 2 = 1 := by
+    simp [q, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul]
+  have hqne : q ≠ 0 := by
+    intro h
+    rw [h, Polynomial.coeff_zero] at hqcoeff
+    exact zero_ne_one hqcoeff
+  have hqdeg : q.natDegree ≤ 2 := by
+    have hmul : (Polynomial.C c * Polynomial.X).natDegree ≤ 1 :=
+      (Polynomial.natDegree_C_mul_le _ _).trans (by simp)
+    have hs : ((Polynomial.X : Polynomial A)^2 - Polynomial.C c * Polynomial.X).natDegree ≤ 2 :=
+      (Polynomial.natDegree_sub_le _ _).trans (max_le (by simp) (hmul.trans (by decide)))
+    exact (Polynomial.natDegree_add_le _ _).trans (max_le hs (by simp))
+  have hmin : (minpoly A (zeta r)).natDegree ≤ 2 :=
+    (Polynomial.natDegree_le_of_dvd (minpoly.dvd A (zeta r) hqroot) hqne).trans hqdeg
+  have hub : A.relfinrank K ≤ 2 := by
+    have hint : IsIntegral A (zeta r) := by
+      refine ⟨q, ?_, hqroot⟩
+      have hd : q.natDegree = 2 := le_antisymm hqdeg
+        (Polynomial.le_natDegree_of_ne_zero (by rw [hqcoeff]; exact one_ne_zero))
+      change q.leadingCoeff = 1
+      rw [Polynomial.leadingCoeff, hd, hqcoeff]
+    rw [IntermediateField.relfinrank_eq_finrank_of_le hA, ← hJ,
+      IntermediateField.adjoin.finrank hint]
+    exact hmin
   have hpos : A.relfinrank K ≠ 0 := by
     intro hz
     have he := IntermediateField.finrank_bot_mul_relfinrank hA
