@@ -1612,3 +1612,43 @@ theorem quarter_auxiliary_mixed_over_split_subfield
   exact ⟨hft.symm.trans hf', het.symm.trans he'⟩
 
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open NumberField
+
+/-- At a split auxiliary prime, adjoining the prime-to-p cyclotomic
+part to the full p-power cyclotomic field introduces neither additional
+ramification nor residue extension at the chosen contracted primes.
+This is the actual ideal-theoretic comparison; it does not assert an
+identification of real auxiliary completions. -/
+theorem quarter_auxiliary_mixed_over_prime_power
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N])
+    (F L : Type*) [Field F] [NumberField F] [Field L] [NumberField L]
+    [Algebra F L] [IsCyclotomicExtension {p^(k+1)} ℚ F]
+    [IsCyclotomicExtension {p^(k+1)*N} ℚ L]
+    (Q : Ideal (𝓞 F)) (S : Ideal (𝓞 L)) [Q.IsPrime] [S.IsPrime]
+    [S.LiesOver Q]
+    [Q.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [S.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))] :
+    S.inertiaDeg (𝓞 F) = 1 ∧ S.ramificationIdx (𝓞 F) = 1 := by
+  have hp : p.Prime := Fact.out
+  have hp1 : ¬ p ∣ 1 := fun h => hp.ne_one (Nat.dvd_one.mp h)
+  letI : IsCyclotomicExtension {p^(k+1)*1} ℚ F := by simpa using
+    (inferInstance : IsCyclotomicExtension {p^(k+1)} ℚ F)
+  obtain ⟨hf, he⟩ :=
+    quarter_auxiliary_mixed_cyclotomic_ramification 1 p k hp1
+      (by simp [Nat.ModEq]) F Q
+  obtain ⟨hf', he'⟩ :=
+    quarter_auxiliary_mixed_cyclotomic_ramification N p k hnd hcong L S
+  have hft := Ideal.inertiaDeg_tower (R := ℤ) Q S
+  have het := Ideal.ramificationIdx_tower (R := ℤ) Q S
+  rw [hf, one_mul] at hft
+  rw [he, he'] at het
+  have hpos : 0 < p^k*(p-1) :=
+    Nat.mul_pos (pow_pos hp.pos k) (by omega)
+  refine ⟨hft.symm.trans hf', ?_⟩
+  apply Nat.eq_of_mul_eq_mul_left hpos
+  simpa only [mul_one] using het.symm
+
+end PaperIII.RevisedModularity
