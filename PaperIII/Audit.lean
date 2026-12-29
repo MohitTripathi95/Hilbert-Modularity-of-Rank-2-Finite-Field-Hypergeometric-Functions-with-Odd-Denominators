@@ -2030,3 +2030,6 @@ import PaperIII.RevisedArbitraryRankLattices
 -- Dual strict Track06 replays at 58f0b81 (run 52458037312).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_prime_to_p_subfield_split
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_over_split_subfield
+
+-- Dual strict Track06 replays at 43b5bd4 (run 52482553856).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_over_prime_power
