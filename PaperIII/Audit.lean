@@ -2042,3 +2042,4 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at 39a6688 (run 52554169843).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_nontrivial_inertia_at_prime
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_inertia
