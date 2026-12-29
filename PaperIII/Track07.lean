@@ -1579,7 +1579,7 @@ theorem inert_shared_geometric_cohomological_count
     let b := openCoefficientAut F K N m t (geometricCoefficient F)
     let s := algebraMap F K t
     let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
-    let P : K[X] := X^(Fintype.card F+1) - C s⁻¹
+    let P : K[X] := Polynomial.X^(Fintype.card F+1) - C s⁻¹
     ∃ f : openRootRing N m (algebraMap F K t) →ₐ[K]
         openRootRing N m (algebraMap F K t),
       ∃ a : (Aut X)ᵐᵒᵖ,
