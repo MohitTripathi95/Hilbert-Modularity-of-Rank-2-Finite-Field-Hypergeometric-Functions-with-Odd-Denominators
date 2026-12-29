@@ -2026,3 +2026,7 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at d455562 (run 52441912299).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_cyclotomic_ramification
+
+-- Dual strict Track06 replays at 58f0b81 (run 52458037312).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_prime_to_p_subfield_split
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_over_split_subfield
