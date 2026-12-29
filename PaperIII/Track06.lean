@@ -1567,6 +1567,7 @@ theorem quarter_auxiliary_prime_to_p_subfield_split
     (P : Ideal (𝓞 M)) (Q : Ideal (𝓞 K)) [Q.IsPrime]
     [Q.LiesOver P] [Q.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))] :
     P.inertiaDeg ℤ = 1 ∧ P.ramificationIdx ℤ = 1 := by
+  letI : NeZero N := ⟨fun h => hnd (h.symm ▸ dvd_zero p)⟩
   have hcast : (p : ZMod N) = 1 := by
     simpa only [Nat.cast_one] using
       (ZMod.natCast_eq_natCast_iff p 1 N).2 hcong
