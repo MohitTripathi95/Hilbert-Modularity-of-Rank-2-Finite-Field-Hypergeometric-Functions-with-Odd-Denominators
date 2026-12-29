@@ -1638,7 +1638,7 @@ theorem quarter_auxiliary_mixed_over_prime_power
     (inferInstance : IsCyclotomicExtension {p^(k+1)} ℚ F)
   obtain ⟨hf, he⟩ :=
     quarter_auxiliary_mixed_cyclotomic_ramification 1 p k hp1
-      (by simp [Nat.ModEq]) F Q
+      (by simp only [Nat.ModEq, Nat.mod_one]) F Q
   obtain ⟨hf', he'⟩ :=
     quarter_auxiliary_mixed_cyclotomic_ramification N p k hnd hcong L S
   have hft := Ideal.inertiaDeg_tower (R := ℤ) Q S
@@ -1646,7 +1646,7 @@ theorem quarter_auxiliary_mixed_over_prime_power
   rw [hf, one_mul] at hft
   rw [he, he'] at het
   have hpos : 0 < p^k*(p-1) :=
-    Nat.mul_pos (pow_pos hp.pos k) (by omega)
+    Nat.mul_pos (pow_pos hp.pos k) (Nat.sub_pos_of_lt hp.one_lt)
   refine ⟨hft.symm.trans hf', ?_⟩
   apply Nat.eq_of_mul_eq_mul_left hpos
   simpa only [mul_one] using het.symm
