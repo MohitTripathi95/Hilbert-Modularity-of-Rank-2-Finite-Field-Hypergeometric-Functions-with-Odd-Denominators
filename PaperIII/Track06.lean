@@ -1728,3 +1728,67 @@ theorem quarter_auxiliary_partial_conjugation (r N : ℕ)
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields NumberField
+noncomputable section
+
+/-- The CRT partial conjugation acts trivially on the actual residue
+ring at every prime of characteristic p. Instead of choosing Bezout
+exponents, compare the p^k powers of the integral generator and
+cancel by injectivity of the iterated Frobenius. The conclusion is
+the elementwise inertia condition, not an assumed local character. -/
+theorem quarter_auxiliary_partial_conjugation_inertia
+    (p k N : ℕ) [Fact p.Prime] [NeZero (p^k)] [NeZero N]
+    [NeZero (p^k*N)] (hr : 2 < p^k) (hc : (p^k).Coprime N)
+    (P : Ideal (RingOfIntegers (full (p^k*N)))) [P.IsPrime]
+    [CharP (RingOfIntegers (full (p^k*N)) ⧸ P) p] :
+    ∃ σ : full (p^k*N) ≃ₐ[ℚ] full (p^k*N),
+      (∀ x : full (p^k*N), x^N = 1 → σ x = x) ∧
+      (∀ x : full (p^k*N), x^(p^k) = 1 → σ x = x⁻¹) ∧
+      (∀ x : full (p^k*N), x^(p^k) = 1 →
+        σ (x+x⁻¹) = x+x⁻¹) ∧
+      ∀ a : RingOfIntegers (full (p^k*N)),
+        RingOfIntegers.mapRingHom σ.toRingHom a - a ∈ P := by
+  obtain ⟨σ, hfix, hinv, hreal⟩ :=
+    quarter_auxiliary_partial_conjugation (p^k) N hr hc
+  refine ⟨σ, hfix, hinv, hreal, ?_⟩
+  let K := full (p^k*N)
+  let S := RingOfIntegers K
+  let z₀ := root (p^k*N)
+  have hz : IsPrimitiveRoot z₀ (p^k*N) := root_primitive _
+  let z : S := hz.toInteger
+  let f : S →+* S := RingOfIntegers.mapRingHom σ.toRingHom
+  let q : S →+* (S ⧸ P) := Ideal.Quotient.mk P
+  have hN : (z₀^(p^k))^N = 1 := by
+    rw [← pow_mul]
+    exact hz.pow_eq_one
+  have hfixpow : f (z^(p^k)) = z^(p^k) := by
+    apply RingOfIntegers.coe_injective
+    change σ (algebraMap S K (z^(p^k))) =
+      algebraMap S K (z^(p^k))
+    rw [map_pow]
+    change σ ((↑z : K)^(p^k)) = (↑z : K)^(p^k)
+    simpa only [z, IsPrimitiveRoot.coe_toInteger] using hfix _ hN
+  have hqpow : (q (f z))^(p^k) = (q z)^(p^k) := by
+    simpa only [map_pow] using congrArg q hfixpow
+  have hqz : q (f z) = q z := by
+    apply iterateFrobenius_inj (S ⧸ P) p k
+    simpa only [iterateFrobenius_def] using hqpow
+  let b := hz.integralPowerBasis
+  have hb : b.gen = z := hz.integralPowerBasis_gen
+  have heq : (q.comp f).toIntAlgHom = q.toIntAlgHom := by
+    apply b.algHom_ext
+    change q (f b.gen) = q b.gen
+    rw [hb]
+    exact hqz
+  intro a
+  have ha : q (f a) = q a :=
+    congrArg (fun g : S →ₐ[ℤ] (S ⧸ P) => g a) heq
+  change f a - a ∈ P
+  apply (Ideal.Quotient.eq_zero_iff_mem).mp
+  change q (f a - a) = 0
+  rw [map_sub, ha, sub_self]
+
+end
+end PaperIII.RevisedModularity
