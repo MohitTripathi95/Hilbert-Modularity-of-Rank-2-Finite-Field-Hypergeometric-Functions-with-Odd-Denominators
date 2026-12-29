@@ -2006,3 +2006,9 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Inert51.inert_open_twisted_character_trace
 #print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_fibre_card
 #print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_card
+
+-- Dual strict replays: 52409500345 (Tracks06 and 07, common witness).
+#print axioms PaperIII.RevisedModularity.actualEulerInversionGaloisEquivariant_with_coordinates
+#print axioms PaperIII.Inert51.actual_inert_twisted_geometric_coordinate_test_of_coordinates
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_twisted_fixed_iff_of_coordinates
+#print axioms PaperIII.Inert51.inert_shared_geometric_cohomological_action
