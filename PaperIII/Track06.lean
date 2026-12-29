@@ -1769,7 +1769,9 @@ theorem quarter_auxiliary_partial_conjugation_inertia
       algebraMap S K (z^(p^k))
     rw [map_pow]
     change σ ((↑z : K)^(p^k)) = (↑z : K)^(p^k)
-    simpa only [z, IsPrimitiveRoot.coe_toInteger] using hfix _ hN
+    have hzcoe : (↑z : K) = z₀ := hz.coe_toInteger
+    rw [hzcoe]
+    exact hfix _ hN
   have hqpow : (q (f z))^(p^k) = (q z)^(p^k) := by
     simpa only [map_pow] using congrArg q hfixpow
   have hqz : q (f z) = q z := by
