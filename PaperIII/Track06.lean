@@ -1652,3 +1652,75 @@ theorem quarter_auxiliary_mixed_over_prime_power
   simpa only [mul_one] using het.symm
 
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields
+noncomputable section
+
+/-- CRT constructs the actual partial conjugation of the mixed
+cyclotomic field. It inverts the prime-power roots and fixes the
+prime-to-p roots. Thus it is nontrivial on the pure auxiliary
+cyclotomic factor, while fixing its real generators. The inertia
+group membership at a specified prime is a separate obligation. -/
+theorem quarter_auxiliary_partial_conjugation (r N : ℕ)
+    [NeZero r] [NeZero N] [NeZero (r*N)]
+    (hr : 2 < r) (hc : r.Coprime N) :
+    ∃ σ : full (r*N) ≃ₐ[ℚ] full (r*N),
+      (∀ x : full (r*N), x^N = 1 → σ x = x) ∧
+      (∀ x : full (r*N), x^r = 1 → σ x = x⁻¹) ∧
+      ∀ x : full (r*N), x^r = 1 → σ (x+x⁻¹) = x+x⁻¹ := by
+  let a := (Nat.chineseRemainder hc (r-1) 1).val
+  have haR : a ≡ r-1 [MOD r] :=
+    (Nat.chineseRemainder hc (r-1) 1).property.1
+  have haN : a ≡ 1 [MOD N] :=
+    (Nat.chineseRemainder hc (r-1) 1).property.2
+  have hcast : ((r-1 : ℕ) : ZMod r) = -1 := by
+    rw [Nat.cast_sub (by omega : 1 ≤ r), Nat.cast_one]
+    simp
+  have ha : (a : ZMod r) = -1 :=
+    ((ZMod.natCast_eq_natCast_iff a (r-1) r).2 haR).trans hcast
+  have hR : a*a ≡ 1 [MOD r] := by
+    apply (ZMod.natCast_eq_natCast_iff (a*a) 1 r).1
+    simp only [Nat.cast_mul, Nat.cast_one, ha, neg_mul_neg, one_mul]
+  have hN : a*a ≡ 1 [MOD N] := by simpa only [mul_one] using haN.mul haN
+  have hcop : a.Coprime (r*N) :=
+    Nat.coprime_of_mul_modEq_one a ((Nat.modEq_and_modEq_iff_modEq_mul hc).1 ⟨hR,hN⟩)
+  let z := root (r*N)
+  have hz : IsPrimitiveRoot z (r*N) := root_primitive (r*N)
+  have hw : IsPrimitiveRoot (z^a) (r*N) := hz.pow_of_coprime a hcop
+  let σ := rootEquiv (r*N) (z^a) hw
+  have hmin : minpoly ℚ (hz.powerBasis ℚ).gen = minpoly ℚ (hw.powerBasis ℚ).gen := by
+    simp only [IsPrimitiveRoot.powerBasis_gen]
+    exact (hz.minpoly_eq_cyclotomic_of_irreducible
+      (Polynomial.cyclotomic.irreducible_rat (NeZero.pos (r*N)))).trans
+      (hw.minpoly_eq_cyclotomic_of_irreducible
+        (Polynomial.cyclotomic.irreducible_rat (NeZero.pos (r*N)))).symm
+  have hσz : σ z = z^a := by
+    simpa only [σ,z,rootEquiv,IsPrimitiveRoot.powerBasis_gen] using
+      PowerBasis.equivOfMinpoly_gen (hz.powerBasis ℚ) (hw.powerBasis ℚ) hmin
+  have hσ (x : full (r*N)) (hx : x^(r*N) = 1) : σ x = x^a := by
+    obtain ⟨j,_,hj⟩ := hz.eq_pow_of_pow_eq_one hx
+    rw [← hj,map_pow,hσz,← pow_mul,← pow_mul,mul_comm a j]
+  have reducePow (x : full (r*N)) (d b : ℕ) (hx : x^d = 1) :
+      x^b = x^(b%d) := by
+    calc
+      x^b = x^(b%d+d*(b/d)) := by rw [Nat.mod_add_div]
+      _ = x^(b%d) := by rw [pow_add,pow_mul,hx,one_pow,mul_one]
+  have samePow (x : full (r*N)) (d b c : ℕ) (hx : x^d = 1)
+      (h : b ≡ c [MOD d]) : x^b = x^c := by
+    rw [reducePow x d b hx,reducePow x d c hx]
+    exact congrArg (fun j : ℕ => x^j) h
+  have fixN (x : full (r*N)) (hx : x^N = 1) : σ x = x := by
+    have hx' : x^(r*N) = 1 := by rw [mul_comm,pow_mul,hx,one_pow]
+    rw [hσ x hx',samePow x N a 1 hx haN,pow_one]
+  have invR (x : full (r*N)) (hx : x^r = 1) : σ x = x⁻¹ := by
+    have hx' : x^(r*N) = 1 := by rw [pow_mul,hx,one_pow]
+    rw [hσ x hx',samePow x r a (r-1) hx haR]
+    apply eq_inv_of_mul_eq_one_left
+    rw [← pow_succ,show r-1+1 = r by omega,hx]
+  refine ⟨σ,fixN,invR,?_⟩
+  intro x hx
+  rw [map_add,map_inv₀,invR x hx,inv_inv,add_comm]
+
+end
+end PaperIII.RevisedModularity
