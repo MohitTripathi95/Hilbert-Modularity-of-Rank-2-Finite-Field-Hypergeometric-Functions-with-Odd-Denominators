@@ -19,3 +19,8 @@ import PaperIII.Track07
 #print axioms PaperIII.Inert51.actual_inert_twisted_geometric_coordinate_test_of_coordinates
 #print axioms PaperIII.Inert51.actual_inert_arithmetic_twisted_fixed_iff_of_coordinates
 #print axioms PaperIII.Inert51.inert_shared_geometric_cohomological_action
+
+-- Reuse the full fixed-point proof for the identical cohomological inversion witness.
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_fibre_card_of_iff
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_card_of_iff
+#print axioms PaperIII.Inert51.inert_shared_geometric_cohomological_count

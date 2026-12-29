@@ -890,7 +890,7 @@ fibre of twisted arithmetic Frobenius. Unlike the earlier normalized
 count this counts the subtype of algebra homomorphisms satisfying the
 full ring-map fixed-point equation. The branch-free condition is explicit;
 the proper-model and Lefschetz comparisons are separate. -/
-theorem actual_inert_arithmetic_fixed_fibre_card
+theorem actual_inert_arithmetic_fixed_fibre_card_of_iff
     (F : Type*) [Field F] [Fintype F] (N d m : ℕ)
     (hQ : Fintype.card F + 1 = N*d) (hN : 0 < N)
     (hn : (N : AlgebraicClosure F) ≠ 0) (hm : m ≤ N)
@@ -898,7 +898,14 @@ theorem actual_inert_arithmetic_fixed_fibre_card
     let K := AlgebraicClosure F
     let s := algebraMap F K t
     let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
-    ∃ f : openRootRing N m s →ₐ[K] openRootRing N m s,
+    ∀ f : openRootRing N m s →ₐ[K] openRootRing N m s,
+      (∀ (φ : openRootRing N m s →ₐ[K] K) (z : rootsOfUnity N K),
+        (σ.toRingHom.comp (φ.toRingHom.comp
+          (openCoefficientMap F K N m t σ.symm)) =
+            φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z))) ↔
+          (φ (xCoordinate N m s)^(Fintype.card F+1) = s⁻¹ ∧
+            ((z : Kˣ) : K) =
+              (GPRVInversionChart.eulerRatio s (φ (xCoordinate N m s)))^(m*d))) →
       ∀ (x : K) (z : rootsOfUnity N K),
       x ≠ 0 → 1-x ≠ 0 → 1-s*x ≠ 0 →
       Nat.card {φ : openRootRing N m s →ₐ[K] K //
@@ -914,8 +921,7 @@ theorem actual_inert_arithmetic_fixed_fibre_card
   let K := AlgebraicClosure F
   let s := algebraMap F K t
   let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
-  obtain ⟨f,hf⟩ := actual_inert_arithmetic_twisted_fixed_iff F N d m hQ hN hm t ht
-  refine ⟨f,?_⟩
+  intro f hf
   intro x z hx h1 h2
   let A := openRootRing N m s
   let fixed (φ : A →ₐ[K] K) : Prop :=
@@ -926,12 +932,7 @@ theorem actual_inert_arithmetic_fixed_fibre_card
     ((z : Kˣ) : K) = (GPRVInversionChart.eulerRatio s x)^(m*d)
   have hfixed (φ : A →ₐ[K] K) (hφ : φ (xCoordinate N m s) = x) :
       fixed φ ↔ good := by
-    obtain ⟨ψ,hψ,he⟩ := hf φ
-    change σ.toRingHom.comp (φ.toRingHom.comp
-      (openCoefficientMap F K N m t σ.symm)) =
-        φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z)) ↔ _
-    rw [← hψ]
-    exact (he z).trans (by rw [hφ])
+    exact (hf φ z).trans (by rw [hφ])
   change Nat.card {φ : A →ₐ[K] K //
     φ (xCoordinate N m s) = x ∧ fixed φ} =
       @ite ℕ good (Classical.propDecidable good) N 0
@@ -1002,6 +1003,35 @@ theorem actual_inert_arithmetic_fixed_fibre_card
       ⟨fun φ => hg ((hfixed φ.val φ.property.1).mp φ.property.2)⟩
     simp
 
+/-- Original existential count, recovered using the verified geometric point equivalence. -/
+theorem actual_inert_arithmetic_fixed_fibre_card
+    (F : Type*) [Field F] [Fintype F] (N d m : ℕ)
+    (hQ : Fintype.card F + 1 = N*d) (hN : 0 < N)
+    (hn : (N : AlgebraicClosure F) ≠ 0) (hm : m ≤ N)
+    (t : F) (ht : t ≠ 0) :
+    let K := AlgebraicClosure F
+    let s := algebraMap F K t
+    let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+    ∃ f : openRootRing N m s →ₐ[K] openRootRing N m s,
+      ∀ (x : K) (z : rootsOfUnity N K),
+      x ≠ 0 → 1-x ≠ 0 → 1-s*x ≠ 0 →
+      Nat.card {φ : openRootRing N m s →ₐ[K] K //
+        φ (xCoordinate N m s) = x ∧
+        σ.toRingHom.comp (φ.toRingHom.comp
+          (openCoefficientMap F K N m t σ.symm)) =
+          φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z))} =
+      @ite ℕ (x^(Fintype.card F+1) = s⁻¹ ∧
+        ((z : Kˣ) : K) = (GPRVInversionChart.eulerRatio s x)^(m*d))
+        (Classical.propDecidable _) N 0 := by
+  dsimp only
+  obtain ⟨f,hf⟩ := actual_inert_arithmetic_twisted_fixed_iff F N d m hQ hN hm t ht
+  refine ⟨f, ?_⟩
+  apply actual_inert_arithmetic_fixed_fibre_card_of_iff F N d m hQ hN hn hm t ht f
+  intro φ z
+  obtain ⟨ψ,hψ,he⟩ := hf φ
+  rw [← hψ]
+  exact he z
+
 end
 end PaperIII.Inert51
 
@@ -1018,7 +1048,7 @@ index consists of all geometric roots of the norm polynomial, with no
 finite-field rationality assumption on the geometric points. Finiteness
 is proved, so an infinite set cannot spuriously contribute Nat.card = 0.
 The branch conditions are kept explicit in the summand. -/
-theorem actual_inert_arithmetic_fixed_card
+theorem actual_inert_arithmetic_fixed_card_of_iff
     (F : Type*) [Field F] [Fintype F] (N d m : ℕ)
     (hQ : Fintype.card F + 1 = N*d) (hN : 0 < N)
     (hn : (N : AlgebraicClosure F) ≠ 0) (hm : m ≤ N)
@@ -1027,7 +1057,14 @@ theorem actual_inert_arithmetic_fixed_card
     let s := algebraMap F K t
     let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
     let P : K[X] := X^(Fintype.card F+1) - C s⁻¹
-    ∃ f : openRootRing N m s →ₐ[K] openRootRing N m s,
+    ∀ f : openRootRing N m s →ₐ[K] openRootRing N m s,
+      (∀ (φ : openRootRing N m s →ₐ[K] K) (z : rootsOfUnity N K),
+        (σ.toRingHom.comp (φ.toRingHom.comp
+          (openCoefficientMap F K N m t σ.symm)) =
+            φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z))) ↔
+          (φ (xCoordinate N m s)^(Fintype.card F+1) = s⁻¹ ∧
+            ((z : Kˣ) : K) =
+              (GPRVInversionChart.eulerRatio s (φ (xCoordinate N m s)))^(m*d))) →
       ∀ z : rootsOfUnity N K,
       let S := {φ : openRootRing N m s →ₐ[K] K //
         σ.toRingHom.comp (φ.toRingHom.comp
@@ -1046,8 +1083,8 @@ theorem actual_inert_arithmetic_fixed_card
   let P : K[X] := X^(Fintype.card F+1) - C s⁻¹
   let H := P.rootSet K
   let A := openRootRing N m s
-  obtain ⟨f,hf⟩ := actual_inert_arithmetic_fixed_fibre_card F N d m hQ hN hn hm t ht
-  refine ⟨f,?_⟩
+  intro f hpoint
+  have hf := actual_inert_arithmetic_fixed_fibre_card_of_iff F N d m hQ hN hn hm t ht f hpoint
   intro z
   let fixed (φ : A →ₐ[K] K) : Prop :=
     σ.toRingHom.comp (φ.toRingHom.comp
@@ -1148,6 +1185,36 @@ theorem actual_inert_arithmetic_fixed_card
       exact h)⟩
     rw [if_neg (fun h => hb ⟨h.1,h.2.1,h.2.2.1⟩)]
     simp
+
+/-- Original existential count, recovered using the verified geometric point equivalence. -/
+theorem actual_inert_arithmetic_fixed_card
+    (F : Type*) [Field F] [Fintype F] (N d m : ℕ)
+    (hQ : Fintype.card F + 1 = N*d) (hN : 0 < N)
+    (hn : (N : AlgebraicClosure F) ≠ 0) (hm : m ≤ N)
+    (t : F) (ht : t ≠ 0) :
+    let K := AlgebraicClosure F
+    let s := algebraMap F K t
+    let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+    let P : K[X] := X^(Fintype.card F+1) - C s⁻¹
+    ∃ f : openRootRing N m s →ₐ[K] openRootRing N m s,
+      ∀ z : rootsOfUnity N K,
+      let S := {φ : openRootRing N m s →ₐ[K] K //
+        σ.toRingHom.comp (φ.toRingHom.comp
+          (openCoefficientMap F K N m t σ.symm)) =
+          φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z))}
+      Finite S ∧ Nat.card S =
+        ∑ x : P.rootSet K, @ite ℕ
+          ((x : K) ≠ 0 ∧ 1-(x : K) ≠ 0 ∧ 1-s*(x : K) ≠ 0 ∧
+            ((z : Kˣ) : K) = (GPRVInversionChart.eulerRatio s (x : K))^(m*d))
+          (Classical.propDecidable _) N 0 := by
+  dsimp only
+  obtain ⟨f,hf⟩ := actual_inert_arithmetic_twisted_fixed_iff F N d m hQ hN hm t ht
+  refine ⟨f, ?_⟩
+  apply actual_inert_arithmetic_fixed_card_of_iff F N d m hQ hN hn hm t ht f
+  intro φ z
+  obtain ⟨ψ,hψ,he⟩ := hf φ
+  rw [← hψ]
+  exact he z
 
 end
 end PaperIII.Inert51
@@ -1492,6 +1559,70 @@ theorem inert_shared_geometric_cohomological_action
   refine ⟨f,a,rfl,hpoint,hs,ha,hcomm,c,rfl,?_⟩
   exact character_representation_trace X ell L deck χ
     (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) c
+
+/-- The same explicit inversion witness gives both the full finite
+geometric fixed-point count and the open cohomological character trace.
+The Lefschetz identity and proper boundary comparison remain separate. -/
+theorem inert_shared_geometric_cohomological_count
+    (F : Type*) [Field F] [Fintype F] (N d m : ℕ)
+    (hQ : Fintype.card F + 1 = N*d) (hN : 0 < N)
+    (hn : (N : AlgebraicClosure F) ≠ 0) (hm : m ≤ N)
+    (t : F) (ht : t ≠ 0)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L]
+    [Algebra ℚ_[ell] L] [Fintype (rootsOfUnity N (AlgebraicClosure F))]
+    [FiniteDimensional L (CoefficientH1
+      (branchFreeScheme N m (algebraMap F (AlgebraicClosure F) t)) ell L)]
+    (χ : rootsOfUnity N (AlgebraicClosure F) →* Lˣ) :
+    let K := AlgebraicClosure F
+    let X := branchFreeScheme N m (algebraMap F K t)
+    let deck := openDeckAut N m (algebraMap F K t)
+    let b := openCoefficientAut F K N m t (geometricCoefficient F)
+    let s := algebraMap F K t
+    let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+    let P : K[X] := X^(Fintype.card F+1) - C s⁻¹
+    ∃ f : openRootRing N m (algebraMap F K t) →ₐ[K]
+        openRootRing N m (algebraMap F K t),
+      ∃ a : (Aut X)ᵐᵒᵖ,
+      a.unop.asIso.hom = Spec.map (CommRingCat.ofHom f.toRingHom) ∧
+      (∀ (φ : openRootRing N m (algebraMap F K t) →ₐ[K] K)
+          (z : rootsOfUnity N K),
+        let σ := FiniteField.frobeniusAlgEquivOfAlgebraic F K
+        (σ.toRingHom.comp (φ.toRingHom.comp
+          (openCoefficientMap F K N m t σ.symm)) =
+            φ.toRingHom.comp (f.toRingHom.comp (openDeck N m (algebraMap F K t) z))) ↔
+          (φ (xCoordinate N m (algebraMap F K t)) ^ (Fintype.card F + 1) =
+            (algebraMap F K t)⁻¹ ∧
+            ((z : Kˣ) : K) =
+              (GPRVInversionChart.eulerRatio (algebraMap F K t)
+                (φ (xCoordinate N m (algebraMap F K t)) ))^(m*d))) ∧
+      (∀ z : rootsOfUnity N K,
+        let S := {φ : openRootRing N m s →ₐ[K] K //
+          σ.toRingHom.comp (φ.toRingHom.comp
+            (openCoefficientMap F K N m t σ.symm)) =
+            φ.toRingHom.comp (f.toRingHom.comp (openDeck N m s z))}
+        Finite S ∧ Nat.card S =
+          ∑ x : P.rootSet K, @ite ℕ
+            ((x : K) ≠ 0 ∧ 1-(x : K) ≠ 0 ∧ 1-s*(x : K) ≠ 0 ∧
+              ((z : Kˣ) : K) = (GPRVInversionChart.eulerRatio s (x : K))^(m*d))
+            (Classical.propDecidable _) N 0) ∧
+      a*a = 1 ∧
+      (∀ z, deck z * a = a * deck z⁻¹) ∧
+      (∀ σ : K ≃ₐ[F] K,
+        openCoefficientAut F K N m t σ * a =
+          a * openCoefficientAut F K N m t σ) ∧
+      ∃ c : DeckCentralizer X deck,
+        (c : (Aut X)ᵐᵒᵖ) = a*b ∧
+        LinearMap.trace L (characterSpace X ell L deck χ)
+          (characterRepresentation X ell L deck χ
+            (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) c) =
+          (Fintype.card (rootsOfUnity N K) : L)⁻¹ *
+            ∑ z, (χ z : L)⁻¹ * LinearMap.trace L (CoefficientH1 X ell L)
+              ((coefficientAutH1 X ell L c).comp (deckH1 X ell L deck z)) := by
+  dsimp only
+  obtain ⟨f,a,ha,hpoint,hs,hdeck,hcomm,c,hc,htrace⟩ :=
+    inert_shared_geometric_cohomological_action F N d m hQ hN hm t ht ell L χ
+  have hcount := actual_inert_arithmetic_fixed_card_of_iff F N d m hQ hN hn hm t ht f hpoint
+  exact ⟨f,a,ha,hpoint,hcount,hs,hdeck,hcomm,c,hc,htrace⟩
 
 end
 end PaperIII.Inert51
