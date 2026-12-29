@@ -2078,3 +2078,79 @@ theorem quarter_auxiliary_mixed_real_degree
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields NumberField
+noncomputable section
+
+/-- Actual relative inertia group of the mixed cyclotomic extension
+over the mixed real subfield, using the inclusion algebra and the
+action on the actual ring of integers. -/
+theorem quarter_auxiliary_mixed_real_inertia_card
+    (p k N : ℕ) [Fact p.Prime] [NeZero (p^k)] [NeZero N]
+    [NeZero (p^k*N)] (hr : 2 < p^k) (hc : (p^k).Coprime N)
+    (P : Ideal (RingOfIntegers (full (p^k*N)))) [P.IsPrime]
+    (hp : (p : RingOfIntegers (full (p^k*N))) ∈ P) :
+    ∃ h : full N ⊔ real (p^k) ≤ full (p^k*N),
+      letI : Algebra ↥(full N ⊔ real (p^k)) ↥(full (p^k*N)) :=
+        (IntermediateField.inclusion h).toRingHom.toAlgebra
+      Nat.card ↥(Ideal.inertia
+        (↥(full (p^k*N)) ≃ₐ[↥(full N ⊔ real (p^k))] ↥(full (p^k*N))) P) = 2 := by
+  classical
+  let A := full N ⊔ real (p^k)
+  let K := full (p^k*N)
+  obtain ⟨hA,σ,hfix,hI,hne⟩ :=
+    quarter_auxiliary_mixed_real_inertia p k N hr hc P hp
+  refine ⟨hA,?_⟩
+  letI : Algebra A K := (IntermediateField.inclusion hA).toRingHom.toAlgebra
+  change Nat.card ↥(Ideal.inertia (K ≃ₐ[A] K) P) = 2
+  haveI : IsScalarTower ℚ A K := by
+    first
+    | exact IsScalarTower.of_algebraMap_eq' rfl
+    | apply IsScalarTower.of_algebraMap_eq
+      intro x
+      rfl
+  have hd : Module.finrank A K = 2 := by
+    have h := quarter_auxiliary_mixed_real_degree p k N hr hc P hp
+    rw [IntermediateField.relfinrank_eq_finrank_of_le hA] at h
+    exact h
+  letI : FiniteDimensional A K := by
+    first
+    | exact FiniteDimensional.of_finrank_pos (by rw [hd]; decide)
+    | exact FiniteDimensional.right ℚ A K
+    | infer_instance
+  letI : IsGalois ℚ K :=
+    IsCyclotomicExtension.isGalois ({p^k*N} : Set ℕ) ℚ K
+  letI : IsGalois A K := IsGalois.tower_top_of_isGalois ℚ A K
+  let G := K ≃ₐ[A] K
+  let τ : G :=
+    { σ.toRingEquiv with
+      commutes' := fun x => hfix x }
+  have ht : τ ≠ 1 := by
+    intro h
+    apply hne
+    have he := congrArg (fun e : G => e (root (p^k*N)^N)) h
+    exact he
+  have hτ : τ ∈ Ideal.inertia G P := by
+    apply Ideal.mem_inertia.mpr
+    intro a
+    change RingOfIntegers.mapRingHom σ.toRingHom a - a ∈ P
+    exact hI a
+  have hG : Nat.card G = 2 := by
+    rw [IsGalois.card_aut_eq_finrank A K, hd]
+  letI : Finite G := Nat.finite_of_card_ne_zero (by rw [hG]; decide)
+  let I := Ideal.inertia G P
+  have hu : Nat.card I ≤ Nat.card G :=
+    Nat.card_le_card_of_injective (fun x : I => (x : G)) Subtype.val_injective
+  let a : I := ⟨τ,hτ⟩
+  have ha : a ≠ 1 := by
+    intro h
+    exact ht (congrArg (fun x : I => (x : G)) h)
+  letI : Nontrivial I := ⟨⟨a,1,ha⟩⟩
+  have hl : 1 < Nat.card I := Finite.one_lt_card
+  change Nat.card I = 2
+  omega
+
+end
+end PaperIII.RevisedModularity
