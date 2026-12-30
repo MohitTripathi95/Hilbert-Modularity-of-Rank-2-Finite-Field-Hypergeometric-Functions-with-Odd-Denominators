@@ -2325,3 +2325,84 @@ theorem quarter_auxiliary_mixed_real_adic_filtration
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields NumberField IsDedekindDomain
+noncomputable section
+
+/-- The same actual relative inertia automorphism is isometric for the
+prime-adic field valuation. The integral part uses all powers of the
+specified prime; the field part uses the actual fraction field. -/
+theorem quarter_auxiliary_mixed_real_valuation
+    (p k N : ℕ) [Fact p.Prime] [NeZero (p^k)] [NeZero N]
+    [NeZero (p^k*N)] (hr : 2 < p^k) (hc : (p^k).Coprime N)
+    (P : Ideal (RingOfIntegers (full (p^k*N)))) [P.IsPrime]
+    (hp : (p : RingOfIntegers (full (p^k*N))) ∈ P) :
+    letI : NumberField ↥(full (p^k*N)) :=
+      NumberField.of_module_finite ℚ ↥(full (p^k*N))
+    ∃ h : full N ⊔ real (p^k) ≤ full (p^k*N),
+      ∃ v : HeightOneSpectrum (RingOfIntegers (full (p^k*N))),
+        v.asIdeal = P ∧
+        ∃ σ : full (p^k*N) ≃ₐ[ℚ] full (p^k*N),
+          (∀ x : ↥(full N ⊔ real (p^k)),
+            σ (IntermediateField.inclusion h x) =
+              IntermediateField.inclusion h x) ∧
+          (∀ a : RingOfIntegers (full (p^k*N)),
+            RingOfIntegers.mapRingHom σ.toRingHom a - a ∈ P) ∧
+          σ (root (p^k*N)^N) ≠ root (p^k*N)^N ∧
+          (∀ x : ↥(full (p^k*N)),
+            v.valuation ↥(full (p^k*N)) (σ x) =
+              v.valuation ↥(full (p^k*N)) x) := by
+  classical
+  let K := full (p^k*N)
+  letI : NumberField K := NumberField.of_module_finite ℚ K
+  let S := RingOfIntegers K
+  obtain ⟨hA,σ,hfix,hI,hne,hpow⟩ :=
+    quarter_auxiliary_mixed_real_adic_filtration p k N hr hc P hp
+  have hP : P ≠ ⊥ := by
+    intro hz
+    rw [hz] at hp
+    have hz' : (p : S) = 0 := by simpa using hp
+    exact (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero) hz'
+  let v : HeightOneSpectrum S := ⟨P, inferInstance, hP⟩
+  refine ⟨hA,v,rfl,σ,hfix,hI,hne,?_⟩
+  let f : S →+* S := RingOfIntegers.mapRingHom σ.toRingHom
+  have hcomm (a : S) :
+      algebraMap S K (f a) = σ (algebraMap S K a) := by
+    rfl
+  have hi (a : S) : v.intValuation (f a) = v.intValuation a := by
+    by_cases ha : a = 0
+    · simp [ha]
+    have hfa : f a ≠ 0 := by
+      intro hz
+      have hh : σ (algebraMap S K a) = 0 := by
+        rw [← hcomm, hz, map_zero]
+      have hh' : algebraMap S K a = 0 := σ.injective (by simpa using hh)
+      exact ha ((IsFractionRing.injective S K) (by simpa using hh'))
+    have hth (n : ℕ) :
+        v.intValuation (f a) ≤ WithZero.exp (-(n : ℤ)) ↔
+          v.intValuation a ≤ WithZero.exp (-(n : ℤ)) := by
+      rw [v.intValuation_le_pow_iff_mem, v.intValuation_le_pow_iff_mem]
+      change f a ∈ P^n ↔ a ∈ P^n
+      exact hpow n a
+    let na : ℕ :=
+      (Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {a} : Ideal S)).factors
+    let nb : ℕ :=
+      (Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {f a} : Ideal S)).factors
+    have ea : v.intValuation a = WithZero.exp (-(na : ℤ)) :=
+      v.intValuation_if_neg ha
+    have eb : v.intValuation (f a) = WithZero.exp (-(nb : ℤ)) :=
+      v.intValuation_if_neg hfa
+    apply le_antisymm
+    · rw [ea]
+      exact (hth na).2 (le_of_eq ea)
+    · rw [eb]
+      exact (hth nb).1 (le_of_eq eb)
+  intro x
+  obtain ⟨a,b,_,rfl⟩ := IsFractionRing.div_surjective S x
+  rw [map_div₀, ← hcomm a, ← hcomm b, map_div₀, map_div₀]
+  simp only [v.valuation_of_algebraMap, hi]
+
+end
+end PaperIII.RevisedModularity

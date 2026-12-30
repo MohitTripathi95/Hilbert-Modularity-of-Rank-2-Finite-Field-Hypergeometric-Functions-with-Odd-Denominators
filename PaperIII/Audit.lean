@@ -2081,3 +2081,6 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Adelic28.twist_over_open_integers
 #print axioms PaperIII.Effective21.deck_label_fixed_iff
 #print axioms PaperIII.Effective21.cyclotomic_character_descent
+
+-- Dual strict Track06 replays at 25a2593 (run 52664486207).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_adic_filtration
