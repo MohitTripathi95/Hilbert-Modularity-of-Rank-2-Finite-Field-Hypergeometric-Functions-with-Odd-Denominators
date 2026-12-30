@@ -2085,3 +2085,4 @@ import PaperIII.RevisedArbitraryRankLattices
 -- Dual strict Track06 replays at 25a2593 (run 52664486207).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_adic_filtration
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_valuation
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_completion
