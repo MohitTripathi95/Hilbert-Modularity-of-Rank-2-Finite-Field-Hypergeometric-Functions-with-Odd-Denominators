@@ -2069,3 +2069,15 @@ import PaperIII.RevisedArbitraryRankLattices
 -- Dual strict Track05 replays at 85323fb (run 52646921853).
 #print axioms PaperIII.Effective21.descend_swapped_action
 #print axioms PaperIII.Effective21.real_character_descent
+
+-- Dual strict replays for Tracks 03, 04 and 05 at 402d906 (run 52650336822).
+#print axioms PaperIII.RankOne23.infinite_idele_square
+#print axioms PaperIII.RankOne23.one_place_units
+#print axioms PaperIII.RankOne23.one_place_recover
+#print axioms PaperIII.RankOne23.hecke_of_exceptional_kernels
+#print axioms PaperIII.Adelic28.compact_orbit_lattice
+#print axioms PaperIII.Adelic28.compact_integral_twist
+#print axioms PaperIII.Adelic28.standard_span_open
+#print axioms PaperIII.Adelic28.twist_over_open_integers
+#print axioms PaperIII.Effective21.deck_label_fixed_iff
+#print axioms PaperIII.Effective21.cyclotomic_character_descent

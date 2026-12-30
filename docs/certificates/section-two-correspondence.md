@@ -4,7 +4,29 @@ Private revised source SHA-256 `deed86961f07927dd81adb7e6d15c2a4fae01edb6c8261cb
 
 These are clause-by-clause audits. They separate the written arguments from the named Lean results. No external result is added as a Lean axiom. The three entries remain open for end-to-end verification.
 
-## Follow-up verification for the revised manuscript
+## December 29 verification of the revised manuscript
+
+[Run 128](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/52650336822) at commit `402d906` checked the same names in two independent jobs for each track. Track 03 checked 53, Track 04 checked 30 and Track 05 checked 53. Of these, 22 were added to the three tracks since the 1,796-declaration audit. A successful replay checks the named Lean statements. For each manuscript entry we list the hypotheses which still prevent certification.
+
+### Definition 2.1, lines 403–429
+
+`descend_swapped_action` uses the injection \(x\mapsto x+Ax\) from the first of two disjoint subspaces interchanged by an involution \(A\). If an element of the group sends \(x\) to the other subspace, the descended action applies \(A\) after that element. Injectivity proves the group law. `real_character_descent` instantiates this construction on the Euler scheme. For a faithful label, `deck_label_fixed_iff` detects the stabilizer by its action on a primitive root. Thus `cyclotomic_character_descent` gives coefficient transport on the stabilizer and transport followed by inversion on the other coset.
+
+The resulting representation acts on a single character space. Its dimension, continuity and identification with the effective realization still need proofs. The labelled Hodge–Tate comparison, reciprocity normalization and comparison with the dual of the Tate module also remain open.
+
+### Lemma 2.3, lines 494–503
+
+`unit_part` splits an idele of trivial divisor into a product of finite integral units and a purely archimedean idele. `product_kernel` proves the required approximation using finite truncations in the product topology. `infinite_idele_square` joins the square of the latter idele to 1 by varying all real coordinates simultaneously. The character into the totally disconnected target is constant along this path. If \(m\) is a common exponent at the exceptional finite places, the resulting exponent bound is \(2m\,\#\mathrm{Cl}(F)\).
+
+`hecke_of_exceptional_kernels` constructs a continuous finite-order complex Hecke character from a continuous idèle class character, triviality on unramified local units, compactness of the exceptional unit groups and openness of their kernels. It removes the previous approximation hypothesis. To start with the Galois character in the lemma, global and local reciprocity and their compatibility must still be instantiated. The local unit hypotheses require local algebraicity from the de Rham condition at places above ℓ and the local kernel argument away from ℓ.
+
+### Lemma 2.8, lines 701–707
+
+`compact_orbit_lattice` uses compactness to cover the group by finitely many translates modulo an open basis span. This proves finite generation of the span of all basis orbits, which is stable by the group law. `standard_span_open` proves the openness hypothesis from openness of the coefficient integers. `twist_over_open_integers` constructs the integral matrices, the reduction, a semisimplification and a common integral model of a finite twist for a compact group acting continuously on each vector, over the specified principal ideal domain and fraction field.
+
+The theorem removes the need to supply integral matrices in advance. An actual cuspidal automorphic witness, Hecke character via reciprocity, its compatible Galois attachments at every coefficient place and the identification of the prescribed residual witness still have to be constructed.
+
+## Earlier follow-up verification for the revised manuscript
 
 ### Definition 2.1
 
