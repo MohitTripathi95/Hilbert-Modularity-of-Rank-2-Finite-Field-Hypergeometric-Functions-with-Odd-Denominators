@@ -49,3 +49,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_completion
 #print axioms PaperIII.RevisedModularity.finite_galois_inertia_restriction_lift
 #print axioms PaperIII.RevisedModularity.absolute_finite_inertia_lift
+#print axioms PaperIII.RevisedModularity.absolute_inertia_residue_lift

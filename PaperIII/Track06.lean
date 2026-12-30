@@ -2690,3 +2690,58 @@ theorem absolute_finite_inertia_lift
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open NumberField AbsoluteGaloisQuotients AbsoluteFrobeniusCompactness
+noncomputable section
+
+/-- The finite inertia conditions imply the actual congruence on the
+entire integral closure in the algebraic closure, rather than only on
+a fixed finite quotient. This is the absolute global inertia witness;
+comparison with the completed local absolute Galois group is separate. -/
+theorem absolute_inertia_residue_lift
+    (K : Type*) [Field K] [NumberField K]
+    (Q : Ideal (RingOfIntegers (AlgebraicClosure K))) [Q.IsPrime]
+    (j₀ : FiniteNormal K)
+    (σ : extension K j₀ ≃ₐ[K] extension K j₀)
+    (hσ : σ ∈ Ideal.inertia (extension K j₀ ≃ₐ[K] extension K j₀)
+      (Ideal.under (RingOfIntegers (extension K j₀)) Q)) :
+    ∃ f : AbsGal K, restriction K j₀ f = σ ∧
+      ∀ a : RingOfIntegers (AlgebraicClosure K),
+        RingOfIntegers.mapRingHom f.toRingHom a - a ∈ Q := by
+  classical
+  obtain ⟨f,hf,hI⟩ := absolute_finite_inertia_lift K Q j₀ σ hσ
+  refine ⟨f,hf,?_⟩
+  intro a
+  let s : Set (AlgebraicClosure K) := {(a : AlgebraicClosure K)}
+  letI : Finite s := by dsimp [s]; infer_instance
+  let L := FiniteGaloisIntermediateField.adjoin K s
+  let j : FiniteNormal K := ⟨L.toIntermediateField, inferInstance, inferInstance⟩
+  have ha : (a : AlgebraicClosure K) ∈ j.val := by
+    exact FiniteGaloisIntermediateField.subset_adjoin K s (by simp [s])
+  let x : extension K j := ⟨(a : AlgebraicClosure K),ha⟩
+  have hx : IsIntegral ℤ x := by
+    apply (isIntegral_algebraMap_iff (R := ℤ) (A := extension K j)
+      (B := AlgebraicClosure K)).mp
+    change IsIntegral ℤ (a : AlgebraicClosure K)
+    exact a.isIntegral_coe
+  let b : RingOfIntegers (extension K j) := ⟨x,hx⟩
+  have hb := Ideal.mem_inertia.mp (hI j) b
+  change RingOfIntegers.mapRingHom (restriction K j f).toRingHom b - b ∈
+    Ideal.under (RingOfIntegers (extension K j)) Q at hb
+  change algebraMap (RingOfIntegers (extension K j))
+    (RingOfIntegers (AlgebraicClosure K))
+      (RingOfIntegers.mapRingHom (restriction K j f).toRingHom b - b) ∈ Q at hb
+  have heq : algebraMap (RingOfIntegers (extension K j))
+      (RingOfIntegers (AlgebraicClosure K))
+        (RingOfIntegers.mapRingHom (restriction K j f).toRingHom b - b) =
+      RingOfIntegers.mapRingHom f.toRingHom a - a := by
+    apply Subtype.ext
+    change ((restriction K j f) (b : extension K j) : AlgebraicClosure K) -
+      (b : AlgebraicClosure K) = f (a : AlgebraicClosure K) - (a : AlgebraicClosure K)
+    rw [f.restrictNormal_commutes (extension K j) (b : extension K j)]
+    rfl
+  rwa [heq] at hb
+
+end
+end PaperIII.RevisedModularity
