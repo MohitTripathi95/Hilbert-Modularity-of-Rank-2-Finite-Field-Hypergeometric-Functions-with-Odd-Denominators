@@ -2674,6 +2674,11 @@ theorem absolute_finite_inertia_lift
             f (a : AlgebraicClosure K) :=
           f.restrictNormal_commutes (extension K j) (a : extension K j)
         rw [hcomm]
+        have hbval : (b : AlgebraicClosure K) = (a : AlgebraicClosure K) := by
+          change ((i (a : extension K j) : M) : AlgebraicClosure K) =
+            (a : AlgebraicClosure K)
+          rfl
+        rw [hbval]
       rwa [heq]
     · intro h
       subst j
