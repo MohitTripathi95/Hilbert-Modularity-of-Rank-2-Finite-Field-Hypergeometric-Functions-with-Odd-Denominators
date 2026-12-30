@@ -2062,3 +2062,10 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RankOne23.unit_part
 #print axioms PaperIII.RankOne23.finite_unit_exponent
 #print axioms PaperIII.RankOne23.hecke_of_local_exponents
+
+-- Dual strict Track01 replays at f3d763c (run 52647542302).
+#print axioms PaperIII.Cover66.invariant_subspace_fixed_field
+
+-- Dual strict Track05 replays at 85323fb (run 52646921853).
+#print axioms PaperIII.Effective21.descend_swapped_action
+#print axioms PaperIII.Effective21.real_character_descent
