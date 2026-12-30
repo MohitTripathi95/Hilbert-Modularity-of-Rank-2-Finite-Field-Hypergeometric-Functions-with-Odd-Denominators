@@ -2098,3 +2098,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replay 52793496157 at bb329058.
 #print axioms PaperIII.RevisedModularity.absolute_inertia_restriction_map
+
+-- Dual strict Track01 replays 52803798749 at f473ee3.
+#print axioms PaperIII.Cover66.finite_obstruction_field_points
