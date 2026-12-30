@@ -3133,7 +3133,7 @@ theorem quarter_auxiliary_actual_quadratic_generator
   have ha : a ∈ K := K.sub_mem hR (K.inv_mem hR)
   refine ⟨?_,?_,ha,?_⟩
   · rw [hsq]
-    exact A.sub_mem (A.pow_mem hsum 2) (A.natCast_mem 4)
+    exact A.sub_mem (by simpa only [pow_two] using A.mul_mem hsum hsum) (A.natCast_mem 4)
   · let B := A ⊔ IntermediateField.adjoin ℚ ({a} : Set Qbar)
     change B = K
     apply le_antisymm
@@ -3150,7 +3150,11 @@ theorem quarter_auxiliary_actual_quadratic_generator
           (le_sup_right : IntermediateField.adjoin ℚ ({a} : Set Qbar) ≤ B)
             (IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _))
         have hm := B.div_mem (B.add_mem hs hd) (B.natCast_mem 2)
-        convert hm using 1 <;> dsimp [a] <;> ring
+        have he : (zeta r + (zeta r)⁻¹ + a) / (2 : Qbar) = zeta r := by
+          dsimp [a]
+          ring
+        rw [he] at hm
+        exact hm
       · exact (le_sup_left : full N ≤ A).trans (le_sup_left : A ≤ B)
   · obtain ⟨σ,_,hinv,_,hI,_⟩ :=
       quarter_auxiliary_nontrivial_inertia_at_prime p k N hr hc P hp
