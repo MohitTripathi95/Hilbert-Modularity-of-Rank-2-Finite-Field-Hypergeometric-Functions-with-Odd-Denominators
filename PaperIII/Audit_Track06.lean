@@ -51,3 +51,5 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.absolute_finite_inertia_lift
 #print axioms PaperIII.RevisedModularity.absolute_inertia_residue_lift
 #print axioms PaperIII.RevisedModularity.absolute_inertia_restriction_map
+
+#print axioms PaperIII.RevisedModularity.absolute_inertia_separates_ramified_unramified

@@ -2807,3 +2807,83 @@ theorem absolute_inertia_restriction_map
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField AbsoluteGaloisQuotients
+noncomputable section
+
+/-- Actual global inertia separates two finite Galois subextensions when
+one has ramification index two and the other index one at the same
+contracted prime. This discharges the inertia-witness argument for the
+finite extensions once their arithmetic ramification and quadratic
+character identifications are supplied. It is not the completed local
+Galois comparison or the MPVT modularity-lifting theorem. -/
+theorem absolute_inertia_separates_ramified_unramified
+    (K : Type*) [Field K] [NumberField K]
+    (Q : Ideal (RingOfIntegers (AlgebraicClosure K))) [Q.IsPrime]
+    (hq : Ideal.under (RingOfIntegers K) Q ≠ ⊥)
+    (jR jU : FiniteNormal K)
+    (hr : (Ideal.under (RingOfIntegers (extension K jR)) Q).ramificationIdx
+      (RingOfIntegers K) = 2)
+    (hu : (Ideal.under (RingOfIntegers (extension K jU)) Q).ramificationIdx
+      (RingOfIntegers K) = 1) :
+    ∃ f : AbsGal K, f ∈ Ideal.inertia (AbsGal K) Q ∧
+      restriction K jR f ≠ 1 ∧ restriction K jU f = 1 := by
+  classical
+  let R := RingOfIntegers K
+  let q : Ideal R := Ideal.under R Q
+  letI : q.IsPrime := by dsimp [q]; infer_instance
+  letI : NeZero q := ⟨hq⟩
+  let P (j : FiniteNormal K) : Ideal (RingOfIntegers (extension K j)) :=
+    Ideal.under (RingOfIntegers (extension K j)) Q
+  let I (j : FiniteNormal K) :=
+    Ideal.inertia (extension K j ≃ₐ[K] extension K j) (P j)
+  have hcard (j : FiniteNormal K) :
+      Nat.card ↥(I j) = (P j).ramificationIdx R := by
+    let L := extension K j
+    let S := RingOfIntegers L
+    let G := L ≃ₐ[K] L
+    letI : (P j).IsPrime := by dsimp [P]; infer_instance
+    letI : (P j).LiesOver q := by
+      constructor
+      ext a
+      rfl
+    have hgcard : Nat.card G = Module.finrank K L :=
+      IsGalois.card_aut_eq_finrank K L
+    letI : Finite G := Nat.finite_of_card_ne_zero (by
+      rw [hgcard]
+      exact ne_of_gt (Module.finrank_pos (R := K) (M := L)))
+    letI : Module.Finite R S := IsIntegralClosure.finite R K L S
+    letI : IsGaloisGroup G R S := IsGaloisGroup.of_isFractionRing G R S K L
+    change Nat.card ↥(Ideal.inertia G (P j)) = (P j).ramificationIdx R
+    exact (Ideal.card_inertia_eq_ramificationIdxIn (G := G) q (P j)).trans
+      (Ideal.ramificationIdxIn_eq_ramificationIdx q (P j) G)
+  have hR : Nat.card ↥(I jR) = 2 := (hcard jR).trans hr
+  have hU : Nat.card ↥(I jU) = 1 := (hcard jU).trans hu
+  have hbotU : I jU = ⊥ := Subgroup.eq_bot_of_card_eq _ hU
+  have hnon : ∃ σ : extension K jR ≃ₐ[K] extension K jR,
+      σ ∈ I jR ∧ σ ≠ 1 := by
+    by_contra h
+    push_neg at h
+    have hb : I jR = ⊥ := by
+      apply le_antisymm ?_ bot_le
+      intro x hx
+      exact Subgroup.mem_bot.mpr (h x hx)
+    have hc : Nat.card ↥(I jR) = 1 := by rw [hb]; simp
+    omega
+  obtain ⟨σ,hσ,hnσ⟩ := hnon
+  have hm := absolute_inertia_restriction_map K Q jR
+  have hσ' : σ ∈ (Ideal.inertia (AbsGal K) Q).map (restriction K jR) :=
+    hm.symm ▸ hσ
+  obtain ⟨f,hf,he⟩ := hσ'
+  refine ⟨f,hf,fun h => hnσ (he.symm.trans h),?_⟩
+  have hu' : restriction K jU f ∈
+      (Ideal.inertia (AbsGal K) Q).map (restriction K jU) := ⟨f,hf,rfl⟩
+  rw [absolute_inertia_restriction_map K Q jU] at hu'
+  change restriction K jU f ∈ I jU at hu'
+  rw [hbotU] at hu'
+  exact Subgroup.mem_bot.mp hu'
+
+end
+end PaperIII.RevisedModularity
