@@ -2405,7 +2405,16 @@ theorem quarter_auxiliary_mixed_real_valuation
   intro x
   obtain ⟨a,b,_,rfl⟩ := IsFractionRing.div_surjective S x
   rw [map_div₀, ← hcomm a, ← hcomm b, map_div₀, map_div₀]
-  simp only [v.valuation_of_algebraMap, hi]
+  -- Keep the local field alias K explicit in the fraction-field comparison.
+  -- The final goal otherwise elaborates the same valuation with a different
+  -- presentation of the cyclotomic field.
+  change (v.valuation K) (algebraMap S K (f a)) /
+      (v.valuation K) (algebraMap S K (f b)) =
+      v.intValuation a / v.intValuation b
+  have hval (c : S) :
+      (v.valuation K) (algebraMap S K (f c)) = v.intValuation c :=
+    (v.valuation_of_algebraMap (K := K) (f c)).trans (hi c)
+  exact congrArg₂ (· / ·) (hval a) (hval b)
 
 end
 end PaperIII.RevisedModularity
