@@ -2245,3 +2245,83 @@ theorem quarter_auxiliary_mixed_real_ramification
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields NumberField
+noncomputable section
+
+/-- The actual nontrivial relative inertia automorphism preserves every
+power of the prime ideal of the ring of integers. In particular it
+preserves the prime-adic filtration, rather than just the first residue
+map. This is the integral continuity bridge for the local completion. -/
+theorem quarter_auxiliary_mixed_real_adic_filtration
+    (p k N : ℕ) [Fact p.Prime] [NeZero (p^k)] [NeZero N]
+    [NeZero (p^k*N)] (hr : 2 < p^k) (hc : (p^k).Coprime N)
+    (P : Ideal (RingOfIntegers (full (p^k*N)))) [P.IsPrime]
+    (hp : (p : RingOfIntegers (full (p^k*N))) ∈ P) :
+    ∃ h : full N ⊔ real (p^k) ≤ full (p^k*N),
+      ∃ σ : full (p^k*N) ≃ₐ[ℚ] full (p^k*N),
+        (∀ x : ↥(full N ⊔ real (p^k)),
+          σ (IntermediateField.inclusion h x) =
+            IntermediateField.inclusion h x) ∧
+        (∀ a : RingOfIntegers (full (p^k*N)),
+          RingOfIntegers.mapRingHom σ.toRingHom a - a ∈ P) ∧
+        σ (root (p^k*N)^N) ≠ root (p^k*N)^N ∧
+        (∀ (j : ℕ) (a : RingOfIntegers (full (p^k*N))),
+          RingOfIntegers.mapRingHom σ.toRingHom a ∈ P^j ↔ a ∈ P^j) := by
+  classical
+  obtain ⟨hA,σ,hfix,hI,hne⟩ :=
+    quarter_auxiliary_mixed_real_inertia p k N hr hc P hp
+  refine ⟨hA,σ,hfix,hI,hne,?_⟩
+  let K := full (p^k*N)
+  let S := RingOfIntegers K
+  let f : S →+* S := RingOfIntegers.mapRingHom σ.toRingHom
+  let g : S →+* S := RingOfIntegers.mapRingHom σ.symm.toRingHom
+  have hfg : ∀ a : S, f (g a) = a := by
+    intro a
+    apply Subtype.ext
+    change σ (σ.symm (a : K)) = (a : K)
+    exact σ.apply_symm_apply _
+  have hgf : ∀ a : S, g (f a) = a := by
+    intro a
+    apply Subtype.ext
+    change σ.symm (σ (a : K)) = (a : K)
+    exact σ.symm_apply_apply _
+  have hsur : Function.Surjective f := fun a => ⟨g a,hfg a⟩
+  have hinj : Function.Injective f := by
+    intro a b hab
+    simpa only [hgf] using congrArg g hab
+  have hmem : ∀ a : S, f a ∈ P ↔ a ∈ P := by
+    intro a
+    have hdiff : f a - a ∈ P := hI a
+    constructor
+    · intro ha
+      have hh := P.sub_mem ha hdiff
+      convert hh using 1 <;> ring
+    · intro ha
+      have hh := P.add_mem hdiff ha
+      convert hh using 1 <;> ring
+  have hmap : P.map f = P := by
+    ext a
+    rw [Ideal.mem_map_iff_of_surjective f hsur]
+    constructor
+    · rintro ⟨b,hb,rfl⟩
+      exact (hmem b).2 hb
+    · intro ha
+      exact ⟨g a,(hmem (g a)).1 (by rw [hfg]; exact ha),hfg a⟩
+  intro j a
+  have hpow : (P^j).map f = P^j := by
+    rw [Ideal.map_pow,hmap]
+  change f a ∈ P^j ↔ a ∈ P^j
+  constructor
+  · intro ha
+    have hm : f a ∈ (P^j).map f := hpow.symm ▸ ha
+    obtain ⟨b,hb,he⟩ := (Ideal.mem_map_iff_of_surjective f hsur).1 hm
+    exact (hinj he) ▸ hb
+  · intro ha
+    have hm : f a ∈ (P^j).map f := Ideal.mem_map_of_mem f ha
+    exact hpow ▸ hm
+
+end
+end PaperIII.RevisedModularity
