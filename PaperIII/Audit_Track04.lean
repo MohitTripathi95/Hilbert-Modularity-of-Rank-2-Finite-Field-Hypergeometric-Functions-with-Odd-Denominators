@@ -27,3 +27,5 @@ import PaperIII.Track04
 #print axioms PaperIII.Adelic28.residual_twist_via_teichmuller
 #print axioms PaperIII.Adelic28.compact_orbit_lattice
 #print axioms PaperIII.Adelic28.compact_integral_twist
+#print axioms PaperIII.Adelic28.standard_span_open
+#print axioms PaperIII.Adelic28.twist_over_open_integers

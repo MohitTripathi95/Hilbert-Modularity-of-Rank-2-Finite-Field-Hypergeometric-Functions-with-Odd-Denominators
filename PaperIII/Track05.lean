@@ -1026,3 +1026,77 @@ theorem real_character_descent (n : ℕ) [NeZero n] (r : ℕ) (hr : r ≤ n)
 
 end
 end PaperIII.Effective21
+
+namespace PaperIII.Effective21
+open AlgebraicGeometry CategoryTheory ActualEulerGeneralDeck EulerArithmeticFrobeniusRoot
+open EulerOpenFrobenius EulerPrimitiveFrobenius ManuscriptFields
+noncomputable section
+set_option maxHeartbeats 7000000
+set_option synthInstance.maxHeartbeats 1500000
+set_option backward.isDefEq.respectTransparency false
+
+/-- The two descent cases are detected by one cyclotomic generator,
+independently of the choice of faithful coefficient embedding. -/
+theorem deck_label_fixed_iff (n : ℕ) [NeZero n] {L : Type*} [Field L]
+    (χ : rootsOfUnity n Qbar →* Lˣ) (hi : Function.Injective χ)
+    (σ : Qbar ≃ₐ[ManuscriptFields.real n] Qbar) :
+    χ.comp (restrictRootsOfUnity σ.symm n) = χ ↔
+    σ (ManuscriptFields.zeta n) = ManuscriptFields.zeta n := by
+  constructor
+  · intro h
+    let z := rootsOfUnity.mkOfPowEq (ManuscriptFields.zeta n) (zeta_primitive n).pow_eq_one
+    have e : restrictRootsOfUnity σ.symm n z = z := hi (DFunLike.congr_fun h z)
+    have hz : σ.symm (ManuscriptFields.zeta n) = ManuscriptFields.zeta n :=
+      congrArg (fun w : rootsOfUnity n Qbar => ((w : Qbarˣ) : Qbar)) e
+    exact (congrArg σ hz).symm.trans (σ.apply_symm_apply _)
+  · intro h
+    have hz : σ.symm (ManuscriptFields.zeta n) = ManuscriptFields.zeta n :=
+      (congrArg σ.symm h).symm.trans (σ.symm_apply_apply _)
+    apply MonoidHom.ext
+    intro z
+    have e : restrictRootsOfUnity σ.symm n z = z := by
+      apply Subtype.ext
+      apply Units.ext
+      change σ.symm ((z : Qbarˣ) : Qbar) = ((z : Qbarˣ) : Qbar)
+      obtain ⟨i,_,hpow⟩ := (zeta_primitive n).eq_pow_of_pow_eq_one
+        ((mem_rootsOfUnity' n (z : Qbarˣ)).mp z.property)
+      rw [← hpow,map_pow,hz]
+    rw [MonoidHom.comp_apply,e]
+
+/-- On the stabilizer of ζ the real descent acts by coefficient
+transport alone. On its complement transport is followed by geometric
+inversion. The representation is on the original χ-space itself. -/
+theorem cyclotomic_character_descent (n : ℕ) [NeZero n] (hn : 2 < n) (r : ℕ) (hr : r ≤ n)
+    (u : ManuscriptFields.real n) (hu : u ≠ 0)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity n Qbar)] (ι : ManuscriptFields.full n →+* L) :
+    ∃ χ : rootsOfUnity n Qbar →* Lˣ, Function.Injective χ ∧
+    (∀ (z : rootsOfUnity n Qbar) (w : ManuscriptFields.full n),
+      algebraMap (ManuscriptFields.full n) Qbar w = ((z : Qbarˣ) : Qbar) → (χ z : L) = ι w) ∧
+    let X := branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u)
+    let deck := openDeckAut n r (algebraMap (ManuscriptFields.real n) Qbar u)
+    let U := EulerPrimitiveFrobenius.characterSpace X ell L deck χ
+    let ρ := (coefficientAutH1 X ell L).comp
+      (unsplit_galois_hom (ManuscriptFields.real n) Qbar n r u)
+    ∃ (a : (Aut X)ᵐᵒᵖ) (τ : Representation L (Qbar ≃ₐ[ManuscriptFields.real n] Qbar) U),
+      a*a = 1 ∧ (∀ z, deck z * a = a * deck z⁻¹) ∧
+      ∀ (σ : Qbar ≃ₐ[ManuscriptFields.real n] Qbar) (x : U),
+        (σ (ManuscriptFields.zeta n) = ManuscriptFields.zeta n →
+          (τ σ x).val = ρ σ x.val) ∧
+        (σ (ManuscriptFields.zeta n) ≠ ManuscriptFields.zeta n →
+          (τ σ x).val = coefficientAutH1 X ell L a (ρ σ x.val)) := by
+  obtain ⟨χ,hi,hval⟩ := faithful_deck_character Qbar (root_primitive n) ι
+  obtain ⟨a,τ,hs,ha,hτ⟩ := real_character_descent n r hr u hu ell L χ
+    (faithful_label_distinct n hn χ hi)
+  refine ⟨χ,hi,hval,a,τ,hs,ha,?_⟩
+  intro σ x
+  have h := deck_label_fixed_iff n χ hi σ
+  refine ⟨fun e => (hτ σ x).1 (h.mpr e),?_⟩
+  intro e
+  let c : ManuscriptFields.real n := ⟨ManuscriptFields.zeta n + (ManuscriptFields.zeta n)⁻¹,
+    IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)⟩
+  exact (hτ σ x).2 ((real_deck_orbit (ManuscriptFields.real n) Qbar n σ
+    (ManuscriptFields.zeta n) (zeta_primitive n) c rfl χ).resolve_left (fun w => e (h.mp w)))
+
+end
+end PaperIII.Effective21

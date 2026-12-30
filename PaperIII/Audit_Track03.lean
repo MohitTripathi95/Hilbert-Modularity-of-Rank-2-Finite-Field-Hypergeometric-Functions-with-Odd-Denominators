@@ -49,3 +49,7 @@ import PaperIII.Track03
 #print axioms PaperIII.RankOne23.unit_part
 #print axioms PaperIII.RankOne23.finite_unit_exponent
 #print axioms PaperIII.RankOne23.hecke_of_local_exponents
+#print axioms PaperIII.RankOne23.infinite_idele_square
+#print axioms PaperIII.RankOne23.one_place_units
+#print axioms PaperIII.RankOne23.one_place_recover
+#print axioms PaperIII.RankOne23.hecke_of_exceptional_kernels

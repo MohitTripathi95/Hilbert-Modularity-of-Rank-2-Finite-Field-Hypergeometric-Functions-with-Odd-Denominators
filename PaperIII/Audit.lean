@@ -2050,3 +2050,15 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at 033f1f2 (run 52645975903).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_ramification
+
+-- Independently replayed Section 2 results, run 52646921853.
+#print axioms PaperIII.RankOne23.product_kernel
+#print axioms PaperIII.RankOne23.localIntegralProduct
+#print axioms PaperIII.RankOne23.finite_integral_map
+#print axioms PaperIII.RankOne23.finite_integral_continuous
+#print axioms PaperIII.RankOne23.localUnitProduct
+#print axioms PaperIII.RankOne23.finite_unit_map
+#print axioms PaperIII.RankOne23.finite_unit_continuous
+#print axioms PaperIII.RankOne23.unit_part
+#print axioms PaperIII.RankOne23.finite_unit_exponent
+#print axioms PaperIII.RankOne23.hecke_of_local_exponents

@@ -970,3 +970,116 @@ theorem hecke_of_local_exponents {L : Type*} [Field L] [CharZero L]
 
 end
 end PaperIII.RankOne23
+
+namespace PaperIII.RankOne23
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
+noncomputable section
+open scoped Classical
+set_option maxHeartbeats 7000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+variable {F : Type*} [Field F] [NumberField F]
+
+/-- Join the square of a purely infinite idele to 1 inside the actual
+idele group of a totally real number field. -/
+theorem infinite_idele_square [IsTotallyReal F] {D : Type*} [Group D]
+    [TopologicalSpace D] [TotallyDisconnectedSpace D]
+    (ψ : IdeleGroup (𝓞 F) F →* D) (hc : Continuous ψ)
+    (y : IdeleGroup (𝓞 F) F) (hy : y.val.2 = 1) : ψ y ^ 2 = 1 := by
+  let e (v : InfinitePlace F) : v.Completion ≃+* ℝ :=
+    InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)
+  let l (v : InfinitePlace F) := Real.log ((e v (y.val.1 v))^2)
+  let a (t : ℝ) : InfiniteAdeleRing F := fun v => (e v).symm (Real.exp (t * l v))
+  have ca : Continuous a := by
+    apply continuous_pi
+    intro v
+    have h : Continuous (e v).symm :=
+      (InfinitePlace.Completion.isometryEquivRealOfIsReal
+        (IsTotallyReal.isReal v)).symm.continuous
+    exact h.comp (Real.continuous_exp.comp (continuous_id.mul continuous_const))
+  have hm (t : ℝ) : a t * a (-t) = 1 := by
+    funext v
+    change (e v).symm (Real.exp (t * l v)) * (e v).symm (Real.exp (-t * l v)) = 1
+    rw [← map_mul,← Real.exp_add,neg_mul,add_neg_cancel,Real.exp_zero,map_one]
+  let z (t : ℝ) : IdeleGroup (𝓞 F) F :=
+    ⟨(a t,1),(a (-t),1),Prod.ext (hm t) (one_mul _),
+      Prod.ext ((mul_comm _ _).trans (hm t)) (one_mul _)⟩
+  have cz : Continuous z := by
+    apply Units.continuous_iff.mpr
+    exact ⟨ca.prodMk continuous_const,(ca.comp continuous_neg).prodMk continuous_const⟩
+  have hz : z 0 = 1 := by
+    apply Units.ext
+    apply Prod.ext
+    · funext v
+      change (e v).symm (Real.exp (0 * l v)) = 1
+      rw [zero_mul,Real.exp_zero,map_one]
+    · rfl
+  have h1 : z 1 = y ^ 2 := by
+    apply Units.ext
+    rw [pow_two,Units.val_mul]
+    apply Prod.ext
+    · funext v
+      have hn := (AdeleRing.isUnit_iff.mp y.isUnit).1 v
+      change (e v).symm (Real.exp (1 * l v)) = y.val.1 v * y.val.1 v
+      have hn' : e v (y.val.1 v) ≠ 0 := by
+        intro h
+        exact hn ((e v).injective (h.trans (map_zero (e v)).symm))
+      rw [one_mul,show l v = Real.log ((e v (y.val.1 v))^2) from rfl,
+        Real.exp_log (sq_pos_of_ne_zero hn'),
+        pow_two,map_mul,RingEquiv.symm_apply_apply]
+    · change (1 : FiniteAdeleRing (𝓞 F) F) = y.val.2 * y.val.2
+      rw [hy,one_mul]
+  have h : ψ (z 1) = ψ (z 0) :=
+    (isPreconnected_range (hc.comp cz)).subsingleton ⟨1,rfl⟩ ⟨0,rfl⟩
+  rw [h1,hz,map_pow,map_one] at h
+  exact h
+
+def one_place_units (v : HeightOneSpectrum (𝓞 F)) :
+    (v.adicCompletionIntegers F)ˣ →* localUnitProduct F :=
+  MonoidHom.mulSingle (fun w : HeightOneSpectrum (𝓞 F) => (w.adicCompletionIntegers F)ˣ) v
+
+theorem one_place_recover (v : HeightOneSpectrum (𝓞 F)) (x : localUnitProduct F)
+    (h : ∀ w, w ≠ v → x w = 1) : one_place_units v (x v) = x := by
+  funext w
+  change Pi.mulSingle (M := fun u : HeightOneSpectrum (𝓞 F) =>
+    (u.adicCompletionIntegers F)ˣ) v (x v) w = x w
+  by_cases hw : w = v
+  · subst w
+    rw [Pi.mulSingle_eq_same]
+  · rw [Pi.mulSingle_eq_of_ne hw,h w hw]
+
+/-- Only open kernels at exceptional finite places are inputs to the
+finite-image step. Real signs and finite-unit approximation are proved above. -/
+theorem hecke_of_exceptional_kernels [IsTotallyReal F]
+    {L : Type*} [Field L] [CharZero L] [TopologicalSpace L] [T2Space L]
+    [IsTopologicalRing L] [TotallyDisconnectedSpace Lˣ]
+    (ψ : IdeleClassGroup (𝓞 F) F →* Lˣ) (hχ : Continuous ψ)
+    (S : Finset (HeightOneSpectrum (𝓞 F)))
+    (hlocal : ∀ v : HeightOneSpectrum (𝓞 F),
+      let φ := (ψ.comp (QuotientGroup.mk' (IdeleGroup.principalSubgroup (𝓞 F) F))).comp
+        ((finite_unit_map F).comp (one_place_units v))
+      (v ∉ S → φ = 1) ∧
+      (v ∈ S → IsCompact (Set.univ : Set (v.adicCompletionIntegers F)ˣ) ∧
+        IsOpen (φ.ker : Set (v.adicCompletionIntegers F)ˣ))) :
+    ∃ (η : IdeleClassGroup (𝓞 F) F →* ℂˣ) (ι : algebraicClosure ℚ L →ₐ[ℚ] ℂ),
+      Continuous η ∧ IsOfFinOrder η ∧
+      ∀ x, ∃ a : algebraicClosure ℚ L, (a : L) = (ψ x : L) ∧ ι a = (η x : ℂ) := by
+  let q := QuotientGroup.mk' (IdeleGroup.principalSubgroup (𝓞 F) F)
+  have cq : Continuous q := QuotientGroup.continuous_mk
+  refine hecke_of_local_exponents ψ hχ S (infinite_idele_square (ψ.comp q) (hχ.comp cq)) ?_ ?_
+  · intro v hv x hx
+    have h := DFunLike.congr_fun ((hlocal v).1 hv) (x v)
+    rw [← one_place_recover v x hx]
+    exact h
+  · intro v hv
+    obtain ⟨hc,ho⟩ := (hlocal v).2 hv
+    obtain ⟨m,hm,h⟩ := compact_unit_exponent
+      ((ψ.comp q).comp ((finite_unit_map F).comp (one_place_units v))) hc ho
+    refine ⟨m,hm,?_⟩
+    intro x hx
+    rw [← one_place_recover v x hx]
+    exact h (x v)
+
+end
+end PaperIII.RankOne23

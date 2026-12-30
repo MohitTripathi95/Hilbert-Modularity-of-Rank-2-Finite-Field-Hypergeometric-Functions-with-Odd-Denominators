@@ -591,7 +591,9 @@ theorem compact_orbit_lattice [TopologicalSpace G] [CompactSpace G]
       have first : ρ g (b i) - ρ t (b i) ∈ Submodule.span R D := sub (hu i)
       have second : ρ t (b i) ∈ Submodule.span R D :=
         Submodule.subset_span (Or.inr ⟨(t,i),⟨ht,Set.mem_univ i⟩,rfl⟩)
-      simpa only [sub_add_cancel] using (Submodule.span R D).add_mem first second
+      have both := (Submodule.span R D).add_mem first second
+      rw [sub_add_cancel] at both
+      exact both
   let r := ArchiveCoefficientLattices.restrictRep (R := R) ρ
   have stable (g : G) : M ≤ M.comap (r g) := by
     apply Submodule.span_le.mpr
@@ -643,6 +645,64 @@ theorem compact_integral_twist [TopologicalSpace G] [CompactSpace G]
   obtain ⟨s,hs,hss⟩ := residual_matrix_semisimplification_exists r
   obtain ⟨χ,μ,T,hχ,hμ,hT,ht,hsem⟩ := finite_twist_lattice red ν hf q M r s hM hr hs
   exact ⟨c,χ,μ,M,T,r,s,hM,hr,hχ,hμ,hT,ht,hs,hss,hsem⟩
+
+end
+end PaperIII.Adelic28
+
+namespace PaperIII.Adelic28
+open RankTwoSemisimplification ArithmeticContinuityAndTwists FinalOddness TrackCTwists
+noncomputable section
+set_option maxHeartbeats 5000000
+set_option backward.isDefEq.respectTransparency false
+variable {G E R : Type*} [Group G] [Field E] [CommRing R] [Algebra R E]
+
+theorem standard_span_open [TopologicalSpace E] [IsTopologicalRing E]
+    (hR : IsOpen (Set.range (algebraMap R E))) :
+    IsOpen (Submodule.span R (Set.range (Pi.basisFun E (Fin 2))) : Set (Fin 2 → E)) := by
+  let b := Pi.basisFun E (Fin 2)
+  let M := Submodule.span R (Set.range b)
+  let W := {x : Fin 2 → E | ∀ i, x i ∈ Set.range (algebraMap R E)}
+  have ho : IsOpen W := by
+    unfold W
+    rw [Set.setOf_forall]
+    exact isOpen_iInter_of_finite (fun i => hR.preimage (continuous_apply i))
+  have h0 : (0 : Fin 2 → E) ∈ W := fun _ => ⟨0,map_zero _⟩
+  apply M.toAddSubgroup.isOpen_of_mem_nhds (g := 0)
+  refine Filter.mem_of_superset (ho.mem_nhds h0) ?_
+  intro x hx
+  change x ∈ M
+  rw [← b.sum_repr x]
+  apply M.sum_mem
+  intro i _
+  obtain ⟨a,ha⟩ := hx i
+  have h : b.repr x i = algebraMap R E a :=
+    (Pi.basisFun_repr E (Fin 2) x i).trans ha.symm
+  rw [h,IsScalarTower.algebraMap_smul]
+  exact M.smul_mem a (Submodule.subset_span ⟨i,rfl⟩)
+
+/-- With open coefficient integers no lattice or choice of integral
+basis is required as input. -/
+theorem twist_over_open_integers [TopologicalSpace G] [CompactSpace G]
+    [TopologicalSpace E] [IsTopologicalRing E]
+    [IsDomain R] [IsPrincipalIdealRing R] [IsIntegrallyClosed R]
+    [IsFractionRing R E] [Module.IsTorsionFree R E]
+    {k : Type*} [Field k] (red : R →+* k)
+    (ρ : Representation E G (Fin 2 → E))
+    (hc : ∀ x, Continuous (fun g => ρ g x))
+    (hR : IsOpen (Set.range (algebraMap R E)))
+    (ν : G →* Eˣ) (hf : IsOfFinOrder ν) :
+    ∃ (c : Module.Basis (Fin 2) E (Fin 2 → E)) (χ : G →* Rˣ) (μ : G →* kˣ)
+      (M T : G →* Matrix (Fin 2) (Fin 2) R) (r s : G →* Matrix (Fin 2) (Fin 2) k),
+      (∀ g, (M g).map (algebraMap R E) = LinearMap.toMatrix c c (ρ g)) ∧
+      (∀ g, (M g).map red = r g) ∧
+      (∀ g, algebraMap R E (χ g : R) = (ν g : E)) ∧
+      (∀ g, red (χ g : R) = (μ g : k)) ∧
+      (∀ g, (T g).map (algebraMap R E) = (ν g : E) • LinearMap.toMatrix c c (ρ g)) ∧
+      (∀ g, (T g).map red = twist μ r g) ∧
+      IsSemisimplification (matrixRep r) (matrixRep s) ∧
+      Representation.IsSemisimpleRepresentation (matrixRep s) ∧
+      IsSemisimplification (matrixRep (twist μ r)) (matrixRep (twist μ s)) := by
+  exact compact_integral_twist red ρ hc (Pi.basisFun E (Fin 2)) (standard_span_open hR) ν hf
 
 end
 end PaperIII.Adelic28
