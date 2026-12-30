@@ -2887,3 +2887,62 @@ theorem absolute_inertia_separates_ramified_unramified
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField AbsoluteGaloisQuotients
+noncomputable section
+
+/-- Lift a prescribed actual finite inertia element while fixing every
+integral square root of a rational integer prime to the residue
+characteristic, away from two. In particular, the quarter-point
+quadratic radicals of 1-t are fixed after scaling by two: their
+squares are 3 or 1. The unramified character side is proved directly
+from the residue congruence, not assumed as a separate ramification
+index. Identification with completed local inertia is still separate. -/
+theorem absolute_inertia_lift_fixes_good_square_roots
+    (K : Type*) [Field K] [NumberField K]
+    (Q : Ideal (RingOfIntegers (AlgebraicClosure K))) [Q.IsPrime]
+    (h2 : (2 : RingOfIntegers (AlgebraicClosure K)) ∉ Q)
+    (j : FiniteNormal K)
+    (σ : extension K j ≃ₐ[K] extension K j)
+    (hσ : σ ∈ Ideal.inertia (extension K j ≃ₐ[K] extension K j)
+      (Ideal.under (RingOfIntegers (extension K j)) Q)) :
+    ∃ f : AbsGal K, f ∈ Ideal.inertia (AbsGal K) Q ∧
+      restriction K j f = σ ∧
+      ∀ (n : ℕ) (a : RingOfIntegers (AlgebraicClosure K)),
+        (n : RingOfIntegers (AlgebraicClosure K)) ∉ Q →
+        a * a = n → RingOfIntegers.mapRingHom f.toRingHom a = a := by
+  obtain ⟨f,hf,hres⟩ := absolute_inertia_residue_lift K Q j σ hσ
+  refine ⟨f, Ideal.mem_inertia.mpr hres, hf, ?_⟩
+  intro n a hn ha
+  let b := RingOfIntegers.mapRingHom f.toRingHom a
+  change b = a
+  have hba : b-a ∈ Q := hres a
+  have hsq : b*b = a*a := by
+    change RingOfIntegers.mapRingHom f.toRingHom a *
+      RingOfIntegers.mapRingHom f.toRingHom a = a*a
+    rw [← map_mul, ha, map_natCast]
+  have hprod : (b-a)*(b+a) = 0 := by
+    calc
+      _ = b*b-a*a := by ring
+      _ = 0 := sub_eq_zero.mpr hsq
+  rcases mul_eq_zero.mp hprod with h | h
+  · exact sub_eq_zero.mp h
+  · have he : b = -a := by
+      calc
+        b = (b+a)-a := by ring
+        _ = -a := by rw [h,zero_sub]
+    have hh : -(b-a) = (2 : RingOfIntegers (AlgebraicClosure K))*a := by
+      rw [he]
+      ring
+    have h2a : (2 : RingOfIntegers (AlgebraicClosure K))*a ∈ Q := by
+      rw [← hh]
+      exact Q.neg_mem hba
+    have haQ : a ∈ Q :=
+      ((inferInstance : Q.IsPrime).mem_or_mem h2a).resolve_left h2
+    have hna : a*a ∈ Q := Q.mul_mem_left a haQ
+    exact (hn (ha ▸ hna)).elim
+
+end
+end PaperIII.RevisedModularity
