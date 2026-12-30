@@ -2739,8 +2739,16 @@ theorem absolute_inertia_residue_lift
     apply Subtype.ext
     change ((restriction K j f) (b : extension K j) : AlgebraicClosure K) -
       (b : AlgebraicClosure K) = f (a : AlgebraicClosure K) - (a : AlgebraicClosure K)
-    rw [f.restrictNormal_commutes (extension K j) (b : extension K j)]
-    rfl
+    have hcomm :
+        ((restriction K j f) (b : extension K j) : AlgebraicClosure K) =
+          f ((b : extension K j) : AlgebraicClosure K) :=
+      f.restrictNormal_commutes (extension K j) (b : extension K j)
+    have hbval : (b : AlgebraicClosure K) = (a : AlgebraicClosure K) := by
+      rfl
+    calc
+      _ = f (b : AlgebraicClosure K) - (b : AlgebraicClosure K) :=
+        congrArg (fun z : AlgebraicClosure K => z - (b : AlgebraicClosure K)) hcomm
+      _ = _ := congrArg (fun z : AlgebraicClosure K => f z - z) hbval
   rwa [heq] at hb
 
 end
