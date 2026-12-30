@@ -2086,3 +2086,5 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_adic_filtration
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_valuation
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_completion
+-- Dual Track06 replay 52731873496 at a813964.
+#print axioms PaperIII.RevisedModularity.finite_galois_inertia_restriction_lift
