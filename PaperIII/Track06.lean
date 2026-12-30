@@ -2628,7 +2628,11 @@ theorem absolute_finite_inertia_lift
       apply AlgEquiv.ext
       intro x
       apply (algebraMap L (AlgebraicClosure K)).injective
-      change f (x : AlgebraicClosure K) = (σ x : AlgebraicClosure K)
+      change ((restriction K j₀ f) x : AlgebraicClosure K) =
+        (σ x : AlgebraicClosure K)
+      have hcomm : ((restriction K j₀ f) x : AlgebraicClosure K) =
+          f (x : AlgebraicClosure K) := f.restrictNormal_commutes L x
+      rw [hcomm]
       have hh := τ.restrictNormal_commutes L x
       change algebraMap L M (AlgEquiv.restrictNormalHom L τ x) =
         τ (algebraMap L M x) at hh
@@ -2666,7 +2670,10 @@ theorem absolute_finite_inertia_lift
           (a : AlgebraicClosure K) = (τ (b : M) : AlgebraicClosure K) -
             (b : AlgebraicClosure K)
         rw [hfm]
-        rfl
+        have hcomm : ((restriction K j f) (a : extension K j) : AlgebraicClosure K) =
+            f (a : AlgebraicClosure K) :=
+          f.restrictNormal_commutes (extension K j) (a : extension K j)
+        rw [hcomm]
       rwa [heq]
     · intro h
       subst j
