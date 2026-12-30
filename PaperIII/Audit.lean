@@ -2092,3 +2092,6 @@ import PaperIII.RevisedArbitraryRankLattices
 -- Dual strict component replays 52760332196 and 52760827455.
 #print axioms PaperIII.RevisedModularity.absolute_finite_inertia_lift
 #print axioms PaperIII.Cover66.finite_invariant_subspace_obstruction_fields
+
+-- Dual strict Track06 replay 52782718943 at c1e4fda.
+#print axioms PaperIII.RevisedModularity.absolute_inertia_residue_lift
