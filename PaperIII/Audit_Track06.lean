@@ -55,3 +55,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.absolute_inertia_separates_ramified_unramified
 #print axioms PaperIII.RevisedModularity.absolute_inertia_lift_fixes_good_square_roots
 #print axioms PaperIII.RevisedModularity.absolute_inertia_quadratic_radical_separation
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_actual_quadratic_generator

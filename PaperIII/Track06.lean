@@ -3052,3 +3052,116 @@ theorem absolute_inertia_quadratic_radical_separation
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields NumberField
+noncomputable section
+
+/-- Identify the actual quadratic radical in the mixed cyclotomic
+extension. The square lies in the mixed real compositum, adjoining
+the radical recovers the full auxiliary field, and actual finite
+inertia negates it. Reuses the compositum calculation in
+quarter_auxiliary_mixed_real_degree. Transport to the completed local
+absolute Galois group remains a separate obligation. -/
+theorem quarter_auxiliary_actual_quadratic_generator
+    (p k N : ℕ) [Fact p.Prime] [NeZero (p^k)] [NeZero N]
+    [NeZero (p^k*N)] (hr : 2 < p^k) (hc : (p^k).Coprime N)
+    (P : Ideal (RingOfIntegers (full (p^k*N)))) [P.IsPrime]
+    (hp : (p : RingOfIntegers (full (p^k*N))) ∈ P) :
+    let a := zeta (p^k) - (zeta (p^k))⁻¹
+    let A := full N ⊔ real (p^k)
+    a^2 ∈ A ∧
+    A ⊔ IntermediateField.adjoin ℚ ({a} : Set Qbar) = full (p^k*N) ∧
+    ∃ ha : a ∈ full (p^k*N),
+      ∃ σ : full (p^k*N) ≃ₐ[ℚ] full (p^k*N),
+        (∀ b : RingOfIntegers (full (p^k*N)),
+          RingOfIntegers.mapRingHom σ.toRingHom b - b ∈ P) ∧
+        σ (⟨a,ha⟩ : full (p^k*N)) = -(⟨a,ha⟩ : full (p^k*N)) := by
+  classical
+  let r := p^k
+  let A := full N ⊔ real r
+  let K := full (p^k*N)
+  let a := zeta r - (zeta r)⁻¹
+  change a^2 ∈ A ∧ A ⊔ IntermediateField.adjoin ℚ ({a} : Set Qbar) = K ∧ _
+  obtain ⟨hA,_,_,_,_⟩ := quarter_auxiliary_mixed_real_inertia p k N hr hc P hp
+  have hN : zeta N ∈ K :=
+    primitive_divisor_mem N (p^k*N) ⟨p^k, Nat.mul_comm (p^k) N⟩
+  have hR : zeta r ∈ K :=
+    primitive_divisor_mem (p^k) (p^k*N) ⟨N,rfl⟩
+  have hcomp : full r ⊔ full N = K := by
+    apply le_antisymm
+    · apply sup_le
+      · apply IntermediateField.adjoin_le_iff.mpr
+        rintro x rfl
+        exact hR
+      · apply IntermediateField.adjoin_le_iff.mpr
+        rintro x rfl
+        exact hN
+    · apply IntermediateField.adjoin_le_iff.mpr
+      rintro x rfl
+      have hz : IsPrimitiveRoot (zeta r * zeta N) (p^k*N) := by
+        apply IsPrimitiveRoot.iff_orderOf.mpr
+        have hc' : (orderOf (zeta r)).Coprime (orderOf (zeta N)) := by
+          rw [← (zeta_primitive r).eq_orderOf, ← (zeta_primitive N).eq_orderOf]
+          exact hc
+        rw [(Commute.all (zeta r) (zeta N)).orderOf_mul_eq_mul_orderOf_of_coprime hc',
+          ← (zeta_primitive r).eq_orderOf, ← (zeta_primitive N).eq_orderOf]
+      obtain ⟨j,_,hj⟩ := hz.eq_pow_of_pow_eq_one (zeta_primitive (p^k*N)).pow_eq_one
+      have hzr : zeta r ∈ full r :=
+        IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)
+      have hzN : zeta N ∈ full N :=
+        IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)
+      rw [← hj]
+      have hm := (full r ⊔ full N).mul_mem
+        ((le_sup_left : full r ≤ full r ⊔ full N) hzr)
+        ((le_sup_right : full N ≤ full r ⊔ full N) hzN)
+      change (zeta r * zeta N) ^ j ∈ (full r ⊔ full N : IntermediateField ℚ Qbar)
+      first
+      | exact (full r ⊔ full N).pow_mem hm j
+      | simpa only [zpow_natCast] using (full r ⊔ full N).pow_mem hm (j : ℤ)
+      | exact (full r ⊔ full N).zpow_mem hm j
+  have hsum : zeta r + (zeta r)⁻¹ ∈ A := by
+    apply (le_sup_right : real r ≤ A)
+    exact IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)
+  have hz0 : zeta r ≠ 0 :=
+    (zeta_primitive r).ne_zero (NeZero.ne r)
+  have hsq : a^2 = (zeta r + (zeta r)⁻¹)^2 - 4 := by
+    dsimp [a]
+    have hi := mul_inv_cancel₀ hz0
+    linear_combination -4 * hi
+  have ha : a ∈ K := K.sub_mem hR (K.inv_mem hR)
+  refine ⟨?_,?_,ha,?_⟩
+  · rw [hsq]
+    exact A.sub_mem (A.pow_mem hsum 2) (A.natCast_mem 4)
+  · let B := A ⊔ IntermediateField.adjoin ℚ ({a} : Set Qbar)
+    change B = K
+    apply le_antisymm
+    · exact sup_le hA (IntermediateField.adjoin_le_iff.mpr (by
+        rintro x rfl
+        exact ha))
+    · rw [← hcomp]
+      apply sup_le
+      · apply IntermediateField.adjoin_le_iff.mpr
+        rintro x rfl
+        have hs : zeta r + (zeta r)⁻¹ ∈ B :=
+          (le_sup_left : A ≤ B) hsum
+        have hd : a ∈ B :=
+          (le_sup_right : IntermediateField.adjoin ℚ ({a} : Set Qbar) ≤ B)
+            (IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _))
+        have hm := B.div_mem (B.add_mem hs hd) (B.natCast_mem 2)
+        convert hm using 1 <;> dsimp [a] <;> ring
+      · exact (le_sup_left : full N ≤ A).trans (le_sup_left : A ≤ B)
+  · obtain ⟨σ,_,hinv,_,hI,_⟩ :=
+      quarter_auxiliary_nontrivial_inertia_at_prime p k N hr hc P hp
+    let y : K := ⟨zeta r,hR⟩
+    have hy : y^(p^k) = 1 := by
+      apply Subtype.ext
+      exact (zeta_primitive r).pow_eq_one
+    refine ⟨σ,hI,?_⟩
+    change σ (y-y⁻¹) = -(y-y⁻¹)
+    rw [map_sub,map_inv₀,hinv y hy,inv_inv]
+    ring
+
+end
+end PaperIII.RevisedModularity
