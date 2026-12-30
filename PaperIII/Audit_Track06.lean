@@ -47,3 +47,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_adic_filtration
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_valuation
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_completion
+#print axioms PaperIII.RevisedModularity.finite_galois_inertia_restriction_lift

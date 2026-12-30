@@ -2510,3 +2510,68 @@ theorem quarter_auxiliary_mixed_real_completion
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open NumberField
+noncomputable section
+
+/-- Finite inertia lifts in an actual tower of Galois number fields.
+The kernel-invariance hypothesis of the integral inertia restriction
+theorem is discharged using the relative Galois action on integers,
+rather than assumed. This is the finite satisfiability step needed
+for the absolute-inertia compactness construction. -/
+theorem finite_galois_inertia_restriction_lift
+    (K L M : Type*) [Field K] [Field L] [Field M]
+    [NumberField K] [NumberField L] [NumberField M]
+    [Algebra K L] [Algebra L M] [Algebra K M] [IsScalarTower K L M]
+    [FiniteDimensional K M] [IsGalois K L] [IsGalois K M]
+    (P : Ideal (RingOfIntegers L)) (Q : Ideal (RingOfIntegers M))
+    [Q.IsPrime] [Q.LiesOver P]
+    (σ : L ≃ₐ[K] L) (hσ : σ ∈ Ideal.inertia (L ≃ₐ[K] L) P) :
+    ∃ τ : M ≃ₐ[K] M, τ ∈ Ideal.inertia (M ≃ₐ[K] M) Q ∧
+      AlgEquiv.restrictNormalHom L τ = σ := by
+  classical
+  let G := M ≃ₐ[K] M
+  let G' := L ≃ₐ[K] L
+  let R := RingOfIntegers L
+  let S := RingOfIntegers M
+  let f : G →* G' := AlgEquiv.restrictNormalHom L
+  letI : Fintype G := AlgEquiv.fintype K M
+  letI : IsGalois L M := IsGalois.tower_top_of_isGalois K L M
+  letI : IsGaloisGroup (M ≃ₐ[L] M) R S :=
+    IsGaloisGroup.of_isFractionRing (M ≃ₐ[L] M) R S L M
+  haveI : Algebra.IsInvariant R S f.ker := by
+    constructor
+    intro b hb
+    apply Algebra.IsInvariant.isInvariant (G := M ≃ₐ[L] M) b
+    intro g
+    let g' : G :=
+      { g.toRingEquiv with
+        commutes' := fun x => by
+          rw [IsScalarTower.algebraMap_apply K L M]
+          exact g.commutes (algebraMap K L x) }
+    have hg' : g' ∈ f.ker := by
+      change f g' = 1
+      apply AlgEquiv.ext
+      intro x
+      apply (algebraMap L M).injective
+      change algebraMap L M (g'.restrictNormal L x) = algebraMap L M x
+      rw [g'.restrictNormal_commutes L x]
+      exact g.commutes x
+    exact hb ⟨g', hg'⟩
+  have hf : Function.Surjective f :=
+    AlgEquiv.restrictNormalHom_surjective (F := K) (K₁ := L) (E := M)
+  have hcompat (g : G) (x : R) :
+      algebraMap R S (f g • x) = g • algebraMap R S x := by
+    apply Subtype.ext
+    change algebraMap L M (g.restrictNormal L (x : L)) =
+      g (algebraMap L M (x : L))
+    exact g.restrictNormal_commutes L (x : L)
+  have hmap : (Ideal.inertia G Q).map f = Ideal.inertia G' P :=
+    Ideal.map_inertia_of_surjective f f.ker P Q hf le_rfl hcompat
+  have hs : σ ∈ (Ideal.inertia G Q).map f := hmap.symm ▸ hσ
+  obtain ⟨τ, hτ, heq⟩ := hs
+  exact ⟨τ, hτ, heq⟩
+
+end
+end PaperIII.RevisedModularity
