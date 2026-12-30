@@ -266,3 +266,70 @@ theorem invariant_subspace_fixed_field
 
 end
 end PaperIII.Cover66
+
+
+namespace PaperIII.Cover66
+noncomputable section
+
+/-- A finite family of actual nontrivial intermediate fields detects
+every subgroup on which an irreducible representation becomes reducible.
+The coefficient field may be an algebraic closure: finiteness comes
+from the finite Galois group, not from finiteness of the set of lines.
+This is the generic-field obstruction family; its etale spread and
+the specialization of its covers are separate obligations. -/
+theorem finite_invariant_subspace_obstruction_fields
+    {F E k V : Type*} [Field F] [Field E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E] [Field k]
+    [AddCommGroup V] [Module k V]
+    (ρ : Representation k (E ≃ₐ[F] E) V)
+    (hirr : ∀ W : Submodule k V,
+      (∀ g : E ≃ₐ[F] E, ∀ w ∈ W, ρ g w ∈ W) → W = ⊥ ∨ W = ⊤) :
+    ∃ T : Set (IntermediateField F E), T.Finite ∧
+      (∀ K ∈ T, 1 < Module.finrank F K) ∧
+      ∀ H : Subgroup (E ≃ₐ[F] E),
+        (∃ W : Submodule k V, W ≠ ⊥ ∧ W ≠ ⊤ ∧
+          ∀ g ∈ H, ∀ w ∈ W, ρ g w ∈ W) ↔
+        ∃ K ∈ T, H ≤ K.fixingSubgroup := by
+  classical
+  let G := E ≃ₐ[F] E
+  let Stable (H : Subgroup G) (W : Submodule k V) :=
+    ∀ g ∈ H, ∀ w ∈ W, ρ g w ∈ W
+  let T : Set (IntermediateField F E) :=
+    {K | 1 < Module.finrank F K ∧
+      ∃ W : Submodule k V, W ≠ ⊥ ∧ W ≠ ⊤ ∧
+        ∀ H : Subgroup G, Stable H W ↔ H ≤ K.fixingSubgroup}
+  have hgcard : Nat.card G = Module.finrank F E :=
+    IsGalois.card_aut_eq_finrank F E
+  letI : Finite G := Nat.finite_of_card_ne_zero (by
+    rw [hgcard]
+    exact ne_of_gt (Module.finrank_pos (R := F) (M := E)))
+  letI : Finite (Subgroup G) := Finite.of_injective
+    (fun H : Subgroup G => (H : Set G)) SetLike.coe_injective
+  letI : Finite (IntermediateField F E) := Finite.of_injective
+    (fun K : IntermediateField F E => K.fixingSubgroup) (by
+      intro K L h
+      calc
+        K = IntermediateField.fixedField K.fixingSubgroup :=
+          (IsGalois.fixedField_fixingSubgroup K).symm
+        _ = IntermediateField.fixedField L.fixingSubgroup :=
+          congrArg (fun S : Subgroup G => IntermediateField.fixedField S) h
+        _ = L := IsGalois.fixedField_fixingSubgroup L)
+  refine ⟨T, Set.toFinite T, ?_, ?_⟩
+  · intro K hK
+    exact hK.1
+  · intro H
+    constructor
+    · rintro ⟨W, hn, ht, hs⟩
+      have hm : ∃ (g : G) (w : V), w ∈ W ∧ ρ g w ∉ W := by
+        by_contra h
+        push_neg at h
+        exact (hirr W h).elim hn ht
+      obtain ⟨K, hd, he⟩ := invariant_subspace_fixed_field ρ W hm
+      have hK : K ∈ T := ⟨hd, W, hn, ht, he⟩
+      exact ⟨K, hK, (he H).mp hs⟩
+    · rintro ⟨K, hK, hfix⟩
+      obtain ⟨_, W, hn, ht, he⟩ := hK
+      exact ⟨W, hn, ht, (he H).mpr hfix⟩
+
+end
+end PaperIII.Cover66

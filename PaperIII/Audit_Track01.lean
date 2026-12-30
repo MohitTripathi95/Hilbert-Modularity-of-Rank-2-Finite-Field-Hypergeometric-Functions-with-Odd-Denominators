@@ -21,3 +21,4 @@ import PaperIII.Track01
 #print axioms PaperIII.Cover66.specialize_irreducible
 #print axioms PaperIII.TrackFFiniteCover.finite_galois_cover_restriction
 #print axioms PaperIII.Cover66.invariant_subspace_fixed_field
+#print axioms PaperIII.Cover66.finite_invariant_subspace_obstruction_fields
