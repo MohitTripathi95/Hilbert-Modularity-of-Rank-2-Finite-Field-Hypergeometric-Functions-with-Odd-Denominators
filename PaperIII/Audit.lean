@@ -2047,3 +2047,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at 2526013 (run 52628310961).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_inertia_card
+
+-- Dual strict Track06 replays at 033f1f2 (run 52645975903).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_ramification
