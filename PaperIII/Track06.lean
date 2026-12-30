@@ -2946,3 +2946,107 @@ theorem absolute_inertia_lift_fixes_good_square_roots
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open NumberField AbsoluteGaloisQuotients
+noncomputable section
+
+/-- A ramified quadratic generator is negated by one actual absolute
+inertia element that simultaneously fixes every good integral quadratic
+radical. The ramification index supplies nontrivial finite inertia;
+generation of the field by the radical supplies faithfulness of its
+sign character. The actual arithmetic generator, prime and local
+completion correspondence must still be identified for Proposition 4.6. -/
+theorem absolute_inertia_quadratic_radical_separation
+    (K : Type*) [Field K] [NumberField K]
+    (Q : Ideal (RingOfIntegers (AlgebraicClosure K))) [Q.IsPrime]
+    (hq : Ideal.under (RingOfIntegers K) Q ≠ ⊥)
+    (h2 : (2 : RingOfIntegers (AlgebraicClosure K)) ∉ Q)
+    (j : FiniteNormal K)
+    (hr : (Ideal.under (RingOfIntegers (extension K j)) Q).ramificationIdx
+      (RingOfIntegers K) = 2)
+    (a : extension K j) (c : K)
+    (ha : a*a = algebraMap K (extension K j) c)
+    (hgen : Algebra.adjoin K ({a} : Set (extension K j)) = ⊤) :
+    ∃ f : AbsGal K, f ∈ Ideal.inertia (AbsGal K) Q ∧
+      f (a : AlgebraicClosure K) = -(a : AlgebraicClosure K) ∧
+      (∀ (n : ℕ) (b : RingOfIntegers (AlgebraicClosure K)),
+        (n : RingOfIntegers (AlgebraicClosure K)) ∉ Q →
+        b*b = n → RingOfIntegers.mapRingHom f.toRingHom b = b) := by
+  classical
+  let R := RingOfIntegers K
+  let q : Ideal R := Ideal.under R Q
+  letI : q.IsPrime := by dsimp [q]; infer_instance
+  letI : NeZero q := ⟨hq⟩
+  let L := extension K j
+  let S := RingOfIntegers L
+  let G := L ≃ₐ[K] L
+  let P : Ideal S := Ideal.under S Q
+  let I := Ideal.inertia G P
+  letI : P.IsPrime := by dsimp [P]; infer_instance
+  letI : P.LiesOver q := by
+    constructor
+    ext x
+    rfl
+  have hgcard : Nat.card G = Module.finrank K L :=
+    IsGalois.card_aut_eq_finrank K L
+  letI : Finite G := Nat.finite_of_card_ne_zero (by
+    rw [hgcard]
+    exact ne_of_gt (Module.finrank_pos (R := K) (M := L)))
+  letI : Module.Finite R S := IsIntegralClosure.finite R K L S
+  letI : IsGaloisGroup G R S := IsGaloisGroup.of_isFractionRing G R S K L
+  have hcard : Nat.card ↥I = 2 := by
+    change Nat.card ↥(Ideal.inertia G P) = 2
+    exact ((Ideal.card_inertia_eq_ramificationIdxIn (G := G) q P).trans
+      (Ideal.ramificationIdxIn_eq_ramificationIdx q P G)).trans hr
+  have hnon : ∃ σ : G, σ ∈ I ∧ σ ≠ 1 := by
+    by_contra h
+    push_neg at h
+    have hb : I = ⊥ := by
+      apply le_antisymm ?_ bot_le
+      intro x hx
+      exact Subgroup.mem_bot.mpr (h x hx)
+    have hc : Nat.card ↥I = 1 := by rw [hb]; simp
+    omega
+  obtain ⟨σ,hσ,hnσ⟩ := hnon
+  have hnfix : σ a ≠ a := by
+    intro h
+    apply hnσ
+    have he : σ.toAlgHom = (1 : G).toAlgHom := by
+      apply AlgHom.ext_of_adjoin_eq_top hgen
+      intro x hx
+      have hx' : x = a := Set.mem_singleton_iff.mp hx
+      subst x
+      exact h
+    ext x
+    exact congrArg (fun g : L →ₐ[K] L => g x) he
+  have hsq : σ a * σ a = a*a := by
+    calc
+      _ = σ (a*a) := (map_mul σ a a).symm
+      _ = σ (algebraMap K L c) := congrArg (fun x : L => σ x) ha
+      _ = algebraMap K L c := σ.commutes c
+      _ = _ := ha.symm
+  have hprod : (σ a-a)*(σ a+a) = 0 := by
+    calc
+      _ = σ a * σ a - a*a := by ring
+      _ = 0 := sub_eq_zero.mpr hsq
+  have hsign : σ a = -a := by
+    rcases mul_eq_zero.mp hprod with h | h
+    · exact (hnfix (sub_eq_zero.mp h)).elim
+    · calc
+        σ a = (σ a+a)-a := by ring
+        _ = -a := by rw [h,zero_sub]
+  obtain ⟨f,hf,he,hgood⟩ :=
+    absolute_inertia_lift_fixes_good_square_roots K Q h2 j σ hσ
+  refine ⟨f,hf,?_,hgood⟩
+  have hcomm : ((restriction K j f) a : AlgebraicClosure K) =
+      f (a : AlgebraicClosure K) :=
+    f.restrictNormal_commutes (extension K j) a
+  calc
+    f (a : AlgebraicClosure K) =
+        ((restriction K j f) a : AlgebraicClosure K) := hcomm.symm
+    _ = (σ a : AlgebraicClosure K) := by rw [he]
+    _ = -(a : AlgebraicClosure K) := by rw [hsign]; rfl
+
+end
+end PaperIII.RevisedModularity
