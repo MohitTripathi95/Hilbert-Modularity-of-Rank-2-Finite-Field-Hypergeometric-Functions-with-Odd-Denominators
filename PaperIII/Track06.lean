@@ -3018,7 +3018,9 @@ theorem absolute_inertia_quadratic_radical_separation
       have hx' : x = a := Set.mem_singleton_iff.mp hx
       subst x
       exact h
-    ext x
+    apply DFunLike.ext
+    intro x
+    change σ x = (1 : G) x
     exact congrArg (fun g : L →ₐ[K] L => g x) he
   have hsq : σ a * σ a = a*a := by
     calc
