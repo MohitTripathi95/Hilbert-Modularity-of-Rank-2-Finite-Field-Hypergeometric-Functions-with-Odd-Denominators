@@ -177,3 +177,92 @@ theorem specialize_irreducible {D H k V : Type*} [Group H] [Field k]
   exact stable d
 
 end PaperIII.Cover66
+
+
+namespace PaperIII.Cover66
+noncomputable section
+
+/-- The finite Galois fixed field attached to the stabilizer of an
+actual subspace of a residual representation. The field has degree
+greater than one whenever the full group does not preserve the
+subspace. For a specialization subgroup, invariance is equivalent to
+fixing this intermediate field pointwise. This is the generic field
+part of the invariant-line cover construction, not its etale spread. -/
+theorem invariant_subspace_fixed_field
+    {F E k V : Type*} [Field F] [Field E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E] [Field k]
+    [AddCommGroup V] [Module k V]
+    (ρ : Representation k (E ≃ₐ[F] E) V) (W : Submodule k V)
+    (hm : ∃ (g : E ≃ₐ[F] E) (w : V), w ∈ W ∧ ρ g w ∉ W) :
+    ∃ K : IntermediateField F E, 1 < Module.finrank F K ∧
+      ∀ H : Subgroup (E ≃ₐ[F] E),
+        (∀ g ∈ H, ∀ w ∈ W, ρ g w ∈ W) ↔ H ≤ K.fixingSubgroup := by
+  classical
+  let G := E ≃ₐ[F] E
+  have hmul (g h : G) (v : V) : ρ (g*h) v = ρ g (ρ h v) := by
+    rw [map_mul]
+    rfl
+  have hone (v : V) : ρ (1 : G) v = v := by
+    rw [map_one]
+    rfl
+  let S : Subgroup G :=
+    { carrier := {g | (∀ w ∈ W, ρ g w ∈ W) ∧
+        (∀ w ∈ W, ρ g⁻¹ w ∈ W)}
+      one_mem' := by
+        change (∀ w ∈ W, ρ (1 : G) w ∈ W) ∧
+          (∀ w ∈ W, ρ (1 : G)⁻¹ w ∈ W)
+        constructor
+        · intro w hw
+          rwa [hone]
+        · intro w hw
+          rwa [inv_one,hone]
+      mul_mem' := by
+        intro g h hg hh
+        change (∀ w ∈ W, ρ g w ∈ W) ∧ (∀ w ∈ W, ρ g⁻¹ w ∈ W) at hg
+        change (∀ w ∈ W, ρ h w ∈ W) ∧ (∀ w ∈ W, ρ h⁻¹ w ∈ W) at hh
+        change (∀ w ∈ W, ρ (g*h) w ∈ W) ∧ (∀ w ∈ W, ρ (g*h)⁻¹ w ∈ W)
+        constructor
+        · intro w hw
+          rw [hmul]
+          exact hg.1 _ (hh.1 _ hw)
+        · intro w hw
+          rw [mul_inv_rev,hmul]
+          exact hh.2 _ (hg.2 _ hw)
+      inv_mem' := by
+        intro g hg
+        change (∀ w ∈ W, ρ g w ∈ W) ∧ (∀ w ∈ W, ρ g⁻¹ w ∈ W) at hg
+        change (∀ w ∈ W, ρ g⁻¹ w ∈ W) ∧ (∀ w ∈ W, ρ (g⁻¹)⁻¹ w ∈ W)
+        rw [inv_inv]
+        exact ⟨hg.2,hg.1⟩ }
+  have hs : S ≠ ⊤ := by
+    intro he
+    obtain ⟨g,w,hw,hbad⟩ := hm
+    have hg : g ∈ S := by rw [he]; exact Subgroup.mem_top g
+    change (∀ w ∈ W, ρ g w ∈ W) ∧ (∀ w ∈ W, ρ g⁻¹ w ∈ W) at hg
+    exact hbad (hg.1 w hw)
+  let K := IntermediateField.fixedField S
+  have hK : K.fixingSubgroup = S :=
+    IntermediateField.fixingSubgroup_fixedField S
+  have hfin : Module.finrank F K = S.index := by
+    rw [IntermediateField.finrank_eq_fixingSubgroup_index E K, hK]
+  have hgcard : Nat.card G = Module.finrank F E :=
+    IsGalois.card_aut_eq_finrank F E
+  letI : Finite G := Nat.finite_of_card_ne_zero (by
+    rw [hgcard]
+    exact ne_of_gt (Module.finrank_pos (R := F) (M := E)))
+  refine ⟨K, ?_, ?_⟩
+  · rw [hfin]
+    exact Subgroup.one_lt_index_of_ne_top hs
+  · intro H
+    rw [hK]
+    constructor
+    · intro h g hg
+      change (∀ w ∈ W, ρ g w ∈ W) ∧ (∀ w ∈ W, ρ g⁻¹ w ∈ W)
+      exact ⟨h g hg, h g⁻¹ (H.inv_mem hg)⟩
+    · intro h g hg
+      have hgs := h hg
+      change (∀ w ∈ W, ρ g w ∈ W) ∧ (∀ w ∈ W, ρ g⁻¹ w ∈ W) at hgs
+      exact hgs.1
+
+end
+end PaperIII.Cover66
