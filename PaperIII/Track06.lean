@@ -1,4 +1,5 @@
 import Mathlib
+import PaperIII.AbsoluteFrobeniusCompactness
 import PaperIII.CharacterReduction
 import PaperIII.ActualEuler
 import PaperIII.AlgebraicTwistPromotion
@@ -2572,6 +2573,108 @@ theorem finite_galois_inertia_restriction_lift
   have hs : σ ∈ (Ideal.inertia G Q).map f := hmap.symm ▸ hσ
   obtain ⟨τ, hτ, heq⟩ := hs
   exact ⟨τ, hτ, heq⟩
+
+end
+end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open NumberField AbsoluteGaloisQuotients AbsoluteFrobeniusCompactness
+noncomputable section
+
+/-- Lift a finite inertia element to an actual absolute Galois element
+satisfying every finite inertia condition at the contractions of a
+prime in the integral closure. The identification with completed local
+inertia is a further obligation. -/
+theorem absolute_finite_inertia_lift
+    (K : Type*) [Field K] [NumberField K]
+    (Q : Ideal (RingOfIntegers (AlgebraicClosure K))) [Q.IsPrime]
+    (j₀ : FiniteNormal K)
+    (σ : extension K j₀ ≃ₐ[K] extension K j₀)
+    (hσ : σ ∈ Ideal.inertia (extension K j₀ ≃ₐ[K] extension K j₀)
+      (Ideal.under (RingOfIntegers (extension K j₀)) Q)) :
+    ∃ f : AbsGal K, restriction K j₀ f = σ ∧
+      ∀ j : FiniteNormal K, restriction K j f ∈
+        Ideal.inertia (extension K j ≃ₐ[K] extension K j)
+          (Ideal.under (RingOfIntegers (extension K j)) Q) := by
+  classical
+  let P (j : FiniteNormal K) : Ideal (RingOfIntegers (extension K j)) :=
+    Ideal.under (RingOfIntegers (extension K j)) Q
+  let C (j : FiniteNormal K) : Set (extension K j ≃ₐ[K] extension K j) :=
+    {g | g ∈ Ideal.inertia (extension K j ≃ₐ[K] extension K j) (P j) ∧
+      ∀ h : j = j₀, (h ▸ g : extension K j₀ ≃ₐ[K] extension K j₀) = σ}
+  have hfin (s : Finset (FiniteNormal K)) :
+      ∃ f : AbsGal K, ∀ j ∈ s, restriction K j f ∈ C j := by
+    obtain ⟨m,hm⟩ := finite_common_extension K (insert j₀ s)
+    have h₀ := hm j₀ (Finset.mem_insert_self j₀ s)
+    let L := extension K j₀
+    let M := extension K m
+    letI : Algebra L M := (IntermediateField.inclusion h₀).toRingHom.toAlgebra
+    haveI : IsScalarTower K L M := IsScalarTower.of_algebraMap_eq' rfl
+    haveI : (P m).IsPrime := by
+      dsimp [P]
+      infer_instance
+    haveI : (P m).LiesOver (P j₀) := by
+      constructor
+      ext a
+      rfl
+    obtain ⟨τ,hτ,hrest⟩ :=
+      finite_galois_inertia_restriction_lift K L M (P j₀) (P m) σ hσ
+    obtain ⟨f,hf⟩ := restriction_surjective K m τ
+    have hfm (x : M) :
+        (τ x : AlgebraicClosure K) = f (x : AlgebraicClosure K) := by
+      rw [← hf]
+      exact f.restrictNormal_commutes M x
+    have hf₀ : restriction K j₀ f = σ := by
+      apply AlgEquiv.ext
+      intro x
+      apply (algebraMap L (AlgebraicClosure K)).injective
+      change f (x : AlgebraicClosure K) = (σ x : AlgebraicClosure K)
+      have hh := τ.restrictNormal_commutes L x
+      change algebraMap L M (AlgEquiv.restrictNormalHom L τ x) =
+        τ (algebraMap L M x) at hh
+      rw [hrest] at hh
+      have hc := congrArg (fun y : M => (y : AlgebraicClosure K)) hh
+      change (σ x : AlgebraicClosure K) =
+        (τ (algebraMap L M x) : AlgebraicClosure K) at hc
+      rw [hfm] at hc
+      exact hc.symm
+    refine ⟨f,?_⟩
+    intro j hj
+    change restriction K j f ∈ Ideal.inertia _ (P j) ∧ _
+    constructor
+    · apply Ideal.mem_inertia.mpr
+      intro a
+      have hjm := hm j (Finset.mem_insert_of_mem hj)
+      let i : extension K j →ₐ[K] M := IntermediateField.inclusion hjm
+      let b : RingOfIntegers M := RingOfIntegers.mapRingHom i.toRingHom a
+      have hb := Ideal.mem_inertia.mp hτ b
+      change RingOfIntegers.mapRingHom τ.toRingHom b - b ∈ P m at hb
+      change RingOfIntegers.mapRingHom (restriction K j f).toRingHom a - a ∈ P j
+      change algebraMap (RingOfIntegers (extension K j))
+        (RingOfIntegers (AlgebraicClosure K))
+          (RingOfIntegers.mapRingHom (restriction K j f).toRingHom a - a) ∈ Q
+      change algebraMap (RingOfIntegers M) (RingOfIntegers (AlgebraicClosure K))
+        (RingOfIntegers.mapRingHom τ.toRingHom b - b) ∈ Q at hb
+      have heq :
+          algebraMap (RingOfIntegers (extension K j))
+            (RingOfIntegers (AlgebraicClosure K))
+              (RingOfIntegers.mapRingHom (restriction K j f).toRingHom a - a) =
+          algebraMap (RingOfIntegers M) (RingOfIntegers (AlgebraicClosure K))
+            (RingOfIntegers.mapRingHom τ.toRingHom b - b) := by
+        apply Subtype.ext
+        change ((restriction K j f) (a : extension K j) : AlgebraicClosure K) -
+          (a : AlgebraicClosure K) = (τ (b : M) : AlgebraicClosure K) -
+            (b : AlgebraicClosure K)
+        rw [hfm]
+        rfl
+      rwa [heq]
+    · intro h
+      subst j
+      exact hf₀
+  obtain ⟨f,hf⟩ := simultaneous_lift K C hfin
+  refine ⟨f,(hf j₀).2 rfl,?_⟩
+  intro j
+  exact (hf j).1
 
 end
 end PaperIII.RevisedModularity
