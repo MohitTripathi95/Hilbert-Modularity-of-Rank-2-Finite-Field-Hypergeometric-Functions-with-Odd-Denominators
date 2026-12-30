@@ -2491,7 +2491,18 @@ theorem quarter_auxiliary_mixed_real_completion
   refine ⟨hA,v,hP,σ,τ,hτ,?_,?_⟩
   · intro x
     rw [hτ, hfix]
-  · rw [hτ]
+  · -- The statement elaborates the power in the completion. Move it
+    -- through the actual completion ring hom before using hτ.
+    let j : E →+* w.Completion := UniformSpace.Completion.coeRingHom
+    have hpw : j (WithVal.toVal w (root (p^k*N)^N)) =
+        (j (WithVal.toVal w (root (p^k*N))))^N := by
+      rw [WithVal.toVal_pow, map_pow]
+    change τ ((j (WithVal.toVal w (root (p^k*N))))^N) ≠
+      (j (WithVal.toVal w (root (p^k*N))))^N
+    rw [← hpw]
+    change τ ((root (p^k*N)^N : K) : w.Completion) ≠
+      ((root (p^k*N)^N : K) : w.Completion)
+    rw [hτ]
     intro heq
     apply hne
     exact WithVal.toVal_injective w
