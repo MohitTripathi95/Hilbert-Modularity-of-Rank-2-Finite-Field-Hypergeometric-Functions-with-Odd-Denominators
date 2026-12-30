@@ -2221,6 +2221,11 @@ theorem quarter_auxiliary_mixed_real_ramification
     exact (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero) hz'
   letI : NeZero q := ⟨hq⟩
   have hcI : Nat.card ↥(Ideal.inertia G P) = 2 := hI
+  -- Use the same action on integers as in the inertia cardinality calculation.
+  letI : NumberField K := NumberField.of_module_finite ℚ K
+  letI : NumberField A := NumberField.of_tower ℚ K A
+  letI : Module.Finite R S := IsIntegralClosure.finite R A K S
+  letI : IsGaloisGroup G R S := IsGaloisGroup.of_isFractionRing G R S A K
   have heIn : q.ramificationIdxIn S = 2 :=
     (Ideal.card_inertia_eq_ramificationIdxIn (G := G) q P).symm.trans hcI
   have he : P.ramificationIdx R = 2 :=
