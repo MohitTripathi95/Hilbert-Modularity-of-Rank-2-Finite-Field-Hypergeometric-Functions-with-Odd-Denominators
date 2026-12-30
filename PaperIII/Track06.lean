@@ -2506,7 +2506,7 @@ theorem quarter_auxiliary_mixed_real_completion
     intro heq
     apply hne
     exact WithVal.toVal_injective w
-      (UniformSpace.Completion.coe_injective heq)
+      (UniformSpace.Completion.coe_injective E heq)
 
 end
 end PaperIII.RevisedModularity
