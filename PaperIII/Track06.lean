@@ -2376,10 +2376,13 @@ theorem quarter_auxiliary_mixed_real_valuation
     · simp [ha]
     have hfa : f a ≠ 0 := by
       intro hz
-      have hh : σ (algebraMap S K a) = 0 := by
-        rw [← hcomm, hz, map_zero]
-      have hh' : algebraMap S K a = 0 := σ.injective (by simpa using hh)
-      exact ha ((IsFractionRing.injective S K) (by simpa using hh'))
+      -- Use the inverse automorphism on the actual ring of integers.
+      -- This avoids the expensive FaithfulSMul search on the cyclotomic field.
+      have hh : RingOfIntegers.mapRingHom σ.symm.toRingHom (f a) = a := by
+        apply Subtype.ext
+        change σ.symm (σ (a : K)) = (a : K)
+        exact σ.symm_apply_apply _
+      exact ha (by simpa only [hz, map_zero] using hh.symm)
     have hth (n : ℕ) :
         v.intValuation (f a) ≤ WithZero.exp (-(n : ℤ)) ↔
           v.intValuation a ≤ WithZero.exp (-(n : ℤ)) := by
