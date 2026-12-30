@@ -773,3 +773,200 @@ theorem hecke_of_local_approximation {G L V : Type*}
 
 end
 end PaperIII.RankOne23
+
+namespace PaperIII.RankOne23
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum Filter Topology
+noncomputable section
+open scoped Classical
+set_option maxHeartbeats 7000000
+set_option synthInstance.maxHeartbeats 1500000
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
+/-- The closed kernel contains the whole product as soon as it
+contains each individual coordinate. -/
+theorem product_kernel {ι : Type*} {U : ι → Type*} [∀ i, Group (U i)]
+    [∀ i, TopologicalSpace (U i)] {D : Type*} [Group D] [TopologicalSpace D] [T2Space D]
+    (ψ : (∀ i, U i) →* D) (hc : Continuous ψ)
+    (hl : ∀ i (x : ∀ j, U j), (∀ j, j ≠ i → x j = 1) → ψ x = 1) :
+    ∀ x, ψ x = 1 := by
+  intro x
+  let t (s : Finset ι) : ∀ i, U i := fun i => if i ∈ s then x i else 1
+  have he (s : Finset ι) : ψ (t s) = 1 := by
+    induction s using Finset.induction_on with
+    | empty =>
+      have ht : t ∅ = 1 := by funext i; simp [t]
+      rw [ht,map_one]
+    | @insert i s _ ih =>
+      have h := hl i (t (insert i s) * (t s)⁻¹) (by
+        intro j hj
+        simp only [Pi.mul_apply,Pi.inv_apply,t,Finset.mem_insert,hj,false_or,mul_inv_cancel])
+      rw [map_mul,map_inv,ih,inv_one,mul_one] at h
+      exact h
+  have ht : Tendsto t atTop (𝓝 x) := by
+    apply tendsto_pi_nhds.mpr
+    intro i
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_ge_atTop ({i} : Finset ι)] with s hs
+    exact (if_pos (show i ∈ s from hs (Finset.mem_singleton_self i))).symm
+  exact tendsto_nhds_unique ((hc.tendsto x).comp ht)
+    (show Tendsto (ψ ∘ t) atTop (𝓝 (1 : D)) from
+      tendsto_const_nhds.congr' (Eventually.of_forall fun s => (he s).symm))
+
+variable (F : Type*) [Field F] [NumberField F]
+
+abbrev localIntegralProduct := ∀ v : HeightOneSpectrum (𝓞 F), ↥(v.adicCompletionIntegers F)
+
+def finite_integral_map : localIntegralProduct F →* AdeleRing (𝓞 F) F where
+  toFun x := (1, RestrictedProduct.structureMap
+    (fun v : HeightOneSpectrum (𝓞 F) => v.adicCompletion F)
+    (fun v => (v.adicCompletionIntegers F : Set (v.adicCompletion F))) cofinite x)
+  map_one' := by
+    apply Prod.ext
+    · rfl
+    · apply FiniteAdeleRing.ext
+      intro v
+      rfl
+  map_mul' x y := by
+    apply Prod.ext
+    · exact (one_mul _).symm
+    · apply FiniteAdeleRing.ext
+      intro v
+      rfl
+
+theorem finite_integral_continuous : Continuous (finite_integral_map F) := by
+  have h : Continuous (RestrictedProduct.structureMap
+      (fun v : HeightOneSpectrum (𝓞 F) => v.adicCompletion F)
+      (fun v => (v.adicCompletionIntegers F : Set (v.adicCompletion F))) cofinite) :=
+    RestrictedProduct.isEmbedding_structureMap.continuous
+  exact (continuous_const (y := (1 : InfiniteAdeleRing F))).prodMk h
+
+abbrev localUnitProduct := ∀ v : HeightOneSpectrum (𝓞 F), (v.adicCompletionIntegers F)ˣ
+
+def finite_unit_map : localUnitProduct F →* IdeleGroup (𝓞 F) F :=
+  (Units.map (finite_integral_map F)).comp
+    (MulEquiv.piUnits.symm.toMonoidHom)
+
+theorem finite_unit_continuous : Continuous (finite_unit_map F) := by
+  have h : Continuous (Units.map (finite_integral_map F)) :=
+    (finite_integral_continuous F).units_map _
+  exact h.comp (ContinuousMulEquiv.piUnits (M := fun v : HeightOneSpectrum (𝓞 F) =>
+    ↥(v.adicCompletionIntegers F))).symm.continuous
+
+variable {F}
+
+/-- Split a divisor-zero idele into actual integral local units and
+an idele which has only an archimedean component. -/
+theorem unit_part (y : IdeleGroup (𝓞 F) F) (hy : idele_divisor F y = 1) :
+    ∃ x : localUnitProduct F, (y * (finite_unit_map F x)⁻¹).val.2 = 1 := by
+  have h := (idele_divisor_kernel y).mp hy
+  let z (v : HeightOneSpectrum (𝓞 F)) : v.adicCompletionIntegers F :=
+    ⟨y.val.2 v,(h v).le⟩
+  have hz (v) : IsUnit (z v) := adicCompletionIntegers.isUnit_iff_valued_eq_one.mpr (h v)
+  let x : localUnitProduct F := fun v => (hz v).unit
+  have eq : y.val.2 = (finite_unit_map F x).val.2 := by
+    apply FiniteAdeleRing.ext
+    intro v
+    rfl
+  refine ⟨x,?_⟩
+  let a := finite_unit_map F x
+  change y.val.2 * (a⁻¹).val.2 = 1
+  rw [eq]
+  exact congrArg (fun b : AdeleRing (𝓞 F) F => b.2) a.val_inv
+
+/-- A finite exceptional set of local exponents gives one exponent for
+the full finite integral idele product, without a density hypothesis. -/
+theorem finite_unit_exponent {D : Type*} [CommGroup D] [TopologicalSpace D]
+    [IsTopologicalGroup D] [T2Space D] (ψ : localUnitProduct F →* D)
+    (hc : Continuous ψ) (S : Finset (HeightOneSpectrum (𝓞 F)))
+    (hun : ∀ v ∉ S, ∀ x : localUnitProduct F, (∀ w, w ≠ v → x w = 1) → ψ x = 1)
+    (hr : ∀ v ∈ S, ∃ m : ℕ, 0 < m ∧
+      ∀ x : localUnitProduct F, (∀ w, w ≠ v → x w = 1) → ψ x ^ m = 1) :
+    ∃ n : ℕ, 0 < n ∧ ∀ x, ψ x ^ n = 1 := by
+  have aux (T : Finset (HeightOneSpectrum (𝓞 F))) (hT : T ⊆ S) :
+      ∃ n : ℕ, 0 < n ∧ ∀ v ∈ T, ∀ x : localUnitProduct F,
+        (∀ w, w ≠ v → x w = 1) → ψ x ^ n = 1 := by
+    induction T using Finset.induction_on with
+    | empty => exact ⟨1,Nat.one_pos,by simp⟩
+    | @insert v T _ ih =>
+      obtain ⟨n,hn,h⟩ := ih (fun _ hw => hT (Finset.mem_insert_of_mem hw))
+      obtain ⟨m,hm,he⟩ := hr v (hT (Finset.mem_insert_self v T))
+      refine ⟨m*n,Nat.mul_pos hm hn,?_⟩
+      intro w hw x hx
+      rcases Finset.mem_insert.mp hw with rfl | hw'
+      · rw [pow_mul,he x hx,one_pow]
+      · rw [Nat.mul_comm,pow_mul,h w hw' x hx,one_pow]
+  obtain ⟨n,hn,h⟩ := aux S (Finset.Subset.refl S)
+  have hcont : Continuous (ψ ^ n) := by
+    change Continuous (fun x => (ψ ^ n) x)
+    simp only [MonoidHom.pow_apply]
+    exact hc.pow n
+  have he : ∀ x, (ψ ^ n) x = 1 := by
+    apply product_kernel (U := fun v : HeightOneSpectrum (𝓞 F) =>
+      (v.adicCompletionIntegers F)ˣ) _ hcont
+    intro v x hx
+    rw [MonoidHom.pow_apply]
+    by_cases hv : v ∈ S
+    · exact h v hv x hx
+    · rw [hun v hv x hx,one_pow]
+  exact ⟨n,hn,fun x => by rw [← MonoidHom.pow_apply]; exact he x⟩
+
+/-- A continuous reciprocity pullback with the local sign and unit
+bounds gives a finite complex Hecke character. No approximation or
+global open-kernel hypothesis is supplied. -/
+theorem hecke_of_local_exponents {L : Type*} [Field L] [CharZero L]
+    [TopologicalSpace L] [T2Space L] [IsTopologicalRing L]
+    (ψ : IdeleClassGroup (𝓞 F) F →* Lˣ) (hχ : Continuous ψ)
+    (S : Finset (HeightOneSpectrum (𝓞 F)))
+    (hinf : ∀ y : IdeleGroup (𝓞 F) F, y.val.2 = 1 →
+      ψ (QuotientGroup.mk' (IdeleGroup.principalSubgroup (𝓞 F) F) y) ^ 2 = 1)
+    (hun : ∀ v ∉ S, ∀ x : localUnitProduct F, (∀ w, w ≠ v → x w = 1) →
+      ψ (QuotientGroup.mk' (IdeleGroup.principalSubgroup (𝓞 F) F) (finite_unit_map F x)) = 1)
+    (hr : ∀ v ∈ S, ∃ m : ℕ, 0 < m ∧ ∀ x : localUnitProduct F,
+      (∀ w, w ≠ v → x w = 1) →
+      ψ (QuotientGroup.mk' (IdeleGroup.principalSubgroup (𝓞 F) F) (finite_unit_map F x)) ^ m = 1) :
+    ∃ (η : IdeleClassGroup (𝓞 F) F →* ℂˣ) (ι : algebraicClosure ℚ L →ₐ[ℚ] ℂ),
+      Continuous η ∧ IsOfFinOrder η ∧
+      ∀ x, ∃ a : algebraicClosure ℚ L, (a : L) = (ψ x : L) ∧ ι a = (η x : ℂ) := by
+  let q := QuotientGroup.mk' (IdeleGroup.principalSubgroup (𝓞 F) F)
+  let φ := ψ.comp q
+  have cq : Continuous q := QuotientGroup.continuous_mk
+  have cont : Continuous (φ.comp (finite_unit_map F)) :=
+    (hχ.comp cq).comp (finite_unit_continuous F)
+  obtain ⟨m,hm,hu⟩ := finite_unit_exponent (F := F) _ cont S hun hr
+  obtain ⟨cl,hcl⟩ := class_map_of_divisor (idele_divisor F) idele_divisor_principal
+  let d := Fintype.card (ClassGroup (𝓞 F))
+  let n := d * (2*m)
+  have hn : 0 < n := Nat.mul_pos Fintype.card_pos (Nat.mul_pos (by decide) hm)
+  have he : ψ ^ n = 1 := by
+    apply MonoidHom.ext
+    intro z
+    have hclz : cl (z ^ d) = 1 := by rw [map_pow]; exact pow_card_eq_one
+    obtain ⟨y,hy,ey⟩ := (hcl (z ^ d)).mp hclz
+    obtain ⟨x,hx⟩ := unit_part y hy
+    let a := finite_unit_map F x
+    have ha : φ a ^ m = 1 := hu x
+    have hb : φ (y * a⁻¹) ^ 2 = 1 := hinf _ hx
+    have hfac : φ y = φ (y * a⁻¹) * φ a := by rw [← map_mul,mul_assoc,inv_mul_cancel,mul_one]
+    rw [MonoidHom.pow_apply,MonoidHom.one_apply,show n = d*(2*m) from rfl,pow_mul,
+        ← map_pow,← ey]
+    change φ y ^ (2*m) = 1
+    rw [hfac,mul_pow,pow_mul,hb,one_pow,one_mul,Nat.mul_comm 2 m,pow_mul,ha,one_pow]
+  have hval := TrackDRankOne.bounded_exponent_finite_values ψ n hn he
+  have hf : (Set.range ψ).Finite := by
+    refine Set.Finite.of_finite_image (f := fun u : Lˣ => (u : L)) ?_ (fun _ _ _ _ h => Units.ext h)
+    apply hval.subset
+    rintro _ ⟨_,⟨x,rfl⟩,rfl⟩
+    exact ⟨x,rfl⟩
+  have ho : IsOpen (ψ.ker : Set (IdeleClassGroup (𝓞 F) F)) := by
+    have heq : (ψ.ker : Set (IdeleClassGroup (𝓞 F) F)) = ψ ⁻¹' (Set.range ψ \ {1})ᶜ := by
+      ext x
+      change ψ x = 1 ↔ ¬ (ψ x ∈ Set.range ψ ∧ ψ x ≠ 1)
+      simp [Set.mem_range_self]
+    rw [heq]
+    have hf' : (Set.range ψ \ {1}).Finite := hf.subset Set.sdiff_subset
+    exact hf'.isClosed.isOpen_compl.preimage hχ
+  exact finite_complex_character ψ ho hf
+
+end
+end PaperIII.RankOne23

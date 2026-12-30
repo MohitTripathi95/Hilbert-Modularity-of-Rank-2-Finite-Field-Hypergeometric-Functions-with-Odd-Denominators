@@ -1,3 +1,4 @@
+import PaperIII.Manuscript20LatticeCompletion
 import PaperIII.ArithmeticContinuityAndTwists
 import Mathlib
 import PaperIII.AlgebraicTracePromotion
@@ -531,6 +532,117 @@ theorem residual_twist_via_teichmuller [I.IsMaximal]
   rw [MonoidHom.pow_apply,MonoidHom.one_apply]
   change e (χ g) ^ n = 1
   rw [← map_pow,hg,map_one]
+
+end
+end PaperIII.Adelic28
+
+namespace PaperIII.Adelic28
+open RankTwoSemisimplification ArithmeticContinuityAndTwists FinalOddness TrackCTwists
+open Manuscript20LatticeCompletion
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1200000
+set_option backward.isDefEq.respectTransparency false
+
+variable {G E R : Type*} [Group G] [Field E] [CommRing R] [Algebra R E]
+
+/-- Compactness makes a single finite set of translates suffice. The
+initial open span is not assumed to be stable under the representation. -/
+theorem compact_orbit_lattice [TopologicalSpace G] [CompactSpace G]
+    [TopologicalSpace E] [IsTopologicalRing E]
+    (ρ : Representation E G (Fin 2 → E))
+    (hc : ∀ x, Continuous (fun g => ρ g x))
+    (b : Module.Basis (Fin 2) E (Fin 2 → E))
+    (ho : IsOpen (Submodule.span R (Set.range b) : Set (Fin 2 → E))) :
+    ∃ M : Subrepresentation (ArchiveCoefficientLattices.restrictRep (R := R) ρ),
+      Submodule.IsSpanningLattice E M.toSubmodule := by
+  classical
+  let X := Fin 2 → E
+  let W := Submodule.span R (Set.range b)
+  let f : G × Fin 2 → X := fun p => ρ p.1 (b p.2)
+  let U (g : G) := {h : G | ∀ i, ρ h (b i) - ρ g (b i) ∈ W}
+  have hop (g : G) : IsOpen (U g) := by
+    change IsOpen {h : G | ∀ i, ρ h (b i) - ρ g (b i) ∈ W}
+    rw [Set.setOf_forall]
+    exact isOpen_iInter_of_finite (fun i => ho.preimage ((hc (b i)).sub continuous_const))
+  have cover : (Set.univ : Set G) ⊆ ⋃ g, U g := by
+    intro g _
+    exact Set.mem_iUnion.mpr ⟨g,fun i => by rw [sub_self]; exact W.zero_mem⟩
+  obtain ⟨T,hT⟩ := isCompact_univ.elim_finite_subcover U hop cover
+  let M := Submodule.span R (Set.range f)
+  have inc (g : G) (i : Fin 2) : ρ g (b i) ∈ M :=
+    Submodule.subset_span ⟨(g,i),rfl⟩
+  have base : Set.range b ⊆ (M : Set X) := by
+    rintro _ ⟨i,rfl⟩
+    simpa using inc 1 i
+  let D : Set X := Set.range b ∪ f '' ((T : Set G) ×ˢ (Set.univ : Set (Fin 2)))
+  have fin : D.Finite := (Set.finite_range b).union
+    ((T.finite_toSet.prod (Set.finite_univ)).image f)
+  have gen : Submodule.span R D = M := by
+    apply le_antisymm
+    · apply Submodule.span_le.mpr
+      rintro x (hx | ⟨p,_,rfl⟩)
+      · exact base hx
+      · exact inc p.1 p.2
+    · apply Submodule.span_le.mpr
+      rintro _ ⟨⟨g,i⟩,rfl⟩
+      obtain ⟨t,ht,hu⟩ := Set.mem_iUnion₂.mp (hT (Set.mem_univ g))
+      have sub : W ≤ Submodule.span R D := Submodule.span_mono Set.subset_union_left
+      have first : ρ g (b i) - ρ t (b i) ∈ Submodule.span R D := sub (hu i)
+      have second : ρ t (b i) ∈ Submodule.span R D :=
+        Submodule.subset_span (Or.inr ⟨(t,i),⟨ht,Set.mem_univ i⟩,rfl⟩)
+      simpa only [sub_add_cancel] using (Submodule.span R D).add_mem first second
+  let r := ArchiveCoefficientLattices.restrictRep (R := R) ρ
+  have stable (g : G) : M ≤ M.comap (r g) := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨⟨h,i⟩,rfl⟩
+    change ρ g (ρ h (b i)) ∈ M
+    have z := inc (g*h) i
+    rw [map_mul] at z
+    exact z
+  let N : Subrepresentation r :=
+    { toSubmodule := M
+      apply_mem_toSubmodule := fun g _ hx => stable g hx }
+  refine ⟨N,⟨?_,?_⟩⟩
+  · change M.FG
+    rw [← gen]
+    exact Submodule.fg_span fin
+  · exact top_unique (b.span_eq.symm.le.trans (Submodule.span_mono base))
+
+/-- Construct integral, residual, and semisimplified matrices from a
+compact representation, then twist all three using the same lattice. -/
+theorem compact_integral_twist [TopologicalSpace G] [CompactSpace G]
+    [TopologicalSpace E] [IsTopologicalRing E]
+    [IsDomain R] [IsPrincipalIdealRing R] [IsIntegrallyClosed R]
+    [IsFractionRing R E] [Module.IsTorsionFree R E]
+    {k : Type*} [Field k] (red : R →+* k)
+    (ρ : Representation E G (Fin 2 → E))
+    (hc : ∀ x, Continuous (fun g => ρ g x))
+    (b : Module.Basis (Fin 2) E (Fin 2 → E))
+    (ho : IsOpen (Submodule.span R (Set.range b) : Set (Fin 2 → E)))
+    (ν : G →* Eˣ) (hf : IsOfFinOrder ν) :
+    ∃ (c : Module.Basis (Fin 2) E (Fin 2 → E)) (χ : G →* Rˣ) (μ : G →* kˣ)
+      (M T : G →* Matrix (Fin 2) (Fin 2) R) (r s : G →* Matrix (Fin 2) (Fin 2) k),
+      (∀ g, (M g).map (algebraMap R E) = LinearMap.toMatrix c c (ρ g)) ∧
+      (∀ g, (M g).map red = r g) ∧
+      (∀ g, algebraMap R E (χ g : R) = (ν g : E)) ∧
+      (∀ g, red (χ g : R) = (μ g : k)) ∧
+      (∀ g, (T g).map (algebraMap R E) = (ν g : E) • LinearMap.toMatrix c c (ρ g)) ∧
+      (∀ g, (T g).map red = twist μ r g) ∧
+      IsSemisimplification (matrixRep r) (matrixRep s) ∧
+      Representation.IsSemisimpleRepresentation (matrixRep s) ∧
+      IsSemisimplification (matrixRep (twist μ r)) (matrixRep (twist μ s)) := by
+  obtain ⟨N,hN⟩ := compact_orbit_lattice (R := R) ρ hc b ho
+  letI : Submodule.IsSpanningLattice E N.toSubmodule := hN
+  let c := rationalBasis N.toSubmodule
+  let M := stableIntegralMatrix ρ N
+  let q := StableLatticeAssembly.basisMatrix c ρ
+  let r := StableLatticeAssembly.integralScalarExtension red M
+  have hM (g : G) : (M g).map (algebraMap R E) = q g := stableIntegralMatrix_realizes ρ N g
+  have hr (g : G) : (M g).map red = r g := rfl
+  obtain ⟨s,hs,hss⟩ := residual_matrix_semisimplification_exists r
+  obtain ⟨χ,μ,T,hχ,hμ,hT,ht,hsem⟩ := finite_twist_lattice red ν hf q M r s hM hr hs
+  exact ⟨c,χ,μ,M,T,r,s,hM,hr,hχ,hμ,hT,ht,hs,hss,hsem⟩
 
 end
 end PaperIII.Adelic28

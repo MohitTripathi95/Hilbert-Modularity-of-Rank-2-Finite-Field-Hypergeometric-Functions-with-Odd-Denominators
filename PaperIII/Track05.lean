@@ -866,3 +866,163 @@ theorem cyclotomic_euler_representation (n : ℕ) [NeZero n] (hn : 2 < n) (r : �
     (faithful_label_distinct n hn χ hi)⟩
 
 end PaperIII.Effective21
+
+namespace PaperIII.Effective21
+open AlgebraicGeometry CategoryTheory ActualEulerGeneralDeck EulerArithmeticFrobeniusRoot
+open EulerOpenFrobenius EulerPrimitiveFrobenius ManuscriptFields
+noncomputable section
+set_option maxHeartbeats 9000000
+set_option synthInstance.maxHeartbeats 1500000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Descend the action directly to the first summand. Restriction to
+elements preserving that summand recovers the original action. -/
+theorem descend_swapped_action {L V G : Type*} [Field L] [AddCommGroup V]
+    [Module L V] [Group G] (ρ : Representation L G V)
+    (U W : Submodule L V) (A : Module.End L V)
+    (hs : ∀ x, A (A x) = x) (ha : ∀ x ∈ U, A x ∈ W) (hb : ∀ x ∈ W, A x ∈ U)
+    (hd : ∀ x ∈ U, x ∈ W → x = 0)
+    (hc : ∀ g x, ρ g (A x) = A (ρ g x))
+    (ho : ∀ g x, x ∈ U → ρ g x ∈ U ∨ ρ g x ∈ W) :
+    ∃ τ : Representation L G U, ∀ g (x : U),
+      (ρ g x.val ∈ U → (τ g x).val = ρ g x.val) ∧
+      (ρ g x.val ∈ W → (τ g x).val = A (ρ g x.val)) ∧
+      (τ g x).val + A (τ g x).val = ρ g (x.val + A x.val) := by
+  let B : U →ₗ[L] V := U.subtype + A.comp U.subtype
+  have inj : Function.Injective B := by
+    intro x y e
+    have h : B (x-y) = 0 := by rw [map_sub,e,sub_self]
+    have z : (x-y).val + A (x-y).val = 0 := h
+    have hw : (x-y).val ∈ W := by
+      rw [eq_neg_iff_add_eq_zero.mpr z]
+      exact W.neg_mem (ha _ (x-y).property)
+    exact sub_eq_zero.mp (Subtype.ext (hd _ (x-y).property hw))
+  have hrel (g : G) (x : U) : ρ g (B x) = ρ g x.val + A (ρ g x.val) := by
+    change ρ g (x.val + A x.val) = _
+    rw [map_add,hc]
+  have hpre (g : G) (x : U) : ∃ y : U, B y = ρ g (B x) := by
+    rw [hrel]
+    rcases ho g x x.property with h | h
+    · exact ⟨⟨_,h⟩,rfl⟩
+    · refine ⟨⟨_,hb _ h⟩,?_⟩
+      change A (ρ g x.val) + A (A (ρ g x.val)) = _
+      rw [hs,add_comm]
+  choose T hT using hpre
+  let b (g : G) : Module.End L U :=
+    { toFun := T g
+      map_add' := fun x y => inj (by rw [hT,map_add,map_add,map_add,hT,hT])
+      map_smul' := fun c x => inj (by
+        change B (T g (c • x)) = B (c • T g x)
+        rw [hT,map_smul,map_smul,map_smul,hT]) }
+  have hb' (g : G) (x : U) : B (b g x) = ρ g (B x) := hT g x
+  let τ : Representation L G U :=
+    { toFun := b
+      map_one' := by
+        apply LinearMap.ext
+        intro x
+        apply inj
+        rw [hb',map_one]
+        rfl
+      map_mul' := by
+        intro g k
+        apply LinearMap.ext
+        intro x
+        apply inj
+        change B (b (g*k) x) = B (b g (b k x))
+        rw [hb',map_mul,hb',hb']
+        rfl }
+  refine ⟨τ,fun g x => ⟨?_,?_,hb' g x⟩⟩
+  · intro h
+    have e : b g x = ⟨_,h⟩ := inj ((hb' g x).trans (hrel g x))
+    exact congrArg Subtype.val e
+  · intro h
+    have e : b g x = ⟨_,hb _ h⟩ := by
+      apply inj
+      rw [hb',hrel]
+      change _ = A (ρ g x.val) + A (A (ρ g x.val))
+      rw [hs,add_comm]
+    exact congrArg Subtype.val e
+
+/-- The actual action over the real field on the single character space.
+The two formulas also identify the restriction to the subgroup fixing
+the deck roots, and the action on the other coset. -/
+theorem real_character_descent (n : ℕ) [NeZero n] (r : ℕ) (hr : r ≤ n)
+    (u : ManuscriptFields.real n) (hu : u ≠ 0)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity n Qbar)] (χ : rootsOfUnity n Qbar →* Lˣ) (hne : χ ≠ χ⁻¹) :
+    let X := branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u)
+    let deck := openDeckAut n r (algebraMap (ManuscriptFields.real n) Qbar u)
+    let U := EulerPrimitiveFrobenius.characterSpace X ell L deck χ
+    let ρ := (coefficientAutH1 X ell L).comp
+      (unsplit_galois_hom (ManuscriptFields.real n) Qbar n r u)
+    ∃ (a : (Aut X)ᵐᵒᵖ) (τ : Representation L (Qbar ≃ₐ[ManuscriptFields.real n] Qbar) U),
+      a*a = 1 ∧ (∀ z, deck z * a = a * deck z⁻¹) ∧
+      ∀ σ (x : U),
+        (χ.comp (restrictRootsOfUnity σ.symm n) = χ → (τ σ x).val = ρ σ x.val) ∧
+        (χ.comp (restrictRootsOfUnity σ.symm n) = χ⁻¹ → (τ σ x).val =
+          coefficientAutH1 X ell L a (ρ σ x.val)) := by
+  intro X deck U ρ
+  let W := EulerPrimitiveFrobenius.characterSpace X ell L deck χ⁻¹
+  obtain ⟨a,hs,ha,hσ⟩ := rational_euler_inversion (ManuscriptFields.real n) Qbar n r u
+    (NeZero.pos n) hr hu
+  let A := coefficientAutH1 X ell L a
+  have hc : (Fintype.card (rootsOfUnity n Qbar) : L) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  have swap (ψ : rootsOfUnity n Qbar →* Lˣ) (v : CoefficientH1 X ell L)
+      (hv : v ∈ EulerPrimitiveFrobenius.characterSpace X ell L deck ψ) :
+      A v ∈ EulerPrimitiveFrobenius.characterSpace X ell L deck ψ⁻¹ := by
+    let ι : rootsOfUnity n Qbar →* rootsOfUnity n Qbar :=
+      { toFun := fun z => z⁻¹
+        map_one' := inv_one
+        map_mul' := fun x y => by rw [mul_inv_rev,mul_comm] }
+    have hi : ψ.comp ι = ψ⁻¹ := MonoidHom.ext (fun z => map_inv ψ z)
+    rw [← hi]
+    exact transport_eigenvector ell L deck ψ a ι ha hc v hv
+  have hA (v) : A (A v) = v := by
+    have h : A * A = 1 := by unfold A; rw [← map_mul,hs,map_one]
+    exact congrArg (fun B : Module.End L (CoefficientH1 X ell L) => B v) h
+  have hw (v) (hv : v ∈ W) : A v ∈ U := by
+    have h := swap χ⁻¹ v hv
+    rw [inverse_label_twice χ] at h
+    exact h
+  have hd (v) (hv : v ∈ U) (hw' : v ∈ W) : v = 0 := by
+    by_contra hn
+    apply hne
+    apply MonoidHom.ext
+    intro z
+    apply Units.ext
+    have eq := ((EulerPrimitiveFrobenius.mem_characterSpace X ell L deck χ hc v).mp hv z).symm.trans
+      ((EulerPrimitiveFrobenius.mem_characterSpace X ell L deck χ⁻¹ hc v).mp hw' z)
+    exact scalar_eq_on_nonzero (χ z : L) ((χ⁻¹) z : L) v hn eq
+  have comm (σ) (v) : ρ σ (A v) = A (ρ σ v) := by
+    let b := openCoefficientAut (ManuscriptFields.real n) Qbar n r u σ
+    let B := coefficientAutH1 X ell L b
+    have h : B * A = A * B := by unfold B A b; rw [← map_mul,← map_mul,hσ]
+    exact congrArg (fun T : Module.End L (CoefficientH1 X ell L) => T v) h
+  have move (σ : Qbar ≃ₐ[ManuscriptFields.real n] Qbar) (v) (hv : v ∈ U) :
+      ρ σ v ∈ EulerPrimitiveFrobenius.characterSpace X ell L deck
+        (χ.comp (restrictRootsOfUnity σ.symm n)) :=
+    euler_character_transport (ManuscriptFields.real n) Qbar n r u σ ell L χ v hv
+  have orbit (σ) (v) (hv : v ∈ U) : ρ σ v ∈ U ∨ ρ σ v ∈ W := by
+    let c : ManuscriptFields.real n := ⟨ManuscriptFields.zeta n + (ManuscriptFields.zeta n)⁻¹,
+      IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)⟩
+    have h := move σ v hv
+    rcases real_deck_orbit (ManuscriptFields.real n) Qbar n σ (ManuscriptFields.zeta n)
+        (zeta_primitive n) c rfl χ with e | e
+    · rw [e] at h
+      exact Or.inl h
+    · rw [e] at h
+      exact Or.inr h
+  obtain ⟨τ,hτ⟩ := descend_swapped_action ρ U W A hA (swap χ) hw hd comm orbit
+  refine ⟨a,τ,hs,ha,?_⟩
+  intro σ x
+  have h := move σ x.val x.property
+  constructor
+  · intro e
+    rw [e] at h
+    exact (hτ σ x).1 h
+  · intro e
+    rw [e] at h
+    exact (hτ σ x).2.1 h
+
+end
+end PaperIII.Effective21

@@ -39,3 +39,13 @@ import PaperIII.Track03
 #print axioms PaperIII.RankOne23.idele_divisor_principal
 #print axioms PaperIII.RankOne23.idele_divisor_kernel
 #print axioms PaperIII.RankOne23.hecke_of_local_approximation
+#print axioms PaperIII.RankOne23.product_kernel
+#print axioms PaperIII.RankOne23.localIntegralProduct
+#print axioms PaperIII.RankOne23.finite_integral_map
+#print axioms PaperIII.RankOne23.finite_integral_continuous
+#print axioms PaperIII.RankOne23.localUnitProduct
+#print axioms PaperIII.RankOne23.finite_unit_map
+#print axioms PaperIII.RankOne23.finite_unit_continuous
+#print axioms PaperIII.RankOne23.unit_part
+#print axioms PaperIII.RankOne23.finite_unit_exponent
+#print axioms PaperIII.RankOne23.hecke_of_local_exponents

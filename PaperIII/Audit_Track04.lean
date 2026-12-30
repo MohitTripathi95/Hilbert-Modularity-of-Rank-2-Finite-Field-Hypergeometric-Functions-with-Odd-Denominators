@@ -25,3 +25,5 @@ import PaperIII.Track04
 #print axioms PaperIII.Adelic28.residue_section_spec
 #print axioms PaperIII.Adelic28.residual_character_lift
 #print axioms PaperIII.Adelic28.residual_twist_via_teichmuller
+#print axioms PaperIII.Adelic28.compact_orbit_lattice
+#print axioms PaperIII.Adelic28.compact_integral_twist
