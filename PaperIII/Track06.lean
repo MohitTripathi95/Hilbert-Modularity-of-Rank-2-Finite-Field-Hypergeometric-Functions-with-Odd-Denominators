@@ -2415,3 +2415,87 @@ theorem quarter_auxiliary_mixed_real_valuation
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields NumberField IsDedekindDomain
+noncomputable section
+
+/-- Extend the actual nontrivial relative inertia automorphism to the
+completion for the chosen height-one prime. The valuation identity is
+supplied by the independently checked preceding theorem. The completion
+is the uniform completion of the field with its valuation topology. -/
+theorem quarter_auxiliary_mixed_real_completion
+    (p k N : ℕ) [Fact p.Prime] [NeZero (p^k)] [NeZero N]
+    [NeZero (p^k*N)] (hr : 2 < p^k) (hc : (p^k).Coprime N)
+    (P : Ideal (RingOfIntegers (full (p^k*N)))) [P.IsPrime]
+    (hp : (p : RingOfIntegers (full (p^k*N))) ∈ P) :
+    letI : NumberField ↥(full (p^k*N)) :=
+      NumberField.of_module_finite ℚ ↥(full (p^k*N))
+    ∃ h : full N ⊔ real (p^k) ≤ full (p^k*N),
+      ∃ v : HeightOneSpectrum (RingOfIntegers (full (p^k*N))),
+        v.asIdeal = P ∧
+        ∃ σ : full (p^k*N) ≃ₐ[ℚ] full (p^k*N),
+          ∃ τ : (v.valuation ↥(full (p^k*N))).Completion ≃+*
+                (v.valuation ↥(full (p^k*N))).Completion,
+            (∀ x : ↥(full (p^k*N)),
+              τ (x : (v.valuation ↥(full (p^k*N))).Completion) =
+                (σ x : (v.valuation ↥(full (p^k*N))).Completion)) ∧
+            (∀ x : ↥(full N ⊔ real (p^k)),
+              τ (IntermediateField.inclusion h x :
+                (v.valuation ↥(full (p^k*N))).Completion) =
+                (IntermediateField.inclusion h x :
+                  (v.valuation ↥(full (p^k*N))).Completion)) ∧
+            τ (root (p^k*N)^N : (v.valuation ↥(full (p^k*N))).Completion) ≠
+              (root (p^k*N)^N : (v.valuation ↥(full (p^k*N))).Completion) := by
+  classical
+  let K := full (p^k*N)
+  letI : NumberField K := NumberField.of_module_finite ℚ K
+  obtain ⟨hA,v,hP,σ,hfix,hI,hne,hv⟩ :=
+    quarter_auxiliary_mixed_real_valuation p k N hr hc P hp
+  let w := v.valuation K
+  let E := WithVal w
+  let f : E ≃+* E := WithVal.congr w w σ.toRingEquiv
+  have hf (x : E) : WithVal.valuation w (f x) = WithVal.valuation w x := by
+    change w (σ x.ofVal) = w x.ofVal
+    exact hv _
+  have hf' (x : E) : WithVal.valuation w (f.symm x) = WithVal.valuation w x := by
+    simpa only [RingEquiv.apply_symm_apply] using (hf (f.symm x)).symm
+  have huc (e : E ≃+* E)
+      (he : ∀ x : E, WithVal.valuation w (e x) = WithVal.valuation w x) :
+      UniformContinuous e := by
+    let b := Valued.hasBasis_uniformity E (WithZero (Multiplicative ℤ))
+    unfold UniformContinuous
+    apply (b.tendsto_iff b).2
+    intro γ _
+    refine ⟨γ,trivial,?_⟩
+    intro z hz
+    change (WithVal.valuation w).restrict (e z.2 - e z.1) < ↑γ
+    change (WithVal.valuation w).restrict (z.2 - z.1) < ↑γ at hz
+    rw [← map_sub]
+    have heq : (WithVal.valuation w).restrict (e (z.2 - z.1)) =
+        (WithVal.valuation w).restrict (z.2 - z.1) := by
+      rw [Valuation.restrict_inj]
+      exact he _
+    rwa [heq]
+  have hu := huc f hf
+  have hu' := huc f.symm hf'
+  let τ : w.Completion ≃+* w.Completion :=
+    UniformSpace.Completion.mapRingEquiv f hu.continuous hu'.continuous
+  have hτ (x : K) : τ (x : w.Completion) = (σ x : w.Completion) := by
+    change τ (WithVal.toVal w x : w.Completion) =
+      (WithVal.toVal w (σ x) : w.Completion)
+    rw [UniformSpace.Completion.mapRingEquiv_apply,
+      UniformSpace.Completion.map_coe hu]
+    rfl
+  refine ⟨hA,v,hP,σ,τ,hτ,?_,?_⟩
+  · intro x
+    rw [hτ, hfix]
+  · rw [hτ]
+    intro heq
+    apply hne
+    exact WithVal.toVal_injective w
+      (UniformSpace.Completion.coe_injective heq)
+
+end
+end PaperIII.RevisedModularity

@@ -46,3 +46,4 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_ramification
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_adic_filtration
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_valuation
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_completion
