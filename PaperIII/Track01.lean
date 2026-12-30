@@ -395,7 +395,8 @@ theorem finite_obstruction_field_points
       intro x hx
       have hx' : ρ s x ∈ W' := Submodule.mem_map.mpr ⟨x,hx,rfl⟩
       rw [he,Submodule.mem_bot] at hx'
-      exact Submodule.mem_bot.mpr (hinj (hx'.trans (map_zero (ρ s)).symm))
+      rw [Submodule.mem_bot]
+      exact hinj (hx'.trans (map_zero (ρ s)).symm)
     · intro he
       apply ht
       apply le_antisymm le_top ?_
@@ -416,8 +417,8 @@ theorem finite_obstruction_field_points
         rw [hxfix,s.symm_apply_apply]
       refine Submodule.mem_map.mpr ⟨ρ (s⁻¹*g*s) v,hstable _ hconj _ hv,?_⟩
       rw [← hmul, ← hmul]
-      have heq : s * (s⁻¹*g) * s = g*s := by group
-      rw [heq,hmul]
+      have heq : s * (s⁻¹*g*s) = g*s := by group
+      exact congrArg (fun h : G => ρ h v) heq
 
 end
 end PaperIII.Cover66

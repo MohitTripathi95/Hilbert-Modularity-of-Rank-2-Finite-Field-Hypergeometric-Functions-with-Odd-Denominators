@@ -2095,3 +2095,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replay 52782718943 at c1e4fda.
 #print axioms PaperIII.RevisedModularity.absolute_inertia_residue_lift
+
+-- Dual strict Track06 replay 52793496157 at bb329058.
+#print axioms PaperIII.RevisedModularity.absolute_inertia_restriction_map
