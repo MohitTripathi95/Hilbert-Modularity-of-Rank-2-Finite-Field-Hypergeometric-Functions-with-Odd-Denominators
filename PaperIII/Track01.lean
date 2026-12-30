@@ -333,3 +333,91 @@ theorem finite_invariant_subspace_obstruction_fields
 
 end
 end PaperIII.Cover66
+
+namespace PaperIII.Cover66
+noncomputable section
+
+/-- Exact generic point criterion for the finite obstruction family,
+with arbitrary embeddings into the fixed field of the specialization
+group, not just the chosen inclusion. This proves the conjugacy step
+needed for the rational-point interpretation; spreading to etale
+models and specialization of the geometric cover remain separate. -/
+theorem finite_obstruction_field_points
+    {F E k V : Type*} [Field F] [Field E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E] [Field k]
+    [AddCommGroup V] [Module k V]
+    (ρ : Representation k (E ≃ₐ[F] E) V)
+    (hirr : ∀ W : Submodule k V,
+      (∀ g : E ≃ₐ[F] E, ∀ w ∈ W, ρ g w ∈ W) → W = ⊥ ∨ W = ⊤) :
+    ∃ T : Set (IntermediateField F E), T.Finite ∧
+      (∀ K ∈ T, 1 < Module.finrank F K) ∧
+      ∀ H : Subgroup (E ≃ₐ[F] E),
+        (∃ W : Submodule k V, W ≠ ⊥ ∧ W ≠ ⊤ ∧
+          ∀ g ∈ H, ∀ w ∈ W, ρ g w ∈ W) ↔
+        ∃ K ∈ T, Nonempty (K →ₐ[F] IntermediateField.fixedField H) := by
+  classical
+  obtain ⟨T,hfin,hd,hT⟩ := finite_invariant_subspace_obstruction_fields ρ hirr
+  refine ⟨T,hfin,hd,?_⟩
+  intro H
+  constructor
+  · intro h
+    obtain ⟨K,hK,hfix⟩ := (hT H).mp h
+    have hle : K ≤ IntermediateField.fixedField H := by
+      intro x hx
+      apply (IntermediateField.mem_fixedField_iff H x).mpr
+      intro g hg
+      exact (IntermediateField.mem_fixingSubgroup_iff K g).mp (hfix hg) x hx
+    exact ⟨K,hK,⟨IntermediateField.inclusion hle⟩⟩
+  · rintro ⟨K,hK,⟨e⟩⟩
+    let G := E ≃ₐ[F] E
+    let s : G := AlgEquiv.ofBijective (e.liftNormal E)
+      (AlgHom.normal_bijective F E E _)
+    have hcomm (x : K) : s (x : E) = (e x : E) :=
+      e.liftNormal_commutes E x
+    obtain ⟨W,hn,ht,hstable⟩ := (hT K.fixingSubgroup).mpr ⟨K,hK,le_rfl⟩
+    have hmul (g h : G) (v : V) : ρ (g*h) v = ρ g (ρ h v) := by
+      rw [map_mul]
+      rfl
+    have hone (v : V) : ρ (1 : G) v = v := by
+      rw [map_one]
+      rfl
+    have hinv (v : V) : ρ s⁻¹ (ρ s v) = v := by
+      rw [← hmul, inv_mul_cancel, hone]
+    have hinj : Function.Injective (ρ s) := by
+      intro a b he
+      have hh := congrArg (fun v : V => ρ s⁻¹ v) he
+      simpa only [hinv] using hh
+    let W' := W.map (ρ s)
+    refine ⟨W',?_,?_,?_⟩
+    · intro he
+      apply hn
+      apply le_antisymm ?_ bot_le
+      intro x hx
+      have hx' : ρ s x ∈ W' := Submodule.mem_map.mpr ⟨x,hx,rfl⟩
+      rw [he,Submodule.mem_bot] at hx'
+      exact Submodule.mem_bot.mpr (hinj (hx'.trans (map_zero (ρ s)).symm))
+    · intro he
+      apply ht
+      apply le_antisymm le_top ?_
+      intro x _
+      have hx' : ρ s x ∈ W' := by rw [he]; exact Submodule.mem_top
+      obtain ⟨y,hy,heq⟩ := Submodule.mem_map.mp hx'
+      exact (hinj heq) ▸ hy
+    · intro g hg w hw
+      obtain ⟨v,hv,rfl⟩ := Submodule.mem_map.mp hw
+      have hconj : s⁻¹*g*s ∈ K.fixingSubgroup := by
+        apply (IntermediateField.mem_fixingSubgroup_iff K _).mpr
+        intro x hx
+        have hxfix : g (s x) = s x := by
+          rw [hcomm ⟨x,hx⟩]
+          exact (IntermediateField.mem_fixedField_iff H _).mp
+            (e ⟨x,hx⟩).property g hg
+        change s.symm (g (s x)) = x
+        rw [hxfix,s.symm_apply_apply]
+      refine Submodule.mem_map.mpr ⟨ρ (s⁻¹*g*s) v,hstable _ hconj _ hv,?_⟩
+      rw [← hmul, ← hmul]
+      have heq : s * (s⁻¹*g) * s = g*s := by group
+      rw [heq,hmul]
+
+end
+end PaperIII.Cover66

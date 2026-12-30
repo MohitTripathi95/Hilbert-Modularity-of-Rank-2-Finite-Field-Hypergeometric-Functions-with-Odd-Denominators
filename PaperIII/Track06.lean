@@ -2753,3 +2753,57 @@ theorem absolute_inertia_residue_lift
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open NumberField AbsoluteGaloisQuotients
+noncomputable section
+
+/-- The inertia subgroup of the actual absolute Galois action on the
+ring of algebraic integers maps onto each contracted finite inertia
+subgroup. Both inclusions are proved on actual integral elements.
+Comparison with inertia of the completed local field is separate. -/
+theorem absolute_inertia_restriction_map
+    (K : Type*) [Field K] [NumberField K]
+    (Q : Ideal (RingOfIntegers (AlgebraicClosure K))) [Q.IsPrime]
+    (j : FiniteNormal K) :
+    (Ideal.inertia (AbsGal K) Q).map (restriction K j) =
+      Ideal.inertia (extension K j ≃ₐ[K] extension K j)
+        (Ideal.under (RingOfIntegers (extension K j)) Q) := by
+  classical
+  apply le_antisymm
+  · rintro _ ⟨f,hf,rfl⟩
+    apply Ideal.mem_inertia.mpr
+    intro a
+    let b : RingOfIntegers (AlgebraicClosure K) :=
+      algebraMap (RingOfIntegers (extension K j))
+        (RingOfIntegers (AlgebraicClosure K)) a
+    have hb := Ideal.mem_inertia.mp hf b
+    change RingOfIntegers.mapRingHom f.toRingHom b - b ∈ Q at hb
+    change algebraMap (RingOfIntegers (extension K j))
+      (RingOfIntegers (AlgebraicClosure K))
+        (RingOfIntegers.mapRingHom (restriction K j f).toRingHom a - a) ∈ Q
+    have heq : algebraMap (RingOfIntegers (extension K j))
+        (RingOfIntegers (AlgebraicClosure K))
+          (RingOfIntegers.mapRingHom (restriction K j f).toRingHom a - a) =
+        RingOfIntegers.mapRingHom f.toRingHom b - b := by
+      apply Subtype.ext
+      change ((restriction K j f) (a : extension K j) : AlgebraicClosure K) -
+        (a : AlgebraicClosure K) = f (b : AlgebraicClosure K) - (b : AlgebraicClosure K)
+      have hc : ((restriction K j f) (a : extension K j) : AlgebraicClosure K) =
+          f (a : AlgebraicClosure K) :=
+        f.restrictNormal_commutes (extension K j) (a : extension K j)
+      have hba : (b : AlgebraicClosure K) = (a : AlgebraicClosure K) := by rfl
+      calc
+        _ = f (a : AlgebraicClosure K) - (a : AlgebraicClosure K) :=
+          congrArg (fun z : AlgebraicClosure K => z - (a : AlgebraicClosure K)) hc
+        _ = _ := congrArg (fun z : AlgebraicClosure K => f z - z) hba.symm
+    rwa [heq]
+  · intro σ hσ
+    obtain ⟨f,hf,hr⟩ := absolute_inertia_residue_lift K Q j σ hσ
+    refine ⟨f,?_,hf⟩
+    apply Ideal.mem_inertia.mpr
+    intro a
+    exact hr a
+
+end
+end PaperIII.RevisedModularity
