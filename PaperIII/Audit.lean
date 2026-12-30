@@ -2088,3 +2088,7 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_mixed_real_completion
 -- Dual Track06 replay 52731873496 at a813964.
 #print axioms PaperIII.RevisedModularity.finite_galois_inertia_restriction_lift
+
+-- Dual strict component replays 52760332196 and 52760827455.
+#print axioms PaperIII.RevisedModularity.absolute_finite_inertia_lift
+#print axioms PaperIII.Cover66.finite_invariant_subspace_obstruction_fields
