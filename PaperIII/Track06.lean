@@ -3800,7 +3800,7 @@ end PaperIII.RevisedModularity
 namespace PaperIII.RevisedModularity
 open NumberField Polynomial
 
-/-- Construct the actual global quadratic number field inside the algebraic
+/- Construct the actual global quadratic number field inside the algebraic
 closure of the mixed cyclotomic field. The degree and root are derived from
 the auxiliary residue obstruction rather than supplied as hypotheses.
 This supplies the field input for the radical ramification theorem. -/
