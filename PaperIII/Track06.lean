@@ -3169,3 +3169,104 @@ theorem quarter_auxiliary_actual_quadratic_generator
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open ManuscriptFields NumberField AbsoluteGaloisQuotients
+noncomputable section
+
+/-- Lift actual partial cyclotomic conjugation to a single absolute
+inertia element in Qbar. It fixes the mixed real auxiliary field,
+negates the cyclotomic radical, and fixes every good integral quadratic
+radical. This is the global algebraic-closure statement: transport to
+the completed-local absolute Galois group is still required. -/
+theorem quarter_auxiliary_absolute_cyclotomic_signs
+    (p k N : ℕ) [Fact p.Prime] [NeZero (p^k)] [NeZero N]
+    [NeZero (p^k*N)] (hr : 2 < p^k) (hc : (p^k).Coprime N)
+    (Q : Ideal (RingOfIntegers Qbar)) [Q.IsPrime]
+    (hp : (p : RingOfIntegers (full (p^k*N))) ∈
+      Ideal.under (RingOfIntegers (full (p^k*N))) Q)
+    (h2 : (2 : RingOfIntegers Qbar) ∉ Q) :
+    ∃ f : AbsGal ℚ, f ∈ Ideal.inertia (AbsGal ℚ) Q ∧
+      (∀ x : ↥(full N ⊔ real (p^k)), f (x : Qbar) = (x : Qbar)) ∧
+      f (zeta (p^k) - (zeta (p^k))⁻¹) =
+        -(zeta (p^k) - (zeta (p^k))⁻¹) ∧
+      (∀ (n : ℕ) (b : RingOfIntegers Qbar),
+        (n : RingOfIntegers Qbar) ∉ Q →
+        b*b = n → RingOfIntegers.mapRingHom f.toRingHom b = b) := by
+  classical
+  let K := full (p^k*N)
+  letI : IsGalois ℚ K :=
+    IsCyclotomicExtension.isGalois ({p^k*N} : Set ℕ) ℚ K
+  let j : FiniteNormal ℚ := ⟨K, inferInstance, inferInstance⟩
+  let P : Ideal (RingOfIntegers K) := Ideal.under (RingOfIntegers K) Q
+  letI : P.IsPrime := by dsimp [P]; infer_instance
+  obtain ⟨σ,hfix,hinv,hreal,hI,_⟩ :=
+    quarter_auxiliary_nontrivial_inertia_at_prime p k N hr hc P hp
+  have hσ : σ ∈ Ideal.inertia (extension ℚ j ≃ₐ[ℚ] extension ℚ j)
+      (Ideal.under (RingOfIntegers (extension ℚ j)) Q) :=
+    Ideal.mem_inertia.mpr hI
+  obtain ⟨f,hf,hres,hgood⟩ :=
+    absolute_inertia_lift_fixes_good_square_roots ℚ Q h2 j σ hσ
+  have hcomm (x : K) : f (x : Qbar) = (σ x : Qbar) := by
+    have he : ((restriction ℚ j f) x : Qbar) = f (x : Qbar) :=
+      f.restrictNormal_commutes (extension ℚ j) x
+    rw [hres] at he
+    exact he.symm
+  have hzN : zeta N ∈ K :=
+    primitive_divisor_mem N (p^k*N) ⟨p^k, Nat.mul_comm (p^k) N⟩
+  have hzR : zeta (p^k) ∈ K :=
+    primitive_divisor_mem (p^k) (p^k*N) ⟨N,rfl⟩
+  let x : K := ⟨zeta N,hzN⟩
+  let y : K := ⟨zeta (p^k),hzR⟩
+  have hx : x^N = 1 := by
+    apply Subtype.ext
+    exact (zeta_primitive N).pow_eq_one
+  have hy : y^(p^k) = 1 := by
+    apply Subtype.ext
+    exact (zeta_primitive (p^k)).pow_eq_one
+  have hN : f (zeta N) = zeta N := by
+    change f (x : Qbar) = (x : Qbar)
+    rw [hcomm,hfix x hx]
+  have hR : f (zeta (p^k)) = (zeta (p^k))⁻¹ := by
+    change f (y : Qbar) = (y⁻¹ : K)
+    rw [hcomm,hinv y hy]
+  have hs : f (zeta (p^k) + (zeta (p^k))⁻¹) =
+      zeta (p^k) + (zeta (p^k))⁻¹ := by
+    rw [map_add,map_inv₀,hR,inv_inv,add_comm]
+  refine ⟨f,hf,?_,?_,hgood⟩
+  · let A := full N ⊔ real (p^k)
+    let S : Set Qbar := {zeta N, zeta (p^k) + (zeta (p^k))⁻¹}
+    have hAS : A = IntermediateField.adjoin ℚ S := by
+      apply le_antisymm
+      · apply sup_le
+        · apply IntermediateField.adjoin_le_iff.mpr
+          rintro x rfl
+          exact IntermediateField.subset_adjoin ℚ S (by simp [S])
+        · apply IntermediateField.adjoin_le_iff.mpr
+          rintro x rfl
+          exact IntermediateField.subset_adjoin ℚ S (by simp [S])
+      · apply IntermediateField.adjoin_le_iff.mpr
+        intro x hx
+        simp only [S,Set.mem_insert_iff,Set.mem_singleton_iff] at hx
+        rcases hx with rfl | rfl
+        · exact (le_sup_left : full N ≤ A)
+            (IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _))
+        · exact (le_sup_right : real (p^k) ≤ A)
+            (IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _))
+    have he : f.toAlgHom.comp (IntermediateField.adjoin ℚ S).val =
+        (IntermediateField.adjoin ℚ S).val := by
+      apply IntermediateField.adjoin_algHom_ext ℚ
+      intro x hx
+      simp only [S,Set.mem_insert_iff,Set.mem_singleton_iff] at hx
+      rcases hx with rfl | rfl
+      · exact hN
+      · exact hs
+    intro x
+    let z : IntermediateField.adjoin ℚ S := ⟨x,hAS ▸ x.property⟩
+    exact AlgHom.congr_fun he z
+  · rw [map_sub,map_inv₀,hR,inv_inv]
+    ring
+
+end
+end PaperIII.RevisedModularity
