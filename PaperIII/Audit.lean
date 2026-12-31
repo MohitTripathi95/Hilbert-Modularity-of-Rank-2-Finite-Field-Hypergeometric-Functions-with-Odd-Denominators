@@ -2123,3 +2123,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at e63a5e2 (run 52948683636).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_completion_quadratic_sign
+
+-- Dual strict Track06 replays at 1306184 (run 52965526161).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_lower_product_character_witness

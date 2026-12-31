@@ -65,3 +65,5 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_completion_quadratic_sign
 
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_lower_product_character_witness
+
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_completion_quadratic_degree

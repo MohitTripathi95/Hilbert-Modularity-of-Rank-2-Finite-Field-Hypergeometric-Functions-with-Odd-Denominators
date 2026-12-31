@@ -3623,3 +3623,60 @@ theorem quarter_auxiliary_lower_product_character_witness
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum Polynomial
+noncomputable section
+
+/-- The actual quadratic radical extension of the mixed completion
+has degree exactly two. The minimal polynomial is identified, not
+merely a polynomial that annihilates the radical. Unramifiedness and
+the comparison with the smaller motive-field completion remain open. -/
+theorem quarter_auxiliary_completion_quadratic_degree
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
+    (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (v : HeightOneSpectrum (𝓞 K)) [v.asIdeal.IsMaximal]
+    [v.asIdeal.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal]
+    (b : AlgebraicClosure (v.adicCompletion K)) (hb : b*b = 3) :
+    let F := v.adicCompletion K
+    minpoly F b = (X^2 - C (3 : F)) ∧
+      Module.finrank F (IntermediateField.adjoin F ({b} : Set (AlgebraicClosure F))) = 2 := by
+  classical
+  let F := v.adicCompletion K
+  let E := AlgebraicClosure F
+  letI : CharZero F := charZero_of_injective_ringHom (algebraMap K F).injective
+  letI : CharZero E := charZero_of_injective_ringHom (algebraMap F E).injective
+  have hns : ¬ IsSquare (3 : F) :=
+    quarter_auxiliary_nonsquare_in_mixed_completion N p k hnd hcong hn K v
+  let f : F[X] := X^2 - C 3
+  have hd : f.natDegree = 2 := by
+    dsimp [f]
+    exact Polynomial.natDegree_X_pow_sub_C
+  have hm : f.Monic := by
+    change (X^2 - C (3 : F)).Monic
+    first | exact Polynomial.monic_X_pow_sub_C (by decide) _ | exact Polynomial.monic_X_pow_sub_C (by decide) | (unfold Polynomial.Monic; rw [Polynomial.leadingCoeff_X_pow_sub_C (by decide)])
+  have hir : Irreducible f := by
+    apply Polynomial.irreducible_of_degree_le_three_of_not_isRoot
+    · rw [hd]
+      decide
+    · intro x hx
+      apply hns
+      refine ⟨x, ?_⟩
+      change f.eval x = 0 at hx
+      have h : x^2 - 3 = 0 := by simpa [f] using hx
+      exact (sub_eq_zero.mp h).symm.trans (pow_two x)
+  have he : aeval b f = 0 := by
+    simp [f, pow_two, hb, map_ofNat]
+  have hmin : f = minpoly F b :=
+    minpoly.eq_of_irreducible_of_monic hir he hm
+  have hint : IsIntegral F b := ⟨f,hm,he⟩
+  change minpoly F b = f ∧ Module.finrank F (IntermediateField.adjoin F {b}) = 2
+  refine ⟨hmin.symm, ?_⟩
+  rw [IntermediateField.adjoin.finrank hint, ← hmin, hd]
+
+end
+end PaperIII.RevisedModularity
