@@ -3786,7 +3786,7 @@ theorem quarter_auxiliary_global_radical_unramified
     (IsDedekindDomain.mem_primesOverFinset_iff hP0 _).mpr
       ⟨inferInstance, inferInstance⟩
   have he : 0 < P.ramificationIdx' Q :=
-    Nat.pos_of_ne_zero (IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver Q hP0)
+    Nat.pos_of_ne_zero (Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver Q hP0)
   have hbound : P.ramificationIdx' Q * P.inertiaDeg' Q ≤ Module.finrank K L := by
     rw [← Ideal.sum_ramification_inertia (𝓞 L) K L hP0,
         ← Finset.add_sum_erase _ _ hQ]
