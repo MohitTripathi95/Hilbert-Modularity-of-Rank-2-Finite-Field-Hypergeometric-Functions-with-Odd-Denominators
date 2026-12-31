@@ -3850,3 +3850,50 @@ theorem quarter_auxiliary_global_radical_field
   · exact NumberField.of_module_finite K _
 
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField
+
+/-- The auxiliary prime has exactly one prime above it in the quadratic
+radical extension. Every term in the fundamental ramification identity
+is exactly two, so the entire prime fibre has cardinality one. This also
+proves existence without assuming a prime of the extension as input. -/
+theorem quarter_auxiliary_global_radical_unique_prime
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
+    (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L]
+    [Algebra K L] [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (P : Ideal (𝓞 K)) [P.IsMaximal]
+    [P.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal]
+    (hP0 : P ≠ ⊥) (hdegree : Module.finrank K L = 2)
+    (b : L) (hb : b*b = 3) :
+    (IsDedekindDomain.primesOverFinset P (𝓞 L)).card = 1 := by
+  classical
+  let s := IsDedekindDomain.primesOverFinset P (𝓞 L)
+  have hterm (Q : Ideal (𝓞 L)) (hQ : Q ∈ s) :
+      P.ramificationIdx' Q * P.inertiaDeg' Q = 2 := by
+    have h := (IsDedekindDomain.mem_primesOverFinset_iff hP0 (𝓞 L)).mp hQ
+    letI : Q.IsPrime := by
+      first | exact h.1 | exact h.1.isPrime
+    letI : Q.LiesOver P := h.2
+    letI : Q.IsMaximal := by
+      apply Ideal.isMaximal_of_isIntegral_of_isMaximal_under Q
+      rw [← (show Q.LiesOver P from inferInstance).over]
+      infer_instance
+    letI : Q.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ)) :=
+      Ideal.LiesOver.trans Q P _
+    obtain ⟨he,hf⟩ := quarter_auxiliary_global_radical_unramified
+      N p k hnd hcong hn K L P Q hP0 hdegree b hb
+    rw [Ideal.inertiaDeg'_eq_inertiaDeg P Q, he, hf, one_mul]
+  have hs : (∑ Q ∈ s, P.ramificationIdx' Q * P.inertiaDeg' Q) = 2 := by
+    rw [show s = IsDedekindDomain.primesOverFinset P (𝓞 L) from rfl,
+      Ideal.sum_ramification_inertia (𝓞 L) K L hP0, hdegree]
+  have hc : (∑ Q ∈ s, P.ramificationIdx' Q * P.inertiaDeg' Q) =
+      ∑ _Q ∈ s, (2 : ℕ) := Finset.sum_congr rfl hterm
+  rw [hc, Finset.sum_const, nsmul_eq_mul] at hs
+  change s.card = 1
+  omega
+
+end PaperIII.RevisedModularity

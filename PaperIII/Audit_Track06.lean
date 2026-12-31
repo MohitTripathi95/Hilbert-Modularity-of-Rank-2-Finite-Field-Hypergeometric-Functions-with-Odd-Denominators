@@ -73,3 +73,5 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_global_radical_unramified
 
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_global_radical_field
+
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_global_radical_unique_prime
