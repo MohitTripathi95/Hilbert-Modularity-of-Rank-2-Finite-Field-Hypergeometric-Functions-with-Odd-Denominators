@@ -3744,6 +3744,15 @@ theorem quarter_auxiliary_global_radical_residue_degree
   have hle : Q.inertiaDeg (𝓞 K) ≤ 2 := by
     rw [← hdegree]
     rw [← Ideal.inertiaDeg'_eq_inertiaDeg P Q]
+    letI : NoZeroSMulDivisors (𝓞 K) (𝓞 L) := by
+      constructor
+      intro c x hcx
+      rw [Algebra.smul_def] at hcx
+      rcases mul_eq_zero.mp hcx with hc | hx
+      · left
+        exact (NumberField.RingOfIntegers.algebraMap.injective K L)
+          (hc.trans (map_zero (algebraMap (𝓞 K) (𝓞 L))).symm)
+      · exact Or.inr hx
     exact Ideal.inertiaDeg_le_finrank (𝓞 L) K L Q hP0
   omega
 
