@@ -49,6 +49,7 @@ theorem twist_stable_iff {K V I : Type*} [Field K] [AddCommGroup V] [Module K V]
 end PaperIII.Large85
 
 namespace PaperIII.Large85
+open Revised83
 
 /-- Apply the verified index-five classification to the actual image
 after reduction of a congruence-level representation. No surjectivity

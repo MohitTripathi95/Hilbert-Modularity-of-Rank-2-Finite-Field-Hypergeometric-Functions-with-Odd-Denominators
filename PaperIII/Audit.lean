@@ -2108,3 +2108,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at 1bcf2a2 (run 52879982164).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_absolute_cyclotomic_signs
+
+-- Dual strict Track06 replays at 0a2ae78 (run 52887517944).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_inert_split_prime
