@@ -3379,7 +3379,7 @@ theorem quarter_auxiliary_nonsquare_in_mixed_field
   have hz : z*z = (3 : (𝓞 K) ⧸ P) := by
     dsimp [z]
     rw [← map_mul,hy]
-    norm_num
+    exact map_ofNat (Ideal.Quotient.mk P) 3
   obtain ⟨c,hc⟩ := (finrank_eq_one_iff_of_ne_zero'
     (1 : (𝓞 K) ⧸ P) one_ne_zero).mp hd z
   have hc' : algebraMap (ℤ ⧸ Q) ((𝓞 K) ⧸ P) c = z := by
@@ -3387,11 +3387,11 @@ theorem quarter_auxiliary_nonsquare_in_mixed_field
   have hc2 : c*c = (3 : ℤ ⧸ Q) := by
     apply (algebraMap (ℤ ⧸ Q) ((𝓞 K) ⧸ P)).injective
     rw [map_mul,hc',hz]
-    norm_num
+    exact (map_ofNat (algebraMap (ℤ ⧸ Q) ((𝓞 K) ⧸ P)) 3).symm
   let e : (ℤ ⧸ Q) ≃+* ZMod p := Int.quotientSpanNatEquivZMod p
   apply hn
   refine ⟨e c,?_⟩
   have h3 := congrArg e hc2
-  simpa using h3.symm
+  simpa only [map_mul, map_ofNat] using h3.symm
 
 end PaperIII.RevisedModularity
