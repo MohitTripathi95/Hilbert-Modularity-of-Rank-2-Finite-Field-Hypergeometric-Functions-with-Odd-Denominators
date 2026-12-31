@@ -3679,3 +3679,72 @@ theorem quarter_auxiliary_completion_quadratic_degree
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField
+
+attribute [local instance] Ideal.Quotient.field in
+/-- Residue degree of the actual quadratic radical extension at a split
+auxiliary prime. For any quadratic number field extension of the mixed
+cyclotomic field containing a square root of 3, every prime above the
+chosen prime has residue degree two. This establishes the residue part
+of unramifiedness; the global-to-completion comparison remains separate. -/
+theorem quarter_auxiliary_global_radical_residue_degree
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
+    (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L]
+    [Algebra K L] [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (P : Ideal (𝓞 K)) [P.IsMaximal]
+    (Q : Ideal (𝓞 L)) [Q.IsMaximal] [Q.LiesOver P]
+    [P.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [Q.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal]
+    (hP0 : P ≠ ⊥) (hdegree : Module.finrank K L = 2)
+    (b : L) (hb : b*b = 3) :
+    Q.inertiaDeg (𝓞 K) = 2 := by
+  classical
+  let R : Ideal ℤ := Ideal.span ({(p : ℤ)} : Set ℤ)
+  have hf := (quarter_auxiliary_mixed_cyclotomic_ramification
+    N p k hnd hcong K P).1
+  have ht := Ideal.inertiaDeg_tower (R := ℤ) P Q
+  rw [hf, one_mul] at ht
+  have hn1 : Q.inertiaDeg ℤ ≠ 1 := by
+    intro h
+    have hd : Module.finrank (ℤ ⧸ R) ((𝓞 L) ⧸ Q) = 1 := by
+      rw [← Ideal.inertiaDeg_eq_of_isMaximal R Q]
+      exact h
+    have hi : IsIntegral ℤ b := by
+      apply IsIntegral.of_pow (R := ℤ) (show 0 < (2 : ℕ) by decide)
+      rw [pow_two,hb]
+      simpa using (isIntegral_natCast (R := ℤ) (B := L) 3)
+    let y : 𝓞 L := ⟨b,hi⟩
+    have hy : y*y = (3 : 𝓞 L) := by
+      apply Subtype.ext
+      exact hb
+    let z := Ideal.Quotient.mk Q y
+    have hz : z*z = (3 : (𝓞 L) ⧸ Q) := by
+      dsimp [z]
+      rw [← map_mul,hy]
+      exact map_ofNat (Ideal.Quotient.mk Q) 3
+    obtain ⟨c,hc⟩ := (finrank_eq_one_iff_of_ne_zero'
+      (1 : (𝓞 L) ⧸ Q) one_ne_zero).mp hd z
+    have hc' : algebraMap (ℤ ⧸ R) ((𝓞 L) ⧸ Q) c = z := by
+      simpa only [Algebra.smul_def,mul_one] using hc
+    have hc2 : c*c = (3 : ℤ ⧸ R) := by
+      apply (algebraMap (ℤ ⧸ R) ((𝓞 L) ⧸ Q)).injective
+      rw [map_mul,hc',hz]
+      exact (map_ofNat (algebraMap (ℤ ⧸ R) ((𝓞 L) ⧸ Q)) 3).symm
+    let e : (ℤ ⧸ R) ≃+* ZMod p := Int.quotientSpanNatEquivZMod p
+    apply hn
+    refine ⟨e c,?_⟩
+    have h3 := congrArg e hc2
+    simpa only [map_mul,map_ofNat] using h3.symm
+  have hpos : 0 < Q.inertiaDeg (𝓞 K) := Ideal.inertiaDeg_pos Q (𝓞 K)
+  have hle : Q.inertiaDeg (𝓞 K) ≤ 2 := by
+    rw [← hdegree]
+    rw [← Ideal.inertiaDeg'_eq_inertiaDeg P Q]
+    exact Ideal.inertiaDeg_le_finrank (𝓞 L) K L Q hP0
+  omega
+
+end PaperIII.RevisedModularity
