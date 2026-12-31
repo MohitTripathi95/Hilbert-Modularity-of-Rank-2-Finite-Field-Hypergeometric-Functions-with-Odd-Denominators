@@ -3559,3 +3559,67 @@ theorem quarter_auxiliary_completion_quadratic_sign
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
+noncomputable section
+
+/-- Simultaneous radical witness for the lower quarter-point product
+character in MPVT Theorem 4.3: fix all auxiliary roots of unity and
+negate the specified square root of 1-1/4 in the full mixed completion.
+The embedding of the motive field and external local-type application
+remain separate. -/
+theorem quarter_auxiliary_lower_product_character_witness
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
+    (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (v : HeightOneSpectrum (𝓞 K)) [v.asIdeal.IsMaximal]
+    [v.asIdeal.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal]
+    (b : AlgebraicClosure (v.adicCompletion K))
+    (hb : b*b = 1 - (1 : AlgebraicClosure (v.adicCompletion K))/4) :
+    ∃ σ : AlgebraicClosure (v.adicCompletion K) ≃ₐ[v.adicCompletion K]
+      AlgebraicClosure (v.adicCompletion K),
+      (∀ z : AlgebraicClosure (v.adicCompletion K),
+        z^(p^(k+1)) = 1 → σ z = z) ∧ σ b = -b := by
+  classical
+  let F := v.adicCompletion K
+  let E := AlgebraicClosure F
+  letI : CharZero F := charZero_of_injective_ringHom (algebraMap K F).injective
+  letI : CharZero E := charZero_of_injective_ringHom (algebraMap F E).injective
+  have hp : p.Prime := Fact.out
+  have hN : N ≠ 0 := by
+    intro h
+    subst N
+    exact hnd (dvd_zero p)
+  have hnpos : 0 < p^(k+1)*N :=
+    Nat.mul_pos (pow_pos hp.pos _) (Nat.pos_of_ne_zero hN)
+  obtain ⟨u,hu⟩ := IsCyclotomicExtension.exists_isPrimitiveRoot
+    (A := ℚ) (B := K) (S := {p^(k+1)*N}) (Set.mem_singleton _) hnpos.ne'
+  have hu' : IsPrimitiveRoot (u^N) (p^(k+1)) :=
+    hu.pow hnpos (Nat.mul_comm _ _)
+  let j : K →+* E := (algebraMap F E).comp (algebraMap K F)
+  have hj : IsPrimitiveRoot (j (u^N)) (p^(k+1)) :=
+    hu'.map_of_injective j.injective
+  have hb' : (2*b)*(2*b) = (3 : E) := by
+    change b*b = 1 - (1 : E)/4 at hb
+    calc
+      _ = 4*(b*b) := by ring
+      _ = 3 := by rw [hb]; norm_num
+  obtain ⟨σ,hσ⟩ := quarter_auxiliary_completion_quadratic_sign
+    N p k hnd hcong hn K v (2*b) hb'
+  refine ⟨σ,?_,?_⟩
+  · intro z hz
+    obtain ⟨i,_,hi⟩ := hj.eq_pow_of_pow_eq_one hz (pow_pos hp.pos _)
+    rw [← hi,map_pow]
+    have hfix : σ (j (u^N)) = j (u^N) :=
+      σ.commutes (algebraMap K F (u^N))
+    rw [hfix]
+  · have h : (2 : E)*σ b = -(2*b) := by
+      simpa only [map_mul,map_ofNat] using hσ
+    linear_combination h / 2
+
+end
+end PaperIII.RevisedModularity
