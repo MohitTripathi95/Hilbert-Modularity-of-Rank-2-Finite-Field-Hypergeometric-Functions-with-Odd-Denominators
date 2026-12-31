@@ -3395,3 +3395,111 @@ theorem quarter_auxiliary_nonsquare_in_mixed_field
   simpa only [map_mul, map_ofNat] using h3.symm
 
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
+open Filter WithZeroTopology
+open scoped Topology algebraMap
+attribute [local instance] Ideal.Quotient.field in
+/-- Actual completed mixed cyclotomic field nonsquare obstruction.
+Approximate a hypothetical root in the completion by a fraction integral
+at the chosen prime. Reduce its numerator and denominator to the actual
+degree-one global residue field, without assuming a completed residue
+field identification. -/
+theorem quarter_auxiliary_nonsquare_in_mixed_completion
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
+    (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (v : HeightOneSpectrum (𝓞 K)) [v.asIdeal.IsMaximal]
+    [v.asIdeal.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal] :
+    ¬ IsSquare (3 : v.adicCompletion K) := by
+  classical
+  let C := v.adicCompletion K
+  let w := v.valuation K
+  let wc : Valuation C (WithZero (Multiplicative ℤ)) := Valued.v
+  intro h
+  obtain ⟨x,hx⟩ := h
+  let g : C → C := fun z => z*z-3
+  have hg : Continuous g := by dsimp [g]; fun_prop
+  have hgc : g x = 0 := by dsimp [g]; rw [← hx,sub_self]
+  have hwc : Continuous wc :=
+    Valued.continuous_valuation_of_surjective (valuedAdicCompletion_surjective K v)
+  have ht : Tendsto (fun z : C => wc (g z)) (𝓝 x) (𝓝 0) := by
+    have hh := (hwc.comp hg).continuousAt (x := x)
+    change Tendsto (fun z : C => wc (g z)) (𝓝 x) (𝓝 (wc (g x))) at hh
+    rwa [hgc,map_zero] at hh
+  have hs : {z : C | wc (g z) < 1} ∈ 𝓝 x :=
+    WithZeroTopology.tendsto_zero.mp ht 1 one_ne_zero
+  obtain ⟨a,ha⟩ := (denseRange_algebraMap K v).mem_nhds hs
+  change wc (g (algebraMap K C a)) < 1 at ha
+  have hmap : algebraMap K C (a*a-3) = g (algebraMap K C a) := by
+    simp only [g,map_sub,map_mul,map_ofNat]
+  have herr : w (a*a-3) < 1 := by
+    change v.valuation K (a*a-3) < 1
+    rw [← valuedAdicCompletion_eq_valuation' K v (a*a-3)]
+    change wc (algebraMap K C (a*a-3)) < 1
+    rw [hmap]
+    exact ha
+  have h3 : w (3 : K) ≤ 1 := by
+    simpa only [w,map_ofNat] using (v.valuation_le_one (K := K) (3 : 𝓞 K))
+  have hsq : w (a*a) ≤ 1 := by
+    have h := w.map_add (a*a-3) 3
+    rw [sub_add_cancel] at h
+    exact h.trans (max_le (le_of_lt herr) h3)
+  have haint : w a ≤ 1 := by
+    by_contra! hh
+    have hm : w a ≤ w a * w a := by
+      calc
+        w a = w a * 1 := by rw [mul_one]
+        _ ≤ w a * w a := by gcongr
+    rw [map_mul] at hsq
+    exact (not_lt_of_ge (hm.trans hsq)) hh
+  obtain ⟨n,d,hd⟩ := v.exists_primeCompl_mul_eq_of_integer a haint
+  let P := v.asIdeal
+  let Q : Ideal ℤ := Ideal.span ({(p : ℤ)} : Set ℤ)
+  let r : 𝓞 K := n*n - 3*(d : 𝓞 K)*(d : 𝓞 K)
+  have hrel : algebraMap (𝓞 K) K r =
+      (a*a-3)*(algebraMap (𝓞 K) K (d : 𝓞 K) * algebraMap (𝓞 K) K (d : 𝓞 K)) := by
+    simp only [r,map_sub,map_mul,map_ofNat, ← hd]
+    ring
+  have hdv : w (algebraMap (𝓞 K) K (d : 𝓞 K)) = 1 := by
+    change v.valuation K (algebraMap (𝓞 K) K (d : 𝓞 K)) = 1
+    rw [v.valuation_of_algebraMap]
+    exact (v.intValuation_eq_one_iff_mem_primeCompl _).mpr d.property
+  have hrv : w (algebraMap (𝓞 K) K r) < 1 := by
+    simpa only [hrel,map_mul,hdv,mul_one] using herr
+  have hr : r ∈ P := (v.valuation_lt_one_iff_mem (K := K) r).mp hrv
+  let q : 𝓞 K →+* (𝓞 K) ⧸ P := Ideal.Quotient.mk P
+  have hqr : q r = 0 := (Ideal.Quotient.eq_zero_iff_mem).mpr hr
+  have hdq : q (d : 𝓞 K) ≠ 0 := by
+    intro h
+    exact d.property (Ideal.Quotient.eq_zero_iff_mem.mp h)
+  have heq : q n*q n = (3 : (𝓞 K) ⧸ P)*q (d : 𝓞 K)*q (d : 𝓞 K) := by
+    apply sub_eq_zero.mp
+    simpa only [r,map_sub,map_mul,map_ofNat] using hqr
+  let z : (𝓞 K) ⧸ P := q n / q (d : 𝓞 K)
+  have hz : z*z = (3 : (𝓞 K) ⧸ P) := by
+    dsimp [z]
+    rw [div_mul_div_comm]
+    apply (div_eq_iff (mul_ne_zero hdq hdq)).2
+    rw [heq,mul_assoc]
+  have hf := (quarter_auxiliary_mixed_cyclotomic_ramification N p k hnd hcong K P).1
+  have hdim : Module.finrank (ℤ ⧸ Q) ((𝓞 K) ⧸ P) = 1 := by
+    rw [← Ideal.inertiaDeg_eq_of_isMaximal Q P]
+    exact hf
+  obtain ⟨c,hc⟩ := (finrank_eq_one_iff_of_ne_zero' (1 : (𝓞 K) ⧸ P) one_ne_zero).mp hdim z
+  have hc' : algebraMap (ℤ ⧸ Q) ((𝓞 K) ⧸ P) c = z := by
+    simpa only [Algebra.smul_def,mul_one] using hc
+  have hc2 : c*c = (3 : ℤ ⧸ Q) := by
+    apply (algebraMap (ℤ ⧸ Q) ((𝓞 K) ⧸ P)).injective
+    rw [map_mul,hc',hz]
+    exact (map_ofNat (algebraMap (ℤ ⧸ Q) ((𝓞 K) ⧸ P)) 3).symm
+  let e : (ℤ ⧸ Q) ≃+* ZMod p := Int.quotientSpanNatEquivZMod p
+  apply hn
+  refine ⟨e c,?_⟩
+  have h3 := congrArg e hc2
+  simpa only [map_mul, map_ofNat] using h3.symm
+
+end PaperIII.RevisedModularity

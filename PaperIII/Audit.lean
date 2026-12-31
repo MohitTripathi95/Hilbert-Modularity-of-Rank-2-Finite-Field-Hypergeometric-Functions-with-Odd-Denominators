@@ -2114,3 +2114,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track10 replays at 2c6ff57 (run 52894279243).
 #print axioms PaperIII.Large85.index_five_congruence_abelian_restriction
+
+-- Dual strict Track06 replays at 4f12d66 (run 52916966174).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_nonsquare_in_mixed_field

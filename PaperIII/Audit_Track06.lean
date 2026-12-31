@@ -59,3 +59,5 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_absolute_cyclotomic_signs
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_inert_split_prime
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_nonsquare_in_mixed_field
+
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_nonsquare_in_mixed_completion
