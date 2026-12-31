@@ -3339,13 +3339,13 @@ end PaperIII.RevisedModularity
 namespace PaperIII.RevisedModularity
 open NumberField
 
+attribute [local instance] Ideal.Quotient.field in
 /-- The actual mixed auxiliary cyclotomic field has residue degree one
 at a split auxiliary prime. A square root of 3 would be integral
 and would reduce to a square root in the prime field, contradicting
 the inert-prime condition. This is the global field nonsquare
 statement; the completion and the unramified extension still need
 their own comparison. -/
-attribute [local instance] Ideal.Quotient.field in
 theorem quarter_auxiliary_nonsquare_in_mixed_field
     (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
     (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
@@ -3368,9 +3368,9 @@ theorem quarter_auxiliary_nonsquare_in_mixed_field
     rw [pow_two]
     exact hx.symm
   have hi : IsIntegral ℤ x := by
-    apply IsIntegral.of_pow (show 0 < (2 : ℕ) by decide)
+    apply IsIntegral.of_pow (R := ℤ) (show 0 < (2 : ℕ) by decide)
     rw [hpow]
-    exact isIntegral_natCast
+    simpa using (isIntegral_natCast (R := ℤ) (B := K) 3)
   let y : 𝓞 K := ⟨x,hi⟩
   have hy : y*y = (3 : 𝓞 K) := by
     apply Subtype.ext
@@ -3378,18 +3378,20 @@ theorem quarter_auxiliary_nonsquare_in_mixed_field
   let z := Ideal.Quotient.mk P y
   have hz : z*z = (3 : (𝓞 K) ⧸ P) := by
     dsimp [z]
-    rw [← map_mul,hy,map_natCast]
-  obtain ⟨c,hc⟩ := (finrank_eq_one_iff_of_nonzero'
+    rw [← map_mul,hy]
+    norm_num
+  obtain ⟨c,hc⟩ := (finrank_eq_one_iff_of_ne_zero'
     (1 : (𝓞 K) ⧸ P) one_ne_zero).mp hd z
   have hc' : algebraMap (ℤ ⧸ Q) ((𝓞 K) ⧸ P) c = z := by
     simpa only [Algebra.smul_def,mul_one] using hc
   have hc2 : c*c = (3 : ℤ ⧸ Q) := by
     apply (algebraMap (ℤ ⧸ Q) ((𝓞 K) ⧸ P)).injective
-    rw [map_mul,map_natCast,hc',hz]
+    rw [map_mul,hc',hz]
+    norm_num
   let e : (ℤ ⧸ Q) ≃+* ZMod p := Int.quotientSpanNatEquivZMod p
   apply hn
   refine ⟨e c,?_⟩
   have h3 := congrArg e hc2
-  simpa only [map_mul,map_natCast] using h3.symm
+  simpa using h3.symm
 
 end PaperIII.RevisedModularity
