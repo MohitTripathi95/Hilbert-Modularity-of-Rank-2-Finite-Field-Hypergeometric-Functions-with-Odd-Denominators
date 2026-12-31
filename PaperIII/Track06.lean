@@ -3503,3 +3503,56 @@ theorem quarter_auxiliary_nonsquare_in_mixed_completion
   simpa only [map_mul, map_ofNat] using h3.symm
 
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
+noncomputable section
+
+/-- The completed-field nonsquare obstruction gives an actual local
+absolute Galois element negating every specified square root of 3.
+This supplies the nontrivial specialization-character witness at
+t = 1/4; identification of the MPVT base field remains separate. -/
+theorem quarter_auxiliary_completion_quadratic_sign
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
+    (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (v : HeightOneSpectrum (𝓞 K)) [v.asIdeal.IsMaximal]
+    [v.asIdeal.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal]
+    (b : AlgebraicClosure (v.adicCompletion K)) (hb : b*b = 3) :
+    ∃ σ : AlgebraicClosure (v.adicCompletion K) ≃ₐ[v.adicCompletion K]
+      AlgebraicClosure (v.adicCompletion K), σ b = -b := by
+  classical
+  let F := v.adicCompletion K
+  let E := AlgebraicClosure F
+  have hns : ¬ IsSquare (3 : F) :=
+    quarter_auxiliary_nonsquare_in_mixed_completion N p k hnd hcong hn K v
+  have hnr : b ∉ Set.range (algebraMap F E) := by
+    rintro ⟨a,ha⟩
+    apply hns
+    refine ⟨a,?_⟩
+    apply (algebraMap F E).injective
+    rw [map_mul,ha,hb,map_ofNat]
+  have hnf : ∃ σ : E ≃ₐ[F] E, σ b ≠ b := by
+    by_contra! hh
+    exact hnr ((InfiniteGalois.mem_range_algebraMap_iff_fixed b).2 hh)
+  obtain ⟨σ,hσ⟩ := hnf
+  have hs : σ b * σ b = b*b := by
+    calc
+      _ = σ (b*b) := (map_mul σ b b).symm
+      _ = σ 3 := congrArg (fun x : E => σ x) hb
+      _ = 3 := map_ofNat σ 3
+      _ = _ := hb.symm
+  have hp : (σ b-b)*(σ b+b) = 0 := by
+    calc
+      _ = σ b * σ b - b*b := by ring
+      _ = 0 := sub_eq_zero.mpr hs
+  refine ⟨σ,?_⟩
+  rcases mul_eq_zero.mp hp with he | he
+  · exact (hσ (sub_eq_zero.mp he)).elim
+  · exact eq_neg_of_add_eq_zero_left he
+
+end
+end PaperIII.RevisedModularity

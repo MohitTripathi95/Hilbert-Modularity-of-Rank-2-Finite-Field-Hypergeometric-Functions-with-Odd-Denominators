@@ -61,3 +61,5 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_nonsquare_in_mixed_field
 
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_nonsquare_in_mixed_completion
+
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_completion_quadratic_sign
