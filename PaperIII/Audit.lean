@@ -2111,3 +2111,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at 0a2ae78 (run 52887517944).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_inert_split_prime
+
+-- Dual strict Track10 replays at 2c6ff57 (run 52894279243).
+#print axioms PaperIII.Large85.index_five_congruence_abelian_restriction
