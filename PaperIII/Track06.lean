@@ -3612,7 +3612,7 @@ theorem quarter_auxiliary_lower_product_character_witness
     N p k hnd hcong hn K v (2*b) hb'
   refine ⟨σ,?_,?_⟩
   · intro z hz
-    obtain ⟨i,_,hi⟩ := hj.eq_pow_of_pow_eq_one hz (pow_pos hp.pos _)
+    obtain ⟨i,_,hi⟩ := hj.eq_pow_of_pow_eq_one hz
     rw [← hi,map_pow]
     have hfix : σ (j (u^N)) = j (u^N) :=
       σ.commutes (algebraMap K F (u^N))
