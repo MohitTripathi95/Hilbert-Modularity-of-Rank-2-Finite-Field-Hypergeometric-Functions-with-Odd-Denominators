@@ -3757,3 +3757,41 @@ theorem quarter_auxiliary_global_radical_residue_degree
   omega
 
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField
+
+/-- The quadratic radical extension is unramified at the auxiliary prime:
+its actual relative residue degree is two and its ramification index is one.
+The extension and prime are supplied as in the verified residue-degree theorem.
+Identification of its completion with the local radical field is separate. -/
+theorem quarter_auxiliary_global_radical_unramified
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
+    (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L]
+    [Algebra K L] [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (P : Ideal (𝓞 K)) [P.IsMaximal]
+    (Q : Ideal (𝓞 L)) [Q.IsMaximal] [Q.LiesOver P]
+    [P.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [Q.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal]
+    (hP0 : P ≠ ⊥) (hdegree : Module.finrank K L = 2)
+    (b : L) (hb : b*b = 3) :
+    P.ramificationIdx' Q = 1 ∧ Q.inertiaDeg (𝓞 K) = 2 := by
+  classical
+  have hf := quarter_auxiliary_global_radical_residue_degree
+    N p k hnd hcong hn K L P Q hP0 hdegree b hb
+  have hQ : Q ∈ IsDedekindDomain.primesOverFinset P (𝓞 L) :=
+    (IsDedekindDomain.mem_primesOverFinset_iff hP0 _).mpr
+      ⟨inferInstance, inferInstance⟩
+  have he : 0 < P.ramificationIdx' Q :=
+    Nat.pos_of_ne_zero (IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver Q hP0)
+  have hbound : P.ramificationIdx' Q * P.inertiaDeg' Q ≤ Module.finrank K L := by
+    rw [← Ideal.sum_ramification_inertia (𝓞 L) K L hP0,
+        ← Finset.add_sum_erase _ _ hQ]
+    exact Nat.le_add_right _ _
+  rw [Ideal.inertiaDeg'_eq_inertiaDeg P Q, hf, hdegree] at hbound
+  exact ⟨by omega, hf⟩
+
+end PaperIII.RevisedModularity
