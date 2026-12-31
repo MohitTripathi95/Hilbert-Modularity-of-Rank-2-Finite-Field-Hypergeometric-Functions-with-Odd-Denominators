@@ -2132,3 +2132,5 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at 00abb1a (run 53001087193).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_global_radical_residue_degree
+
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_global_radical_unramified

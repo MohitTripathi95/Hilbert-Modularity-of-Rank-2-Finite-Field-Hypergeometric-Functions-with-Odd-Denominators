@@ -3795,3 +3795,58 @@ theorem quarter_auxiliary_global_radical_unramified
   exact ⟨by omega, hf⟩
 
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField Polynomial
+
+/-- Construct the actual global quadratic number field inside the algebraic
+closure of the mixed cyclotomic field. The degree and root are derived from
+the auxiliary residue obstruction rather than supplied as hypotheses.
+This supplies the field input for the radical ramification theorem. -/
+set_option maxHeartbeats 6000000 in
+theorem quarter_auxiliary_global_radical_field
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
+    (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (P : Ideal (𝓞 K)) [P.IsMaximal]
+    [P.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal] :
+    ∃ b : AlgebraicClosure K, b*b = 3 ∧
+      minpoly K b = (X^2 - C (3 : K)) ∧
+      Module.finrank K (IntermediateField.adjoin K ({b} : Set (AlgebraicClosure K))) = 2 ∧
+      NumberField (IntermediateField.adjoin K ({b} : Set (AlgebraicClosure K))) := by
+  classical
+  obtain ⟨b,hbpow⟩ := IsAlgClosed.exists_pow_nat_eq
+    (3 : AlgebraicClosure K) (n := 2) (by decide)
+  have hb : b*b = 3 := by simpa only [pow_two] using hbpow
+  have hns : ¬ IsSquare (3 : K) :=
+    quarter_auxiliary_nonsquare_in_mixed_field N p k hnd hcong hn K P
+  let f : K[X] := X^2 - C 3
+  have hd : f.natDegree = 2 :=
+    Polynomial.natDegree_X_pow_sub_C (n := 2) (3 : K)
+  have hm : f.Monic :=
+    Polynomial.monic_X_pow_sub_C (3 : K) (n := 2) (by decide)
+  have hir : Irreducible f := by
+    apply Polynomial.irreducible_of_degree_le_three_of_not_isRoot
+    · rw [hd]
+      decide
+    · intro x hx
+      apply hns
+      refine ⟨x, ?_⟩
+      change f.eval x = 0 at hx
+      have h : x^2 - 3 = 0 := by simpa [f] using hx
+      exact (sub_eq_zero.mp h).symm.trans (pow_two x)
+  have he : aeval b f = 0 := by
+    simp [f, pow_two, hb, map_ofNat]
+  have hmin : f = minpoly K b :=
+    minpoly.eq_of_irreducible_of_monic hir he hm
+  have hint : IsIntegral K b := ⟨f,hm,he⟩
+  letI : FiniteDimensional K (IntermediateField.adjoin K ({b} : Set (AlgebraicClosure K))) :=
+    IntermediateField.adjoin.finiteDimensional hint
+  refine ⟨b,hb,hmin.symm,?_,?_⟩
+  · rw [IntermediateField.adjoin.finrank hint, ← hmin, hd]
+  · exact NumberField.of_module_finite K _
+
+end PaperIII.RevisedModularity
