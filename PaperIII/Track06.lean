@@ -3893,7 +3893,7 @@ theorem quarter_auxiliary_global_radical_unique_prime
   have hc : (∑ Q ∈ s, P.ramificationIdx' Q * P.inertiaDeg' Q) =
       ∑ _Q ∈ s, (2 : ℕ) := Finset.sum_congr rfl hterm
   have hsum : (∑ _Q ∈ s, (2 : ℕ)) = s.card * 2 := by
-    simp only [Finset.sum_const, nsmul_eq_mul]
+    simp only [Finset.sum_const, nsmul_eq_mul] <;> rfl
   have hcard : s.card * 2 = 2 := hsum.symm.trans (hc.symm.trans hs)
   change s.card = 1
   omega
