@@ -3629,6 +3629,7 @@ namespace PaperIII.RevisedModularity
 open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum Polynomial
 noncomputable section
 
+set_option maxHeartbeats 1000000 in
 /-- The actual quadratic radical extension of the mixed completion
 has degree exactly two. The minimal polynomial is identified, not
 merely a polynomial that annihilates the radical. Unramifiedness and
@@ -3653,12 +3654,10 @@ theorem quarter_auxiliary_completion_quadratic_degree
   have hns : ¬ IsSquare (3 : F) :=
     quarter_auxiliary_nonsquare_in_mixed_completion N p k hnd hcong hn K v
   let f : F[X] := X^2 - C 3
-  have hd : f.natDegree = 2 := by
-    dsimp [f]
-    exact Polynomial.natDegree_X_pow_sub_C
-  have hm : f.Monic := by
-    change (X^2 - C (3 : F)).Monic
-    first | exact Polynomial.monic_X_pow_sub_C (by decide) _ | exact Polynomial.monic_X_pow_sub_C (by decide) | (unfold Polynomial.Monic; rw [Polynomial.leadingCoeff_X_pow_sub_C (by decide)])
+  have hd : f.natDegree = 2 :=
+    Polynomial.natDegree_X_pow_sub_C (n := 2) (3 : F)
+  have hm : f.Monic :=
+    Polynomial.monic_X_pow_sub_C (3 : F) (n := 2) (by decide)
   have hir : Irreducible f := by
     apply Polynomial.irreducible_of_degree_le_three_of_not_isRoot
     · rw [hd]
