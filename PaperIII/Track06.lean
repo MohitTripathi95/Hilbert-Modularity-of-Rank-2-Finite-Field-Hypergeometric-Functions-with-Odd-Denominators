@@ -3270,3 +3270,67 @@ theorem quarter_auxiliary_absolute_cyclotomic_signs
 
 end
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+
+/-- The nonintegral-lower-parameter branch of MPVT Remark 4.4(b)
+needs a prime splitting in the odd conductor but inert in the
+quarter-point quadratic field. Dirichlet and quadratic reciprocity
+give arbitrarily large primes with 3 a nonsquare modulo p.
+This proves the residue-field condition, not yet the local-field
+or automorphic comparison. -/
+theorem quarter_auxiliary_inert_split_prime (N bound : ℕ)
+    (hN : 0 < N) (hodd : N % 2 = 1) :
+    ∃ p : ℕ, p.Prime ∧ bound < p ∧ 5 < p ∧ ¬ p ∣ N ∧
+      p ≡ 1 [MOD N] ∧ p % 12 = 7 ∧ ¬ IsSquare (3 : ZMod p) := by
+  let a := 6*N+1
+  have ha : a.Coprime (12*N) := by
+    change Nat.gcd a (12*N) = 1
+    let d := Nat.gcd a (12*N)
+    have hda : d ∣ a := Nat.gcd_dvd_left _ _
+    have hdb : d ∣ 12*N := Nat.gcd_dvd_right _ _
+    have hda2 : d ∣ 2*a := dvd_mul_of_dvd_right hda 2
+    have hd2 : d ∣ 2 := by
+      have h := Nat.dvd_sub hda2 hdb
+      convert h using 1 <;> dsimp [a] <;> omega
+    rcases (Nat.dvd_prime (by decide : Nat.Prime 2)).mp hd2 with hd | hd
+    · exact hd
+    · rw [hd] at hda
+      have hh := Nat.dvd_iff_mod_eq_zero.mp hda
+      dsimp [a] at hh
+      omega
+  obtain ⟨p,hgt,hp,hmod⟩ := Nat.forall_exists_prime_gt_and_modEq
+    (N+bound+5) (q := 12*N) (a := a) (by omega) ha
+  have hn : ¬ p ∣ N := by
+    intro h
+    have := Nat.le_of_dvd hN h
+    omega
+  have hmodN : p ≡ 1 [MOD N] := by
+    have h := Nat.ModEq.of_dvd (show N ∣ 12*N from ⟨12, by ring⟩) hmod
+    apply h.trans
+    change a % N = 1 % N
+    dsimp [a]
+    simp [Nat.add_mod, Nat.mul_mod]
+  have h12 : p % 12 = 7 := by
+    have h := Nat.ModEq.of_dvd (show 12 ∣ 12*N from ⟨N,rfl⟩) hmod
+    change p % 12 = a % 12 at h
+    dsimp [a] at h
+    omega
+  letI : Fact p.Prime := ⟨hp⟩
+  letI : Fact (Nat.Prime 3) := ⟨by decide⟩
+  have hp3 : p % 4 = 3 := by omega
+  have hpne : p ≠ 3 := by omega
+  have hcast : (p : ZMod 3) = 1 := by
+    have hm : p ≡ 1 [MOD 3] := by
+      change p % 3 = 1 % 3
+      omega
+    simpa only [Nat.cast_one] using (ZMod.natCast_eq_natCast_iff p 1 3).2 hm
+  have hs : IsSquare (p : ZMod 3) := by
+    rw [hcast]
+    exact ⟨1, by simp⟩
+  refine ⟨p,hp,by omega,by omega,hn,hmodN,h12,?_⟩
+  intro hsq
+  exact (ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_three
+    (p := p) (q := 3) hp3 (by decide) hpne).mp hsq hs
+
+end PaperIII.RevisedModularity

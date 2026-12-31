@@ -47,3 +47,39 @@ theorem twist_stable_iff {K V I : Type*} [Field K] [AddCommGroup V] [Module K V]
   · exact fun h i x hx => W.smul_mem _ (h i x hx)
 
 end PaperIII.Large85
+
+namespace PaperIII.Large85
+
+/-- Apply the verified index-five classification to the actual image
+after reduction of a congruence-level representation. No surjectivity
+onto the reduced subgroup is assumed separately: it follows from the
+original image and the definition of its reduced image. The full
+FGMR image alternative and its geometric hypotheses remain external. -/
+theorem index_five_congruence_abelian_restriction
+    {A Γ B : Type*} [Group A] [Group Γ] [CommGroup B]
+    (red : A →* Matˣ) (hred : Function.Surjective red)
+    (H : Subgroup A) (hlevel : red.ker ≤ H) (hindex : H.index = 5)
+    (r : Γ →* H) (hr : Function.Surjective r) (q : Γ →* B)
+    {K : Type*} [Field K] (f : ZMod 5 →+* K)
+    (U : Submodule K (Fin 2 → K))
+    (stable : ∀ g ∈ q.ker, ∀ w ∈ U,
+      ((red (r g : A) : Mat).map f).mulVec w ∈ U) :
+    U = ⊥ ∨ U = ⊤ := by
+  let J := H.map red
+  have hj : J.index = 5 := index_five_reduction red hred H hlevel hindex
+  let s : Γ →* J :=
+    (red.comp (H.subtype.comp r)).codRestrict J
+      (fun g => ⟨(r g : A), (r g).property, rfl⟩)
+  have hs : Function.Surjective s := by
+    intro x
+    obtain ⟨a,ha,he⟩ := x.property
+    obtain ⟨g,hg⟩ := hr ⟨a,ha⟩
+    refine ⟨g,Subtype.ext ?_⟩
+    change red (r g : A) = (x : Matˣ)
+    rw [hg]
+    exact he
+  apply abelian_restriction q J hj s hs f U
+  intro g hg w hw
+  exact stable g hg w hw
+
+end PaperIII.Large85

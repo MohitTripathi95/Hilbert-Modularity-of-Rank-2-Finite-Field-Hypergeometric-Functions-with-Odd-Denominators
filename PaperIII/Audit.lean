@@ -2105,3 +2105,6 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedModularity.absolute_inertia_lift_fixes_good_square_roots
 #print axioms PaperIII.RevisedModularity.absolute_inertia_quadratic_radical_separation
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_actual_quadratic_generator
+
+-- Dual strict Track06 replays at 1bcf2a2 (run 52879982164).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_absolute_cyclotomic_signs
