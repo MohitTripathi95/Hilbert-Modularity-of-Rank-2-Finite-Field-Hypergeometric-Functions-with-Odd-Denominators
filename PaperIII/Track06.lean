@@ -3150,9 +3150,9 @@ theorem quarter_auxiliary_actual_quadratic_generator
           (le_sup_right : IntermediateField.adjoin ℚ ({a} : Set Qbar) ≤ B)
             (IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _))
         have hm := B.div_mem (B.add_mem hs hd) (B.natCast_mem 2)
-        have he : (zeta r + (zeta r)⁻¹ + a) / (2 : Qbar) = zeta r := by
+        have he : (zeta r + (zeta r)⁻¹ + a) / ((2 : ℕ) : Qbar) = zeta r := by
           dsimp [a]
-          ring
+          norm_num <;> ring
         rw [he] at hm
         exact hm
       · exact (le_sup_left : full N ≤ A).trans (le_sup_left : A ≤ B)
