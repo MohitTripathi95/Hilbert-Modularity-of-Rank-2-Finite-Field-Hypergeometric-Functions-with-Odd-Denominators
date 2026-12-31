@@ -3438,7 +3438,7 @@ theorem quarter_auxiliary_nonsquare_in_mixed_completion
     simp only [g,map_sub,map_mul,map_ofNat]
   have herr : w (a*a-3) < 1 := by
     change v.valuation K (a*a-3) < 1
-    rw [← valuedAdicCompletion_eq_valuation' K v (a*a-3)]
+    rw [← valuedAdicCompletion_eq_valuation' v (a*a-3)]
     change wc (algebraMap K C (a*a-3)) < 1
     rw [hmap]
     exact ha
