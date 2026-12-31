@@ -3879,7 +3879,7 @@ theorem quarter_auxiliary_global_radical_unique_prime
       first | exact h.1 | exact h.1.isPrime
     letI : Q.LiesOver P := h.2
     letI : Q.IsMaximal := by
-      apply Ideal.isMaximal_of_isIntegral_of_isMaximal_under Q
+      apply Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := 𝓞 K) Q
       rw [← (show Q.LiesOver P from inferInstance).over]
       infer_instance
     letI : Q.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ)) :=
@@ -3892,7 +3892,9 @@ theorem quarter_auxiliary_global_radical_unique_prime
       Ideal.sum_ramification_inertia (𝓞 L) K L hP0, hdegree]
   have hc : (∑ Q ∈ s, P.ramificationIdx' Q * P.inertiaDeg' Q) =
       ∑ _Q ∈ s, (2 : ℕ) := Finset.sum_congr rfl hterm
-  rw [hc, Finset.sum_const, nsmul_eq_mul] at hs
+  have hsum : (∑ _Q ∈ s, (2 : ℕ)) = s.card * 2 := by
+    simp only [Finset.sum_const, nsmul_eq_mul]
+  have hcard : s.card * 2 = 2 := hsum.symm.trans (hc.symm.trans hs)
   change s.card = 1
   omega
 
