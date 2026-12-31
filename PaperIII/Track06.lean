@@ -3527,6 +3527,9 @@ theorem quarter_auxiliary_completion_quadratic_sign
   classical
   let F := v.adicCompletion K
   let E := AlgebraicClosure F
+  -- The completion inherits characteristic zero from the number field.
+  letI : CharZero F := charZero_of_injective_ringHom (algebraMap K F).injective
+  letI : IsGalois F E := IsAlgClosure.isGalois F E
   have hns : ¬ IsSquare (3 : F) :=
     quarter_auxiliary_nonsquare_in_mixed_completion N p k hnd hcong hn K v
   have hnr : b ∉ Set.range (algebraMap F E) := by
