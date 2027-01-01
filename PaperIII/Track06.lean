@@ -4071,6 +4071,6 @@ theorem quarter_auxiliary_radical_scalar_extension
     apply g.injective
     simp [g]
   change gF (e3 (e2 (e1 (1 ⊗ₜ[K] IntermediateField.AdjoinSimple.gen K b)))) = _
-  simp [e1, e2, e3, hg, gF, IntermediateField.adjoinRootEquivAdjoin_apply_root]
+  simp [e1, e2, e3, hg, gF, IntermediateField.adjoinRootEquivAdjoin_apply_root] <;> rfl
 
 end PaperIII.RevisedModularity
