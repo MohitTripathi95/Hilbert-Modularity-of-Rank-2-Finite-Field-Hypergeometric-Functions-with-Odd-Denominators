@@ -4128,7 +4128,8 @@ theorem quarter_auxiliary_lower_full_conductor_witness
   · intro d hd z hz
     obtain ⟨m,hm⟩ := hd
     have hz' : z^(p^e*N) = 1 := by rw [hm,pow_mul,hz,one_pow]
-    obtain ⟨i,_,hi⟩ := hj.eq_pow_of_pow_eq_one hz'
+    obtain ⟨i,_,hi⟩ := @IsPrimitiveRoot.eq_pow_of_pow_eq_one E _ _
+      (p^e*N) ⟨hnpos.ne'⟩ (j u) z hj hz'
     rw [← hi,map_pow]
     have hfix : σ (j u) = j u := σ.commutes (algebraMap K F u)
     rw [hfix]
