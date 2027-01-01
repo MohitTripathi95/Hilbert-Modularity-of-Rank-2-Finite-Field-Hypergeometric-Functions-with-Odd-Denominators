@@ -3962,3 +3962,47 @@ theorem quarter_auxiliary_constructed_radical_prime
   exact Finset.mem_singleton.mp hQ'
 
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField Polynomial
+
+-- Embed the actual global radical into the algebraic closure of the
+-- chosen completion. The embedding extends the canonical map K -> K_v.
+-- This is the algebraic part of global-to-local comparison, not yet an
+-- isomorphism of valued completions of the number fields.
+set_option maxHeartbeats 6000000 in
+theorem quarter_auxiliary_radical_local_embedding
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
+    (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (v : HeightOneSpectrum (𝓞 K)) [v.asIdeal.IsMaximal]
+    [v.asIdeal.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal]
+    (b : AlgebraicClosure K) (hb : b*b = 3) :
+    let F := v.adicCompletion K
+    ∃ j : AlgebraicClosure K →+* AlgebraicClosure F,
+      (∀ x : K, j (algebraMap K (AlgebraicClosure K) x) =
+        algebraMap F (AlgebraicClosure F) (algebraMap K F x)) ∧
+      j b * j b = 3 ∧
+      minpoly F (j b) = (X^2 - C (3 : F)) ∧
+      Module.finrank F (IntermediateField.adjoin F
+        ({j b} : Set (AlgebraicClosure F))) = 2 := by
+  classical
+  let F := v.adicCompletion K
+  let E := AlgebraicClosure F
+  let g : K →+* E := (algebraMap F E).comp (algebraMap K F)
+  letI : Algebra K E := g.toAlgebra
+  let j : AlgebraicClosure K →ₐ[K] E := IsAlgClosed.lift
+  have hj (x : K) : j (algebraMap K (AlgebraicClosure K) x) =
+      algebraMap F E (algebraMap K F x) := by
+    change j (algebraMap K (AlgebraicClosure K) x) = g x
+    exact j.commutes x
+  have hroot : j b * j b = (3 : E) := by
+    rw [← map_mul, hb, map_ofNat]
+  obtain ⟨hm,hd⟩ := quarter_auxiliary_completion_quadratic_degree
+    N p k hnd hcong hn K v (j b) hroot
+  exact ⟨j.toRingHom,hj,hroot,hm,hd⟩
+
+end PaperIII.RevisedModularity
