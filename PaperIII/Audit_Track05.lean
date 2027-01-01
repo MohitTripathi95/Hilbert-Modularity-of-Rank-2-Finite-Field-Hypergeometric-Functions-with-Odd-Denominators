@@ -53,3 +53,5 @@ import PaperIII.Track05
 #print axioms PaperIII.Effective21.real_character_descent
 #print axioms PaperIII.Effective21.deck_label_fixed_iff
 #print axioms PaperIII.Effective21.cyclotomic_character_descent
+#print axioms PaperIII.Effective21.descent_orbit_continuity
+#print axioms PaperIII.Effective21.cyclotomic_continuity_criterion

@@ -706,3 +706,78 @@ theorem twist_over_open_integers [TopologicalSpace G] [CompactSpace G]
 
 end
 end PaperIII.Adelic28
+
+namespace PaperIII.Adelic28
+open RankTwoSemisimplification ArithmeticContinuityAndTwists FinalOddness TrackCTwists
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 1200000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] Ideal.Quotient.field
+variable {G E R : Type*} [Group G] [Field E] [CommRing R] [Algebra R E]
+
+/-- Lift a continuous residual character and construct the common lattice
+and both reductions. The lift has exactly the original kernel, so no
+additional inertia is introduced at any place. -/
+theorem continuous_residual_twist [TopologicalSpace G] [CompactSpace G]
+    [TopologicalSpace E] [IsTopologicalRing E]
+    [IsDomain R] [IsPrincipalIdealRing R] [IsIntegrallyClosed R]
+    [IsFractionRing R E] [Module.IsTorsionFree R E]
+    [CharZero E] (p : ℕ) [Fact p.Prime] (I : Ideal R) [I.IsMaximal]
+    [CharP (R ⧸ I) p] [PerfectRing (R ⧸ I) p] [IsAdicComplete I R]
+    [Finite (R ⧸ I)] [TopologicalSpace (R ⧸ I)ˣ] [DiscreteTopology (R ⧸ I)ˣ]
+    (ρ : Representation E G (Fin 2 → E))
+    (hc : ∀ x, Continuous (fun g => ρ g x))
+    (hR : IsOpen (Set.range (algebraMap R E)))
+    (μ : G →* (R ⧸ I)ˣ) (hcμ : Continuous μ) :
+    ∃ (c : Module.Basis (Fin 2) E (Fin 2 → E)) (χ : G →* Rˣ) (ν : G →* Eˣ)
+      (M T : G →* Matrix (Fin 2) (Fin 2) R) (r s : G →* Matrix (Fin 2) (Fin 2) (R ⧸ I)),
+      Continuous ν ∧ IsOfFinOrder ν ∧ ν.ker = μ.ker ∧
+      (∀ g, (M g).map (algebraMap R E) = LinearMap.toMatrix c c (ρ g)) ∧
+      (∀ g, (M g).map (Ideal.Quotient.mk I) = r g) ∧
+      (∀ g, algebraMap R E (χ g : R) = (ν g : E)) ∧
+      (∀ g, (Ideal.Quotient.mk I) (χ g : R) = (μ g : (R ⧸ I))) ∧
+      (∀ g, (T g).map (algebraMap R E) = (ν g : E) • LinearMap.toMatrix c c (ρ g)) ∧
+      (∀ g, (T g).map (Ideal.Quotient.mk I) = twist μ r g) ∧
+      IsSemisimplification (matrixRep r) (matrixRep s) ∧
+      Representation.IsSemisimpleRepresentation (matrixRep s) ∧
+      IsSemisimplification (matrixRep (twist μ r)) (matrixRep (twist μ s)) := by
+  classical
+  letI := Fintype.ofFinite (R ⧸ I)
+  let t := Units.map (residue_section p I)
+  let e := Units.map (algebraMap R E).toMonoidHom
+  let ν := (e.comp t).comp μ
+  have hν : Continuous ν := (continuous_of_discreteTopology (f := (e.comp t))).comp hcμ
+  have hf : IsOfFinOrder ν := by
+    refine isOfFinOrder_iff_pow_eq_one.mpr ⟨Fintype.card (R ⧸ I)ˣ,Fintype.card_pos,?_⟩
+    apply MonoidHom.ext
+    intro g
+    rw [MonoidHom.pow_apply,MonoidHom.one_apply]
+    change (e.comp t) (μ g) ^ Fintype.card (R ⧸ I)ˣ = 1
+    rw [← map_pow,pow_card_eq_one,map_one]
+  obtain ⟨c,χ,μ',M,T,r,s,hM,hr,hχ,hμ,hT,hred,hs,hss,ht⟩ :=
+    twist_over_open_integers (Ideal.Quotient.mk I) ρ hc hR ν hf
+  have h : μ' = μ := by
+    apply MonoidHom.ext
+    intro g
+    apply Units.ext
+    have he : (χ g : R) = residue_section p I (μ g : R ⧸ I) :=
+      IsFractionRing.injective R E (hχ g)
+    exact (hμ g).symm.trans ((congrArg (Ideal.Quotient.mk I) he).trans
+      (residue_section_spec p I _))
+  subst μ'
+  refine ⟨c,χ,ν,M,T,r,s,hν,hf,?_,hM,hr,hχ,hμ,hT,hred,hs,hss,ht⟩
+  ext g
+  change ν g = 1 ↔ μ g = 1
+  constructor
+  · intro hg
+    have he : (χ g : R) = 1 := IsFractionRing.injective R E
+      ((hχ g).trans ((congrArg Units.val hg).trans (map_one (algebraMap R E)).symm))
+    apply Units.ext
+    rw [← hμ g,he,map_one,Units.val_one]
+  · intro hg
+    change (e.comp t) (μ g) = 1
+    rw [hg,map_one]
+
+end
+end PaperIII.Adelic28

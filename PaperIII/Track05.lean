@@ -1100,3 +1100,79 @@ theorem cyclotomic_character_descent (n : ℕ) [NeZero n] (hn : 2 < n) (r : ℕ)
 
 end
 end PaperIII.Effective21
+
+namespace PaperIII.Effective21
+open AlgebraicGeometry CategoryTheory ActualEulerGeneralDeck EulerArithmeticFrobeniusRoot
+open EulerOpenFrobenius EulerPrimitiveFrobenius ManuscriptFields Topology Filter
+noncomputable section
+set_option maxHeartbeats 7000000
+set_option synthInstance.maxHeartbeats 1500000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Testing continuity on the original summand at the identity suffices.
+Right translation moves the test point, so there is no need to assume
+continuity of a chosen inversion operator on the ambient space. -/
+theorem descent_orbit_continuity {K Ω L V : Type*} [Field K] [Field Ω] [Algebra K Ω]
+    [Algebra.IsIntegral K Ω] [Field L] [AddCommGroup V] [Module L V] [TopologicalSpace V]
+    (z : Ω) (U : Submodule L V) (ρ : Representation L (Ω ≃ₐ[K] Ω) V)
+    (τ : Representation L (Ω ≃ₐ[K] Ω) U)
+    (h : ∀ (σ : Ω ≃ₐ[K] Ω) (x : U), σ z = z → (τ σ x).val = ρ σ x.val) :
+    (∀ x : U, ContinuousAt (fun σ => ρ σ x.val) 1) ↔
+    (∀ x : U, Continuous (fun σ => (τ σ x).val)) := by
+  have ho := stabilizer_isOpen_of_isIntegral (K := K) z
+  have he (x : U) : (fun σ => (τ σ x).val) =ᶠ[𝓝 1] (fun σ => ρ σ x.val) := by
+    filter_upwards [ho.mem_nhds (MulAction.stabilizer (Ω ≃ₐ[K] Ω) z).one_mem] with σ hσ
+    exact h σ x hσ
+  constructor
+  · intro ha x
+    apply continuous_iff_continuousAt.mpr
+    intro g
+    have ht : ContinuousAt (fun σ => (τ σ (τ g x)).val) 1 :=
+      (ha (τ g x)).congr (he (τ g x)).symm
+    have hm : ContinuousAt (fun σ => σ * g⁻¹) g := continuousAt_id.mul continuousAt_const
+    have hb : ContinuousAt (fun σ => (τ σ (τ g x)).val) (g * g⁻¹) := by
+      rw [mul_inv_cancel]
+      exact ht
+    have hc : ContinuousAt (fun σ => (τ (σ * g⁻¹) (τ g x)).val) g := hb.comp hm
+    have heq : (fun σ => (τ (σ * g⁻¹) (τ g x)).val) = (fun σ => (τ σ x).val) := by
+      funext σ
+      change ((τ (σ * g⁻¹) * τ g) x).val = _
+      rw [← map_mul,mul_assoc,inv_mul_cancel,mul_one]
+    rw [heq] at hc
+    exact hc
+  · intro ht x
+    exact (ht x).continuousAt.congr (he x)
+
+/-- Exact continuity criterion for the descended Euler character space
+over the real cyclotomic field, for any chosen coefficient topology. -/
+theorem cyclotomic_continuity_criterion (n : ℕ) [NeZero n] (hn : 2 < n) (r : ℕ) (hr : r ≤ n)
+    (u : ManuscriptFields.real n) (hu : u ≠ 0)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity n Qbar)] (ι : ManuscriptFields.full n →+* L) :
+    ∃ χ : rootsOfUnity n Qbar →* Lˣ, Function.Injective χ ∧
+    (∀ (z : rootsOfUnity n Qbar) (w : ManuscriptFields.full n),
+      algebraMap (ManuscriptFields.full n) Qbar w = ((z : Qbarˣ) : Qbar) → (χ z : L) = ι w) ∧
+    let X := branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u)
+    let deck := openDeckAut n r (algebraMap (ManuscriptFields.real n) Qbar u)
+    let U := EulerPrimitiveFrobenius.characterSpace X ell L deck χ
+    let ρ := (coefficientAutH1 X ell L).comp
+      (unsplit_galois_hom (ManuscriptFields.real n) Qbar n r u)
+    ∃ (a : (Aut X)ᵐᵒᵖ) (τ : Representation L (Qbar ≃ₐ[ManuscriptFields.real n] Qbar) U),
+      a*a = 1 ∧ (∀ z, deck z * a = a * deck z⁻¹) ∧
+      (∀ (σ : Qbar ≃ₐ[ManuscriptFields.real n] Qbar) (x : U),
+        (σ (ManuscriptFields.zeta n) = ManuscriptFields.zeta n →
+          (τ σ x).val = ρ σ x.val) ∧
+        (σ (ManuscriptFields.zeta n) ≠ ManuscriptFields.zeta n →
+          (τ σ x).val = coefficientAutH1 X ell L a (ρ σ x.val))) ∧
+      ∀ [t : TopologicalSpace (CoefficientH1 X ell L)],
+        ((∀ x : U, ContinuousAt (fun σ => ρ σ x.val) 1) ↔
+          ∀ x : U, Continuous (fun σ => (τ σ x).val)) := by
+  obtain ⟨χ,hi,hval,a,τ,hs,ha,hτ⟩ := cyclotomic_character_descent n hn r hr u hu ell L ι
+  refine ⟨χ,hi,hval,a,τ,hs,ha,hτ,?_⟩
+  intro t
+  exact descent_orbit_continuity (K := ManuscriptFields.real n) (ManuscriptFields.zeta n)
+    _ ((coefficientAutH1 _ ell L).comp (unsplit_galois_hom (ManuscriptFields.real n) Qbar n r u))
+    τ (fun σ x => (hτ σ x).1)
+
+end
+end PaperIII.Effective21

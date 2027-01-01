@@ -1083,3 +1083,54 @@ theorem hecke_of_exceptional_kernels [IsTotallyReal F]
 
 end
 end PaperIII.RankOne23
+
+namespace PaperIII.RankOne23
+open IsLocalRing Topology
+
+/-- Continuity on the units of an adic local ring gives uniform
+congruence control at one. In particular no congruence modulus has to
+be provided as part of a local reciprocity input. -/
+theorem adic_unit_control {R S : Type*} [CommRing R] [CommRing S]
+    [IsLocalRing R] [IsLocalRing S] [TopologicalSpace R] [IsTopologicalRing R]
+    [TopologicalSpace S] [IsTopologicalRing S]
+    (hR : IsAdic (maximalIdeal R)) (hS : IsAdic (maximalIdeal S))
+    (χ : Rˣ →* Sˣ) (hc : Continuous χ) (n : ℕ) :
+    ∃ m : ℕ, ∀ u : Rˣ, (u:R)-1 ∈ maximalIdeal R ^ m →
+      (χ u:S)-1 ∈ maximalIdeal S ^ n := by
+  letI : IsOpenUnits R := IsOpenUnits.of_isAdic hR (by
+    exact le_of_eq (IsLocalRing.ringJacobson_eq_maximalIdeal R).symm)
+  let U := {u : Rˣ | (χ u:S)-1 ∈ maximalIdeal S ^ n}
+  have ho : IsOpen U := ((isAdic_iff.mp hS).1 n).preimage
+    ((Units.continuous_val.comp hc).sub continuous_const)
+  have he : IsOpen ((Units.val : Rˣ → R) '' U) :=
+    IsOpenUnits.isOpenEmbedding_unitsVal.isOpenMap U ho
+  have h1 : (1 : R) ∈ Units.val '' U := ⟨1,by simp [U],rfl⟩
+  obtain ⟨m,hm⟩ := (isAdic_iff.mp hR).2 _
+    ((he.preimage (continuous_const.add continuous_id : Continuous (fun x : R => 1+x))).mem_nhds
+      (show (1:R)+0 ∈ Units.val '' U by simpa using h1))
+  refine ⟨m,fun u hu => ?_⟩
+  have hx : (1:R) + ((u:R)-1) ∈ Units.val '' U := hm hu
+  rw [add_comm,sub_add_cancel] at hx
+  obtain ⟨v,hv,e⟩ := hx
+  have ev : v = u := Units.val_injective e
+  subst v
+  exact hv
+
+/-- A continuous unit character at a place of different residue
+characteristic has open kernel. Hausdorffness separates the target,
+and both congruence filtrations are derived from the adic topologies. -/
+theorem open_kernel_away_adic {R S : Type*} [CommRing R] [CommRing S]
+    [IsLocalRing R] [IsLocalRing S] [TopologicalSpace R] [IsTopologicalRing R]
+    [TopologicalSpace S] [IsTopologicalRing S] [T2Space S]
+    (hR : IsAdic (maximalIdeal R)) (hS : IsAdic (maximalIdeal S))
+    (χ : Rˣ →* Sˣ) (hc : Continuous χ)
+    (p : ℕ) (hp : (p : ResidueField R) = 0) (hp' : (p : ResidueField S) ≠ 0) :
+    IsOpen (χ.ker : Set Rˣ) := by
+  refine open_kernel_away χ p hp hp' ?_ (isAdic_iff.mp hR).1 (adic_unit_control hR hS χ hc)
+  intro z hz
+  by_contra hn
+  obtain ⟨n,hn'⟩ := (isAdic_iff.mp hS).2 _ (isClosed_singleton.isOpen_compl.mem_nhds
+    (show (0:S) ∈ ({z} : Set S)ᶜ from Ne.symm hn))
+  exact hn' (hz n) rfl
+
+end PaperIII.RankOne23

@@ -53,3 +53,5 @@ import PaperIII.Track03
 #print axioms PaperIII.RankOne23.one_place_units
 #print axioms PaperIII.RankOne23.one_place_recover
 #print axioms PaperIII.RankOne23.hecke_of_exceptional_kernels
+#print axioms PaperIII.RankOne23.adic_unit_control
+#print axioms PaperIII.RankOne23.open_kernel_away_adic
