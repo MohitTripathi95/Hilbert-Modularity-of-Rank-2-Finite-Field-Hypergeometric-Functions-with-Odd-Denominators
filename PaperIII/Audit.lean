@@ -2164,3 +2164,4 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Effective21.fixed_pair_equiv_formula
 #print axioms PaperIII.Effective21.real_character_equivariant_descent
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_lower_full_conductor_witness
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_lower_cyclotomic_enlargement
