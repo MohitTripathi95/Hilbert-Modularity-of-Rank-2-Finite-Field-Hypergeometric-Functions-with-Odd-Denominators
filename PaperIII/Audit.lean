@@ -2137,3 +2137,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at 202134d (run 53034120105).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_global_radical_field
+
+-- Dual strict Track06 replay at 67d86238 (run 53055920120).
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_global_radical_unique_prime

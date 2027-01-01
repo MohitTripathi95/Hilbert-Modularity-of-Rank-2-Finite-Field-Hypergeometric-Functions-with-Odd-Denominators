@@ -3899,3 +3899,66 @@ theorem quarter_auxiliary_global_radical_unique_prime
   omega
 
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField Polynomial
+
+-- Construct the global radical field and its actual unique prime together.
+-- No quadratic extension or prime upstairs is supplied.
+set_option maxHeartbeats 6000000 in
+theorem quarter_auxiliary_constructed_radical_prime
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
+    (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (P : Ideal (𝓞 K)) [P.IsMaximal]
+    [P.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal]
+    (hP0 : P ≠ ⊥) :
+    ∃ b : AlgebraicClosure K, b*b = 3 ∧
+      minpoly K b = (X^2 - C (3 : K)) ∧
+      let L := IntermediateField.adjoin K ({b} : Set (AlgebraicClosure K))
+      ∃ hL : NumberField L,
+        letI := hL
+        Module.finrank K L = 2 ∧
+        ∃ Q : Ideal (𝓞 L), Q.IsMaximal ∧ Q.LiesOver P ∧
+          P.ramificationIdx' Q = 1 ∧ P.inertiaDeg' Q = 2 ∧
+          ∀ Q' : Ideal (𝓞 L),
+            Q' ∈ IsDedekindDomain.primesOverFinset P (𝓞 L) → Q' = Q := by
+  classical
+  obtain ⟨b,hb,hmin,hdegree,hL⟩ := quarter_auxiliary_global_radical_field
+    N p k hnd hcong hn K P
+  let L := IntermediateField.adjoin K ({b} : Set (AlgebraicClosure K))
+  letI : NumberField L := hL
+  let bL : L := ⟨b, IntermediateField.subset_adjoin K _ (Set.mem_singleton b)⟩
+  have hbL : bL*bL = 3 := by
+    apply Subtype.ext
+    change b*b = 3
+    exact hb
+  have hcard := quarter_auxiliary_global_radical_unique_prime
+    N p k hnd hcong hn K L P hP0 hdegree bL hbL
+  obtain ⟨Q,hQset⟩ := Finset.card_eq_one.mp hcard
+  have hQ : Q ∈ IsDedekindDomain.primesOverFinset P (𝓞 L) := by
+    rw [hQset]
+    simp
+  have h := (IsDedekindDomain.mem_primesOverFinset_iff hP0 (𝓞 L)).mp hQ
+  letI : Q.IsPrime := by
+    first | exact h.1 | exact h.1.isPrime
+  letI : Q.LiesOver P := h.2
+  letI : Q.IsMaximal := by
+    apply Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := 𝓞 K) Q
+    rw [← (show Q.LiesOver P from inferInstance).over]
+    infer_instance
+  letI : Q.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ)) :=
+    Ideal.LiesOver.trans Q P _
+  obtain ⟨he,hf⟩ := quarter_auxiliary_global_radical_unramified
+    N p k hnd hcong hn K L P Q hP0 hdegree bL hbL
+  have hf' : P.inertiaDeg' Q = 2 :=
+    (Ideal.inertiaDeg'_eq_inertiaDeg P Q).trans hf
+  refine ⟨b,hb,hmin,hL,hdegree,Q,inferInstance,inferInstance,he,hf',?_⟩
+  intro Q' hQ'
+  rw [hQset] at hQ'
+  exact Finset.mem_singleton.mp hQ'
+
+end PaperIII.RevisedModularity
