@@ -1,5 +1,0 @@
-import PaperIII.LabelledProjectorComparison
-
-#print axioms PaperIII.LabelledProjectorComparison.labelled
-#print axioms PaperIII.LabelledProjectorComparison.labelled_stable
-#print axioms PaperIII.LabelledProjectorComparison.projector_commutes_restriction

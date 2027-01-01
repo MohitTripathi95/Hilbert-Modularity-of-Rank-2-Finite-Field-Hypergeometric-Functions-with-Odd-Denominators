@@ -1,8 +1,0 @@
-import PaperIII.SectionStalkAction
-
-#print axioms PaperIII.SectionStalkAction.specAutomorphism
-#print axioms PaperIII.SectionStalkAction.specAutomorphism_over
-#print axioms PaperIII.SectionStalkAction.sectionPointEnd
-#print axioms PaperIII.SectionStalkAction.sectionStalkEnd
-#print axioms PaperIII.SectionStalkAction.sectionStalkEnd_naturality
-#print axioms PaperIII.SectionStalkAction.sectionStalkEnd_reduction

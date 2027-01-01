@@ -1,4 +1,0 @@
-import PaperIII.EdgeActualCommonPrime
-
-#print axioms PaperIII.EdgeActualCommonPrime.actual_compositum_prime
-#print axioms PaperIII.EdgeActualCommonPrime.simultaneous_contractions

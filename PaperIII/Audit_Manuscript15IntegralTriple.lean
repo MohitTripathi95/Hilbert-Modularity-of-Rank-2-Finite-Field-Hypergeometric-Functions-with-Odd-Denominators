@@ -1,8 +1,0 @@
-import PaperIII.Manuscript15IntegralTriple
-
-#print axioms PaperIII.Manuscript15IntegralTriple.realTrace
-#print axioms PaperIII.Manuscript15IntegralTriple.realTrace_integral
-#print axioms PaperIII.Manuscript15IntegralTriple.realTraceInteger
-#print axioms PaperIII.Manuscript15IntegralTriple.integral_real_triple
-#print axioms PaperIII.Manuscript15IntegralTriple.real_trace_embedding
-#print axioms PaperIII.Manuscript15IntegralTriple.real_trace_admissible

@@ -1,3 +1,0 @@
-import PaperIII.RevisedCommonConstituentHom
-
-#print axioms PaperIII.RevisedElementaryDescent.actual_hom_from_common_quotient_subobject

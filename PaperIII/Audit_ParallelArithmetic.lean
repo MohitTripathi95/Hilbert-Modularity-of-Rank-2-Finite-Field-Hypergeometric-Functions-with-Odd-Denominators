@@ -1,4 +1,0 @@
-import PaperIII.ParallelArithmetic
-
-#print axioms PaperIII.ParallelArithmetic.residual_kernel_finite_normal
-#print axioms PaperIII.ParallelArithmetic.residual_factor_through_finite_normal

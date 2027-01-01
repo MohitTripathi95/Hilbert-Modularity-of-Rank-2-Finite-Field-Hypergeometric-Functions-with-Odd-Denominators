@@ -1,6 +1,0 @@
-import PaperIII.ArchiveEulerCohomology
-
-#print axioms PaperIII.ArchiveEulerCohomology.EulerIntegralH
-#print axioms PaperIII.ArchiveEulerCohomology.EulerRationalH
-#print axioms PaperIII.ArchiveEulerCohomology.EulerIntegralH_scalar
-#print axioms PaperIII.ArchiveEulerCohomology.EulerCoefficientH

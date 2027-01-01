@@ -321,3 +321,46 @@ theorem quarter_integral_model_good_reduction (a : ℤ)
   rcases ha with rfl | rfl <;> constructor <;> decide +kernel
 
 end PaperIII.Terminal
+
+namespace PaperIII.Terminal
+open WeierstrassCurve
+noncomputable section
+
+local instance : (bcmWeierstrass ((1 : ℚ)/108)).IsElliptic := by
+  constructor
+  rw [isUnit_iff_ne_zero, bcm_discriminant]
+  norm_num
+
+local instance : (bcmWeierstrass ((3 : ℚ)/108)).IsElliptic := by
+  constructor
+  rw [isUnit_iff_ne_zero, bcm_discriminant]
+  norm_num
+
+/-- Exact Mathlib j-invariants of the quarter-point terminal elliptic
+curves and exclusion from the thirteen rational singular moduli.
+The completeness of the CM list is the separate classical class-number-one
+theorem, not an assumption or a formalized theorem of this declaration.
+List reference: Bilu, Luca and Pizarro-Madariaga, arXiv:1503.08378, Table 1. -/
+theorem quarter_terminal_j_excludes_rational_CM_list :
+    let j₁ := (bcmWeierstrass ((1 : ℚ)/108)).j
+    let j₃ := (bcmWeierstrass ((3 : ℚ)/108)).j
+    let cm : List ℚ :=
+      [0, 1728, -3375, 8000, -32768, 54000, 287496, -884736,
+       -12288000, 16581375, -884736000, -147197952000, -262537412640768000]
+    j₁ = 790272 ∧ j₃ = 6912 ∧ j₁ ∉ cm ∧ j₃ ∉ cm := by
+  dsimp only
+  have h₁ : (bcmWeierstrass ((1 : ℚ)/108)).j = 790272 := by
+    rw [WeierstrassCurve.j, Units.val_inv_eq_inv_val, WeierstrassCurve.coe_Δ',
+      bcm_discriminant]
+    norm_num [bcmWeierstrass, WeierstrassCurve.c₄, WeierstrassCurve.b₂,
+      WeierstrassCurve.b₄]
+  have h₃ : (bcmWeierstrass ((3 : ℚ)/108)).j = 6912 := by
+    rw [WeierstrassCurve.j, Units.val_inv_eq_inv_val, WeierstrassCurve.coe_Δ',
+      bcm_discriminant]
+    norm_num [bcmWeierstrass, WeierstrassCurve.c₄, WeierstrassCurve.b₂,
+      WeierstrassCurve.b₄]
+  rw [h₁, h₃]
+  decide
+
+end
+end PaperIII.Terminal

@@ -1,9 +1,0 @@
-import PaperIII.CyclotomicCharacters
-#print axioms PaperIII.primitive_root_good_reduction
-#print axioms PaperIII.primitive_root_reduction_injective
-#print axioms PaperIII.chosenCyclotomicInteger
-#print axioms PaperIII.chosenCyclotomicInteger_primitive
-#print axioms PaperIII.chosenCyclotomicInteger_residue_primitive
-#print axioms PaperIII.cyclotomic_character_exists
-#print axioms PaperIII.compatible_target_order
-#print axioms PaperIII.primitive_character_power_order

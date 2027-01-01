@@ -11,3 +11,5 @@ import PaperIII.Track09
 #print axioms PaperIII.Terminal.quarter_terminal_nonsingular_trace_test
 #print axioms PaperIII.Terminal.quarter_integral_model_change
 #print axioms PaperIII.Terminal.quarter_integral_model_good_reduction
+
+#print axioms PaperIII.Terminal.quarter_terminal_j_excludes_rational_CM_list

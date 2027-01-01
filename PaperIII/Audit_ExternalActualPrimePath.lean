@@ -1,3 +1,0 @@
-import PaperIII.ExternalActualPrimePath
-
-#print axioms PaperIII.ExternalActualPrimePath.all_vertices_actual_prime_places

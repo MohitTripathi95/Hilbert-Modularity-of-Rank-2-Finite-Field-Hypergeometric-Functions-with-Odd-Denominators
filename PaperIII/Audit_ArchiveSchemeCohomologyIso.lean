@@ -1,8 +1,0 @@
-import PaperIII.ArchiveSchemeCohomologyIso
-
-#print axioms AlgebraicGeometry.Scheme.liftedEllAdicSheafIso
-#print axioms AlgebraicGeometry.Scheme.ellAdicCohomologyEquiv
-#print axioms AlgebraicGeometry.Scheme.ellAdicCohomologyEquiv_smul
-#print axioms AlgebraicGeometry.Scheme.ellAdicCohomologyLinearEquiv
-#print axioms AlgebraicGeometry.Scheme.rationalEllAdicCohomologyEquiv
-#print axioms AlgebraicGeometry.Scheme.rationalEllAdicCohomologyEquiv_tmul

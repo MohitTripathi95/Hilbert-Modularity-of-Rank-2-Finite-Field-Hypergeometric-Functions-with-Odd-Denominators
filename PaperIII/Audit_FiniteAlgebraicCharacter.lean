@@ -1,3 +1,0 @@
-import PaperIII.FiniteAlgebraicCharacter
-
-#print axioms PaperIII.FiniteAlgebraicCharacter.finite_character_factors

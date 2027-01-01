@@ -1,4 +1,0 @@
-import PaperIII.TrackHLabelledBetti
-
-#print axioms PaperIII.TrackHLabelledBetti.labelled_sign_transport
-#print axioms PaperIII.TrackHLabelledBetti.labelled_hodge_comparison

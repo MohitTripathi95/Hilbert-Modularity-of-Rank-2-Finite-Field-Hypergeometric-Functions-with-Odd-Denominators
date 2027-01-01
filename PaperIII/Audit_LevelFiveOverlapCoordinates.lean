@@ -1,5 +1,0 @@
-import PaperIII.LevelFiveOverlapCoordinates
-
-#print axioms PaperIII.LevelFiveOverlapCoordinates.flip_laurent
-#print axioms PaperIII.LevelFiveOverlapCoordinates.flip_coordinate_values
-#print axioms PaperIII.LevelFiveOverlapCoordinates.infinity_to_affine_coordinates

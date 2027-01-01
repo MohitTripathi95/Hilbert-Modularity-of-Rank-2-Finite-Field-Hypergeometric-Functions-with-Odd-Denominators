@@ -1,9 +1,0 @@
-import PaperIII.SectionIntegralRealization
-
-#print axioms PaperIII.SectionIntegralRealization.PointedGroup
-#print axioms PaperIII.SectionIntegralRealization.finiteFiberPullback
-#print axioms PaperIII.SectionIntegralRealization.finiteFiberPullback_action
-#print axioms PaperIII.SectionIntegralRealization.specialize
-#print axioms PaperIII.SectionIntegralRealization.residual_fiber
-#print axioms PaperIII.SectionIntegralRealization.residual_fiber_after_extension
-#print axioms PaperIII.SectionIntegralRealization.compare_specialized_lattices

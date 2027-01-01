@@ -1,4 +1,0 @@
-import PaperIII.EdgePrescribedPrime
-
-#print axioms PaperIII.EdgePrescribedPrime.prescribed_source_prime
-#print axioms PaperIII.EdgePrescribedPrime.prescribed_source_prime_characteristic

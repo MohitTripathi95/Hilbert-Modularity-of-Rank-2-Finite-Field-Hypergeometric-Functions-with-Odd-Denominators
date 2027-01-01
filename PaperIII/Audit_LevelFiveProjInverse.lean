@@ -1,8 +1,0 @@
-import PaperIII.LevelFiveProjInverse
-
-#print axioms PaperIII.LevelFiveProjInverse.homogeneous_dehom_zero
-#print axioms PaperIII.LevelFiveProjInverse.dehom_zero
-#print axioms PaperIII.LevelFiveProjInverse.dehom_injective
-#print axioms PaperIII.LevelFiveProjInverse.dehom_polynomial_rightInverse
-#print axioms PaperIII.LevelFiveProjInverse.chartRingEquiv
-#print axioms PaperIII.LevelFiveProjInverse.chartRingEquiv_symm_apply

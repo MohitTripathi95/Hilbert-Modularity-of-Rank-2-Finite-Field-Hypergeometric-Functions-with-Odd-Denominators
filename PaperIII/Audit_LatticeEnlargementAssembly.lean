@@ -1,3 +1,0 @@
-import PaperIII.LatticeEnlargementAssembly
-
-#print axioms PaperIII.LatticeEnlargementAssembly.arbitrary_lattice_enlargement

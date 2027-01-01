@@ -1,8 +1,0 @@
-import PaperIII.Manuscript79PrimeReduction
-
-#print axioms PaperIII.Manuscript79PrimeReduction.real_integer_trace_map
-#print axioms PaperIII.Manuscript79PrimeReduction.maximal_prime_extension
-#print axioms PaperIII.Manuscript79PrimeReduction.residueEmbedding
-#print axioms PaperIII.Manuscript79PrimeReduction.residue_embedding_injective
-#print axioms PaperIII.Manuscript79PrimeReduction.reduction_commutes
-#print axioms PaperIII.Manuscript79PrimeReduction.actual_prime_obstruction

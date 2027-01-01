@@ -1,5 +1,0 @@
-import PaperIII.ArchiveCohomologyTransportComparison
-
-#print axioms CategoryTheory.Equivalence.sheafCongrIso
-#print axioms CategoryTheory.Equivalence.sheafCongrConstant_inv_comp_iso
-#print axioms CategoryTheory.Equivalence.sheafCongrCohomology_comp_iso

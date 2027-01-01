@@ -2166,3 +2166,7 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_lower_full_conductor_witness
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_lower_cyclotomic_enlargement
 #print axioms PaperIII.RevisedModularity.quarter_seed_affine_counts
+
+-- Dual Track09 strict replay 53132831402 at 30efd28.
+#print axioms PaperIII.Terminal.quarter_integral_model_change
+#print axioms PaperIII.Terminal.quarter_integral_model_good_reduction

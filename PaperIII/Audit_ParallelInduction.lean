@@ -1,4 +1,0 @@
-import PaperIII.ParallelInduction
-
-#print axioms PaperIII.ParallelInduction.backward_induction
-#print axioms PaperIII.ParallelInduction.pointwise_block_lowering_relative

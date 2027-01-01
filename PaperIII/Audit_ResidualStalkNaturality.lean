@@ -1,5 +1,0 @@
-import PaperIII.ResidualStalkNaturality
-
-#print axioms PaperIII.ResidualStalkNaturality.residualStalkMap
-#print axioms PaperIII.ResidualStalkNaturality.residualStalkMap_π
-#print axioms PaperIII.ResidualStalkNaturality.residualStalkMap_equivariant

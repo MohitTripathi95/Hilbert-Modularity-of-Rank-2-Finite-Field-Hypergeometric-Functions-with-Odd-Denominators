@@ -1,3 +1,0 @@
-import PaperIII.ArithmeticFrobeniusRestriction
-#print axioms PaperIII.ArithmeticFrobeniusRestriction.ringOfIntegers_restriction_commutes
-#print axioms PaperIII.ArithmeticFrobeniusRestriction.isArithFrobAt_restrict

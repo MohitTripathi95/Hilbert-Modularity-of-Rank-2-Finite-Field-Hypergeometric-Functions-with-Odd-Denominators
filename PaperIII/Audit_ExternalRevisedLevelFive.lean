@@ -1,3 +1,0 @@
-import PaperIII.ExternalRevisedLevelFive
-
-#print axioms PaperIII.ExternalRevisedLevelFive.level_five_cofinite_residue_model

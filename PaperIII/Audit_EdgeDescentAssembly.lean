@@ -1,3 +1,0 @@
-import PaperIII.EdgeDescentAssembly
-
-#print axioms PaperIII.EdgeDescentAssembly.edge_from_restriction_coefficients

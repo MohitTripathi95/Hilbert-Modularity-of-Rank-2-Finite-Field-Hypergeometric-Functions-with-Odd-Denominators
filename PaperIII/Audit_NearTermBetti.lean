@@ -1,3 +1,0 @@
-import PaperIII.NearTermBetti
-#print axioms PaperIII.NearTermBetti.all_real_places_odd
-#print axioms PaperIII.NearTermBetti.dual_and_twist_preserve_odd

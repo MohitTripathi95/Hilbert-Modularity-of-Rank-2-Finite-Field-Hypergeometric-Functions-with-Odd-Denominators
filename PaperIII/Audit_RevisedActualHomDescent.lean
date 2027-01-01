@@ -1,4 +1,0 @@
-import PaperIII.RevisedActualHomDescent
-
-#print axioms PaperIII.RevisedElementaryDescent.actual_hom_quotient_eigenintertwiner
-#print axioms PaperIII.RevisedElementaryDescent.actual_hom_quotient_twist_equiv

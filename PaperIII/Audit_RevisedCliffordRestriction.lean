@@ -1,4 +1,0 @@
-import PaperIII.RevisedCliffordRestriction
-
-#print axioms PaperIII.RevisedElementaryDescent.normalSubgroupConjugationOrderIso
-#print axioms PaperIII.RevisedElementaryDescent.actual_normal_restriction_semisimple

@@ -1,3 +1,0 @@
-import PaperIII.TrackGBaseChange
-
-#print axioms PaperIII.TrackGBaseChange.restriction_self_twist_trivial

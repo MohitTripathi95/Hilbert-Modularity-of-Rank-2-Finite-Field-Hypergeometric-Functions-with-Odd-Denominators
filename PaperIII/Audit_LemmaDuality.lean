@@ -1,5 +1,0 @@
-import PaperIII.LemmaDuality
-#print axioms PaperIII.LemmaDuality.alternatingEquiv
-#print axioms PaperIII.LemmaDuality.alternatingEquiv_apply
-#print axioms PaperIII.LemmaDuality.alternatingEquiv_map
-#print axioms PaperIII.LemmaDuality.alternatingEquiv_twist_intertwines

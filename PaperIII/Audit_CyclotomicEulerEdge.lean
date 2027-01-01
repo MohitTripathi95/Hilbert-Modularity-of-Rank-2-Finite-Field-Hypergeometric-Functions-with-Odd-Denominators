@@ -1,4 +1,0 @@
-import PaperIII.CyclotomicEulerEdge
-
-#print axioms PaperIII.CyclotomicEulerEdge.edge_source_irreducible
-#print axioms PaperIII.CyclotomicEulerEdge.common_prime_twist
