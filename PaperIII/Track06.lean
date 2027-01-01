@@ -4224,3 +4224,58 @@ theorem quarter_seed_affine_counts :
   decide
 
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
+noncomputable section
+
+/-- Realize the quarter-point valuation numerator in the localization of
+the actual ring of integers at a nonzero maximal ideal. Its exponent is
+the cardinality of the actual number-field residue quotient minus one,
+not the cardinality of an unrelated finite field. The hypothesis on the
+lower root is supplied by the appropriate quadratic number field; the
+auxiliary prime and field compatibility are separate obligations. -/
+theorem quarter_number_field_prime_valuation
+    {K : Type*} [Field K] [NumberField K]
+    (P : Ideal (𝓞 K)) [P.IsMaximal] (hP : P ≠ ⊥)
+    (e : K →+* ℝ) (t : ℝ)
+    (ht : (t = 1/4 ∧ ∃ s : 𝓞 K, s^2 = 3) ∨
+      (t = 3/4 ∧ (3 : 𝓞 K) ∉ P)) :
+    let v : HeightOneSpectrum (𝓞 K) := ⟨P, inferInstance, hP⟩
+    let R := ↥(v.valuationSubringAtPrime K)
+    letI : IsDiscreteValuationRing R :=
+      IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 K) hP R
+    ∃ a b : R, a*b = 1 ∧ e (a : K) + e (b : K) = 2-4/t ∧
+      IsDiscreteValuationRing.addVal R (a^(Nat.card ((𝓞 K) ⧸ P)-1)-1) ≠ 0 ∧
+      IsDiscreteValuationRing.addVal R (a^(Nat.card ((𝓞 K) ⧸ P)-1)-1) ≠ ⊤ := by
+  classical
+  let v : HeightOneSpectrum (𝓞 K) := ⟨P, inferInstance, hP⟩
+  let R := ↥(v.valuationSubringAtPrime K)
+  letI : IsDiscreteValuationRing R :=
+    IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 K) hP R
+  letI : Fintype ((𝓞 K) ⧸ P) := Fintype.ofFinite _
+  let q : ((𝓞 K) ⧸ P) ≃ IsLocalRing.ResidueField R :=
+    (IsLocalization.AtPrime.equivQuotMaximalIdeal P R).toEquiv
+  letI : Fintype (IsLocalRing.ResidueField R) := Fintype.ofEquiv _ q
+  have hcard : Fintype.card (IsLocalRing.ResidueField R) =
+      Nat.card ((𝓞 K) ⧸ P) := by
+    rw [Nat.card_eq_fintype_card]
+    exact (Fintype.card_congr q).symm
+  let er : R →+* ℝ := e.comp (v.valuationSubringAtPrime K).toSubring.subtype
+  have htR : (t = 1/4 ∧ ∃ s : R, s^2 = 3) ∨
+      (t = 3/4 ∧ IsUnit (3:R)) := by
+    rcases ht with ⟨ht,⟨s,hs⟩⟩ | ⟨ht,h3⟩
+    · left
+      refine ⟨ht,algebraMap (𝓞 K) R s,?_⟩
+      rw [← map_pow, hs, map_ofNat]
+    · right
+      refine ⟨ht,?_⟩
+      have hu := IsLocalization.map_units R
+        (⟨(3 : 𝓞 K),h3⟩ : P.primeCompl)
+      simpa only [map_ofNat] using hu
+  obtain ⟨a,b,hab,hs,hv0,hvt⟩ := quarter_dvr_root_construction er t htR
+  rw [hcard] at hv0 hvt
+  exact ⟨a,b,hab,hs,hv0,hvt⟩
+
+end
+end PaperIII.RevisedModularity
