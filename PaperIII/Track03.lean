@@ -1177,6 +1177,7 @@ theorem galois_exponent_of_comparison [CharZero L]
     have hx : η x ^ n = 1 := by rw [← MonoidHom.pow_apply,hn,MonoidHom.one_apply]
     have h : a ^ n = 1 := by
       apply ι.injective
+      change ι (a ^ n) = ι 1
       rw [map_pow,hi,← Units.val_pow_eq_pow_val,hx,Units.val_one,map_one]
     change φ (recip x) ^ n = 1
     apply Units.ext

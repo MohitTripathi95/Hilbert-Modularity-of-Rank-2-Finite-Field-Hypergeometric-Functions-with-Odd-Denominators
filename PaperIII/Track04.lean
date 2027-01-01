@@ -797,6 +797,7 @@ theorem open_twist_kernel (η : IdeleClassGroup R F →* ℂˣ)
   obtain ⟨n,hn,h⟩ := isOfFinOrder_iff_pow_eq_one.mp hf
   letI : NeZero n := ⟨hn.ne'⟩
   let S := (rootsOfUnity n ℂ : Set ℂˣ) \ {1}
+  letI : Finite ↥(rootsOfUnity n ℂ : Set ℂˣ) := inferInstanceAs (Finite (rootsOfUnity n ℂ))
   have hs : S.Finite := (Set.toFinite (rootsOfUnity n ℂ : Set ℂˣ)).sdiff
   have hd : Continuous (detClass (R := R) (F := F)) :=
     QuotientGroup.continuous_mk.comp Matrix.GeneralLinearGroup.continuous_det
