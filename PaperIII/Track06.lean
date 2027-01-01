@@ -4006,3 +4006,63 @@ theorem quarter_auxiliary_radical_local_embedding
   exact ⟨j.toRingHom,hj,hroot,hm,hd⟩
 
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum Polynomial
+open scoped TensorProduct
+
+/- Actual scalar extension of the global quadratic radical field to the
+chosen completion. Since the local minimal polynomial is still quadratic,
+the tensor product is identified with the local radical field, not a split
+algebra. The topology and identification with the upstairs adic completion
+are separate obligations. -/
+set_option maxHeartbeats 6000000 in
+theorem quarter_auxiliary_radical_scalar_extension
+    (N p k : ℕ) [Fact p.Prime] (hnd : ¬ p ∣ N)
+    (hcong : p ≡ 1 [MOD N]) (hn : ¬ IsSquare (3 : ZMod p))
+    (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p^(k+1)*N} ℚ K]
+    (v : HeightOneSpectrum (𝓞 K)) [v.asIdeal.IsMaximal]
+    [v.asIdeal.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal] :
+    let F := v.adicCompletion K
+    ∃ (b : AlgebraicClosure K) (j : AlgebraicClosure K →+* AlgebraicClosure F),
+      b*b = 3 ∧
+      (∀ x : K, j (algebraMap K (AlgebraicClosure K) x) =
+        algebraMap F (AlgebraicClosure F) (algebraMap K F x)) ∧
+      ∃ e : (F ⊗[K] ↥(IntermediateField.adjoin K ({b} : Set (AlgebraicClosure K)))) ≃ₐ[F]
+          ↥(IntermediateField.adjoin F ({j b} : Set (AlgebraicClosure F))),
+        e (1 ⊗ₜ[K] IntermediateField.AdjoinSimple.gen K b) =
+          IntermediateField.AdjoinSimple.gen F (j b) := by
+  classical
+  let F := v.adicCompletion K
+  obtain ⟨b,hb,hm,_,_⟩ :=
+    quarter_auxiliary_global_radical_field N p k hnd hcong hn K v.asIdeal
+  obtain ⟨j,hj,hroot,hmF,_⟩ :=
+    quarter_auxiliary_radical_local_embedding N p k hnd hcong hn K v b hb
+  have hi : IsIntegral K b := IsIntegral.of_finite K b
+  have hiF : IsIntegral F (j b) := IsIntegral.of_finite F (j b)
+  let g := IntermediateField.adjoinRootEquivAdjoin K hi
+  let gF := IntermediateField.adjoinRootEquivAdjoin F hiF
+  let T := F ⊗[K] K
+  let u : T ≃ₐ[F] F := Algebra.TensorProduct.rid K F F
+  let q : T[X] := Polynomial.map
+    (Algebra.TensorProduct.includeRight : K →ₐ[K] T).toRingHom (minpoly K b)
+  have hq : Polynomial.map u.toRingEquiv.toRingHom q = minpoly F (j b) := by
+    rw [hmF, hm]
+    simp [q, hm, map_ofNat]
+  let e1 := Algebra.TensorProduct.congr (AlgEquiv.refl : F ≃ₐ[F] F) g.symm
+  let e2 := AdjoinRoot.tensorAlgEquiv (R := K) (T := F) (minpoly K b) q rfl
+  let e3 := AdjoinRoot.mapAlgEquiv u q (minpoly F (j b))
+    (by rw [hq])
+  let e := ((e1.trans e2).trans e3).trans gF
+  refine ⟨b,j,hb,hj,e,?_⟩
+  have hg : g.symm (IntermediateField.AdjoinSimple.gen K b) =
+      AdjoinRoot.root (minpoly K b) := by
+    apply g.injective
+    simp [g]
+  change gF (e3 (e2 (e1 (1 ⊗ₜ[K] IntermediateField.AdjoinSimple.gen K b)))) = _
+  simp [e1, e2, e3, hg, gF]
+
+end PaperIII.RevisedModularity
