@@ -284,3 +284,40 @@ theorem quarter_terminal_nonsingular_trace_test :
     decide +kernel
 
 end PaperIII.Terminal
+
+
+namespace PaperIII.Terminal
+open WeierstrassCurve
+
+/-- Integral model of the terminal curve at t=a/4.
+The coordinate change x = X/108^2, y = Y/108^3 recovers the
+rational model with a₃ = a/108. -/
+def quarterIntegralModel (a : ℤ) : WeierstrassCurve ℤ :=
+  {a₁ := 108, a₂ := 0, a₃ := a * 108^2, a₄ := 0, a₆ := 0}
+
+/-- Actual admissible change of Weierstrass variables, over characteristic
+zero and over every residue field where 108 is a unit. This supplies the
+model comparison for the good-reduction point calculations, rather than
+assuming that the rational coefficients can be reduced. -/
+theorem quarter_integral_model_change (a : ℤ) {K : Type*} [Field K]
+    (h108 : (108 : K) ≠ 0) :
+    ∃ C : VariableChange K,
+      C • (quarterIntegralModel a).map (Int.castRingHom K) =
+        bcmWeierstrass ((a : K)/108) := by
+  let u : Kˣ := Units.mk0 108 h108
+  refine ⟨{u := u, r := 0, s := 0, t := 0}, ?_⟩
+  rw [WeierstrassCurve.variableChange_def]
+  ext <;> simp [quarterIntegralModel, bcmWeierstrass, u, div_eq_mul_inv] <;>
+    field_simp <;> ring
+
+/-- The integral models at the two quarter points have unit discriminant
+at 5 and 7. This is the actual good-reduction model test; the comparison
+with the characteristic-zero endomorphism field is still separate. -/
+set_option maxRecDepth 4096 in
+theorem quarter_integral_model_good_reduction (a : ℤ)
+    (ha : a = 1 ∨ a = 3) :
+    ((quarterIntegralModel a).map (Int.castRingHom (ZMod 5))).Δ ≠ 0 ∧
+    ((quarterIntegralModel a).map (Int.castRingHom (ZMod 7))).Δ ≠ 0 := by
+  rcases ha with rfl | rfl <;> constructor <;> decide +kernel
+
+end PaperIII.Terminal

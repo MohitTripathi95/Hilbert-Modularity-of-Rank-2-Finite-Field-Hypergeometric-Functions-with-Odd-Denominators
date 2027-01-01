@@ -9,3 +9,5 @@ import PaperIII.Track09
 #print axioms PaperIII.Terminal.quarter_terminal_point_counts
 #print axioms PaperIII.Terminal.quarter_terminal_no_common_squareclass
 #print axioms PaperIII.Terminal.quarter_terminal_nonsingular_trace_test
+#print axioms PaperIII.Terminal.quarter_integral_model_change
+#print axioms PaperIII.Terminal.quarter_integral_model_good_reduction
