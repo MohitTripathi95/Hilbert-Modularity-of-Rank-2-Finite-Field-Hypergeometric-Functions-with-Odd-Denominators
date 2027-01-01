@@ -2176,3 +2176,4 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Track01 dual clean replays, run 53146047163, proof head dca319d9.
 #print axioms PaperIII.Cover66.finite_obstruction_fields_geometric_nontriviality
+#print axioms PaperIII.Cover66.finite_etale_geometric_obstruction_fields

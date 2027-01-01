@@ -523,3 +523,46 @@ theorem finite_etale_geometric_obstruction_fields
 
 end
 end PaperIII.Cover66
+
+namespace PaperIII.Cover66
+noncomputable section
+
+/-- After scalar extension to the fixed field of the geometric subgroup,
+the very same finite etale obstruction family has no rational points.
+In particular a degree-one field factor of the geometric tensor algebra
+would contradict geometric irreducibility by its projection. Identifying
+the actual geometric subgroup and spreading to the parameter curve remain
+separate. -/
+theorem finite_etale_obstruction_no_geometric_points
+    {F E k V : Type*} [Field F] [Field E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E] [Field k]
+    [AddCommGroup V] [Module k V]
+    (ρ : Representation k (E ≃ₐ[F] E) V)
+    (D : Subgroup (E ≃ₐ[F] E))
+    (hgeom : ∀ W : Submodule k V,
+      (∀ g ∈ D, ∀ w ∈ W, ρ g w ∈ W) → W = ⊥ ∨ W = ⊤) :
+    ∃ T : Set (IntermediateField F E), T.Finite ∧
+      (∀ K ∈ T, Module.Finite F K ∧ Algebra.Etale F K ∧
+        1 < Module.finrank F K ∧
+        IntermediateField.fixedField D < K ⊔ IntermediateField.fixedField D ∧
+        ¬ Nonempty
+          (TensorProduct F (IntermediateField.fixedField D) K →ₐ[IntermediateField.fixedField D]
+            IntermediateField.fixedField D)) ∧
+      ∀ H : Subgroup (E ≃ₐ[F] E),
+        (∃ W : Submodule k V, W ≠ ⊥ ∧ W ≠ ⊤ ∧
+          ∀ g ∈ H, ∀ w ∈ W, ρ g w ∈ W) ↔
+        ∃ K ∈ T, Nonempty (K →ₐ[F] IntermediateField.fixedField H) := by
+  classical
+  obtain ⟨T, hfin, hK, he⟩ := finite_etale_geometric_obstruction_fields ρ D hgeom
+  refine ⟨T, hfin, ?_, he⟩
+  intro K hk
+  obtain ⟨hf, het, hd, hg⟩ := hK K hk
+  refine ⟨hf, het, hd, hg, ?_⟩
+  rintro ⟨f⟩
+  let i : K →ₐ[F] IntermediateField.fixedField D :=
+    (f.restrictScalars F).comp Algebra.TensorProduct.includeRight
+  obtain ⟨W, hn, ht, hs⟩ := (he D).mpr ⟨K, hk, ⟨i⟩⟩
+  exact (hgeom W hs).elim hn ht
+
+end
+end PaperIII.Cover66
