@@ -340,7 +340,7 @@ local instance : (bcmWeierstrass ((3 : ℚ)/108)).IsElliptic := by
 curves and exclusion from the thirteen rational singular moduli.
 The completeness of the CM list is the separate classical class-number-one
 theorem, not an assumption or a formalized theorem of this declaration.
-List reference: Bilu, Luca and Pizarro-Madariaga, arXiv:1503.08378, Table 1. -/
+List reference: Bilu, Luca and Masser, arXiv:1503.08378v4, Table 1. -/
 theorem quarter_terminal_j_excludes_rational_CM_list :
     let j₁ := (bcmWeierstrass ((1 : ℚ)/108)).j
     let j₃ := (bcmWeierstrass ((3 : ℚ)/108)).j

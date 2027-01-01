@@ -2170,3 +2170,6 @@ import PaperIII.RevisedArbitraryRankLattices
 -- Dual Track09 strict replay 53132831402 at 30efd28.
 #print axioms PaperIII.Terminal.quarter_integral_model_change
 #print axioms PaperIII.Terminal.quarter_integral_model_good_reduction
+
+-- Track09 dual clean replays, run 53138913850, proof head 65dd611a.
+#print axioms PaperIII.Terminal.quarter_terminal_j_excludes_rational_CM_list
