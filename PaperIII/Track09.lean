@@ -310,10 +310,10 @@ theorem quarter_integral_model_change (a : ℤ) {K : Type*} [Field K]
   ext <;> simp [quarterIntegralModel, bcmWeierstrass, u, div_eq_mul_inv] <;>
     field_simp <;> ring
 
+set_option maxRecDepth 4096 in
 /-- The integral models at the two quarter points have unit discriminant
 at 5 and 7. This is the actual good-reduction model test; the comparison
 with the characteristic-zero endomorphism field is still separate. -/
-set_option maxRecDepth 4096 in
 theorem quarter_integral_model_good_reduction (a : ℤ)
     (ha : a = 1 ∨ a = 3) :
     ((quarterIntegralModel a).map (Int.castRingHom (ZMod 5))).Δ ≠ 0 ∧
