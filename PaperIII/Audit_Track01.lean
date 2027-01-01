@@ -27,3 +27,4 @@ import PaperIII.Track01
 
 #print axioms PaperIII.Cover66.finite_etale_geometric_obstruction_fields
 #print axioms PaperIII.Cover66.finite_etale_obstruction_no_geometric_points
+#print axioms PaperIII.Cover66.finite_etale_geometric_obstruction_components

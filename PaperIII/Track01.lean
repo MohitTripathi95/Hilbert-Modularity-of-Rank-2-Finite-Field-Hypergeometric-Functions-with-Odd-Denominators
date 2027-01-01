@@ -566,3 +566,67 @@ theorem finite_etale_obstruction_no_geometric_points
 
 end
 end PaperIII.Cover66
+
+
+namespace PaperIII.Cover66
+noncomputable section
+universe u
+
+/-- The actual geometric tensor algebras of the finite obstruction family
+decompose into finite separable field factors, each of degree greater than
+one. A degree-one factor would give a rational point by projection,
+contradicting the previously audited geometric irreducibility criterion.
+This is the generic component-degree statement; spreading and specialization
+over the parameter curve still require their own correspondence. -/
+theorem finite_etale_geometric_obstruction_components
+    {F : Type*} {E : Type u} {k V : Type*}
+    [Field F] [Field E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E] [Field k]
+    [AddCommGroup V] [Module k V]
+    (ρ : Representation k (E ≃ₐ[F] E) V)
+    (D : Subgroup (E ≃ₐ[F] E))
+    (hgeom : ∀ W : Submodule k V,
+      (∀ g ∈ D, ∀ w ∈ W, ρ g w ∈ W) → W = ⊥ ∨ W = ⊤) :
+    ∃ T : Set (IntermediateField F E), T.Finite ∧
+      (∀ K ∈ T, Module.Finite F K ∧ Algebra.Etale F K ∧
+        1 < Module.finrank F K ∧
+        (∃ (I : Type u) (_ : Finite I) (Ai : I → Type u) (_ : ∀ i, Field (Ai i))
+          (_ : ∀ i, Algebra (IntermediateField.fixedField D) (Ai i))
+          (_ : TensorProduct F (IntermediateField.fixedField D) K ≃ₐ[IntermediateField.fixedField D]
+            Π i, Ai i),
+          ∀ i, Module.Finite (IntermediateField.fixedField D) (Ai i) ∧
+            Algebra.IsSeparable (IntermediateField.fixedField D) (Ai i) ∧
+            1 < Module.finrank (IntermediateField.fixedField D) (Ai i))) ∧
+      ∀ H : Subgroup (E ≃ₐ[F] E),
+        (∃ W : Submodule k V, W ≠ ⊥ ∧ W ≠ ⊤ ∧
+          ∀ g ∈ H, ∀ w ∈ W, ρ g w ∈ W) ↔
+        ∃ K ∈ T, Nonempty (K →ₐ[F] IntermediateField.fixedField H) := by
+  classical
+  obtain ⟨T,hfin,hK,he⟩ := finite_etale_obstruction_no_geometric_points ρ D hgeom
+  refine ⟨T,hfin,?_,he⟩
+  intro K hk
+  obtain ⟨hf,het,hd,_,hn⟩ := hK K hk
+  refine ⟨hf,het,hd,?_⟩
+  let C := IntermediateField.fixedField D
+  letI : Algebra.Etale F K := het
+  have het' : Algebra.Etale C (TensorProduct F C K) :=
+    Algebra.Etale.baseChange F K C
+  obtain ⟨I,hI,Ai,hAi,hAlg,e,hProps⟩ :=
+    (Algebra.Etale.iff_exists_algEquiv_prod C (TensorProduct F C K)).mp het'
+  letI : ∀ i, Field (Ai i) := hAi
+  letI : ∀ i, Algebra C (Ai i) := hAlg
+  refine ⟨I,hI,Ai,hAi,hAlg,e,?_⟩
+  intro i
+  obtain ⟨hfinite,hsep⟩ := hProps i
+  letI : Module.Finite C (Ai i) := hfinite
+  refine ⟨hfinite,hsep,?_⟩
+  have hp : 0 < Module.finrank C (Ai i) := Module.finrank_pos
+  by_contra! hle
+  have h1 : Module.finrank C (Ai i) = 1 := by omega
+  have hbij := (Algebra.finrank_eq_one_iff_bijective_algebraMap
+    (F := C) (E := Ai i)).mp h1
+  let eqv : C ≃ₐ[C] Ai i := AlgEquiv.ofBijective (Algebra.ofId C (Ai i)) hbij
+  exact hn ⟨eqv.symm.toAlgHom.comp ((Pi.evalAlgHom C Ai i).comp e.toAlgHom)⟩
+
+end
+end PaperIII.Cover66
