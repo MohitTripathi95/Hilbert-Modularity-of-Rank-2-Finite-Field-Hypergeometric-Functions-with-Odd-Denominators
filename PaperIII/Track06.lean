@@ -4113,6 +4113,7 @@ theorem quarter_auxiliary_lower_full_conductor_witness
     exact hnd (dvd_zero p)
   have hnpos : 0 < p^e*N :=
     Nat.mul_pos (pow_pos hp.pos _) (Nat.pos_of_ne_zero hN)
+  letI : NeZero (p^e*N) := ⟨hnpos.ne'⟩
   have hexp : (e-1)+1 = e := Nat.sub_add_cancel (by omega : 1 ≤ e)
   letI : IsCyclotomicExtension {p^((e-1)+1)*N} ℚ K := by
     rw [hexp]
