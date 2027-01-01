@@ -1,0 +1,25 @@
+import PaperIII.Track01
+#print axioms PaperIII.RevisedElementaryDescent.actual_twist_from_restricted_equivalence
+#print axioms PaperIII.TenTracks.trace_pair_mem
+
+#print axioms PaperIII.Revised83.normalizes_of_spanning_eigenpair
+#print axioms PaperIII.Revised83.pair_bound_of_spanning_eigenpair
+#print axioms PaperIII.RevisedElementaryDescent.continuous_character_of_matrix_twist
+
+#print axioms PaperIII.Revised83.pair_bound_of_extension_eigenpair
+
+#print axioms PaperIII.Revised83.fixed_vector_torsion
+#print axioms PaperIII.Revised83.commute_of_common_eigenvector
+#print axioms PaperIII.Revised83.centralizer_affine
+#print axioms PaperIII.Revised83.commuting_conjugate_sign
+#print axioms PaperIII.Revised83.small_of_commuting_conjugates
+
+#print axioms PaperIII.Revised83.no_common_line_of_normal_trace_zero
+
+#print axioms PaperIII.Revised83.centered_commute
+#print axioms PaperIII.Cover66.specialize_over_constants
+#print axioms PaperIII.Cover66.specialize_irreducible
+#print axioms PaperIII.TrackFFiniteCover.finite_galois_cover_restriction
+#print axioms PaperIII.Cover66.invariant_subspace_fixed_field
+#print axioms PaperIII.Cover66.finite_invariant_subspace_obstruction_fields
+#print axioms PaperIII.Cover66.finite_obstruction_field_points

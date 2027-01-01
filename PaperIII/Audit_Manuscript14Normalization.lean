@@ -1,0 +1,8 @@
+import PaperIII.Manuscript14Normalization
+
+#print axioms PaperIII.Manuscript14Normalization.gprvSymmetricTerm
+#print axioms PaperIII.Manuscript14Normalization.gprvSymmetricValue
+#print axioms PaperIII.Manuscript14Normalization.mcCarthySymmetricValue
+#print axioms PaperIII.Manuscript14Normalization.symmetric_term
+#print axioms PaperIII.Manuscript14Normalization.exact_gprv_rank_two
+#print axioms PaperIII.Manuscript14Normalization.exact_mccarthy_gprv

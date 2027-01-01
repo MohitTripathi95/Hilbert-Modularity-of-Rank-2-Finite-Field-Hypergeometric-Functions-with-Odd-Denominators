@@ -1,0 +1,6 @@
+import PaperIII.ManuscriptPropositions66And78
+
+#print axioms PaperIII.ManuscriptPropositions66And78.proposition66
+#print axioms PaperIII.ManuscriptPropositions66And78.primeLocalization
+#print axioms PaperIII.ManuscriptPropositions66And78.integer_div_prime_power_mem
+#print axioms PaperIII.ManuscriptPropositions66And78.proposition78

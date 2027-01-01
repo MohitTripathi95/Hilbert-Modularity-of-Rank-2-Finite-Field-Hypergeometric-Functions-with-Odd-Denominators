@@ -1,0 +1,3 @@
+import PaperIII.ExternalPrimeTracePromotion
+
+#print axioms PaperIII.ExternalPrimeTracePromotion.promote_actual_prime_traces

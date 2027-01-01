@@ -1,0 +1,12 @@
+import PaperIII.ArchiveCohomologyCoefficients
+
+#print axioms AlgebraicGeometry.Scheme.ellAdicSheafScalar
+#print axioms AlgebraicGeometry.Scheme.ellAdicSheafScalar_one
+#print axioms AlgebraicGeometry.Scheme.ellAdicSheafScalar_zero
+#print axioms AlgebraicGeometry.Scheme.ellAdicSheafScalar_add
+#print axioms AlgebraicGeometry.Scheme.ellAdicSheafScalar_mul
+#print axioms AlgebraicGeometry.Scheme.ellAdicCohomologyScalar
+#print axioms AlgebraicGeometry.Scheme.ellAdicCohomologyScalarAction
+#print axioms AlgebraicGeometry.Scheme.ellAdicCohomologyModule
+#print axioms AlgebraicGeometry.Scheme.ellAdicCohomology_smul
+#print axioms AlgebraicGeometry.Scheme.RationalEllAdicCohomology

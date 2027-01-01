@@ -1,0 +1,3 @@
+# Global degree-two integration
+
+Baseline 98f42ecfe80c22bf80f9268b3ab953acafbb2154; Global degree Run 1 (49734445687), jobs 153208024574 and 153208024959, passed both seven-declaration audits (14/14) with 18435 build jobs each. Main 186 passed; Main 187 was in progress at retrieval. Main audit target increases from 1182 to 1189; expanded integrated replay pending. Actual finite flat surjective projection of constant rank two and relative properness are verified. Identification with projective line, structural properness, smoothness, geometric connectedness, ramification, genus, Jacobian and RM remain. No source, toolchain or register change.

@@ -1,0 +1,5 @@
+import PaperIII.ParallelMonodromy
+
+#print axioms PaperIII.ParallelMonodromy.primitive_root_block_reduction
+#print axioms PaperIII.ParallelMonodromy.levelt_residual_trace_obstruction
+#print axioms PaperIII.ParallelMonodromy.integral_levelt_block_obstruction

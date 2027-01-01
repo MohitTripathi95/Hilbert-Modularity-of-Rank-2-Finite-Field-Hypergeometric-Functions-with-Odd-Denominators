@@ -1,0 +1,5 @@
+import PaperIII.Manuscript20And22Comparison
+
+#print axioms PaperIII.Manuscript20And22Comparison.common_valuation_comparison_of_equiv
+#print axioms PaperIII.Manuscript20And22Comparison.reduction_commutes_with_specialization
+#print axioms PaperIII.Manuscript20And22Comparison.specialization_valuation_base_change

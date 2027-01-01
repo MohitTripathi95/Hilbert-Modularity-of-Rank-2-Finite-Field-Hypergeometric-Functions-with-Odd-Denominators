@@ -1,0 +1,8 @@
+import PaperIII.Manuscript29EdgeCertificate
+
+#print axioms PaperIII.Manuscript29EdgeCertificate.cyclotomicEdgeField
+#print axioms PaperIII.Manuscript29EdgeCertificate.edgeGaloisSubgroup
+#print axioms PaperIII.Manuscript29EdgeCertificate.edgeGaloisEquiv
+#print axioms PaperIII.Manuscript29EdgeCertificate.ResidueClosure
+#print axioms PaperIII.Manuscript29EdgeCertificate.SpecializedResidualRep
+#print axioms PaperIII.Manuscript29EdgeCertificate.EdgewiseIrreducible

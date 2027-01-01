@@ -1,0 +1,8 @@
+import PaperIII.EdgeCoefficientTower
+
+#print axioms PaperIII.EdgeCoefficientTower.commonField
+#print axioms PaperIII.EdgeCoefficientTower.sourceEmbedding
+#print axioms PaperIII.EdgeCoefficientTower.targetEmbedding
+#print axioms PaperIII.EdgeCoefficientTower.common_field_finite
+#print axioms PaperIII.EdgeCoefficientTower.common_prime_exists
+#print axioms PaperIII.EdgeCoefficientTower.common_prime_over_source

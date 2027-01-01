@@ -1,0 +1,5 @@
+# Run 22 repair and integration
+
+Main Run 121 passed 128/128; independent replay 148500523193 has 9061 build jobs and 817 distinct strict audits. Six-track Run 22 passed 70/72 jobs. Both Manuscript29EdgeCertificate jobs (148459693047, 148459693061) passed six audits, 8985 build jobs each. Both ActualEulerGeneralDeck jobs (148459693123, 148459693194) passed 27 audits, 8962 build jobs each. No unapproved axioms. Integrate 33 declarations: main target 850 pending fresh replay. Certify definition 29 after source correspondence; register 22/82. General Euler deck action remains on the open scheme, not smooth proper relative cohomology. Do not certify 15,16,19,21,22,32,37,48 on this basis.
+
+PrimitiveRankTrace replay 148459693001 failed at line 20: ext x has already reduced the submodule equality to equality of coerced vectors; remove redundant apply Subtype.ext, leaving the idempotent calculation unchanged. No theorem or hypothesis change. Both new replays required. No new mathematical contradiction identified.

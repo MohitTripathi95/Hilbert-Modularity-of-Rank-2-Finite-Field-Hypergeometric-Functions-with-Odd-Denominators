@@ -1,0 +1,9 @@
+import PaperIII.CoefficientUniverseReduction
+
+#print axioms PaperIII.CoefficientUniverseReduction.liftRing
+#print axioms PaperIII.CoefficientUniverseReduction.downRing
+#print axioms PaperIII.CoefficientUniverseReduction.liftIntegral
+#print axioms PaperIII.CoefficientUniverseReduction.integral_round_trip
+#print axioms PaperIII.CoefficientUniverseReduction.liftedReduction
+#print axioms PaperIII.CoefficientUniverseReduction.reduction_round_trip
+#print axioms PaperIII.CoefficientUniverseReduction.specialization_round_trip

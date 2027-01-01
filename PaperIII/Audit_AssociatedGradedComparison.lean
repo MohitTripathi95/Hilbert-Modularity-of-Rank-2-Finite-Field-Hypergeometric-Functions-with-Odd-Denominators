@@ -1,0 +1,7 @@
+import PaperIII.AssociatedGradedComparison
+
+#print axioms PaperIII.AssociatedGradedComparison.det_add_one
+#print axioms PaperIII.AssociatedGradedComparison.graded_shifted_det
+#print axioms PaperIII.AssociatedGradedComparison.graded_trace
+#print axioms PaperIII.AssociatedGradedComparison.semisimplification_trace
+#print axioms PaperIII.AssociatedGradedComparison.arbitrary_semisimplification_comparison

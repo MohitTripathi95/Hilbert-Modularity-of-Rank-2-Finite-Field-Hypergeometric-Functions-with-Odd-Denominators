@@ -1,0 +1,8 @@
+import PaperIII.ArchiveSheafCohomologyEquivalence
+
+#print axioms CategoryTheory.Abelian.Ext.precompIso
+#print axioms CategoryTheory.Equivalence.sheafCongrConstant
+#print axioms CategoryTheory.Equivalence.sheafCongr_functor_additive
+#print axioms CategoryTheory.Equivalence.sheafCongrCohomology
+#print axioms CategoryTheory.Equivalence.sheafCongrCohomology_apply
+#print axioms CategoryTheory.Equivalence.sheafCongrCohomology_natural

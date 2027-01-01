@@ -1,0 +1,11 @@
+import PaperIII.ActualCyclotomicKernel
+
+#print axioms PaperIII.ActualCyclotomicKernel.commonClosure
+#print axioms PaperIII.ActualCyclotomicKernel.quadraticClosure
+#print axioms PaperIII.ActualCyclotomicKernel.realClosure
+#print axioms PaperIII.ActualCyclotomicKernel.kernelToAbsolute
+#print axioms PaperIII.ActualCyclotomicKernel.realToAbsolute
+#print axioms PaperIII.ActualCyclotomicKernel.quotient_continuous
+#print axioms PaperIII.ActualCyclotomicKernel.quadraticIntegralCharacter
+#print axioms PaperIII.ActualCyclotomicKernel.quadraticIntegralCharacter_sq
+#print axioms PaperIII.ActualCyclotomicKernel.quadraticIntegralCharacter_reduction

@@ -1,0 +1,5 @@
+# Run 115 evidence and integration
+
+Head 8cfc52fe443db1511bdcd62518143d4a10dc6dec: main Run 115 (48253915106) passed 124 jobs; independent replay job 148152329313: 9057 build jobs, 777 audited declarations, no unapproved axioms. Six-track Run 18 (48253915192) passed all 62 jobs. Proposition 14 replay jobs 148130818426 and 148130818606: six audited declarations each. Definition 45 replay jobs 148130818414 and 148130818525: three audited declarations each. All nine use only the permitted axiom whitelist.
+
+Integrate both modules in PaperIII.lean, the explicit audit, and the isolated main CI matrix. New audit target: 786; integrated verification pending. No change to theorem statements or certification register. The original November 1 LaTeX SHA256 ecee68996255484d7fb65b89b7dc3dbc55193e22020e6269f089e03e804f51ee was not recovered in this session. The November 22 source cannot substitute for the pinned manuscript. Register stays 19/82 pending exact correspondence. The actual Euler deck action, primitive rank, smooth proper comparison, geometric trace and field-tower/Hecke lift for 37 remain open. Do not infer their certification from the arithmetic bridges.

@@ -1,0 +1,15 @@
+import PaperIII.LevelFiveProjDiagramComparison
+
+#print axioms PaperIII.LevelFiveProjDiagramComparison.chartIndex
+#print axioms PaperIII.LevelFiveProjDiagramComparison.projSpecAt
+#print axioms PaperIII.LevelFiveProjDiagramComparison.projInc
+#print axioms PaperIII.LevelFiveProjDiagramComparison.affineComparison
+#print axioms PaperIII.LevelFiveProjDiagramComparison.overlapComparison
+#print axioms PaperIII.LevelFiveProjDiagramComparison.projLeg
+#print axioms PaperIII.LevelFiveProjDiagramComparison.chart_leg_comparison
+#print axioms PaperIII.LevelFiveProjDiagramComparison.proj_overlap_gluing
+#print axioms PaperIII.LevelFiveProjDiagramComparison.affineToProj
+#print axioms PaperIII.LevelFiveProjDiagramComparison.base_legs_to_proj
+#print axioms PaperIII.LevelFiveProjDiagramComparison.projCocone
+#print axioms PaperIII.LevelFiveProjDiagramComparison.gluedToProj
+#print axioms PaperIII.LevelFiveProjDiagramComparison.glued_to_proj_chart

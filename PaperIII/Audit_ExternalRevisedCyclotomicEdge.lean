@@ -1,0 +1,4 @@
+import PaperIII.ExternalRevisedCyclotomicEdge
+
+#print axioms PaperIII.ExternalRevisedCyclotomicEdge.cyclotomicRestriction
+#print axioms PaperIII.ExternalRevisedCyclotomicEdge.actual_cyclotomic_edge_from_cofinite_euler

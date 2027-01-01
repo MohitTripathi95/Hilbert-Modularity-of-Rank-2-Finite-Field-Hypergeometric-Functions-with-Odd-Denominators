@@ -1,0 +1,6 @@
+import PaperIII.ActualResidualStalkRepresentation
+
+#print axioms PaperIII.ActualResidualStalkRepresentation.quotientAction_one
+#print axioms PaperIII.ActualResidualStalkRepresentation.quotientAction_mul
+#print axioms PaperIII.ActualResidualStalkRepresentation.quotientRepresentation
+#print axioms PaperIII.ActualResidualStalkRepresentation.equivariantSpecialization

@@ -1,0 +1,7 @@
+# Six-obligation run 1: independent integration and compiler repairs
+
+Checkpoint ddf02dd3137c5de1d9a83d7ae52682d348cbfba4. Run 50272108996: 6/14 jobs succeeded, both replays for ActualSectionFiniteEtaleMonodromy (9), EulerCharacterCohomologyAction (6), EdgePrescribedPrime (2). All 34 individual printed dependency lists inspected, only propext/Classical.choice/Quot.sound. Integrate exactly 17 declarations, main audit target 1320 (previous main 1303 passed). New main audit needs replay. No new full manuscript certificate.
+
+Remaining 31 proof candidates blocked: LevelFiveProjDiagramComparison line 40 overlapComparison hom_inv_id left identity of Spec vs productChartSpec; close by definitional reduction. The dependent LevelFiveGlobalProj and LevelFiveAbsoluteProperness modules are not yet tested beyond the prerequisite. AlgebraicTwistPromotion line 34 attempted topology-dependent scalar_twist_charpoly without topological instances; use the direct algebraic Matrix.charpoly_fin_two, twist_det, twist_trace proof, preserving original assumptions. These are compiler repairs, not established mathematical errors. New runs must confirm.
+
+Actual Hilbert eigenform attachment, lisse adic specialisation, smooth proper Euler Frobenius and Hecke reciprocity remain open; Theorem 40 unconditional still dependency-gated. Original source hash not independently recovered. Register remains 22/82, 13/31. No admissions, unapproved axioms or manuscript changes.

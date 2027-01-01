@@ -1,0 +1,3 @@
+import PaperIII.ExternalRevisedPromotion
+
+#print axioms PaperIII.ExternalRevisedPromotion.promote_finite_twist_separate_bad_sets

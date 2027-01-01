@@ -1,0 +1,6 @@
+import PaperIII.FinalOddness
+#print axioms PaperIII.FinalOddness.matrixRep
+#print axioms PaperIII.FinalOddness.matrixRep_det
+#print axioms PaperIII.FinalOddness.actual_semisimplification_det
+#print axioms PaperIII.FinalOddness.oddness_transfer_residual_determinants
+#print axioms PaperIII.FinalOddness.oddness_along_actual_semisimplifications

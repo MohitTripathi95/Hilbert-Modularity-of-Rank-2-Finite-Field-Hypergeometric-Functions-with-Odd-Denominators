@@ -1,0 +1,3 @@
+# Actual Euler open deck campaign
+
+Construct the actual root-of-unity scaling on the already verified m=1 Euler quotient, descend to the branch-free localization, and use the existing actual scheme cohomology representation and character projector. 22 explicit audit targets, two independent replays, not integrated until verified. This is the open m=1 cover; general m exponent transport, extension to the smooth proper model, smooth proper base change, primitive rank two, geometric Frobenius trace, field tower restriction and Hecke character comparison remain outstanding. No manuscript certification is claimed. Source version gate remains open.

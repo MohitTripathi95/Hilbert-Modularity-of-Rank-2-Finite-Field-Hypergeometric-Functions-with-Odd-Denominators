@@ -1,0 +1,8 @@
+import PaperIII.CyclicSemilinear
+#print axioms PaperIII.CyclicSemilinear.twistedProduct
+#print axioms PaperIII.CyclicSemilinear.twistedProduct_succ
+#print axioms PaperIII.CyclicSemilinear.semilinear_iterate
+#print axioms PaperIII.CyclicSemilinear.scaled_iterate
+#print axioms PaperIII.CyclicSemilinear.normalized_iterate
+#print axioms PaperIII.CyclicSemilinear.frobenius_twistedProduct_norm
+#print axioms PaperIII.CyclicSemilinear.finite_norm_normalization

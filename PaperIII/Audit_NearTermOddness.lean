@@ -1,0 +1,5 @@
+import PaperIII.NearTermOddness
+#print axioms PaperIII.NearTermOddness.SameDetViaGraded
+#print axioms PaperIII.NearTermOddness.graded_preserves_det
+#print axioms PaperIII.NearTermOddness.semisimple_comparison_det
+#print axioms PaperIII.NearTermOddness.oddness_from_graded_comparison

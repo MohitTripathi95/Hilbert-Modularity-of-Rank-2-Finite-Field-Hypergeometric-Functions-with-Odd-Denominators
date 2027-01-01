@@ -1,0 +1,8 @@
+import PaperIII.LevelFiveChartCoordinates
+
+#print axioms PaperIII.LevelFiveChartCoordinates.chartBasis
+#print axioms PaperIII.LevelFiveChartCoordinates.chartBasis_zero
+#print axioms PaperIII.LevelFiveChartCoordinates.chartBasis_one
+#print axioms PaperIII.LevelFiveChartCoordinates.chartCoordinates
+#print axioms PaperIII.LevelFiveChartCoordinates.chart_coordinates_reconstruct
+#print axioms PaperIII.LevelFiveChartCoordinates.chart_image_coordinates

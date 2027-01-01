@@ -1,0 +1,6 @@
+import PaperIII.PriorityOddness
+#print axioms PaperIII.PriorityOddness.determinant_involution
+#print axioms PaperIII.PriorityOddness.involution_scalar_character
+#print axioms PaperIII.PriorityOddness.oddness_transfer_integral
+#print axioms PaperIII.PriorityOddness.upper_triangular_semisimplification_det
+#print axioms PaperIII.PriorityOddness.determinant_conjugate_eq

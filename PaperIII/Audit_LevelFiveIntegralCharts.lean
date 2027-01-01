@@ -1,0 +1,9 @@
+import PaperIII.LevelFiveIntegralCharts
+
+#print axioms PaperIII.LevelFiveIntegralCharts.simple_root_ideal_prime
+#print axioms PaperIII.LevelFiveIntegralCharts.simple_root_not_square_dvd
+#print axioms PaperIII.LevelFiveIntegralCharts.quadratic_eisenstein_at_simple_root
+#print axioms PaperIII.LevelFiveIntegralCharts.chart_domain_of_simple_root
+#print axioms PaperIII.LevelFiveIntegralCharts.sextic_chart_domain
+#print axioms PaperIII.LevelFiveIntegralCharts.infinity_chart_domain
+#print axioms PaperIII.LevelFiveIntegralCharts.both_chart_domains

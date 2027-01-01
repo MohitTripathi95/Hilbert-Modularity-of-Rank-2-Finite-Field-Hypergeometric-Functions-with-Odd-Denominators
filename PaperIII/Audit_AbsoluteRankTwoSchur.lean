@@ -1,0 +1,11 @@
+import PaperIII.AbsoluteRankTwoSchur
+
+#print axioms PaperIII.AbsoluteRankTwoSchur.NoEigenline
+#print axioms PaperIII.AbsoluteRankTwoSchur.irreducible_no_eigenline
+#print axioms PaperIII.AbsoluteRankTwoSchur.no_eigenline_irreducible
+#print axioms PaperIII.AbsoluteRankTwoSchur.map_mulVec
+#print axioms PaperIII.AbsoluteRankTwoSchur.map_no_eigenline_descends
+#print axioms PaperIII.AbsoluteRankTwoSchur.frobenius_no_eigenline
+#print axioms PaperIII.AbsoluteRankTwoSchur.AbsolutelyIrreducible
+#print axioms PaperIII.AbsoluteRankTwoSchur.base_irreducible
+#print axioms PaperIII.AbsoluteRankTwoSchur.scalar_commutant

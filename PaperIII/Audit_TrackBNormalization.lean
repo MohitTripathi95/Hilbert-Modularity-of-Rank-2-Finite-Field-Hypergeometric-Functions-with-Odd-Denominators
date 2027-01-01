@@ -1,0 +1,5 @@
+import PaperIII.TrackBNormalization
+
+#print axioms PaperIII.TrackBNormalization.symmetric_character_normalization
+#print axioms PaperIII.TrackBNormalization.three_normalized_sums_agree
+#print axioms PaperIII.TrackBNormalization.fifth_root_trace_quadratic

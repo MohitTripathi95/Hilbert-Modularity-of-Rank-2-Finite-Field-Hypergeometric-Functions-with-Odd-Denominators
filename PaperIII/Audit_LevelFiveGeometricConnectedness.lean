@@ -1,0 +1,9 @@
+import PaperIII.LevelFiveGeometricConnectedness
+
+#print axioms PaperIII.LevelFiveGeometricConnectedness.dense_open_flat_pullback
+#print axioms PaperIII.LevelFiveGeometricConnectedness.affine_structure_identity
+#print axioms PaperIII.LevelFiveGeometricConnectedness.extended_chart_irreducible
+#print axioms PaperIII.LevelFiveGeometricConnectedness.extended_curve_irreducible
+#print axioms PaperIII.LevelFiveGeometricConnectedness.geometrically_irreducible_curve
+#print axioms PaperIII.LevelFiveGeometricConnectedness.geometrically_connected_curve
+#print axioms PaperIII.LevelFiveGeometricConnectedness.smooth_proper_geometrically_connected

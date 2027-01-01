@@ -1,0 +1,9 @@
+import PaperIII.SectionTowerMonodromy
+
+#print axioms PaperIII.SectionTowerMonodromy.tower_action_one
+#print axioms PaperIII.SectionTowerMonodromy.tower_action_mul
+#print axioms PaperIII.SectionTowerMonodromy.pullback_action_one
+#print axioms PaperIII.SectionTowerMonodromy.pullback_action_mul
+#print axioms PaperIII.SectionTowerMonodromy.towerMonodromy
+#print axioms PaperIII.SectionTowerMonodromy.pullbackMonodromy
+#print axioms PaperIII.SectionTowerMonodromy.tower_monodromy_equivariant

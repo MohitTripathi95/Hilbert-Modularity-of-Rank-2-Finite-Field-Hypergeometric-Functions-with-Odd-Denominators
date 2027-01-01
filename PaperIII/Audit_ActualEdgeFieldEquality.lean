@@ -1,0 +1,6 @@
+import PaperIII.ActualEdgeFieldEquality
+
+#print axioms PaperIII.ActualEdgeFieldEquality.edgeField_le
+#print axioms PaperIII.ActualEdgeFieldEquality.zeta_not_real
+#print axioms PaperIII.ActualEdgeFieldEquality.actual_edge_field_eq
+#print axioms PaperIII.ActualEdgeFieldEquality.edge_subgroup_is_quadratic_kernel

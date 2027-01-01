@@ -1,0 +1,6 @@
+import PaperIII.Manuscript20FinalComparison
+
+#print axioms PaperIII.Manuscript20FinalComparison.latticeCoordinates
+#print axioms PaperIII.Manuscript20FinalComparison.arbitrary_lattices_charpoly
+#print axioms PaperIII.Manuscript20FinalComparison.comparison_of_integral_charpoly
+#print axioms PaperIII.Manuscript20FinalComparison.every_coefficient_enlargement

@@ -1,0 +1,7 @@
+import PaperIII.AlgebraicTracePromotion
+
+#print axioms PaperIII.AlgebraicTracePromotion.placeCharacter
+#print axioms PaperIII.AlgebraicTracePromotion.placeCharacter_value
+#print axioms PaperIII.AlgebraicTracePromotion.continuous_placeCharacter
+#print axioms PaperIII.AlgebraicTracePromotion.MatchesAt
+#print axioms PaperIII.AlgebraicTracePromotion.promote_traces

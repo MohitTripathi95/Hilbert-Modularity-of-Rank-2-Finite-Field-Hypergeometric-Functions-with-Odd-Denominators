@@ -1,0 +1,3 @@
+# Run 48 repair
+
+Main Run 152 passed. Six-track Run 48 passed 112/114; both LevelFiveEulerFunctionField replays failed because scoped options were inserted after docstrings and generic map rewrites timed out even at 2000000 heartbeats. Correct option placement, explicitly type the AdjoinRoot quotient map, and use Polynomial.eval₂_sub/eval₂_X_pow/eval₂_C directly. Reuse Run 10 passed 10/14; remaining CompletionDegreeBound parser issue in singleton set notation is locally patched after source hash verification. Chebotarev Run 38 reached Density.lean; repair finite norm fibre preimage and explicit finite-subset type. No changes to mathematical hypotheses or register. All new repairs require strict replay.

@@ -1,0 +1,16 @@
+import PaperIII.ActualEllipticCertificates
+
+#print axioms PaperIII.ActualEllipticCertificates.levelThree
+#print axioms PaperIII.ActualEllipticCertificates.levelThree_discriminant
+#print axioms PaperIII.ActualEllipticCertificates.levelThree_elliptic
+#print axioms PaperIII.ActualEllipticCertificates.levelThree_origin_nonsingular
+#print axioms PaperIII.ActualEllipticCertificates.origin
+#print axioms PaperIII.ActualEllipticCertificates.origin_double
+#print axioms PaperIII.ActualEllipticCertificates.origin_order_three
+#print axioms PaperIII.ActualEllipticCertificates.curve181
+#print axioms PaperIII.ActualEllipticCertificates.curve181_discriminant_nonzero
+#print axioms PaperIII.ActualEllipticCertificates.affinePointEquiv
+#print axioms PaperIII.ActualEllipticCertificates.actualPointEquiv
+#print axioms PaperIII.ActualEllipticCertificates.affine181_card
+#print axioms PaperIII.ActualEllipticCertificates.actual_count181
+#print axioms PaperIII.ActualEllipticCertificates.actual_trace181

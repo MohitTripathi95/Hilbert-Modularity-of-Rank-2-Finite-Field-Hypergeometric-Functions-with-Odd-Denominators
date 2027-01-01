@@ -1,0 +1,8 @@
+import PaperIII.LevelFiveCurveConnectedness
+
+#print axioms PaperIII.LevelFiveCurveConnectedness.chart_horizontal_ne_zero
+#print axioms PaperIII.LevelFiveCurveConnectedness.affine_overlap_domain
+#print axioms PaperIII.LevelFiveCurveConnectedness.chart_at_irreducible
+#print axioms PaperIII.LevelFiveCurveConnectedness.overlap_image_dense
+#print axioms PaperIII.LevelFiveCurveConnectedness.glued_curve_irreducible
+#print axioms PaperIII.LevelFiveCurveConnectedness.glued_curve_connected

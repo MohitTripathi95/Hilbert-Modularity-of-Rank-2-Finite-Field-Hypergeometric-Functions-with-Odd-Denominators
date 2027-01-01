@@ -1,0 +1,5 @@
+import PaperIII.ExternalQuadraticPrimeValues
+
+#print axioms PaperIII.ExternalQuadraticPrimeValues.finite_character_prime_value
+#print axioms PaperIII.ExternalQuadraticPrimeValues.quadratic_prime_sign
+#print axioms PaperIII.ExternalQuadraticPrimeValues.quadratic_character_prime_realization

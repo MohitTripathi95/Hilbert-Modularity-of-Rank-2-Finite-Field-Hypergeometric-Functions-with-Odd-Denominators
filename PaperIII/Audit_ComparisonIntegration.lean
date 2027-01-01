@@ -1,0 +1,6 @@
+import PaperIII.ComparisonIntegration
+#print axioms PaperIII.ComparisonIntegration.matrix_character
+#print axioms PaperIII.ComparisonIntegration.rank_two_matrix_charpoly_iso
+#print axioms PaperIII.ComparisonIntegration.residual_semisimple_frobenius_iso
+#print axioms PaperIII.ComparisonIntegration.integral_semisimple_reduction_iso
+#print axioms PaperIII.ComparisonIntegration.promote_rank_two_from_full_trace

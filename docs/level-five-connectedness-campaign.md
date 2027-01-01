@@ -1,0 +1,3 @@
+# Connectedness continuation
+
+Parent f125c1725f2d1ace000be554655129e8f0affb96. Structural 15/15 integrated, new main target 1204. Submit six candidates proving nonzero horizontal coordinate, integral overlap, irreducible charts, dense overlap in each chart, irreducibility and connectedness of the actual glued scheme. Their proof depends on the repaired integral-chart module. Separate two independent strict replays. No assertion yet of geometric connectedness of the scheme base change: identify scalar extensions with the same chart construction and transport the result. Projective-line comparison, structural properness, ramification indices, genus, actual Jacobian and RM remain open. No manuscript certificate. No axioms added.

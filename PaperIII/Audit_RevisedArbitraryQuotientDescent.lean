@@ -1,0 +1,5 @@
+import PaperIII.RevisedArbitraryQuotientDescent
+
+#print axioms PaperIII.RevisedElementaryDescent.elementary_abelian_sign_character_arbitrary
+#print axioms PaperIII.RevisedElementaryDescent.actual_hom_quotient_eigenintertwiner_arbitrary
+#print axioms PaperIII.RevisedElementaryDescent.actual_hom_quotient_twist_equiv_arbitrary

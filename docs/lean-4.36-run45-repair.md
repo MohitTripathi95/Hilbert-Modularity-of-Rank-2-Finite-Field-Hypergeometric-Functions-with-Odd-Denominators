@@ -1,0 +1,3 @@
+# Run 45 compatibility repair
+
+Six-track 48876097862: 72/114 passed; main 48876097980: 124 successful component jobs, 21 failed, 2 skipped. Repair layout of Aut.of constructors in four modules, rename strong induction branch in FinalFields. Paper II reuse 48876505896: 6/14 passed; stage source-verified local API patches for polynomial degree, p-adic membership and valuation map, recording original/patched hashes and exact edits. No upstream repository writes. CuspValuedCompletion multiplicity normalization and external Chebotarev Euler product/contDiff failures still require repair. All candidates require clean compilation and strict replay. No manuscript certification change.

@@ -1,0 +1,9 @@
+import PaperIII.FrobeniusIntertwinerDescent
+
+#print axioms PaperIII.FrobeniusIntertwinerDescent.frobeniusTwist
+#print axioms PaperIII.FrobeniusIntertwinerDescent.trace_field_intertwiner
+#print axioms PaperIII.FrobeniusIntertwinerDescent.coordinateFrobenius
+#print axioms PaperIII.FrobeniusIntertwinerDescent.coordinate_frobenius_commutes
+#print axioms PaperIII.FrobeniusIntertwinerDescent.semilinearIntertwiner
+#print axioms PaperIII.FrobeniusIntertwinerDescent.semilinear_intertwiner_properties
+#print axioms PaperIII.FrobeniusIntertwinerDescent.normalized_model

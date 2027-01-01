@@ -1,0 +1,7 @@
+import PaperIII.ArchiveExceptionalPrimes
+
+#print axioms PaperIII.ArchiveExceptionalPrimes.coefficientExceptional
+#print axioms PaperIII.ArchiveExceptionalPrimes.coefficient_exceptional_finite
+#print axioms PaperIII.ArchiveExceptionalPrimes.comparisonBad
+#print axioms PaperIII.ArchiveExceptionalPrimes.comparison_bad_finite
+#print axioms PaperIII.ArchiveExceptionalPrimes.good_of_not_mem_comparison

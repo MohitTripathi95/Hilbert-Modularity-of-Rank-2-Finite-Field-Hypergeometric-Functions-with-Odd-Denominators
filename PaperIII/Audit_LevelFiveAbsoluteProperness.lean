@@ -1,0 +1,6 @@
+import PaperIII.LevelFiveAbsoluteProperness
+
+#print axioms PaperIII.LevelFiveAbsoluteProperness.affine_to_proj_structure
+#print axioms PaperIII.LevelFiveAbsoluteProperness.glued_to_proj_structure
+#print axioms PaperIII.LevelFiveAbsoluteProperness.actual_base_proper
+#print axioms PaperIII.LevelFiveAbsoluteProperness.actual_curve_proper

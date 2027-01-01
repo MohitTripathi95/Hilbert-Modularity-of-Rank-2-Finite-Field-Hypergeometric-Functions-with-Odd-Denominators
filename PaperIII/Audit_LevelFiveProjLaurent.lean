@@ -1,0 +1,10 @@
+import PaperIII.LevelFiveProjLaurent
+
+#print axioms PaperIII.LevelFiveProjLaurent.chart_symm_X
+#print axioms PaperIII.LevelFiveProjLaurent.chart_powers
+#print axioms PaperIII.LevelFiveProjLaurent.overlapRingEquiv
+#print axioms PaperIII.LevelFiveProjLaurent.overlap_equiv_polynomial
+#print axioms PaperIII.LevelFiveProjLaurent.overlap_equiv_coord
+#print axioms PaperIII.LevelFiveProjLaurent.overlap_equiv_inv
+#print axioms PaperIII.LevelFiveProjLaurent.overlap_first_ring
+#print axioms PaperIII.LevelFiveProjLaurent.overlap_second_ring

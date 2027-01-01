@@ -1,0 +1,8 @@
+import PaperIII.ArchivePrimitiveProjectors
+
+#print axioms PaperIII.ArchivePrimitiveProjectors.characterProjector
+#print axioms PaperIII.ArchivePrimitiveProjectors.projector_eigen
+#print axioms PaperIII.ArchivePrimitiveProjectors.projector_eq_self
+#print axioms PaperIII.ArchivePrimitiveProjectors.projector_idempotent
+#print axioms PaperIII.ArchivePrimitiveProjectors.projector_range_iff
+#print axioms PaperIII.ArchivePrimitiveProjectors.projector_comm

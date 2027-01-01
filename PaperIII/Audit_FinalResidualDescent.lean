@@ -1,0 +1,6 @@
+import PaperIII.FinalResidualDescent
+#print axioms PaperIII.FinalResidualDescent.cyclotomic_prime_adjoin
+#print axioms PaperIII.FinalResidualDescent.residual_quotient_descent
+#print axioms PaperIII.FinalResidualDescent.residual_descent_from_semisimplified_restrictions
+#print axioms PaperIII.FinalResidualDescent.residual_galois_semisimplified
+#print axioms PaperIII.FinalResidualDescent.oddness_after_descent

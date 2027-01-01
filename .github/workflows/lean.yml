@@ -1,0 +1,626 @@
+name: Lean verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  proof-components:
+    if: github.event_name != 'push'
+    name: "Proof component / ${{ matrix.component }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - component: A-orthogonality
+            module: FullOrthogonality
+          - component: B-normalization
+            module: UniformGPRV
+          - component: C-cyclotomic
+            module: CyclotomicCharacters
+          - component: D-residual
+            module: FrobeniusComparison
+          - component: AB-integration
+            module: NormalizationIntegration
+          - component: C-power-residue
+            module: PowerResidueConstruction
+          - component: LemmaDuality
+            module: LemmaDuality
+          - component: LemmaMonodromy
+            module: LemmaMonodromy
+          - component: LemmaParameters
+            module: LemmaParameters
+          - component: LemmaOddness
+            module: LemmaOddness
+          - component: LemmaTwists
+            module: LemmaTwists
+          - component: lemma-11-PriorityDuality
+            module: PriorityDuality
+          - component: lemma-15-PriorityAdmissible
+            module: PriorityAdmissible
+          - component: lemma-38-PriorityOddness
+            module: PriorityOddness
+          - component: lemma-67-PriorityUnipotent
+            module: PriorityUnipotent
+          - component: lemma-71-PriorityBetti
+            module: PriorityBetti
+          - component: target-67-NearTermUnipotent
+            module: NearTermUnipotent
+          - component: target-71-NearTermBetti
+            module: NearTermBetti
+          - component: target-42-NearTermBCM
+            module: NearTermBCM
+          - component: target-11-NearTermDuality
+            module: NearTermDuality
+          - component: target-35-34-NearTermFields
+            module: NearTermFields
+          - component: target-33-34-NearTermSchur
+            module: NearTermSchur
+          - component: target-33-34-NearTermDescent
+            module: NearTermDescent
+          - component: target-59-NearTermLargeImage
+            module: NearTermLargeImage
+          - component: target-38-NearTermOddness
+            module: NearTermOddness
+          - component: manuscript-42
+            module: Manuscript42
+          - component: manuscript-67
+            module: Manuscript67
+          - component: manuscript-71
+            module: Manuscript71
+          - component: manuscript-59
+            module: Manuscript59
+          - component: round2-Manuscript11
+            module: Manuscript11
+          - component: round2-Manuscript33
+            module: Manuscript33
+          - component: round2-ManuscriptFields
+            module: ManuscriptFields
+          - component: round2-Manuscript35
+            module: Manuscript35
+          - component: round2-Manuscript34
+            module: Manuscript34
+          - component: round2-Manuscript38
+            module: Manuscript38
+          - component: final-lemma-11
+            module: FinalDuality
+          - component: final-lemma-33
+            module: FinalDescent
+          - component: final-lemma-35
+            module: FinalFields
+          - component: final-lemma-33-coefficient-descent
+            module: CoefficientDescent
+          - component: final-RankTwoSemisimplification
+            module: RankTwoSemisimplification
+          - component: final-FinalOddness
+            module: FinalOddness
+          - component: final-FinalResidualDescent
+            module: FinalResidualDescent
+          - component: campaign-SharedBrauerNesbitt
+            module: SharedBrauerNesbitt
+          - component: campaign-IntegralLatticeComparison
+            module: IntegralLatticeComparison
+          - component: campaign-ResidualTraceCampaign
+            module: ResidualTraceCampaign
+          - component: campaign-CompatiblePromotion
+            module: CompatiblePromotion
+          - component: campaign-FiniteTraceDescent
+            module: FiniteTraceDescent
+          - component: campaign-EdgeBookkeeping
+            module: EdgeBookkeeping
+          - component: campaign-RankTwoBrauerNesbitt
+            module: RankTwoBrauerNesbitt
+          - component: campaign-SemilinearFixedBasis
+            module: SemilinearFixedBasis
+          - component: campaign-CyclicSemilinear
+            module: CyclicSemilinear
+          - component: campaign-ComparisonIntegration
+            module: ComparisonIntegration
+          - component: campaign-EulerEdgeTraceIntegration
+            module: EulerEdgeTraceIntegration
+          - component: additional-TrackAMonodromy
+            module: TrackAMonodromy
+          - component: additional-TrackBNormalization
+            module: TrackBNormalization
+          - component: additional-TrackCTwists
+            module: TrackCTwists
+          - component: additional-TrackDRankOne
+            module: TrackDRankOne
+          - component: additional-TrackEProjectors
+            module: TrackEProjectors
+          - component: additional-TrackFFiniteCover
+            module: TrackFFiniteCover
+          - component: additional-TrackGBaseChange
+            module: TrackGBaseChange
+          - component: additional-TrackHLabelledBetti
+            module: TrackHLabelledBetti
+          - component: completion-CyclicActionDescent
+            module: CyclicActionDescent
+          - component: completion-AssociatedGradedComparison
+            module: AssociatedGradedComparison
+          - component: completion-DenseFrobeniusPromotion
+            module: DenseFrobeniusPromotion
+          - component: completion-LabelledProjectorComparison
+            module: LabelledProjectorComparison
+          - component: completion-ActualAdmissibleNormalization
+            module: ActualAdmissibleNormalization
+          - component: completion-EdgeDescentAssembly
+            module: EdgeDescentAssembly
+          - component: integration-FrobeniusIntertwinerDescent
+            module: FrobeniusIntertwinerDescent
+          - component: integration-StableLatticeAssembly
+            module: StableLatticeAssembly
+          - component: integration-LabelledBettiInvolution
+            module: LabelledBettiInvolution
+          - component: integration-ActualCyclotomicLabels
+            module: ActualCyclotomicLabels
+          - component: integration-ArithmeticContinuityAndTwists
+            module: ArithmeticContinuityAndTwists
+          - component: integration-EulerQuadraticEdge
+            module: EulerQuadraticEdge
+          - component: descent-AbsoluteRankTwoSchur
+            module: AbsoluteRankTwoSchur
+          - component: descent-FiniteFieldDescentAssembly
+            module: FiniteFieldDescentAssembly
+          - component: terminal-LevelFiveDescent
+            module: LevelFiveDescent
+          - component: terminal-ActualLevelFiveResidue
+            module: ActualLevelFiveResidue
+          - component: geometric-GPRVInversionChart
+            module: GPRVInversionChart
+          - component: arithmetic-AbsoluteGaloisQuotients
+            module: AbsoluteGaloisQuotients
+          - component: arithmetic-ArithmeticFrobeniusRestriction
+            module: ArithmeticFrobeniusRestriction
+          - component: arithmetic-AbsoluteFrobeniusCompactness
+            module: AbsoluteFrobeniusCompactness
+          - component: geometric-GPRVNormalizationExtension
+            module: GPRVNormalizationExtension
+          - component: parallel-ParallelArithmetic
+            module: ParallelArithmetic
+          - component: parallel-ParallelIntegral
+            module: ParallelIntegral
+          - component: parallel-ParallelMonodromy
+            module: ParallelMonodromy
+          - component: parallel-ParallelElementary
+            module: ParallelElementary
+          - component: parallel-ParallelPointCounts
+            module: ParallelPointCounts
+          - component: parallel-ParallelGeometry
+            module: ParallelGeometry
+          - component: parallel-ParallelInduction
+            module: ParallelInduction
+          - component: parallel-ParallelFiniteGroup
+            module: ParallelFiniteGroup
+          - component: manuscript-propositions-66-78
+            module: ManuscriptPropositions66And78
+          - component: archive-admissibility
+            module: ArchiveAdmissible
+          - component: archive-rigidity
+            module: ArchiveRigidity
+          - component: integrated-ActualIntegralLevelt
+            module: ActualIntegralLevelt
+          - component: integrated-ActualLevelFiveField
+            module: ActualLevelFiveField
+          - component: integrated-ActualEllipticCertificates
+            module: ActualEllipticCertificates
+          - component: integrated-Manuscript15IntegralTriple
+            module: Manuscript15IntegralTriple
+          - component: integrated-ArchiveCoefficientLattices
+            module: ArchiveCoefficientLattices
+          - component: integrated-ArchiveExceptionalPrimes
+            module: ArchiveExceptionalPrimes
+          - component: integrated-ArchiveEulerScheme
+            module: ArchiveEulerScheme
+          - component: integrated-ArchivePrimitiveProjectors
+            module: ArchivePrimitiveProjectors
+          - component: integrated-ArchiveProEtale
+            module: ArchiveProEtale
+          - component: integrated-ArchiveCohomologyCoefficients
+            module: ArchiveCohomologyCoefficients
+          - component: integrated-ArchiveEulerCohomology
+            module: ArchiveEulerCohomology
+          - component: integrated-Manuscript79PrimeReduction
+            module: Manuscript79PrimeReduction
+          - component: integrated-Manuscript20And22Comparison
+            module: Manuscript20And22Comparison
+          - component: integrated-ActualLevelFiveGeneration
+            module: ActualLevelFiveGeneration
+          - component: integrated-Manuscript20LatticeCompletion
+            module: Manuscript20LatticeCompletion
+          - component: integrated-ArchiveSheafCohomologyEquivalence
+            module: ArchiveSheafCohomologyEquivalence
+          - component: integrated-ArchiveSchemeCohomologyIso
+            module: ArchiveSchemeCohomologyIso
+          - component: integrated-Manuscript16Parameters
+            module: Manuscript16Parameters
+          - component: integrated-Manuscript20FinalComparison
+            module: Manuscript20FinalComparison
+          - component: integrated-Manuscript16And21Geometry
+            module: Manuscript16And21Geometry
+          - component: integrated-Manuscript15LocalRigidity
+            module: Manuscript15LocalRigidity
+          - component: integrated-Manuscript37CommonPrime
+            module: Manuscript37CommonPrime
+          - component: integrated-Manuscript37EdgeIntegration
+            module: Manuscript37EdgeIntegration
+          - component: integrated-ArchiveGeometricBaseChangeAction
+            module: ArchiveGeometricBaseChangeAction
+          - component: integrated-ArchiveConstantSheafTransport
+            module: ArchiveConstantSheafTransport
+          - component: integrated-ArchiveCohomologyCoherence
+            module: ArchiveCohomologyCoherence
+          - component: integrated-ArchiveCohomologyTransportComparison
+            module: ArchiveCohomologyTransportComparison
+          - component: integrated-ArchiveSchemeCohomologyFunctoriality
+            module: ArchiveSchemeCohomologyFunctoriality
+          - component: integrated-ArchiveCohomologyGaloisAction
+            module: ArchiveCohomologyGaloisAction
+          - component: integrated-Manuscript14Normalization
+            module: Manuscript14Normalization
+          - component: integrated-Manuscript45SerreType
+            module: Manuscript45SerreType
+          - component: integrated-ActualQuadraticRestriction
+            module: ActualQuadraticRestriction
+          - component: integrated-ActualEulerOpenDeck
+            module: ActualEulerOpenDeck
+          - component: integrated-Manuscript29EdgeCertificate
+            module: Manuscript29EdgeCertificate
+          - component: integrated-ActualEulerGeneralDeck
+            module: ActualEulerGeneralDeck
+          - component: integrated-PrimitiveRankTrace
+            module: PrimitiveRankTrace
+          - component: integrated-EulerRelativeEtale
+            module: EulerRelativeEtale
+          - component: integrated-ActualCyclotomicKernel
+            module: ActualCyclotomicKernel
+          - component: integrated-PrimitiveRankFourBranch
+            module: PrimitiveRankFourBranch
+          - component: integrated-TameBranchParameter
+            module: TameBranchParameter
+          - component: integrated-PairwisePromotionFromIso
+            module: PairwisePromotionFromIso
+          - component: integrated-ActualEdgeFieldEquality
+            module: ActualEdgeFieldEquality
+          - component: integrated-TameUnitChart
+            module: TameUnitChart
+          - component: integrated-EulerFourBranchUnits
+            module: EulerFourBranchUnits
+          - component: integrated-EulerTraceRealField
+            module: EulerTraceRealField
+          - component: integrated-CoefficientUniverseReduction
+            module: CoefficientUniverseReduction
+          - component: integrated-LevelFiveTraceGeneratedField
+            module: LevelFiveTraceGeneratedField
+          - component: integrated-EtaleStalkReduction
+            module: EtaleStalkReduction
+          - component: integrated-SectionStalkAction
+            module: SectionStalkAction
+          - component: integrated-LevelFiveQuotientCoordinates
+            module: LevelFiveQuotientCoordinates
+          - component: integrated-LevelFiveRealOperator
+            module: LevelFiveRealOperator
+          - component: integrated-LevelFiveInvariantField
+            module: LevelFiveInvariantField
+          - component: integrated-LevelFiveEulerFunctionField
+            module: LevelFiveEulerFunctionField
+          - component: integrated-EulerPrimitiveFrobenius
+            module: EulerPrimitiveFrobenius
+          - component: integrated-EulerWeightedTrace
+            module: EulerWeightedTrace
+          - component: integrated-LevelFiveActualFixedField
+            module: LevelFiveActualFixedField
+          - component: integrated-EdgeCoefficientTower
+            module: EdgeCoefficientTower
+          - component: integrated-LatticeEnlargementAssembly
+            module: LatticeEnlargementAssembly
+          - component: integrated-SectionQuotientEquivariance
+            module: SectionQuotientEquivariance
+          - component: integrated-EulerFrobeniusFibres
+            module: EulerFrobeniusFibres
+          - component: integrated-EdgeActualCommonPrime
+            module: EdgeActualCommonPrime
+          - component: integrated-LevelFiveSexticGeometry
+            module: LevelFiveSexticGeometry
+          - component: integrated-ActualResidualStalkRepresentation
+            module: ActualResidualStalkRepresentation
+          - component: integrated-LevelFiveChartOverlap
+            module: LevelFiveChartOverlap
+          - component: integrated-LevelFiveGluedCurve
+            module: LevelFiveGluedCurve
+          - component: integrated-EulerTwistedFibreCount
+            module: EulerTwistedFibreCount
+          - component: integrated-LevelFiveProjectiveBase
+            module: LevelFiveProjectiveBase
+          - component: integrated-LevelFiveBranchGeometry
+            module: LevelFiveBranchGeometry
+          - component: integrated-LevelFiveChartRankTwo
+            module: LevelFiveChartRankTwo
+          - component: integrated-LevelFiveCartesianProjection
+            module: LevelFiveCartesianProjection
+          - component: integrated-LevelFiveGlobalDegree
+            module: LevelFiveGlobalDegree
+          - component: integrated-LevelFiveStructuralMap
+            module: LevelFiveStructuralMap
+          - component: integrated-LevelFiveSmoothCharts
+            module: LevelFiveSmoothCharts
+          - component: integrated-LevelFiveIntegralCharts
+            module: LevelFiveIntegralCharts
+          - component: integrated-LevelFiveCurveSmoothness
+            module: LevelFiveCurveSmoothness
+          - component: integrated-LevelFiveCurveConnectedness
+            module: LevelFiveCurveConnectedness
+          - component: integrated-ResidualStalkNaturality
+            module: ResidualStalkNaturality
+          - component: integrated-LevelFiveProjStandardCharts
+            module: LevelFiveProjStandardCharts
+          - component: integrated-LevelFiveChartScalarExtension
+            module: LevelFiveChartScalarExtension
+          - component: integrated-LevelFiveAffineSchemeBaseChange
+            module: LevelFiveAffineSchemeBaseChange
+          - component: integrated-LevelFiveProjDehomogenization
+            module: LevelFiveProjDehomogenization
+          - component: integrated-LevelFiveProjInverse
+            module: LevelFiveProjInverse
+          - component: integrated-LevelFiveProjOverlap
+            module: LevelFiveProjOverlap
+          - component: integrated-LevelFiveProjLaurent
+            module: LevelFiveProjLaurent
+          - component: integrated-LevelFiveProjChartComparison
+            module: LevelFiveProjChartComparison
+          - component: integrated-ActualSectionFiniteEtaleMonodromy
+            module: ActualSectionFiniteEtaleMonodromy
+          - component: integrated-EulerCharacterCohomologyAction
+            module: EulerCharacterCohomologyAction
+          - component: integrated-EdgePrescribedPrime
+            module: EdgePrescribedPrime
+          - component: integrated-AlgebraicTwistPromotion
+            module: AlgebraicTwistPromotion
+          - component: integrated-LevelFiveProjDiagramComparison
+            module: LevelFiveProjDiagramComparison
+          - component: integrated-LevelFiveGlobalProj
+            module: LevelFiveGlobalProj
+          - component: integrated-LevelFiveAbsoluteProperness
+            module: LevelFiveAbsoluteProperness
+          - component: integrated-ActualPointedSectionPullback
+            module: ActualPointedSectionPullback
+          - component: integrated-ActualQuadraticCharacterQuotient
+            module: ActualQuadraticCharacterQuotient
+          - component: integrated-EulerArithmeticFrobeniusRoot
+            module: EulerArithmeticFrobeniusRoot
+          - component: integrated-AlgebraicTracePromotion
+            module: AlgebraicTracePromotion
+          - component: integrated-SectionIntegralRealization
+            module: SectionIntegralRealization
+          - component: integrated-SectionTowerPullback
+            module: SectionTowerPullback
+          - component: integrated-LevelFiveCoefficientRealization
+            module: LevelFiveCoefficientRealization
+          - component: integrated-CyclotomicEulerEdge
+            module: CyclotomicEulerEdge
+          - component: integrated-DenseEulerResidualComparison
+            module: DenseEulerResidualComparison
+          - component: integrated-EulerOpenFrobenius
+            module: EulerOpenFrobenius
+          - component: integrated-PointwisePlacePropagation
+            module: PointwisePlacePropagation
+          - component: integrated-LevelFiveGeometricConnectedness
+            module: LevelFiveGeometricConnectedness
+          - component: integrated-LevelFiveLaurentGenus
+            module: LevelFiveLaurentGenus
+          - component: integrated-LevelFiveChartCoordinates
+            module: LevelFiveChartCoordinates
+          - component: integrated-SectionTowerMonodromy
+            module: SectionTowerMonodromy
+          - component: integrated-EulerOpenPointRealization
+            module: EulerOpenPointRealization
+          - component: integrated-LevelFiveFunctionFieldDihedral
+            module: LevelFiveFunctionFieldDihedral
+          - component: integrated-SectionStalkTower
+            module: SectionStalkTower
+          - component: integrated-RevisedArbitraryRankLattices
+            module: RevisedArbitraryRankLattices
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if curl --retry 3 --retry-delay 5 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib build cache
+        run: |
+          for attempt in 1 2 3; do
+            if lake exe cache get; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+      - name: Compile isolated proof component
+        run: lake build +PaperIII.${{ matrix.module }}
+      - name: Strict component audit
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          set -o pipefail
+          lake env lean "PaperIII/Audit_$MODULE.lean" | tee audit.txt
+          python3 - <<'PY'
+          import os,re
+          s=open('audit.txt').read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          expected=sum(l.startswith('#print axioms ') for l in open('PaperIII/Audit_'+os.environ['MODULE']+'.lean'))
+          if len(entries)+s.count('does not depend on any axioms') != expected:
+              raise SystemExit('Incomplete audit')
+          for entry in entries:
+              bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
+              if bad: raise SystemExit(f'Unapproved axioms: {bad}')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-component-${{ matrix.component }}
+          path: audit.txt
+
+  push-components:
+    if: github.event_name == 'push'
+    name: "Proof batch / ${{ matrix.shard }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if curl --retry 3 --retry-delay 5 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib build cache
+        run: |
+          for attempt in 1 2 3; do
+            if lake exe cache get; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+      - name: Check each module and its separate audit
+        run: python3 scripts/verify_paperiii_batch.py ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-batch-${{ matrix.shard }}
+          path: component-evidence/
+          if-no-files-found: error
+
+  build:
+    needs: [proof-components, push-components]
+    if: >-
+      ${{ !cancelled() &&
+      ((github.event_name == 'push' && needs.push-components.result == 'success') ||
+       (github.event_name != 'push' && needs.proof-components.result == 'success')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if curl --retry 3 --retry-delay 5 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies
+        run: |
+          for attempt in 1 2 3; do
+            if lean --version; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+      - name: Fetch Mathlib build cache
+        run: |
+          for attempt in 1 2 3; do
+            if lake exe cache get; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+      - name: Build
+        run: lake build
+      - name: Audit proof dependencies
+        run: |
+          set -o pipefail
+          lake env lean PaperIII/Audit.lean | tee audit.txt
+          python3 - <<'PY'
+          import re
+          s=open('audit.txt').read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          names=[line.split()[2] for line in open('PaperIII/Audit.lean') if line.startswith('#print axioms ')]
+          printed=re.findall(r"'([^']+)'\s+(?:depends on axioms:|does not depend on any axioms)",s)
+          assert printed==names and len(set(names))==len(names), 'Named audit mismatch or duplicate'
+          expected=len(names)
+          if len(entries)+s.count('does not depend on any axioms') != expected:
+              raise SystemExit('Incomplete audit')
+          for entry in entries:
+              bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
+              if bad: raise SystemExit(f'Unapproved axioms: {bad}')
+          PY
+      - name: Preserve build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-evidence
+          path: |
+            lake-manifest.json
+            audit.txt
+
+  independent-replay:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if curl --retry 3 --retry-delay 5 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies
+        run: |
+          for attempt in 1 2 3; do
+            if lean --version; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+      - name: Fetch Mathlib build cache
+        run: |
+          for attempt in 1 2 3; do
+            if lake exe cache get; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep $((15 * attempt))
+          done
+      - name: Build
+        run: lake build
+      - name: Audit proof dependencies
+        run: |
+          set -o pipefail
+          lake env lean PaperIII/Audit.lean | tee audit.txt
+          python3 - <<'PY'
+          import re
+          s=open('audit.txt').read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          entries=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          names=[line.split()[2] for line in open('PaperIII/Audit.lean') if line.startswith('#print axioms ')]
+          printed=re.findall(r"'([^']+)'\s+(?:depends on axioms:|does not depend on any axioms)",s)
+          assert printed==names and len(set(names))==len(names), 'Named audit mismatch or duplicate'
+          expected=len(names)
+          if len(entries)+s.count('does not depend on any axioms') != expected:
+              raise SystemExit('Incomplete audit')
+          for entry in entries:
+              bad=set(x.strip() for x in entry.split(',') if x.strip())-allowed
+              if bad: raise SystemExit(f'Unapproved axioms: {bad}')
+          PY
+      - name: Preserve build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-replay-evidence
+          path: |
+            lake-manifest.json
+            audit.txt

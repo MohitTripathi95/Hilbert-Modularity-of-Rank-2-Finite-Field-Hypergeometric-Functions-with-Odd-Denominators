@@ -1,0 +1,3 @@
+import PaperIII.NormalizationIntegration
+#print axioms PaperIII.actualEulerT_eq_gprvGaussRankTwo_full
+#print axioms PaperIII.primitiveEulerT_eq_gprvGaussRankTwo

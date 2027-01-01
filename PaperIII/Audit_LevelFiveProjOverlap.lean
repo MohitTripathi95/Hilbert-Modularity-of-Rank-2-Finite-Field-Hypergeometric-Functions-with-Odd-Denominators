@@ -1,0 +1,11 @@
+import PaperIII.LevelFiveProjOverlap
+
+#print axioms PaperIII.LevelFiveProjOverlap.ProductChart
+#print axioms PaperIII.LevelFiveProjOverlap.firstOverlapMap
+#print axioms PaperIII.LevelFiveProjOverlap.secondOverlapMap
+#print axioms PaperIII.LevelFiveProjOverlap.ratio_fraction
+#print axioms PaperIII.LevelFiveProjOverlap.first_ratio_value
+#print axioms PaperIII.LevelFiveProjOverlap.second_ratio_value
+#print axioms PaperIII.LevelFiveProjOverlap.overlap_ratios_inverse
+#print axioms PaperIII.LevelFiveProjOverlap.first_overlap_ratio_unit
+#print axioms PaperIII.LevelFiveProjOverlap.second_overlap_ratio_unit

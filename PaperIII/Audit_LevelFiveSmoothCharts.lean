@@ -1,0 +1,14 @@
+import PaperIII.LevelFiveSmoothCharts
+
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_root_square
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_hom_polynomial
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_hom_ext
+#print axioms PaperIII.LevelFiveSmoothCharts.aeval_transport
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_jacobian_bezout
+#print axioms PaperIII.LevelFiveSmoothCharts.infinity_separable
+#print axioms PaperIII.LevelFiveSmoothCharts.square_zero_correction
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_formally_smooth
+#print axioms PaperIII.LevelFiveSmoothCharts.chart_algebra_smooth
+#print axioms PaperIII.LevelFiveSmoothCharts.affine_chart_smooth
+#print axioms PaperIII.LevelFiveSmoothCharts.infinity_chart_smooth
+#print axioms PaperIII.LevelFiveSmoothCharts.sextic_not_polynomial_square

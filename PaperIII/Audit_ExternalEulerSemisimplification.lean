@@ -1,0 +1,5 @@
+import PaperIII.ExternalEulerSemisimplification
+
+#print axioms PaperIII.ExternalEulerSemisimplification.chosenFrobeniusSet
+#print axioms PaperIII.ExternalEulerSemisimplification.chosen_frobenius_dense
+#print axioms PaperIII.ExternalEulerSemisimplification.euler_comparison_after_semisimplification

@@ -1,0 +1,13 @@
+# Second manuscript certification round
+
+Original source SHA-256 ecee68996255484d7fb65b89b7dc3dbc55193e22020e6269f089e03e804f51ee. Reopened exact source at 379–403,1814–1898,1982–2028. Four preceding lemmas certified by eb34f60; previous strict replay run 47618482857, 181 distinct declarations. No modification of previously verified Lean files.
+
+| ID | Module | Submitted mathematical construction | Remaining gate |
+|---|---|---|---|
+| 11 | Manuscript11 | Actual exterior square coordinate equivalence; tensor evaluation uniquely determines the basis-independent wedge pairing; equivariance and cohomological formula | Compilation, audit, explicit rearrangement to the inverse determinant-line tensor and verify that canonical rearrangement, rather than a coordinate choice, gives source isomorphism |
+| 33 | Manuscript33 | Schur scalar uniqueness, construct multiplicative unit character, trivial/quadratic dichotomy, transport given restricted isomorphism | Compilation, algebraic closure and field-of-definition correspondence if representations are initially over a nonclosed field; continuity follows from factoring through the finite Galois quotient, which should be recorded |
+| 34 | ManuscriptFields, Manuscript33, Manuscript34 | Actual cyclotomic root fields in Qbar, conjugation fixed field, quadratic degree, adjoin any primitive divisor root of order >2, residual quadratic comparison | Compile, link specific primitive divisor root to adjoin theorem, semisimplified restriction comparison and determinant transfer to lifts |
+| 35 | ManuscriptFields, Manuscript35 | Actual real divisor field inclusion, cyclotomic abelianity and relative abelian extension, finite group cyclic factors | Compile and connect the finite group cyclic-factor filtration to an actual intermediate-field tower, prove relative finiteness and instantiate chosen fields |
+| 38 | Manuscript38 | Stable lattice comparison through common integral bases, actual reduction representations, common graded realization and determinant transfer under scalar character | Compile, prove representation-level graded realization corresponds to any rank-two semisimplification and apply edgebookkeeping; no proof of lemma 37 presumed |
+
+AxiomProver archive NumberTheory/Cyclotomic.lean and RealCyclotomicQuadratic.lean used selectively with attribution; original prime hypotheses generalized by using primitive root order >2. No archive imported wholesale. 54 new candidate declarations in six component lanes. All are subject to CI, strict transitive audit, independent replay, and final source correspondence. Five existing certificate rows stay unchanged.

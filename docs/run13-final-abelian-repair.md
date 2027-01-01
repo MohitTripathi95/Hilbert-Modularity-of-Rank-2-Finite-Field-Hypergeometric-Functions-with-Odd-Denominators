@@ -1,0 +1,1 @@
+External Run 13 cleared every original Abelian diagnostic except a new single left/right factor-selection elaboration error at line 665. Modern tower product is e(q/K)*e(P/L)=1; use Nat.eq_one_of_mul_eq_one_right to deduce the first factor is one (the API names the canceled factor). Requeue external port and bridge. No change to manuscript statements or existing certificates.

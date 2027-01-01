@@ -1,0 +1,5 @@
+import PaperIII.AbsoluteGaloisQuotients
+#print axioms PaperIII.AbsoluteGaloisQuotients.FiniteNormal
+#print axioms PaperIII.AbsoluteGaloisQuotients.restriction
+#print axioms PaperIII.AbsoluteGaloisQuotients.restriction_surjective
+#print axioms PaperIII.AbsoluteGaloisQuotients.restriction_neighborhood_basis

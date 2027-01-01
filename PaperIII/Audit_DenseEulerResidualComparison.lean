@@ -1,0 +1,5 @@
+import PaperIII.DenseEulerResidualComparison
+
+#print axioms PaperIII.DenseEulerResidualComparison.dense_residual_coefficients
+#print axioms PaperIII.DenseEulerResidualComparison.compare_unsemisimplified_inputs
+#print axioms PaperIII.DenseEulerResidualComparison.common_prime_euler_semisimplifications

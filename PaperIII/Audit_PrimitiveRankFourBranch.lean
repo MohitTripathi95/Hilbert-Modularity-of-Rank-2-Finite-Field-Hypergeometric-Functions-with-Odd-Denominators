@@ -1,0 +1,4 @@
+import PaperIII.PrimitiveRankFourBranch
+
+#print axioms PaperIII.PrimitiveRankFourBranch.inverse_character_sum_zero
+#print axioms PaperIII.PrimitiveRankFourBranch.rank_from_four_branch_traces

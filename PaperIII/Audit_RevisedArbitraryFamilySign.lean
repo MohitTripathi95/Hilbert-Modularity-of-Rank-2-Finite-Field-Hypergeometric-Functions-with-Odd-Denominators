@@ -1,0 +1,3 @@
+import PaperIII.RevisedArbitraryFamilySign
+
+#print axioms PaperIII.RevisedElementaryDescent.simultaneous_sign_vector_arbitrary_family

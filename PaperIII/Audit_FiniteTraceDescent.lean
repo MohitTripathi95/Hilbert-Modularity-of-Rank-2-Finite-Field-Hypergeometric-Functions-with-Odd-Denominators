@@ -1,0 +1,6 @@
+import PaperIII.FiniteTraceDescent
+#print axioms PaperIII.FiniteTraceDescent.trace_field_determinant
+#print axioms PaperIII.FiniteTraceDescent.galois_fixed_trace_det
+#print axioms PaperIII.FiniteTraceDescent.finite_norm_correction
+#print axioms PaperIII.FiniteTraceDescent.fixed_entry_descends
+#print axioms PaperIII.FiniteTraceDescent.representation_from_fixed_entries

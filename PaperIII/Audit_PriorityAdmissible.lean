@@ -1,0 +1,6 @@
+import PaperIII.PriorityAdmissible
+#print axioms PaperIII.PriorityAdmissible.tau_ne_two
+#print axioms PaperIII.PriorityAdmissible.diagonalize_infinity
+#print axioms PaperIII.PriorityAdmissible.exact_infinity_order
+#print axioms PaperIII.PriorityAdmissible.cyclotomic_triple_core
+#print axioms PaperIII.PriorityAdmissible.labelled_triple_comparison

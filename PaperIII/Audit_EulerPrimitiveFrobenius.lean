@@ -1,0 +1,12 @@
+import PaperIII.EulerPrimitiveFrobenius
+
+#print axioms PaperIII.EulerPrimitiveFrobenius.projectedOperator
+#print axioms PaperIII.EulerPrimitiveFrobenius.projectedOperator_coe
+#print axioms PaperIII.EulerPrimitiveFrobenius.projectedOperator_trace
+#print axioms PaperIII.EulerPrimitiveFrobenius.coefficientAutH1
+#print axioms PaperIII.EulerPrimitiveFrobenius.deckH1
+#print axioms PaperIII.EulerPrimitiveFrobenius.characterSpace
+#print axioms PaperIII.EulerPrimitiveFrobenius.mem_characterSpace
+#print axioms PaperIII.EulerPrimitiveFrobenius.characterSpace_rank_two
+#print axioms PaperIII.EulerPrimitiveFrobenius.deck_aut_comm
+#print axioms PaperIII.EulerPrimitiveFrobenius.characterProjector_aut_comm

@@ -1,0 +1,4 @@
+import PaperIII.ExternalContinuousPromotion
+
+#print axioms PaperIII.ExternalContinuousPromotion.realizedCharacter
+#print axioms PaperIII.ExternalContinuousPromotion.global_character_finite_promotion

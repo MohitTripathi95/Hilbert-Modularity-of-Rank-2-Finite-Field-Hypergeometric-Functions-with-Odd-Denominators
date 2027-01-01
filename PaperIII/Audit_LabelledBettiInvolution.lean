@@ -1,0 +1,5 @@
+import PaperIII.LabelledBettiInvolution
+
+#print axioms PaperIII.LabelledBettiInvolution.labelledInvolution
+#print axioms PaperIII.LabelledBettiInvolution.labelled_involution_square
+#print axioms PaperIII.LabelledBettiInvolution.labelled_comparison_functorial

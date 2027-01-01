@@ -1,0 +1,3 @@
+import PaperIII.ResidualTraceCampaign
+#print axioms PaperIII.ResidualTraceCampaign.frobenius_irreducible_iso
+#print axioms PaperIII.ResidualTraceCampaign.frobenius_coefficients

@@ -1,0 +1,9 @@
+# Run 31 repair and integration
+
+Checkpoint b3911183d0f02bc64a3b96acb66deb4aab1fc5a5. Internal Run 131 (48520261304) successful, 140 jobs; independent replay job 149095661054 completed 9073 build jobs and 927 distinct strict audits, no unapproved axioms. Six-track Run 31 (48520261238) passed 94/96. CoefficientUniverseReduction jobs 149060879952 and 149060879944 completed 8964 build jobs and 7 strict audits each; LevelFiveTraceGeneratedField jobs 149060879940 and 149060879953 completed 8988 build jobs and 5 strict audits each. No unapproved axioms. Integrate all 12, new main audit target 939.
+
+EtaleStalkReduction replay 149060880159 reports only line 37: ModuleCat.hasColimitsOfSize R defaults to small universes in this elaboration. Specify all four universe parameters explicitly, matching the existing limits proof. Seven public declaration targets still pending.
+
+Chebotarev Integration Run 30 (48520261386), job 149060871371: 3740 component and 4017 external build jobs passed; standalone Chebotarev proof strict audit passed. Arithmetic bridge failed at line 1029: hasDirichletDensity_of_finite requires explicit K; at lines 1078–1079: rfl-pattern substitution eliminated the named indices i and i₀. Pass K and explicitly substitute j in both cases. Two new external proof targets await verification. No mathematical hypotheses altered.
+
+The coefficient round trip and trace-generated field now pass independent Lean verification; the actual small-etale lisse fibre identification and actual GPRV motivic Frobenius descent are not established. Cofinite compatible-system promotion awaits replay; correspondence to the supplied Hilbert eigenform and finite character realizations must be reviewed. Register unchanged 22/82. No mathematical contradiction identified. All repairs remain candidates until CI and strict audit.

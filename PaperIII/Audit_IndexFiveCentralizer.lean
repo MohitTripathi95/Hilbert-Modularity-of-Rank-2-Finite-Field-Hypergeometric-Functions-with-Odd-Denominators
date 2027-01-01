@@ -1,0 +1,4 @@
+import PaperIII.IndexFiveCentralizer
+#print axioms PaperIII.Revised83.centralizer_affine
+#print axioms PaperIII.Revised83.commuting_conjugate_sign
+#print axioms PaperIII.Revised83.small_of_commuting_conjugates

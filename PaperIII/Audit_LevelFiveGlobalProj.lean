@@ -1,0 +1,13 @@
+import PaperIII.LevelFiveGlobalProj
+
+#print axioms PaperIII.LevelFiveGlobalProj.proj_charts_surjective
+#print axioms PaperIII.LevelFiveGlobalProj.projTwoCover
+#print axioms PaperIII.LevelFiveGlobalProj.projChartToGlued
+#print axioms PaperIII.LevelFiveGlobalProj.base_overlap_gluing
+#print axioms PaperIII.LevelFiveGlobalProj.proj_to_glued_compat_cross
+#print axioms PaperIII.LevelFiveGlobalProj.proj_to_glued_compat
+#print axioms PaperIII.LevelFiveGlobalProj.projToGlued
+#print axioms PaperIII.LevelFiveGlobalProj.proj_to_glued_chart
+#print axioms PaperIII.LevelFiveGlobalProj.glued_proj_hom_inv
+#print axioms PaperIII.LevelFiveGlobalProj.glued_proj_inv_hom
+#print axioms PaperIII.LevelFiveGlobalProj.gluedProjIso

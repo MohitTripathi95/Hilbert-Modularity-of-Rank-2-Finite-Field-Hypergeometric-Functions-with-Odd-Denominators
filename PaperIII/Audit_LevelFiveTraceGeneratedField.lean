@@ -1,0 +1,7 @@
+import PaperIII.LevelFiveTraceGeneratedField
+
+#print axioms PaperIII.LevelFiveTraceGeneratedField.traceField
+#print axioms PaperIII.LevelFiveTraceGeneratedField.traceField_le_real
+#print axioms PaperIII.LevelFiveTraceGeneratedField.traceField_finite
+#print axioms PaperIII.LevelFiveTraceGeneratedField.traceField_degree_bound
+#print axioms PaperIII.LevelFiveTraceGeneratedField.traceField_residue_card

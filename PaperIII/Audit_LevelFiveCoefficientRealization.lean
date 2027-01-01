@@ -1,0 +1,8 @@
+import PaperIII.LevelFiveCoefficientRealization
+
+#print axioms PaperIII.LevelFiveCoefficientRealization.sqrtGenerator
+#print axioms PaperIII.LevelFiveCoefficientRealization.sqrtGenerator_sq
+#print axioms PaperIII.LevelFiveCoefficientRealization.real_five_eq_sqrt_field
+#print axioms PaperIII.LevelFiveCoefficientRealization.algebraic_traces_in_real_field
+#print axioms PaperIII.LevelFiveCoefficientRealization.residue_card_of_trace_containment
+#print axioms PaperIII.LevelFiveCoefficientRealization.level_five_residue_realization

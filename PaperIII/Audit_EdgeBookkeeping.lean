@@ -1,0 +1,5 @@
+import PaperIII.EdgeBookkeeping
+#print axioms PaperIII.EdgeBookkeeping.integerSignCharacter
+#print axioms PaperIII.EdgeBookkeeping.integer_sign_reduces
+#print axioms PaperIII.EdgeBookkeeping.quadratic_character_lift
+#print axioms PaperIII.EdgeBookkeeping.edge_descent_and_integral_lift

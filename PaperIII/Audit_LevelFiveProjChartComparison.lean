@@ -1,0 +1,8 @@
+import PaperIII.LevelFiveProjChartComparison
+
+#print axioms PaperIII.LevelFiveProjChartComparison.chartAffineIso
+#print axioms PaperIII.LevelFiveProjChartComparison.productChartSpec
+#print axioms PaperIII.LevelFiveProjChartComparison.projectiveOverlapIso
+#print axioms PaperIII.LevelFiveProjChartComparison.projective_overlap_first
+#print axioms PaperIII.LevelFiveProjChartComparison.projective_overlap_second
+#print axioms PaperIII.LevelFiveProjChartComparison.standard_chart_structure

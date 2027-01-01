@@ -1,0 +1,4 @@
+import PaperIII.NearTermDescent
+#print axioms PaperIII.NearTermDescent.scalar_unique
+#print axioms PaperIII.NearTermDescent.square_one_sign_character
+#print axioms PaperIII.NearTermDescent.square_one_character_trivial_on_kernel_or_quadratic

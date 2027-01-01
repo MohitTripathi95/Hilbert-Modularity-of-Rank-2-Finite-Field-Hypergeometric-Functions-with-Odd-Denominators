@@ -1,0 +1,7 @@
+import PaperIII.RevisedArbitraryRankLattices
+
+#print axioms PaperIII.RevisedArbitraryRankLattices.integral_charpoly_arbitrary
+#print axioms PaperIII.RevisedArbitraryRankLattices.residual_charpoly_arbitrary
+#print axioms PaperIII.RevisedArbitraryRankLattices.residual_charpoly_arbitrary_enlarged
+#print axioms PaperIII.RevisedArbitraryRankLattices.jointResidualAction
+#print axioms PaperIII.RevisedArbitraryRankLattices.finite_joint_residual_action

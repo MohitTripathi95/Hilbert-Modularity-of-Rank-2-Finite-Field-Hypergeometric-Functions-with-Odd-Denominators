@@ -1,0 +1,4 @@
+import PaperIII.ActualQuadraticCharacterQuotient
+
+#print axioms PaperIII.ActualQuadraticCharacterQuotient.quadratic_character_factors
+#print axioms PaperIII.ActualQuadraticCharacterQuotient.quadratic_finite_lift_independent

@@ -1,0 +1,5 @@
+import PaperIII.AbsoluteFrobeniusCompactness
+#print axioms PaperIII.AbsoluteFrobeniusCompactness.asFiniteGalois
+#print axioms PaperIII.AbsoluteFrobeniusCompactness.finite_common_extension
+#print axioms PaperIII.AbsoluteFrobeniusCompactness.restriction_preimage_closed
+#print axioms PaperIII.AbsoluteFrobeniusCompactness.simultaneous_lift

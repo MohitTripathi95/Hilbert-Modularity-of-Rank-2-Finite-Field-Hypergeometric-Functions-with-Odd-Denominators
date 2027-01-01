@@ -1,0 +1,4 @@
+import PaperIII.RevisedSemisimpleRestriction
+
+#print axioms PaperIII.RevisedElementaryDescent.actual_normal_restriction_of_semisimple
+#print axioms PaperIII.RevisedElementaryDescent.actual_twist_from_restricted_equivalence

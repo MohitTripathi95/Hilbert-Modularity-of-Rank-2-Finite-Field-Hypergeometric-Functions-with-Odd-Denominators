@@ -1,0 +1,5 @@
+import PaperIII.PriorityBetti
+#print axioms PaperIII.PriorityBetti.hodge_swap_basis
+#print axioms PaperIII.PriorityBetti.hodge_involution_det
+#print axioms PaperIII.PriorityBetti.betti_etale_sign_transport
+#print axioms PaperIII.PriorityBetti.betti_oddness_realization

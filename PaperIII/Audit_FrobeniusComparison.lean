@@ -1,0 +1,4 @@
+import PaperIII.FrobeniusComparison
+#print axioms PaperIII.residual_joint_image_trace
+#print axioms PaperIII.residual_charpoly_of_joint_image_trace
+#print axioms PaperIII.residual_charpoly_of_frobenius_coverage

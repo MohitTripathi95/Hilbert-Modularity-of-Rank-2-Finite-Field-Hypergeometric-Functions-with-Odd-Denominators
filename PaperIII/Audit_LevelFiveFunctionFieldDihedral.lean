@@ -1,0 +1,16 @@
+import PaperIII.LevelFiveFunctionFieldDihedral
+
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.euler_hom_ext
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_root_equation
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deckHom
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_x
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_raw
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_y
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_one
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_mul
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_inv_root
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_left_inverse
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deck_right_inverse
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.deckAutomorphism
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.inversion_deck
+#print axioms PaperIII.LevelFiveFunctionFieldDihedral.symmetric_deck_preserves_invariants

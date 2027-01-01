@@ -1,0 +1,26 @@
+import PaperIII.Track07
+#print axioms PaperIII.RevisedInertFibreCount.inert_weighted_fibre
+#print axioms PaperIII.Inert51.inert_projected_sum
+#print axioms PaperIII.Inert51.inert_power_step
+#print axioms PaperIII.Inert51.inert_normalized_fixed_iff
+#print axioms PaperIII.Inert51.normalized_inert_geometric_fibre_count
+#print axioms PaperIII.Inert51.inert_norm_fibre_arithmetic
+#print axioms PaperIII.Inert51.inert_geometric_projected_sum
+#print axioms PaperIII.Inert51.inert_horizontal_card
+#print axioms PaperIII.Inert51.inert_horizontal_geometric_iff
+#print axioms PaperIII.Inert51.actual_normalized_euler_points
+#print axioms PaperIII.Inert51.actual_inert_twisted_coordinate_test
+#print axioms PaperIII.Inert51.actual_inert_twisted_geometric_coordinate_test
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_point_action
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_twisted_fixed_iff
+#print axioms PaperIII.Inert51.inert_open_twisted_character_trace
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_fibre_card
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_card
+#print axioms PaperIII.Inert51.actual_inert_twisted_geometric_coordinate_test_of_coordinates
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_twisted_fixed_iff_of_coordinates
+#print axioms PaperIII.Inert51.inert_shared_geometric_cohomological_action
+
+-- Reuse the full fixed-point proof for the identical cohomological inversion witness.
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_fibre_card_of_iff
+#print axioms PaperIII.Inert51.actual_inert_arithmetic_fixed_card_of_iff
+#print axioms PaperIII.Inert51.inert_shared_geometric_cohomological_count

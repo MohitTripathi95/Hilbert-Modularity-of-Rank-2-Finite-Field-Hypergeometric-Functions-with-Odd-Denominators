@@ -1,0 +1,5 @@
+import PaperIII.TrackAMonodromy
+
+#print axioms PaperIII.TrackAMonodromy.primitive_triple_no_eigenline
+#print axioms PaperIII.TrackAMonodromy.primitive_triple_after_embedding
+#print axioms PaperIII.TrackAMonodromy.labelled_trace_product

@@ -1,0 +1,11 @@
+import PaperIII.ActualQuadraticRestriction
+
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticField
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticField_degree
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticField_finite
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticField_galois
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticQuotient
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticQuotient_surjective
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticQuotient_card
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticQuotient_kernel
+#print axioms PaperIII.ActualQuadraticRestriction.quadraticKernelEquiv

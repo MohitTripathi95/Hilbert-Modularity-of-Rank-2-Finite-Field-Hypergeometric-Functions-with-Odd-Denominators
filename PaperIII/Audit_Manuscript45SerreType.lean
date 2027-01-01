@@ -1,0 +1,5 @@
+import PaperIII.Manuscript45SerreType
+
+#print axioms PaperIII.Manuscript45SerreType.IsComplexConjugationAt
+#print axioms PaperIII.Manuscript45SerreType.complex_conjugation_sq
+#print axioms PaperIII.Manuscript45SerreType.SerreType

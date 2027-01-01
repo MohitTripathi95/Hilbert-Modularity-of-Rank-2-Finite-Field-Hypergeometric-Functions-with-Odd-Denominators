@@ -1,0 +1,29 @@
+import PaperIII.ActualEulerGeneralDeck
+
+#print axioms PaperIII.ActualEulerGeneralDeck.eulerPolynomial
+#print axioms PaperIII.ActualEulerGeneralDeck.RootRing
+#print axioms PaperIII.ActualEulerGeneralDeck.openRootRing
+#print axioms PaperIII.ActualEulerGeneralDeck.branchFreeScheme
+#print axioms PaperIII.ActualEulerGeneralDeck.root_equation
+#print axioms PaperIII.ActualEulerGeneralDeck.scale
+#print axioms PaperIII.ActualEulerGeneralDeck.scale_pow
+#print axioms PaperIII.ActualEulerGeneralDeck.scaledRoot_satisfies
+#print axioms PaperIII.ActualEulerGeneralDeck.rootDeck
+#print axioms PaperIII.ActualEulerGeneralDeck.rootDeck_of
+#print axioms PaperIII.ActualEulerGeneralDeck.rootDeck_root
+#print axioms PaperIII.ActualEulerGeneralDeck.rootDeck_one
+#print axioms PaperIII.ActualEulerGeneralDeck.rootDeck_comp
+#print axioms PaperIII.ActualEulerGeneralDeck.denominator
+#print axioms PaperIII.ActualEulerGeneralDeck.rootDeck_denominator
+#print axioms PaperIII.ActualEulerGeneralDeck.openDeck
+#print axioms PaperIII.ActualEulerGeneralDeck.openDeck_base
+#print axioms PaperIII.ActualEulerGeneralDeck.openDeck_one
+#print axioms PaperIII.ActualEulerGeneralDeck.openDeck_comp
+#print axioms PaperIII.ActualEulerGeneralDeck.openDeckMap
+#print axioms PaperIII.ActualEulerGeneralDeck.openDeckMap_one
+#print axioms PaperIII.ActualEulerGeneralDeck.openDeckMap_mul
+#print axioms PaperIII.ActualEulerGeneralDeck.openDeckAut
+#print axioms PaperIII.ActualEulerGeneralDeck.deckRationalH1
+#print axioms PaperIII.ActualEulerGeneralDeck.deckCoefficientH1
+#print axioms PaperIII.ActualEulerGeneralDeck.characterSpace
+#print axioms PaperIII.ActualEulerGeneralDeck.mem_characterSpace

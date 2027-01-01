@@ -1,0 +1,8 @@
+import PaperIII.EulerTraceRealField
+
+#print axioms PaperIII.EulerTraceRealField.inversionPerm
+#print axioms PaperIII.EulerTraceRealField.inverse_integrand
+#print axioms PaperIII.EulerTraceRealField.euler_sum_inverse
+#print axioms PaperIII.EulerTraceRealField.conjugation_character_value
+#print axioms PaperIII.EulerTraceRealField.euler_trace_fixed
+#print axioms PaperIII.EulerTraceRealField.euler_trace_mem_real

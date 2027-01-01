@@ -1,0 +1,9 @@
+import PaperIII.ActualIntegralLevelt
+
+#print axioms PaperIII.ActualIntegralLevelt.rootInteger
+#print axioms PaperIII.ActualIntegralLevelt.rootInteger_primitive
+#print axioms PaperIII.ActualIntegralLevelt.inverseRootInteger
+#print axioms PaperIII.ActualIntegralLevelt.integer_root_inverse
+#print axioms PaperIII.ActualIntegralLevelt.integerTrace
+#print axioms PaperIII.ActualIntegralLevelt.integerTrace_value
+#print axioms PaperIII.ActualIntegralLevelt.trace_obstruction_at_reduction

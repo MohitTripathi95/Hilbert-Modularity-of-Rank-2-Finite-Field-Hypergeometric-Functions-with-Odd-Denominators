@@ -1,0 +1,5 @@
+import PaperIII.PrimitiveRankTrace
+
+#print axioms PaperIII.PrimitiveRankTrace.idempotent_trace_range
+#print axioms PaperIII.PrimitiveRankTrace.idempotent_rank_two
+#print axioms PaperIII.PrimitiveRankTrace.character_projector_rank_two

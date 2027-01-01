@@ -1,0 +1,3 @@
+# Five-obligation Run 3 integration
+
+Source bb60a19f9a8b90875d1fd2727099ec852ee65a83. Run 49056834984 passed all eight jobs. Audited both independent replays directly: EulerFrobeniusFibres 150898849218/150898849174 (5 each), EdgeActualCommonPrime 150898849126/150898849119 (2 each), LevelFiveSexticGeometry 150898848909/150898849214 (16 each), ActualResidualStalkRepresentation 150898849164/150898849140 (4 each). All 54 audit entries use only propext, Classical.choice, Quot.sound. Main 165 passed. Integrate 27 declarations: 1039 -> 1066. Expanded main replay pending. Register unchanged 22/82. Neither smooth proper genus-two curve nor actual geometric Lefschetz, lisse adic equivalence, Hecke reciprocity or Hilbert eigenform attachment is certified by these components.

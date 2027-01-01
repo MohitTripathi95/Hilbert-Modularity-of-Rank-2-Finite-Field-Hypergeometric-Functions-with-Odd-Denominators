@@ -1,0 +1,3 @@
+# Run 46 and reuse Run 8 compatibility
+
+Run 46: 86/114 successful, 28 failures (the earlier Aut repair is superseded by 1c7622c). Reuse Run 8: 8/14 successful; remaining lattice bridge refers to v4.36 IsLattice rather than the preserved spanning-lattice predicate; two valuation tracks share CuspValuedCompletion multiplicity API failures. Repair staged locally after exact source verification. External Chebotarev finite ideal norm fibre sum is now constructed using an explicit sigma equivalence and Nat.card_sigma, preserving the mathematical counting statement. No new assumptions, no changes to original manuscript or upstream repos, no certification increment. Compilation and strict audit pending.

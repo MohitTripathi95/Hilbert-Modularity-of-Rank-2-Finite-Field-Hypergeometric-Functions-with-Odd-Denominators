@@ -1,0 +1,9 @@
+import PaperIII.RevisedInertFibreCount
+
+#print axioms PaperIII.RevisedInertFibreCount.inert_fibre_power
+#print axioms PaperIII.RevisedInertFibreCount.inert_fibre_fixed_iff
+#print axioms PaperIII.RevisedInertFibreCount.inertCount
+#print axioms PaperIII.RevisedInertFibreCount.inert_count
+#print axioms PaperIII.RevisedInertFibreCount.inert_weighted_fibre
+#print axioms PaperIII.RevisedInertFibreCount.norm_fibre_frobenius
+#print axioms PaperIII.RevisedInertFibreCount.norm_fibre_ratio_frobenius
