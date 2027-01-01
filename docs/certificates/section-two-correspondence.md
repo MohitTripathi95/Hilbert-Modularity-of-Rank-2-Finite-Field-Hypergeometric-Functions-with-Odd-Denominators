@@ -4,6 +4,34 @@ Private revised source SHA-256 `deed86961f07927dd81adb7e6d15c2a4fae01edb6c8261cb
 
 These are clause-by-clause audits. They separate the written arguments from the named Lean results. No external result is added as a Lean axiom. The three entries remain open for end-to-end verification.
 
+## January 1 verification of the revised manuscript
+
+Both jobs for Track 05 in [run 187](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/53108454096) checked the same 57 declarations. In that run Tracks 03 and 04 failed. After the fixes, both jobs for each of those tracks in [run 188](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/53112398375) checked 59 and 33 declarations respectively. The changes in `528bf674` left Track 05 and its audit unchanged. Together the three tracks gained 13 declarations over the December 29 counts.
+
+[Aggregate audit 477](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/53105459957) checked 1,848 declarations twice after the Track 06 repair. [Aggregate audit 481](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/53112398365) at `528bf674` checked 1,862 distinct names twice. The two logs agreed on every name and axiom list. The 14 additions are the 13 Section 2 declarations below and `quarter_auxiliary_lower_full_conductor_witness`. No declaration depended on an axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+
+A later [Track 06 run 191](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/53117166526) verified 69 declarations twice at `13913b29`. Its new cyclotomic enlargement lemma requires the scalar tower for the chosen algebra structure on the closure. It was added after audit 481. The three entries below remain open in the manuscript register.
+
+### Definition 2.1
+
+`fixed_pair_equiv_formula` computes the map from the first character space to the inversion-fixed part of the pair as \(x\mapsto x+Ax\). For the Euler scheme, `real_character_equivariant_descent` proves that this map intertwines the descended action with the ambient action. In particular the two descriptions agree as representations.
+
+`descent_orbit_continuity` uses the open stabilizer of a cyclotomic generator and right translation. The resulting `cyclotomic_continuity_criterion` identifies continuity of the descended orbits with continuity at the identity of the ambient orbits of vectors in the chosen character space. The criterion applies to any chosen topology. It still requires the actual ℓ-adic topology and a proof of the ambient continuity condition. The dimension, GPRV identification, labelled weights, reciprocity convention and comparison with the dual Tate module remain open.
+
+### Lemma 2.3
+
+`adic_unit_control` and `open_kernel_away_adic` give the open-kernel argument for continuous maps between unit groups of adic local rings of different residue characteristics, with Hausdorff target. This eliminates the separate congruence-control and separation hypotheses in that argument.
+
+`galois_descent` and `galois_descent_continuous` factor the continuous absolute Galois character through the topological abelianization. For a continuous dense reciprocity homomorphism, `galois_exponent_of_comparison` carries any exponent of the matching complex character back to the original Galois character. Under the local hypotheses of `hecke_of_exceptional_kernels`, `hecke_from_galois` proves finite order and produces the complex Hecke character with the comparison of values.
+
+The reciprocity map and its local compatibility are still inputs. Applying these results to the manuscript requires identifying the local unit restrictions, including integral unit targets away from ℓ, proving the required compactness for the exceptional places, and deriving local algebraicity at ℓ from the de Rham hypothesis.
+
+### Lemma 2.8
+
+`continuous_residual_twist` starts with a continuous character into the units of a finite discrete residue field. Under the specified hypotheses on the coefficient ring and compact group representation it constructs a continuous finite-order characteristic-zero lift with exactly the same kernel, together with the common lattice model, reductions and semisimplifications.
+
+`open_twist_kernel` and `compact_level_twist` intersect a compact level with the kernel of the determinant character. The new level is compact and relatively open in the original level. The twist remains nonzero and invariant there. The equivalence of Hecke relations concerns sums with representatives in one double coset at the refined level. It does not establish existence of a global cuspidal automorphic representation or its compatible Galois attachments. Reciprocity for the finite twist and identification of the prescribed residual witness also remain open.
+
 ## December 29 verification of the revised manuscript
 
 [Run 128](https://github.com/MohitTripathi95/Hilbert-Modularity-of-Rank-2-Finite-Field-Hypergeometric-Functions-with-Odd-Denominators/actions/runs/52650336822) at commit `402d906` checked the same names in two independent jobs for each track. Track 03 checked 53, Track 04 checked 30 and Track 05 checked 53. Of these, 22 were added to the three tracks since the 1,796-declaration audit. A successful replay checks the named Lean statements. For each manuscript entry we list the hypotheses which still prevent certification.
