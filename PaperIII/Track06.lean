@@ -4285,3 +4285,49 @@ theorem quarter_number_field_prime_valuation
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField Polynomial
+noncomputable section
+
+/-- MPVT (arXiv:2612.18507v1, equation (4)): construct the exact real
+root field at the lower quarter point, not an arbitrary field containing
+a square root of 3. The integral element is twice the actual root
+generator. This discharges the lower root-field input of
+quarter_number_field_prime_valuation. Auxiliary-prime compatibility,
+local characters and motive comparison remain separate. -/
+theorem quarter_lower_exact_root_field :
+    let L := IntermediateField.adjoin ℚ
+      ({Real.sqrt (1-(1:ℝ)/4)} : Set ℝ)
+    NumberField L ∧ ∃ z : 𝓞 L, z^2 = 3 := by
+  let s : ℝ := Real.sqrt (1-(1:ℝ)/4)
+  let L := IntermediateField.adjoin ℚ ({s} : Set ℝ)
+  change NumberField L ∧ ∃ z : 𝓞 L, z^2 = 3
+  have hs : s^2 = (3:ℝ)/4 := by
+    change Real.sqrt (1-(1:ℝ)/4)^2 = (3:ℝ)/4
+    rw [Real.sq_sqrt (by norm_num : 0 ≤ 1-(1:ℝ)/4)]
+    norm_num
+  have hi : IsIntegral ℚ s := by
+    refine ⟨X^2 - C ((3:ℚ)/4),
+      Polynomial.monic_X_pow_sub_C ((3:ℚ)/4) (n := 2) (by decide), ?_⟩
+    simp [hs] <;> norm_num
+  letI : FiniteDimensional ℚ L := IntermediateField.adjoin.finiteDimensional hi
+  letI : NumberField L := NumberField.of_module_finite ℚ L
+  let x : L := ⟨s, IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton s)⟩
+  have hx : (2*x)^2 = (3:L) := by
+    apply Subtype.ext
+    change (2*s)^2 = (3:ℝ)
+    nlinarith [hs]
+  have hz : IsIntegral ℤ (2*x) := by
+    refine ⟨X^2 - C (3:ℤ),
+      Polynomial.monic_X_pow_sub_C (3:ℤ) (n := 2) (by decide), ?_⟩
+    simp [hx]
+  let z : 𝓞 L := ⟨2*x,hz⟩
+  refine ⟨inferInstance,z,?_⟩
+  apply RingOfIntegers.coe_injective
+  change (2*x)^2 = (3:L)
+  exact hx
+
+end
+end PaperIII.RevisedModularity

@@ -2183,3 +2183,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays, run 53182050660, proof head a4a9586b.
 #print axioms PaperIII.RevisedModularity.quarter_number_field_prime_valuation
+
+-- Dual strict Track01 replays, run 53188426967, proof head 99266e10.
+#print axioms PaperIII.Cover66.finite_etale_geometric_obstruction_components

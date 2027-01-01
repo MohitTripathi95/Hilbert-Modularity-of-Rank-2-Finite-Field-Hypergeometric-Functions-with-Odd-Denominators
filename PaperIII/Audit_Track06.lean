@@ -86,3 +86,5 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_lower_cyclotomic_enlargement
 #print axioms PaperIII.RevisedModularity.quarter_seed_affine_counts
 #print axioms PaperIII.RevisedModularity.quarter_number_field_prime_valuation
+
+#print axioms PaperIII.RevisedModularity.quarter_lower_exact_root_field
