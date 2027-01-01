@@ -4334,7 +4334,7 @@ end PaperIII.RevisedModularity
 
 
 namespace PaperIII.RevisedModularity
-open NumberField
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
 noncomputable section
 
 /-- Specialize the audited number-field valuation to the actual MPVT
