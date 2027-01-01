@@ -4061,7 +4061,9 @@ theorem quarter_auxiliary_radical_scalar_extension
   let e1 := Algebra.TensorProduct.congr (AlgEquiv.refl : F ≃ₐ[F] F) g.symm
   let e2 := AdjoinRoot.tensorAlgEquiv (R := K) (T := F) (minpoly K b) q rfl
   let e3 := AdjoinRoot.mapAlgEquiv u q (minpoly F (j b))
-    (by rw [hq])
+    (by
+      change Associated (Polynomial.map u.toRingEquiv.toRingHom q) (minpoly F (j b))
+      rw [hq] <;> exact Associated.refl _)
   let e := ((e1.trans e2).trans e3).trans gF
   refine ⟨b,j,hb,hj,e,?_⟩
   have hg : g.symm (IntermediateField.AdjoinSimple.gen K b) =
@@ -4069,6 +4071,6 @@ theorem quarter_auxiliary_radical_scalar_extension
     apply g.injective
     simp [g]
   change gF (e3 (e2 (e1 (1 ⊗ₜ[K] IntermediateField.AdjoinSimple.gen K b)))) = _
-  simp [e1, e2, e3, hg, gF]
+  simp [e1, e2, e3, hg, gF, IntermediateField.adjoinRootEquivAdjoin_apply_root]
 
 end PaperIII.RevisedModularity
