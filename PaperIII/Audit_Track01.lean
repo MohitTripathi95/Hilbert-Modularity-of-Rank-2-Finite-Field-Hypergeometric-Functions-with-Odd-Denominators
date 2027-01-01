@@ -23,3 +23,4 @@ import PaperIII.Track01
 #print axioms PaperIII.Cover66.invariant_subspace_fixed_field
 #print axioms PaperIII.Cover66.finite_invariant_subspace_obstruction_fields
 #print axioms PaperIII.Cover66.finite_obstruction_field_points
+#print axioms PaperIII.Cover66.finite_obstruction_fields_geometric_nontriviality

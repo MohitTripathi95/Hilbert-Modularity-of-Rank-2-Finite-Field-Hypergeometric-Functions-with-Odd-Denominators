@@ -422,3 +422,52 @@ theorem finite_obstruction_field_points
 
 end
 end PaperIII.Cover66
+
+namespace PaperIII.Cover66
+noncomputable section
+
+/-- If the geometric subgroup acts irreducibly, every field in the
+actual finite obstruction family remains nontrivial after adjoining its
+fixed field. This proves the nontriviality of the compositum over the
+constant-field candidate; identifying that fixed field with the
+geometric constants, spreading out finite etale covers, and the actual
+specialization map remain separate. -/
+theorem finite_obstruction_fields_geometric_nontriviality
+    {F E k V : Type*} [Field F] [Field E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E] [Field k]
+    [AddCommGroup V] [Module k V]
+    (ρ : Representation k (E ≃ₐ[F] E) V)
+    (D : Subgroup (E ≃ₐ[F] E))
+    (hgeom : ∀ W : Submodule k V,
+      (∀ g ∈ D, ∀ w ∈ W, ρ g w ∈ W) → W = ⊥ ∨ W = ⊤) :
+    ∃ T : Set (IntermediateField F E), T.Finite ∧
+      (∀ K ∈ T, 1 < Module.finrank F K ∧
+        IntermediateField.fixedField D < K ⊔ IntermediateField.fixedField D) ∧
+      ∀ H : Subgroup (E ≃ₐ[F] E),
+        (∃ W : Submodule k V, W ≠ ⊥ ∧ W ≠ ⊤ ∧
+          ∀ g ∈ H, ∀ w ∈ W, ρ g w ∈ W) ↔
+        ∃ K ∈ T, H ≤ K.fixingSubgroup := by
+  classical
+  have hirr (W : Submodule k V)
+      (hs : ∀ g : E ≃ₐ[F] E, ∀ w ∈ W, ρ g w ∈ W) :
+      W = ⊥ ∨ W = ⊤ := hgeom W (fun g _ w hw => hs g w hw)
+  obtain ⟨T, hfin, hd, he⟩ :=
+    finite_invariant_subspace_obstruction_fields ρ hirr
+  refine ⟨T, hfin, ?_, he⟩
+  intro K hK
+  refine ⟨hd K hK, lt_of_le_of_ne le_sup_right ?_⟩
+  intro hEq
+  have hle : K ≤ IntermediateField.fixedField D := by
+    calc
+      K ≤ K ⊔ IntermediateField.fixedField D := le_sup_left
+      _ = IntermediateField.fixedField D := hEq.symm
+  have hfix : D ≤ K.fixingSubgroup := by
+    intro g hg
+    apply (IntermediateField.mem_fixingSubgroup_iff K g).mpr
+    intro x hx
+    exact (IntermediateField.mem_fixedField_iff D x).mp (hle hx) g hg
+  obtain ⟨W, hn, ht, hs⟩ := (he D).mpr ⟨K, hK, hfix⟩
+  exact (hgeom W hs).elim hn ht
+
+end
+end PaperIII.Cover66
