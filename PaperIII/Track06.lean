@@ -4201,3 +4201,26 @@ theorem quarter_auxiliary_lower_cyclotomic_enlargement
     (hη b).trans hs,fun h => hne ((hη b).symm.trans h)⟩
 
 end PaperIII.RevisedModularity
+
+namespace PaperIII.RevisedModularity
+
+-- MPVT (arXiv:2612.18507v1, Table 3.1 and proof of Theorem A):
+-- the rational terminal curve is y^2 + xy + (t/27)y = x^3.
+-- At the two quarter points the coefficients t/27 are 1/108 and 1/36.
+-- These are actual affine point counts at good primes 5 and 7.
+-- This finite calculation is not the projective point-count theorem,
+-- the non-CM specialization theorem, or the automorphic attachment.
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 6000000 in
+theorem quarter_seed_affine_counts :
+    ((Finset.univ : Finset (ZMod 5 × ZMod 5)).filter
+      (fun z => 108 * (z.2^2 + z.1*z.2 - z.1^3) + z.2 = 0)).card = 2 ∧
+    ((Finset.univ : Finset (ZMod 7 × ZMod 7)).filter
+      (fun z => 108 * (z.2^2 + z.1*z.2 - z.1^3) + z.2 = 0)).card = 8 ∧
+    ((Finset.univ : Finset (ZMod 5 × ZMod 5)).filter
+      (fun z => 36 * (z.2^2 + z.1*z.2 - z.1^3) + z.2 = 0)).card = 8 ∧
+    ((Finset.univ : Finset (ZMod 7 × ZMod 7)).filter
+      (fun z => 36 * (z.2^2 + z.1*z.2 - z.1^3) + z.2 = 0)).card = 8 := by
+  decide
+
+end PaperIII.RevisedModularity
