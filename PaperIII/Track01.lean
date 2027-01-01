@@ -508,7 +508,9 @@ theorem finite_etale_geometric_obstruction_fields
   have hf : Module.Finite F K := inferInstance
   have het : Algebra.Etale F K := by
     letI : Algebra.IsSeparable F K := inferInstance
-    exact ⟨Algebra.FormallyEtale.of_isSeparable F K, inferInstance⟩
+    letI : Algebra.FiniteType F K := inferInstance
+    exact ⟨Algebra.FormallyEtale.of_isSeparable F K,
+      (Algebra.FinitePresentation.of_finiteType (R := F) (A := K)).mp inferInstance⟩
   refine ⟨hf, het, hd K hK, lt_of_le_of_ne le_sup_right ?_⟩
   intro hEq
   have hle : K ≤ IntermediateField.fixedField D := by
