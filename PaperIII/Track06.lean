@@ -4244,7 +4244,8 @@ theorem quarter_number_field_prime_valuation
     let v : HeightOneSpectrum (𝓞 K) := ⟨P, inferInstance, hP⟩
     let R := ↥(v.valuationSubringAtPrime K)
     letI : IsLocalization P.primeCompl R :=
-      (inferInstance : IsLocalization v.asIdeal.primeCompl ↥(v.valuationSubringAtPrime K))
+      IsDedekindDomain.HeightOneSpectrum.instIsLocalizationPrimeComplAsIdealSubtypeMemValuationSubringValuationSubringAtPrime
+        (R := 𝓞 K) (K := K) v
     letI : IsDiscreteValuationRing R :=
       IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 K) hP R
     ∃ a b : R, a*b = 1 ∧ e (a : K) + e (b : K) = 2-4/t ∧
@@ -4254,7 +4255,8 @@ theorem quarter_number_field_prime_valuation
   let v : HeightOneSpectrum (𝓞 K) := ⟨P, inferInstance, hP⟩
   let R := ↥(v.valuationSubringAtPrime K)
   letI : IsLocalization P.primeCompl R :=
-    (inferInstance : IsLocalization v.asIdeal.primeCompl ↥(v.valuationSubringAtPrime K))
+    IsDedekindDomain.HeightOneSpectrum.instIsLocalizationPrimeComplAsIdealSubtypeMemValuationSubringValuationSubringAtPrime
+        (R := 𝓞 K) (K := K) v
   letI : IsDiscreteValuationRing R :=
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 K) hP R
   letI : Fintype ((𝓞 K) ⧸ P) := Fintype.ofFinite _
