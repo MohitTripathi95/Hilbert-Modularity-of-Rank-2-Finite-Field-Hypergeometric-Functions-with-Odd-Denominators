@@ -55,3 +55,5 @@ import PaperIII.Track05
 #print axioms PaperIII.Effective21.cyclotomic_character_descent
 #print axioms PaperIII.Effective21.descent_orbit_continuity
 #print axioms PaperIII.Effective21.cyclotomic_continuity_criterion
+#print axioms PaperIII.Effective21.fixed_pair_equiv_formula
+#print axioms PaperIII.Effective21.real_character_equivariant_descent

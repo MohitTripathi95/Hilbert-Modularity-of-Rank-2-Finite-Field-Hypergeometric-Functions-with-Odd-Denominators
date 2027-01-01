@@ -781,3 +781,71 @@ theorem continuous_residual_twist [TopologicalSpace G] [CompactSpace G]
 
 end
 end PaperIII.Adelic28
+
+namespace PaperIII.Adelic28
+open NumberField MeasureTheory
+noncomputable section
+set_option maxHeartbeats 4000000
+variable {R F : Type*} [CommRing R] [IsDedekindDomain R] [Field F]
+  [Algebra R F] [IsFractionRing R F]
+
+/-- For a continuous finite-order twist the determinant character has
+open kernel on the adelic general linear group. -/
+theorem open_twist_kernel (η : IdeleClassGroup R F →* ℂˣ)
+    (hc : Continuous η) (hf : IsOfFinOrder η) :
+    IsOpen ((η.comp (detClass (R := R) (F := F))).ker : Set (GL₂A R F)) := by
+  obtain ⟨n,hn,h⟩ := isOfFinOrder_iff_pow_eq_one.mp hf
+  letI : NeZero n := ⟨hn.ne'⟩
+  let S := (rootsOfUnity n ℂ : Set ℂˣ) \ {1}
+  have hs : S.Finite := (Set.toFinite (rootsOfUnity n ℂ : Set ℂˣ)).sdiff
+  have hd : Continuous (detClass (R := R) (F := F)) :=
+    QuotientGroup.continuous_mk.comp Matrix.GeneralLinearGroup.continuous_det
+  have he : ((η.comp (detClass (R := R) (F := F))).ker : Set (GL₂A R F)) =
+      (fun g => η (detClass g)) ⁻¹' Sᶜ := by
+    ext g
+    have hg : η (detClass g) ∈ rootsOfUnity n ℂ := by
+      rw [mem_rootsOfUnity,← MonoidHom.pow_apply,h,MonoidHom.one_apply]
+    change η (detClass g) = 1 ↔ ¬ (η (detClass g) ∈ rootsOfUnity n ℂ ∧ η (detClass g) ≠ 1)
+    simp [hg]
+  rw [he]
+  exact hs.isClosed.isOpen_compl.preimage (hc.comp hd)
+
+/-- Refine any compact level inside the character kernel. Openness is
+relative to the old level, which need not be open at infinity. Every
+Hecke relation at the refined level is transported in both directions. -/
+theorem compact_level_twist (η : IdeleClassGroup R F →* ℂˣ)
+    (hc : Continuous η) (hf : IsOfFinOrder η)
+    (K : Subgroup (GL₂A R F)) (hk : IsCompact (K : Set (GL₂A R F)))
+    (f : GL₂A R F → ℂ) (hne : f ≠ 0)
+    (hinv : ∀ k ∈ K, ∀ g, f (g*k) = f g) :
+    ∃ H : Subgroup (GL₂A R F), H ≤ K ∧ IsCompact (H : Set (GL₂A R F)) ∧
+      IsOpen (K.subtype ⁻¹' (H : Set (GL₂A R F))) ∧
+      twistForm η f ≠ 0 ∧
+      (∀ k ∈ H, ∀ g, twistForm η f (g*k) = twistForm η f g) ∧
+      ∀ (m : ℕ) (u : Fin m → GL₂A R F) (d : GL₂A R F) (a : ℂ),
+        (∀ i, ∃ x ∈ H, ∃ y ∈ H, u i = x*d*y) →
+        ((∀ g, ∑ i, f (g*u i) = a * f g) ↔
+         (∀ g, ∑ i, twistForm η f (g*u i) =
+           ((η (detClass d) : ℂ)*a) * twistForm η f g)) := by
+  let N := (η.comp (detClass (R := R) (F := F))).ker
+  have ho : IsOpen (N : Set (GL₂A R F)) := open_twist_kernel η hc hf
+  refine ⟨K ⊓ N,inf_le_left,hk.inter_right (N.isClosed_of_isOpen ho),?_,?_,?_,?_⟩
+  · have he : K.subtype ⁻¹' ((K ⊓ N : Subgroup (GL₂A R F)) : Set (GL₂A R F)) =
+        K.subtype ⁻¹' (N : Set (GL₂A R F)) := by
+      ext k
+      exact and_iff_right k.property
+    rw [he]
+    exact ho.preimage continuous_subtype_val
+  · intro hz
+    apply hne
+    rw [← inverse_twist η f,hz]
+    funext g
+    exact mul_zero _
+  · intro k hk' g
+    have he : η (detClass k) = 1 := hk'.2
+    simp only [twistForm,map_mul,he,mul_one,hinv k hk'.1]
+  · intro m u d a hu
+    exact twist_double_coset_iff η (K ⊓ N) inf_le_right Finset.univ u d (fun i _ => hu i) f a
+
+end
+end PaperIII.Adelic28

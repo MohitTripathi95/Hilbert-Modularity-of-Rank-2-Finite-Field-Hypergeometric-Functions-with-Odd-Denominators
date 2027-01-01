@@ -55,3 +55,7 @@ import PaperIII.Track03
 #print axioms PaperIII.RankOne23.hecke_of_exceptional_kernels
 #print axioms PaperIII.RankOne23.adic_unit_control
 #print axioms PaperIII.RankOne23.open_kernel_away_adic
+#print axioms PaperIII.RankOne23.galois_descent
+#print axioms PaperIII.RankOne23.galois_descent_continuous
+#print axioms PaperIII.RankOne23.galois_exponent_of_comparison
+#print axioms PaperIII.RankOne23.hecke_from_galois

@@ -30,3 +30,5 @@ import PaperIII.Track04
 #print axioms PaperIII.Adelic28.standard_span_open
 #print axioms PaperIII.Adelic28.twist_over_open_integers
 #print axioms PaperIII.Adelic28.continuous_residual_twist
+#print axioms PaperIII.Adelic28.open_twist_kernel
+#print axioms PaperIII.Adelic28.compact_level_twist

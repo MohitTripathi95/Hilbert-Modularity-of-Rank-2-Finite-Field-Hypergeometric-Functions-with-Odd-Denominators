@@ -2148,3 +2148,19 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_radical_local_embedding
 
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_radical_scalar_extension
+
+-- Section 2 and the lower-conductor witness.
+#print axioms PaperIII.RankOne23.adic_unit_control
+#print axioms PaperIII.RankOne23.open_kernel_away_adic
+#print axioms PaperIII.RankOne23.galois_descent
+#print axioms PaperIII.RankOne23.galois_descent_continuous
+#print axioms PaperIII.RankOne23.galois_exponent_of_comparison
+#print axioms PaperIII.RankOne23.hecke_from_galois
+#print axioms PaperIII.Adelic28.continuous_residual_twist
+#print axioms PaperIII.Adelic28.open_twist_kernel
+#print axioms PaperIII.Adelic28.compact_level_twist
+#print axioms PaperIII.Effective21.descent_orbit_continuity
+#print axioms PaperIII.Effective21.cyclotomic_continuity_criterion
+#print axioms PaperIII.Effective21.fixed_pair_equiv_formula
+#print axioms PaperIII.Effective21.real_character_equivariant_descent
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_lower_full_conductor_witness

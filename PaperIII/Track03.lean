@@ -1134,3 +1134,85 @@ theorem open_kernel_away_adic {R S : Type*} [CommRing R] [CommRing S]
   exact hn' (hz n) rfl
 
 end PaperIII.RankOne23
+
+namespace PaperIII.RankOne23
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
+noncomputable section
+set_option maxHeartbeats 7000000
+set_option synthInstance.maxHeartbeats 1000000
+set_option backward.isDefEq.respectTransparency false
+variable {F : Type*} [Field F] [NumberField F]
+variable {L : Type*} [Field L] [TopologicalSpace L] [T2Space L] [IsTopologicalRing L]
+
+/-- Descend an actual continuous Galois character through the closure
+of the commutator, before introducing any reciprocity map. -/
+def galois_descent (χ : Field.absoluteGaloisGroup F →* Lˣ) (hc : Continuous χ) :
+    Field.absoluteGaloisGroupAbelianization F →* Lˣ :=
+  QuotientGroup.lift _ χ ((commutator _).topologicalClosure_minimal
+    (Group.Abelianization.commutator_le_ker χ)
+    (show IsClosed (χ.ker : Set (Field.absoluteGaloisGroup F)) from
+      isClosed_singleton.preimage hc))
+
+theorem galois_descent_continuous (χ : Field.absoluteGaloisGroup F →* Lˣ)
+    (hc : Continuous χ) : Continuous (galois_descent χ hc) := by
+  apply (QuotientGroup.isQuotientMap_mk
+    (commutator (Field.absoluteGaloisGroup F)).topologicalClosure).continuous_iff.mpr
+  exact hc
+
+/-- A finite complex character on the idèle classes bounding the
+pullback also bounds the order of the original Galois character. -/
+theorem galois_exponent_of_comparison [CharZero L]
+    (χ : Field.absoluteGaloisGroup F →* Lˣ) (hc : Continuous χ)
+    (recip : IdeleClassGroup (𝓞 F) F →* Field.absoluteGaloisGroupAbelianization F)
+    (hd : DenseRange recip)
+    (η : IdeleClassGroup (𝓞 F) F →* ℂˣ) (ι : algebraicClosure ℚ L →ₐ[ℚ] ℂ)
+    (he : ∀ x, ∃ a : algebraicClosure ℚ L,
+      (a : L) = (galois_descent χ hc (recip x) : L) ∧ ι a = (η x : ℂ))
+    (n : ℕ) (hn : η ^ n = 1) : χ ^ n = 1 := by
+  let φ := galois_descent χ hc
+  have hp : (fun y => φ y ^ n) = (fun _ => (1 : Lˣ)) := by
+    refine hd.equalizer ((galois_descent_continuous χ hc).pow n) continuous_const ?_
+    funext x
+    obtain ⟨a,ha,hi⟩ := he x
+    have hx : η x ^ n = 1 := by rw [← MonoidHom.pow_apply,hn,MonoidHom.one_apply]
+    have h : a ^ n = 1 := by
+      apply ι.injective
+      rw [map_pow,hi,← Units.val_pow_eq_pow_val,hx,Units.val_one,map_one]
+    change φ (recip x) ^ n = 1
+    apply Units.ext
+    change ((galois_descent χ hc (recip x) ^ n : Lˣ) : L) = 1
+    rw [Units.val_pow_eq_pow_val,← ha]
+    exact congrArg (fun b : algebraicClosure ℚ L => (b : L)) h
+  apply MonoidHom.ext
+  intro g
+  rw [MonoidHom.pow_apply,MonoidHom.one_apply]
+  exact congrFun hp (QuotientGroup.mk g : Field.absoluteGaloisGroupAbelianization F)
+
+/-- The remaining reciprocity input is independent of the character.
+Only its restrictions to the local units enter the kernel hypotheses. -/
+theorem hecke_from_galois [IsTotallyReal F] [CharZero L] [TotallyDisconnectedSpace Lˣ]
+    (χ : Field.absoluteGaloisGroup F →* Lˣ) (hc : Continuous χ)
+    (recip : IdeleClassGroup (𝓞 F) F →* Field.absoluteGaloisGroupAbelianization F)
+    (hr : Continuous recip) (hd : DenseRange recip)
+    (S : Finset (HeightOneSpectrum (𝓞 F)))
+    (hlocal : ∀ v : HeightOneSpectrum (𝓞 F),
+      let ψ := (galois_descent χ hc).comp recip
+      let φ := (ψ.comp (QuotientGroup.mk' (IdeleGroup.principalSubgroup (𝓞 F) F))).comp
+        ((finite_unit_map F).comp (one_place_units v))
+      (v ∉ S → φ = 1) ∧
+      (v ∈ S → IsCompact (Set.univ : Set (v.adicCompletionIntegers F)ˣ) ∧
+        IsOpen (φ.ker : Set (v.adicCompletionIntegers F)ˣ))) :
+    IsOfFinOrder χ ∧
+    ∃ (η : IdeleClassGroup (𝓞 F) F →* ℂˣ) (ι : algebraicClosure ℚ L →ₐ[ℚ] ℂ),
+      Continuous η ∧ IsOfFinOrder η ∧
+      ∀ x, ∃ a : algebraicClosure ℚ L,
+        (a : L) = (galois_descent χ hc (recip x) : L) ∧ ι a = (η x : ℂ) := by
+  obtain ⟨η,ι,hη,hf,he⟩ := hecke_of_exceptional_kernels ((galois_descent χ hc).comp recip)
+    ((galois_descent_continuous χ hc).comp hr) S hlocal
+  refine ⟨?_,η,ι,hη,hf,he⟩
+  obtain ⟨n,hn,h⟩ := isOfFinOrder_iff_pow_eq_one.mp hf
+  exact isOfFinOrder_iff_pow_eq_one.mpr
+    ⟨n,hn,galois_exponent_of_comparison χ hc recip hd η ι he n h⟩
+
+end
+end PaperIII.RankOne23

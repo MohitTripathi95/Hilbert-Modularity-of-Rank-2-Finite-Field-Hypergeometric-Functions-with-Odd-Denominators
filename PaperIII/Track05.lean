@@ -553,11 +553,12 @@ theorem inversion_on_scheme {K : Type*} [Field K]
 
 -- On two disjoint summands interchanged by A, projection to the first
 -- summand inverts v ↦ v + A v on the fixed space. This needs no division by two.
-theorem fixed_pair_equiv {L V : Type*} [Field L] [AddCommGroup V] [Module L V]
+theorem fixed_pair_equiv_formula {L V : Type*} [Field L] [AddCommGroup V] [Module L V]
     (U W : Submodule L V) (A : V →ₗ[L] V)
     (hs : ∀ v, A (A v) = v) (hu : ∀ v ∈ U, A v ∈ W) (hw : ∀ v ∈ W, A v ∈ U)
     (hd : ∀ v ∈ U, v ∈ W → v = 0) :
-    Nonempty (U ≃ₗ[L] ↥((U ⊔ W) ⊓ LinearMap.ker (A - LinearMap.id))) := by
+    ∃ e : U ≃ₗ[L] ↥((U ⊔ W) ⊓ LinearMap.ker (A - LinearMap.id)),
+      ∀ x : U, (e x).val = x.val + A x.val := by
   let P := (U ⊔ W) ⊓ LinearMap.ker (A - LinearMap.id)
   let B : U →ₗ[L] V := U.subtype + A.comp U.subtype
   have hB (v : U) : B v ∈ P := by
@@ -589,7 +590,15 @@ theorem fixed_pair_equiv {L V : Type*} [Field L] [AddCommGroup V] [Module L V]
     change x + A x = v.val
     have hax : A x = y := by rw [← sub_eq_zero.mp hy',hs]
     rw [hax,hxy]
-  exact ⟨LinearEquiv.ofBijective b ⟨hi,ho⟩⟩
+  exact ⟨LinearEquiv.ofBijective b ⟨hi,ho⟩,fun _ => rfl⟩
+
+theorem fixed_pair_equiv {L V : Type*} [Field L] [AddCommGroup V] [Module L V]
+    (U W : Submodule L V) (A : V →ₗ[L] V)
+    (hs : ∀ v, A (A v) = v) (hu : ∀ v ∈ U, A v ∈ W) (hw : ∀ v ∈ W, A v ∈ U)
+    (hd : ∀ v ∈ U, v ∈ W → v = 0) :
+    Nonempty (U ≃ₗ[L] ↥((U ⊔ W) ⊓ LinearMap.ker (A - LinearMap.id))) := by
+  obtain ⟨e,_⟩ := fixed_pair_equiv_formula U W A hs hu hw hd
+  exact ⟨e⟩
 
 private theorem inverse_label_twice {D L : Type*} [CommGroup D] [Field L]
     (χ : D →* Lˣ) : (χ⁻¹)⁻¹ = χ := by
@@ -946,7 +955,7 @@ theorem descend_swapped_action {L V G : Type*} [Field L] [AddCommGroup V]
 /-- The actual action over the real field on the single character space.
 The two formulas also identify the restriction to the subgroup fixing
 the deck roots, and the action on the other coset. -/
-theorem real_character_descent (n : ℕ) [NeZero n] (r : ℕ) (hr : r ≤ n)
+theorem real_character_equivariant_descent (n : ℕ) [NeZero n] (r : ℕ) (hr : r ≤ n)
     (u : ManuscriptFields.real n) (hu : u ≠ 0)
     (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L] [Algebra ℚ_[ell] L]
     [Fintype (rootsOfUnity n Qbar)] (χ : rootsOfUnity n Qbar →* Lˣ) (hne : χ ≠ χ⁻¹) :
@@ -957,10 +966,15 @@ theorem real_character_descent (n : ℕ) [NeZero n] (r : ℕ) (hr : r ≤ n)
       (unsplit_galois_hom (ManuscriptFields.real n) Qbar n r u)
     ∃ (a : (Aut X)ᵐᵒᵖ) (τ : Representation L (Qbar ≃ₐ[ManuscriptFields.real n] Qbar) U),
       a*a = 1 ∧ (∀ z, deck z * a = a * deck z⁻¹) ∧
-      ∀ σ (x : U),
+      (∀ σ (x : U),
         (χ.comp (restrictRootsOfUnity σ.symm n) = χ → (τ σ x).val = ρ σ x.val) ∧
         (χ.comp (restrictRootsOfUnity σ.symm n) = χ⁻¹ → (τ σ x).val =
-          coefficientAutH1 X ell L a (ρ σ x.val)) := by
+          coefficientAutH1 X ell L a (ρ σ x.val))) ∧
+      let W := EulerPrimitiveFrobenius.characterSpace X ell L deck χ⁻¹
+      let A := coefficientAutH1 X ell L a
+      ∃ e : U ≃ₗ[L] ↥((U ⊔ W) ⊓ LinearMap.ker (A - LinearMap.id)),
+        (∀ x : U, (e x).val = x.val + A x.val) ∧
+        ∀ σ (x : U), (e (τ σ x)).val = ρ σ (e x).val := by
   intro X deck U ρ
   let W := EulerPrimitiveFrobenius.characterSpace X ell L deck χ⁻¹
   obtain ⟨a,hs,ha,hσ⟩ := rational_euler_inversion (ManuscriptFields.real n) Qbar n r u
@@ -1013,16 +1027,38 @@ theorem real_character_descent (n : ℕ) [NeZero n] (r : ℕ) (hr : r ≤ n)
     · rw [e] at h
       exact Or.inr h
   obtain ⟨τ,hτ⟩ := descend_swapped_action ρ U W A hA (swap χ) hw hd comm orbit
-  refine ⟨a,τ,hs,ha,?_⟩
+  obtain ⟨e,he⟩ := fixed_pair_equiv_formula U W A hA (swap χ) hw hd
+  refine ⟨a,τ,hs,ha,?_,e,he,?_⟩
+  · intro σ x
+    have h := move σ x.val x.property
+    constructor
+    · intro eq
+      rw [eq] at h
+      exact (hτ σ x).1 h
+    · intro eq
+      rw [eq] at h
+      exact (hτ σ x).2.1 h
   intro σ x
-  have h := move σ x.val x.property
-  constructor
-  · intro e
-    rw [e] at h
-    exact (hτ σ x).1 h
-  · intro e
-    rw [e] at h
-    exact (hτ σ x).2.1 h
+  rw [he,he]
+  exact (hτ σ x).2.2
+
+theorem real_character_descent (n : ℕ) [NeZero n] (r : ℕ) (hr : r ≤ n)
+    (u : ManuscriptFields.real n) (hu : u ≠ 0)
+    (ell : ℕ) [Fact ell.Prime] (L : Type*) [Field L] [CharZero L] [Algebra ℚ_[ell] L]
+    [Fintype (rootsOfUnity n Qbar)] (χ : rootsOfUnity n Qbar →* Lˣ) (hne : χ ≠ χ⁻¹) :
+    let X := branchFreeScheme n r (algebraMap (ManuscriptFields.real n) Qbar u)
+    let deck := openDeckAut n r (algebraMap (ManuscriptFields.real n) Qbar u)
+    let U := EulerPrimitiveFrobenius.characterSpace X ell L deck χ
+    let ρ := (coefficientAutH1 X ell L).comp
+      (unsplit_galois_hom (ManuscriptFields.real n) Qbar n r u)
+    ∃ (a : (Aut X)ᵐᵒᵖ) (τ : Representation L (Qbar ≃ₐ[ManuscriptFields.real n] Qbar) U),
+      a*a = 1 ∧ (∀ z, deck z * a = a * deck z⁻¹) ∧
+      ∀ σ (x : U),
+        (χ.comp (restrictRootsOfUnity σ.symm n) = χ → (τ σ x).val = ρ σ x.val) ∧
+        (χ.comp (restrictRootsOfUnity σ.symm n) = χ⁻¹ → (τ σ x).val =
+          coefficientAutH1 X ell L a (ρ σ x.val)) := by
+  obtain ⟨a,τ,hs,ha,hτ,_⟩ := real_character_equivariant_descent n r hr u hu ell L χ hne
+  exact ⟨a,τ,hs,ha,hτ⟩
 
 end
 end PaperIII.Effective21
@@ -1133,7 +1169,8 @@ theorem descent_orbit_continuity {K Ω L V : Type*} [Field K] [Field Ω] [Algebr
     have hb : ContinuousAt (fun σ => (τ σ (τ g x)).val) (g * g⁻¹) := by
       rw [mul_inv_cancel]
       exact ht
-    have hc : ContinuousAt (fun σ => (τ (σ * g⁻¹) (τ g x)).val) g := hb.comp hm
+    have hc : ContinuousAt (fun σ => (τ (σ * g⁻¹) (τ g x)).val) g :=
+      hb.comp (f := fun σ => σ * g⁻¹) (x := g) hm
     have heq : (fun σ => (τ (σ * g⁻¹) (τ g x)).val) = (fun σ => (τ σ x).val) := by
       funext σ
       change ((τ (σ * g⁻¹) * τ g) x).val = _
@@ -1164,7 +1201,7 @@ theorem cyclotomic_continuity_criterion (n : ℕ) [NeZero n] (hn : 2 < n) (r : �
           (τ σ x).val = ρ σ x.val) ∧
         (σ (ManuscriptFields.zeta n) ≠ ManuscriptFields.zeta n →
           (τ σ x).val = coefficientAutH1 X ell L a (ρ σ x.val))) ∧
-      ∀ [t : TopologicalSpace (CoefficientH1 X ell L)],
+      ∀ [_t : TopologicalSpace (CoefficientH1 X ell L)],
         ((∀ x : U, ContinuousAt (fun σ => ρ σ x.val) 1) ↔
           ∀ x : U, Continuous (fun σ => (τ σ x).val)) := by
   obtain ⟨χ,hi,hval,a,τ,hs,ha,hτ⟩ := cyclotomic_character_descent n hn r hr u hu ell L ι
