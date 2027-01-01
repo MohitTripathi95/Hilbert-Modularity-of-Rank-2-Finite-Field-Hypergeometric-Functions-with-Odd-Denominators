@@ -3965,7 +3965,7 @@ end PaperIII.RevisedModularity
 
 
 namespace PaperIII.RevisedModularity
-open NumberField Polynomial
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum Polynomial
 
 -- Embed the actual global radical into the algebraic closure of the
 -- chosen completion. The embedding extends the canonical map K -> K_v.
