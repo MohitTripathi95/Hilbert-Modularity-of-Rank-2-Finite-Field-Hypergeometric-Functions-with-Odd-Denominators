@@ -4175,9 +4175,13 @@ theorem quarter_auxiliary_lower_cyclotomic_enlargement
     (v : HeightOneSpectrum (𝓞 K)) [v.asIdeal.IsMaximal]
     [v.asIdeal.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
     [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal]
-    (M : Type*) [Field M] [Algebra M (v.adicCompletion K)]
-    [Algebra M (AlgebraicClosure (v.adicCompletion K))]
-    [tower : IsScalarTower M (v.adicCompletion K) (AlgebraicClosure (v.adicCompletion K))]
+    (M : Type*) [Field M] [base : Algebra M (v.adicCompletion K)]
+    [extAlg : Algebra M (AlgebraicClosure (v.adicCompletion K))]
+    -- The tower must use the chosen M-algebra on the closure. Its
+    -- default scalar action comes from the completion instead.
+    [tower : @IsScalarTower M (v.adicCompletion K) (AlgebraicClosure (v.adicCompletion K))
+      base.toSMul (AlgebraicClosure.instAlgebra (v.adicCompletion K)
+        (R := v.adicCompletion K)).toSMul extAlg.toSMul]
     (d : ℕ) (hd : d ∣ p^e*N)
     (b : AlgebraicClosure (v.adicCompletion K))
     (hb : b*b = 1 - (1 : AlgebraicClosure (v.adicCompletion K))/4) :
@@ -4191,7 +4195,7 @@ theorem quarter_auxiliary_lower_cyclotomic_enlargement
   let E := AlgebraicClosure (v.adicCompletion K)
   obtain ⟨σ,hroots,hs,hne⟩ :=
     quarter_auxiliary_lower_full_conductor_witness N p e he hnd hcong hn K v b hb
-  obtain ⟨η,hη⟩ := restrict_over_fixed_generators tower σ
+  obtain ⟨η,hη⟩ := restrict_over_fixed_generators (M := M) tower σ
     {z : E | z^d = 1} (fun z hz => hroots d hd z hz)
   exact ⟨η,fun r hr z hz => (hη z).trans (hroots r hr z hz),
     (hη b).trans hs,fun h => hne ((hη b).symm.trans h)⟩
