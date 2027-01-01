@@ -4331,3 +4331,72 @@ theorem quarter_lower_exact_root_field :
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField
+noncomputable section
+
+/-- Specialize the audited number-field valuation to the actual MPVT
+lower quarter-point field. Identify the reciprocal roots in its real
+embedding; no arbitrary ambient number field or square-root hypothesis
+is needed. Identification with the selected auxiliary rational prime
+and the motive-field local characters remains separate. -/
+theorem quarter_lower_exact_prime_valuation :
+    let s := Real.sqrt (1-(1:ℝ)/4)
+    let L := IntermediateField.adjoin ℚ ({s} : Set ℝ)
+    letI : NumberField L := quarter_lower_exact_root_field.1
+    ∀ (P : Ideal (𝓞 L)) [P.IsMaximal] (hP : P ≠ ⊥),
+    let v : HeightOneSpectrum (𝓞 L) := ⟨P, inferInstance, hP⟩
+    let R := ↥(v.valuationSubringAtPrime L)
+    letI : IsLocalization P.primeCompl R :=
+      IsDedekindDomain.HeightOneSpectrum.instIsLocalizationPrimeComplAsIdealSubtypeMemValuationSubringValuationSubringAtPrime
+        (R := 𝓞 L) (K := L) v
+    letI : IsDiscreteValuationRing R :=
+      IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 L) hP R
+    ∃ a b : R, a*b = 1 ∧
+      ((((a : L) : ℝ) = -7-8*s) ∨ (((a : L) : ℝ) = -7+8*s)) ∧
+      IsDiscreteValuationRing.addVal R (a^(Nat.card ((𝓞 L) ⧸ P)-1)-1) ≠ 0 ∧
+      IsDiscreteValuationRing.addVal R (a^(Nat.card ((𝓞 L) ⧸ P)-1)-1) ≠ ⊤ := by
+  classical
+  dsimp only
+  let s := Real.sqrt (1-(1:ℝ)/4)
+  let L := IntermediateField.adjoin ℚ ({s} : Set ℝ)
+  letI : NumberField L := quarter_lower_exact_root_field.1
+  intro P hmax hP
+  let v : HeightOneSpectrum (𝓞 L) := ⟨P, hmax.isPrime, hP⟩
+  let R := ↥(v.valuationSubringAtPrime L)
+  letI : IsLocalization P.primeCompl R :=
+    IsDedekindDomain.HeightOneSpectrum.instIsLocalizationPrimeComplAsIdealSubtypeMemValuationSubringValuationSubringAtPrime
+      (R := 𝓞 L) (K := L) v
+  letI : IsDiscreteValuationRing R :=
+    IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 L) hP R
+  have hz : ∃ z : 𝓞 L, z^2 = 3 := quarter_lower_exact_root_field.2
+  obtain ⟨a,b,hab,hs,hv0,hvt⟩ :=
+    quarter_number_field_prime_valuation P hP L.val.toRingHom (1/4)
+      (Or.inl ⟨rfl,hz⟩)
+  let A : ℝ := ((a : L) : ℝ)
+  let B : ℝ := ((b : L) : ℝ)
+  have hsum : A+B = -14 := by
+    change A+B = 2-4/(1/4:ℝ) at hs
+    norm_num at hs
+    exact hs
+  have hprod : A*B = 1 := by
+    have hh := congrArg (fun x : R => ((x : L) : ℝ)) hab
+    change A*B = 1 at hh
+    exact hh
+  have hss : s^2 = (3:ℝ)/4 := by
+    change Real.sqrt (1-(1:ℝ)/4)^2 = (3:ℝ)/4
+    rw [Real.sq_sqrt (by norm_num : 0 ≤ 1-(1:ℝ)/4)]
+    norm_num
+  have hsq : A^2+14*A+1 = 0 := by
+    nlinarith [congrArg (fun x : ℝ => A*x) hsum]
+  have hf : (A-(-7-8*s))*(A-(-7+8*s)) = 0 := by
+    nlinarith [hsq,hss]
+  refine ⟨a,b,hab,?_,hv0,hvt⟩
+  rcases mul_eq_zero.mp hf with h|h
+  · exact Or.inl (sub_eq_zero.mp h)
+  · exact Or.inr (sub_eq_zero.mp h)
+
+end
+end PaperIII.RevisedModularity

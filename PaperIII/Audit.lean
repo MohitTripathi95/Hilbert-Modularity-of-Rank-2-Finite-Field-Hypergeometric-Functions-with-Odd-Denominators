@@ -2186,3 +2186,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track01 replays, run 53188426967, proof head 99266e10.
 #print axioms PaperIII.Cover66.finite_etale_geometric_obstruction_components
+
+-- Dual strict Track06 replays, run 53196321447, proof head 372a63ca.
+#print axioms PaperIII.RevisedModularity.quarter_lower_exact_root_field
