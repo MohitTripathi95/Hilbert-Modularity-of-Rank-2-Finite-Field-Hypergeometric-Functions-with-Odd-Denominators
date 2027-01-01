@@ -4141,3 +4141,75 @@ theorem quarter_auxiliary_lower_full_conductor_witness
     norm_num at hb
 
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum Polynomial
+
+/-- The lower quarter-point witness survives adjoining all d-th roots of
+unity to a compatible intermediate base M, when d divides the full
+conductor. Construct the automorphism over the actual adjoined field,
+rather than merely asserting a sign in the ambient group. The motive
+field and completion embeddings are still separate obligations. -/
+set_option maxHeartbeats 6000000 in
+theorem quarter_auxiliary_lower_cyclotomic_enlargement
+    (N p e : ℕ) [Fact p.Prime] (he : 0 < e)
+    (hnd : ¬ p ∣ N) (hcong : p ≡ 1 [MOD N])
+    (hn : ¬ IsSquare (3 : ZMod p))
+    (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p^e*N} ℚ K]
+    (v : HeightOneSpectrum (𝓞 K)) [v.asIdeal.IsMaximal]
+    [v.asIdeal.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal]
+    (M : Type*) [Field M] [Algebra M (v.adicCompletion K)]
+    [Algebra M (AlgebraicClosure (v.adicCompletion K))]
+    [IsScalarTower M (v.adicCompletion K) (AlgebraicClosure (v.adicCompletion K))]
+    (d : ℕ) (hd : d ∣ p^e*N)
+    (b : AlgebraicClosure (v.adicCompletion K))
+    (hb : b*b = 1 - (1 : AlgebraicClosure (v.adicCompletion K))/4) :
+    let E := AlgebraicClosure (v.adicCompletion K)
+    let L := IntermediateField.adjoin M {z : E | z^d = 1}
+    ∃ η : E ≃ₐ[L] E,
+      (∀ (r : ℕ), r ∣ p^e*N → ∀ z : E, z^r = 1 → η z = z) ∧
+      η b = -b ∧ η b ≠ b := by
+  classical
+  dsimp only
+  let E := AlgebraicClosure (v.adicCompletion K)
+  let L := IntermediateField.adjoin M {z : E | z^d = 1}
+  obtain ⟨σ,hroots,hs,hne⟩ :=
+    quarter_auxiliary_lower_full_conductor_witness N p e he hnd hcong hn K v b hb
+  let τ : E ≃ₐ[M] E := σ.restrictScalars M
+  let H : Subgroup (E ≃ₐ[M] E) := Subgroup.closure {τ}
+  have ht : τ ∈ H := Subgroup.subset_closure (Set.mem_singleton τ)
+  have hL : L ≤ IntermediateField.fixedField H := by
+    apply IntermediateField.adjoin_le_iff.mpr
+    intro z hz
+    apply (IntermediateField.mem_fixedField_iff H z).mpr
+    have hle : H ≤ MulAction.stabilizer (E ≃ₐ[M] E) z := by
+      apply Subgroup.closure_le.mpr
+      intro f hf
+      have hf' : f = τ := Set.mem_singleton_iff.mp hf
+      subst f
+      change τ z = z
+      exact hroots d hd z hz
+    intro f hf
+    exact hle hf
+  have hτ : τ ∈ L.fixingSubgroup :=
+    (IntermediateField.mem_fixingSubgroup_iff L τ).mpr
+      (fun x hx => (IntermediateField.mem_fixedField_iff H x).mp (hL hx) τ ht)
+  let η := L.fixingSubgroupEquiv ⟨τ,hτ⟩
+  have hη : (⇑η : E → E) = ⇑τ :=
+    IntermediateField.coe_fixingSubgroupEquiv_apply L ⟨τ,hτ⟩
+  refine ⟨η, ?_, ?_, ?_⟩
+  · intro r hr z hz
+    change η z = z
+    rw [show η z = τ z from congrFun hη z]
+    exact hroots r hr z hz
+  · change η b = -b
+    rw [show η b = τ b from congrFun hη b]
+    exact hs
+  · change η b ≠ b
+    rw [show η b = τ b from congrFun hη b]
+    exact hne
+
+end PaperIII.RevisedModularity
