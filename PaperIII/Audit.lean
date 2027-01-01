@@ -2173,3 +2173,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Track09 dual clean replays, run 53138913850, proof head 65dd611a.
 #print axioms PaperIII.Terminal.quarter_terminal_j_excludes_rational_CM_list
+
+-- Track01 dual clean replays, run 53146047163, proof head dca319d9.
+#print axioms PaperIII.Cover66.finite_obstruction_fields_geometric_nontriviality

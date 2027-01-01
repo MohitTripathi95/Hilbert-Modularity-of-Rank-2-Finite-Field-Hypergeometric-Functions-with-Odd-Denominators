@@ -471,3 +471,53 @@ theorem finite_obstruction_fields_geometric_nontriviality
 
 end
 end PaperIII.Cover66
+
+
+namespace PaperIII.Cover66
+noncomputable section
+
+/-- A single finite family of generic finite etale field algebras detects
+reducibility by actual algebra embeddings, and none becomes trivial
+after adjoining the fixed field of the geometric subgroup. This combines
+the conjugacy-correct point criterion with geometric nontriviality for
+the same family. Etale spreading over the parameter curve, its geometric
+constant field identification and specialization are not asserted here. -/
+theorem finite_etale_geometric_obstruction_fields
+    {F E k V : Type*} [Field F] [Field E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E] [Field k]
+    [AddCommGroup V] [Module k V]
+    (ρ : Representation k (E ≃ₐ[F] E) V)
+    (D : Subgroup (E ≃ₐ[F] E))
+    (hgeom : ∀ W : Submodule k V,
+      (∀ g ∈ D, ∀ w ∈ W, ρ g w ∈ W) → W = ⊥ ∨ W = ⊤) :
+    ∃ T : Set (IntermediateField F E), T.Finite ∧
+      (∀ K ∈ T, Module.Finite F K ∧ Algebra.Etale F K ∧
+        1 < Module.finrank F K ∧
+        IntermediateField.fixedField D < K ⊔ IntermediateField.fixedField D) ∧
+      ∀ H : Subgroup (E ≃ₐ[F] E),
+        (∃ W : Submodule k V, W ≠ ⊥ ∧ W ≠ ⊤ ∧
+          ∀ g ∈ H, ∀ w ∈ W, ρ g w ∈ W) ↔
+        ∃ K ∈ T, Nonempty (K →ₐ[F] IntermediateField.fixedField H) := by
+  classical
+  have hirr (W : Submodule k V)
+      (hs : ∀ g : E ≃ₐ[F] E, ∀ w ∈ W, ρ g w ∈ W) :
+      W = ⊥ ∨ W = ⊤ := hgeom W (fun g _ w hw => hs g w hw)
+  obtain ⟨T, hfin, hd, he⟩ := finite_obstruction_field_points ρ hirr
+  refine ⟨T, hfin, ?_, he⟩
+  intro K hK
+  have hf : Module.Finite F K := inferInstance
+  have het : Algebra.Etale F K := by
+    letI : Algebra.IsSeparable F K := inferInstance
+    exact ⟨Algebra.FormallyEtale.of_isSeparable F K, inferInstance⟩
+  refine ⟨hf, het, hd K hK, lt_of_le_of_ne le_sup_right ?_⟩
+  intro hEq
+  have hle : K ≤ IntermediateField.fixedField D := by
+    calc
+      K ≤ K ⊔ IntermediateField.fixedField D := le_sup_left
+      _ = IntermediateField.fixedField D := hEq.symm
+  obtain ⟨W, hn, ht, hs⟩ := (he D).mpr
+    ⟨K, hK, ⟨IntermediateField.inclusion hle⟩⟩
+  exact (hgeom W hs).elim hn ht
+
+end
+end PaperIII.Cover66
