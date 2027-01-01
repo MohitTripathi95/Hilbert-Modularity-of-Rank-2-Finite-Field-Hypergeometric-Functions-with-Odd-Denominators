@@ -621,8 +621,10 @@ theorem finite_etale_geometric_obstruction_components
   letI : Module.Finite C (Ai i) := hfinite
   refine ⟨hfinite,hsep,?_⟩
   have hp : 0 < Module.finrank C (Ai i) := Module.finrank_pos
+  change 1 < Module.finrank C (Ai i)
   by_contra! hle
-  have h1 : Module.finrank C (Ai i) = 1 := by omega
+  have h1 : Module.finrank C (Ai i) = 1 :=
+    Nat.le_antisymm hle (Nat.succ_le_of_lt hp)
   have hbij := (Algebra.finrank_eq_one_iff_bijective_algebraMap
     (F := C) (E := Ai i)).mp h1
   let eqv : C ≃ₐ[C] Ai i := AlgEquiv.ofBijective (Algebra.ofId C (Ai i)) hbij
