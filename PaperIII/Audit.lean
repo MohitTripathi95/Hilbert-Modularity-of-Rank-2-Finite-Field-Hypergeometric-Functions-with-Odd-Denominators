@@ -2189,3 +2189,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays, run 53196321447, proof head 372a63ca.
 #print axioms PaperIII.RevisedModularity.quarter_lower_exact_root_field
+
+-- Dual strict Track06 replays, run 53210145350, proof head dabccb75.
+#print axioms PaperIII.RevisedModularity.quarter_lower_exact_prime_valuation

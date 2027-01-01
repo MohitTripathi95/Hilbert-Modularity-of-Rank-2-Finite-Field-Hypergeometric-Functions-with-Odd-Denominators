@@ -4400,3 +4400,71 @@ theorem quarter_lower_exact_prime_valuation :
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
+noncomputable section
+
+/-- At t = 3/4 the MPVT radical is rational. The valuation is taken
+in the actual rational number field, with the residue cardinality of
+its prime. The two roots are identified, rather than assumed.
+The selected auxiliary prime and motive-field correspondence remain
+separate obligations. -/
+theorem quarter_upper_exact_prime_valuation
+    (P : Ideal (𝓞 ℚ)) [P.IsMaximal] (hP : P ≠ ⊥)
+    (h3 : (3 : 𝓞 ℚ) ∉ P) :
+    let v : HeightOneSpectrum (𝓞 ℚ) := ⟨P, inferInstance, hP⟩
+    let R := ↥(v.valuationSubringAtPrime ℚ)
+    letI : IsLocalization P.primeCompl R :=
+      IsDedekindDomain.HeightOneSpectrum.instIsLocalizationPrimeComplAsIdealSubtypeMemValuationSubringValuationSubringAtPrime
+        (R := 𝓞 ℚ) (K := ℚ) v
+    letI : IsDiscreteValuationRing R :=
+      IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 ℚ) hP R
+    Real.sqrt (1-(3:ℝ)/4) = 1/2 ∧
+    ∃ a b : R, a*b = 1 ∧
+      (((a : ℚ) = -3) ∨ ((a : ℚ) = -1/3)) ∧
+      IsDiscreteValuationRing.addVal R (a^(Nat.card ((𝓞 ℚ) ⧸ P)-1)-1) ≠ 0 ∧
+      IsDiscreteValuationRing.addVal R (a^(Nat.card ((𝓞 ℚ) ⧸ P)-1)-1) ≠ ⊤ := by
+  classical
+  dsimp only
+  let v : HeightOneSpectrum (𝓞 ℚ) := ⟨P, inferInstance, hP⟩
+  let R := ↥(v.valuationSubringAtPrime ℚ)
+  letI : IsLocalization P.primeCompl R :=
+    IsDedekindDomain.HeightOneSpectrum.instIsLocalizationPrimeComplAsIdealSubtypeMemValuationSubringValuationSubringAtPrime
+      (R := 𝓞 ℚ) (K := ℚ) v
+  letI : IsDiscreteValuationRing R :=
+    IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 ℚ) hP R
+  have hrad : Real.sqrt (1-(3:ℝ)/4) = 1/2 := by
+    have h := Real.sq_sqrt (by norm_num : 0 ≤ 1-(3:ℝ)/4)
+    have hn := Real.sqrt_nonneg (1-(3:ℝ)/4)
+    nlinarith
+  obtain ⟨a,b,hab,hs,hv0,hvt⟩ :=
+    quarter_number_field_prime_valuation P hP (Rat.castHom ℝ) (3/4)
+      (Or.inr ⟨rfl,h3⟩)
+  let A : ℝ := ((a : ℚ) : ℝ)
+  let B : ℝ := ((b : ℚ) : ℝ)
+  have hsum : A+B = -(10:ℝ)/3 := by
+    change A+B = 2-4/(3/4:ℝ) at hs
+    norm_num at hs ⊢
+    exact hs
+  have hprod : A*B = 1 := by
+    have hh := congrArg (fun x : R => ((x : ℚ) : ℝ)) hab
+    push_cast at hh
+    exact hh
+  have hsq : A^2+(10:ℝ)/3*A+1 = 0 := by
+    nlinarith [congrArg (fun x : ℝ => A*x) hsum]
+  have hf : (A+3)*(A+1/3) = 0 := by nlinarith [hsq]
+  refine ⟨hrad,a,b,hab,?_,hv0,hvt⟩
+  rcases mul_eq_zero.mp hf with h|h
+  · left
+    have ha : A = -3 := by linarith
+    change ((a : ℚ) : ℝ) = -3 at ha
+    exact_mod_cast ha
+  · right
+    have ha : A = -1/3 := by linarith
+    change ((a : ℚ) : ℝ) = -1/3 at ha
+    exact_mod_cast ha
+
+end
+end PaperIII.RevisedModularity

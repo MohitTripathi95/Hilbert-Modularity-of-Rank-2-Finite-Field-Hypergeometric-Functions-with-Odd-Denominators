@@ -90,3 +90,5 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_lower_exact_root_field
 
 #print axioms PaperIII.RevisedModularity.quarter_lower_exact_prime_valuation
+
+#print axioms PaperIII.RevisedModularity.quarter_upper_exact_prime_valuation
