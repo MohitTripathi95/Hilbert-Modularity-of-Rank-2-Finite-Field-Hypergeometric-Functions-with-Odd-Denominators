@@ -4041,8 +4041,14 @@ theorem quarter_auxiliary_radical_scalar_extension
     quarter_auxiliary_global_radical_field N p k hnd hcong hn K v.asIdeal
   obtain ⟨j,hj,hroot,hmF,_⟩ :=
     quarter_auxiliary_radical_local_embedding N p k hnd hcong hn K v b hb
-  have hi : IsIntegral K b := IsIntegral.of_finite K b
-  have hiF : IsIntegral F (j b) := IsIntegral.of_finite F (j b)
+  have hi : IsIntegral K b := by
+    refine ⟨X^2 - C (3 : K),
+      Polynomial.monic_X_pow_sub_C (3 : K) (n := 2) (by decide), ?_⟩
+    simp [pow_two, hb, map_ofNat]
+  have hiF : IsIntegral F (j b) := by
+    refine ⟨X^2 - C (3 : F),
+      Polynomial.monic_X_pow_sub_C (3 : F) (n := 2) (by decide), ?_⟩
+    simp [pow_two, hroot, map_ofNat]
   let g := IntermediateField.adjoinRootEquivAdjoin K hi
   let gF := IntermediateField.adjoinRootEquivAdjoin F hiF
   let T := F ⊗[K] K
@@ -4050,7 +4056,7 @@ theorem quarter_auxiliary_radical_scalar_extension
   let q : T[X] := Polynomial.map
     (Algebra.TensorProduct.includeRight : K →ₐ[K] T).toRingHom (minpoly K b)
   have hq : Polynomial.map u.toRingEquiv.toRingHom q = minpoly F (j b) := by
-    rw [hmF, hm]
+    rw [hmF]
     simp [q, hm, map_ofNat]
   let e1 := Algebra.TensorProduct.congr (AlgEquiv.refl : F ≃ₐ[F] F) g.symm
   let e2 := AdjoinRoot.tensorAlgEquiv (R := K) (T := F) (minpoly K b) q rfl
