@@ -4074,3 +4074,68 @@ theorem quarter_auxiliary_radical_scalar_extension
   simp [e1, e2, e3, hg, gF, IntermediateField.adjoinRootEquivAdjoin_apply_root] <;> rfl
 
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum Polynomial
+
+-- Use the positive exponent of the MPVT local-type theorem itself.
+-- The lower quarter-point sign witness fixes every root of unity of order
+-- dividing the entire mixed conductor, including those needed for a
+-- residual cyclotomic enlargement. Motive-field identification and
+-- the application of the external local-type theorem remain separate.
+set_option maxHeartbeats 6000000 in
+theorem quarter_auxiliary_lower_full_conductor_witness
+    (N p e : ℕ) [Fact p.Prime] (he : 0 < e)
+    (hnd : ¬ p ∣ N) (hcong : p ≡ 1 [MOD N])
+    (hn : ¬ IsSquare (3 : ZMod p))
+    (K : Type*) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p^e*N} ℚ K]
+    (v : HeightOneSpectrum (𝓞 K)) [v.asIdeal.IsMaximal]
+    [v.asIdeal.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+    [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal]
+    (b : AlgebraicClosure (v.adicCompletion K))
+    (hb : b*b = 1 - (1 : AlgebraicClosure (v.adicCompletion K))/4) :
+    ∃ σ : AlgebraicClosure (v.adicCompletion K) ≃ₐ[v.adicCompletion K]
+      AlgebraicClosure (v.adicCompletion K),
+      (∀ (d : ℕ), d ∣ p^e*N →
+        ∀ z : AlgebraicClosure (v.adicCompletion K), z^d = 1 → σ z = z) ∧
+      σ b = -b ∧ σ b ≠ b := by
+  classical
+  let F := v.adicCompletion K
+  let E := AlgebraicClosure F
+  letI : CharZero F := charZero_of_injective_ringHom (algebraMap K F).injective
+  letI : CharZero E := charZero_of_injective_ringHom (algebraMap F E).injective
+  have hp : p.Prime := Fact.out
+  have hN : N ≠ 0 := by
+    intro h
+    subst N
+    exact hnd (dvd_zero p)
+  have hnpos : 0 < p^e*N :=
+    Nat.mul_pos (pow_pos hp.pos _) (Nat.pos_of_ne_zero hN)
+  have hexp : (e-1)+1 = e := Nat.sub_add_cancel (by omega : 1 ≤ e)
+  letI : IsCyclotomicExtension {p^((e-1)+1)*N} ℚ K := by
+    rw [hexp]
+    infer_instance
+  obtain ⟨σ,_,hs⟩ := quarter_auxiliary_lower_product_character_witness
+    N p (e-1) hnd hcong hn K v b hb
+  obtain ⟨u,hu⟩ := IsCyclotomicExtension.exists_isPrimitiveRoot
+    (A := ℚ) (B := K) (S := {p^e*N}) (Set.mem_singleton _) hnpos.ne'
+  let j : K →+* E := (algebraMap F E).comp (algebraMap K F)
+  have hj : IsPrimitiveRoot (j u) (p^e*N) := hu.map_of_injective j.injective
+  refine ⟨σ,?_,hs,?_⟩
+  · intro d hd z hz
+    obtain ⟨m,hm⟩ := hd
+    have hz' : z^(p^e*N) = 1 := by rw [hm,pow_mul,hz,one_pow]
+    obtain ⟨i,_,hi⟩ := hj.eq_pow_of_pow_eq_one hz'
+    rw [← hi,map_pow]
+    have hfix : σ (j u) = j u := σ.commutes (algebraMap K F u)
+    rw [hfix]
+  · intro hf
+    have hzero : b = 0 := by
+      have h : b = -b := hf.symm.trans hs
+      linear_combination h / 2
+    rw [hzero] at hb
+    norm_num at hb
+
+end PaperIII.RevisedModularity

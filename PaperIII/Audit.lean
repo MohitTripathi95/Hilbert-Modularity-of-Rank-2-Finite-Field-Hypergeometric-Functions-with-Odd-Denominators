@@ -2146,3 +2146,5 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual strict Track06 replays at 1f93655 (run 53076790358).
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_radical_local_embedding
+
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_radical_scalar_extension

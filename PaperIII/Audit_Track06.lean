@@ -81,3 +81,5 @@ import PaperIII.Track06
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_radical_local_embedding
 
 #print axioms PaperIII.RevisedModularity.quarter_auxiliary_radical_scalar_extension
+
+#print axioms PaperIII.RevisedModularity.quarter_auxiliary_lower_full_conductor_witness
