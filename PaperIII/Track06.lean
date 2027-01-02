@@ -4537,6 +4537,14 @@ namespace PaperIII.RevisedModularity
 open NumberField Polynomial
 noncomputable section
 
+private theorem residue_scalar_of_finrank_one
+    (k E : Type*) [Field k] [Field E] [Algebra k E]
+    (h : Module.finrank k E = 1) (z : E) :
+    ∃ c : k, algebraMap k E c = z := by
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero'
+    (K := k) (V := E) (1 : E) one_ne_zero).mp h z
+  exact ⟨c, by simpa only [Algebra.smul_def, mul_one] using hc⟩
+
 set_option maxHeartbeats 2000000 in
 /-- The residue cardinality of the exact lower-quarter-point root field
 at a prime above an auxiliary rational prime for which 3 is nonsquare
@@ -4596,10 +4604,8 @@ theorem quarter_lower_exact_residue_cardinality
       dsimp [z]
       rw [← map_mul, ← pow_two, hy]
       exact map_ofNat (Ideal.Quotient.mk Q) 3
-    obtain ⟨c,hc⟩ := (finrank_eq_one_iff_of_ne_zero'
-      (1 : (𝓞 L) ⧸ Q) one_ne_zero).mp hd z
-    have hc' : algebraMap (ℤ ⧸ R) ((𝓞 L) ⧸ Q) c = z := by
-      simpa only [Algebra.smul_def,mul_one] using hc
+    obtain ⟨c,hc'⟩ := residue_scalar_of_finrank_one
+      (ℤ ⧸ R) ((𝓞 L) ⧸ Q) hd z
     have hc2 : c*c = (3 : ℤ ⧸ R) := by
       apply (algebraMap (ℤ ⧸ R) ((𝓞 L) ⧸ Q)).injective
       rw [map_mul,hc',hz]
