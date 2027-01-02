@@ -4645,10 +4645,10 @@ namespace PaperIII.RevisedModularity
 open NumberField Polynomial
 noncomputable section
 
+set_option maxHeartbeats 6000000 in
 /-- Construct the unique unramified prime of the actual lower-quarter
 radical field over a prime at which 3 is nonsquare. The local motive
 comparison is a separate obligation. -/
-set_option maxHeartbeats 6000000 in
 theorem quarter_lower_exact_inert_prime
     (p : ℕ) [Fact p.Prime] (hn : ¬ IsSquare (3 : ZMod p)) :
     let s := Real.sqrt (1-(1:ℝ)/4)
