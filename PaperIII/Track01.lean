@@ -811,7 +811,7 @@ theorem finite_separable_principal_etale_generic_fibre
           Module.Finite (Localization.Away d) (AdjoinRoot f) ∧
           Algebra.Etale (Localization.Away d) (AdjoinRoot f) ∧
           (letI : Algebra (Localization.Away d) F := j.toAlgebra
-           Nonempty (Algebra.TensorProduct (Localization.Away d) F (AdjoinRoot f)
+           Nonempty (TensorProduct (Localization.Away d) F (AdjoinRoot f)
              ≃ₐ[F] K)) := by
   classical
   obtain ⟨d,hd,hqd,j,hj,hbase,f,u,v,hm,hbez,hfree,hfinite,het,⟨eK⟩⟩ :=
@@ -819,21 +819,23 @@ theorem finite_separable_principal_etale_generic_fibre
   refine ⟨d,hd,hqd,j,hj,hbase,f,hm,hfree,hfinite,het,?_⟩
   let A := Localization.Away d
   letI : Algebra A F := j.toAlgebra
-  let i : A →+* Algebra.TensorProduct A F A :=
+  let i : A →+* TensorProduct A F A :=
     Algebra.TensorProduct.includeRight.toRingHom
-  let e : Algebra.TensorProduct A F A ≃ₐ[F] F :=
+  let e : TensorProduct A F A ≃ₐ[F] F :=
     Algebra.TensorProduct.rid A F F
   have hi : e.toRingHom.comp i = j := by
     apply RingHom.ext
     intro x
-    change e (Algebra.TensorProduct.tmul A (1 : F) x) = j x
-    rw [Algebra.TensorProduct.rid_tmul]
+    change e (TensorProduct.tmul A (1 : F) x) = j x
+    rw [Algebra.TensorProduct.rid_tmul, Algebra.smul_def]
     change j x * 1 = j x
     exact mul_one _
   have hf : (f.map i).map e.toRingHom = f.map j := by
     rw [Polynomial.map_map, hi]
   let e₁ := AdjoinRoot.tensorAlgEquiv (R := A) (T := F) f (f.map i) rfl
-  let e₂ := AdjoinRoot.mapAlgEquiv e (f.map i) (f.map j) (by rw [hf])
+  let e₂ := AdjoinRoot.mapAlgEquiv e (f.map i) (f.map j) (by
+    change Associated ((f.map i).map e.toRingHom) (f.map j)
+    rw [hf] <;> exact Associated.refl _)
   exact ⟨e₁.trans (e₂.trans eK)⟩
 
 end
