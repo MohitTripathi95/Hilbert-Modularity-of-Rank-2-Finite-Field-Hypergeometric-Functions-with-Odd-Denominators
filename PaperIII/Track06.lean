@@ -4537,6 +4537,7 @@ namespace PaperIII.RevisedModularity
 open NumberField Polynomial
 noncomputable section
 
+set_option maxHeartbeats 2000000 in
 /-- The residue cardinality of the exact lower-quarter-point root field
 at a prime above an auxiliary rational prime for which 3 is nonsquare
 is p^2. The bound is obtained from the actual quadratic polynomial of
