@@ -2215,3 +2215,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual clean Track06 replays 53297716098 at 45cde90c.
 #print axioms PaperIII.RevisedModularity.quarter_lower_exact_inert_prime
+
+-- Dual Track01 clean replays 53305253940 at 8d5af205.
+#print axioms PaperIII.Cover66.finite_generic_polynomial_obstruction_criterion

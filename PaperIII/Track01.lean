@@ -987,3 +987,116 @@ theorem finite_generic_polynomial_obstruction_criterion
 
 end
 end PaperIII.Cover66
+
+
+namespace PaperIII.Cover66
+open Polynomial
+noncomputable section
+
+/-- Spread a fixed finite family of monic separable obstruction polynomials
+and all their derivative Bezout identities to a single principal open.
+Each resulting quotient is finite free and etale over the same ring,
+and its generic polynomial is the original polynomial, not a separately
+chosen primitive element. The specialized stalk action remains to be
+identified with the Galois action on these models. -/
+theorem finite_polynomial_family_principal_etale_model
+    (R F I : Type*) [CommRing R] [IsDomain R] [Field F]
+    [Algebra R F] [IsFractionRing R F] [Finite I]
+    (q : R) (hq : q ≠ 0) (f u v : I → F[X])
+    (hm : ∀ i, (f i).Monic)
+    (hbz : ∀ i, (f i).derivative * u i + f i * v i = 1) :
+    ∃ d : R, d ≠ 0 ∧ q ∣ d ∧
+      ∃ j : Localization.Away d →+* F,
+        Function.Injective j ∧
+        (∀ r : R, j (algebraMap R (Localization.Away d) r) = algebraMap R F r) ∧
+        ∃ g a b : I → (Localization.Away d)[X],
+          ∀ i, (g i).map j = f i ∧ (a i).map j = u i ∧ (b i).map j = v i ∧
+            (g i).Monic ∧ (g i).derivative * a i + g i * b i = 1 ∧
+            Module.Free (Localization.Away d) (AdjoinRoot (g i)) ∧
+            Module.Finite (Localization.Away d) (AdjoinRoot (g i)) ∧
+            Algebra.Etale (Localization.Away d) (AdjoinRoot (g i)) := by
+  classical
+  letI : Fintype I := Fintype.ofFinite I
+  let s : Finset F := Finset.univ.biUnion fun i : I =>
+    (f i).support.image (f i).coeff ∪
+      (u i).support.image (u i).coeff ∪ (v i).support.image (v i).coeff
+  obtain ⟨c,hc⟩ := IsLocalization.exist_integer_multiples_of_finset
+    (nonZeroDivisors R) s
+  have hc0 : (c : R) ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp c.property
+  let d : R := (c : R)*q
+  have hd : d ≠ 0 := mul_ne_zero hc0 hq
+  let A := Localization.Away d
+  letI : IsDomain A := Localization.Away.isDomain hd
+  have hi : Function.Injective (algebraMap R F) := IsFractionRing.injective R F
+  have hdF : algebraMap R F d ≠ 0 := fun h => hd (hi (by simpa using h))
+  let j : A →+* F := Localization.awayLift (algebraMap R F) d (isUnit_iff_ne_zero.mpr hdF)
+  have hbase (r : R) : j (algebraMap R A r) = algebraMap R F r :=
+    IsLocalization.Away.lift_eq d (isUnit_iff_ne_zero.mpr hdF) r
+  have hj : Function.Injective j := by
+    intro x y hxy
+    obtain ⟨n,a,ha⟩ := IsLocalization.Away.surj d (x-y)
+    have hh := congrArg j ha
+    rw [map_mul, map_sub, hxy, sub_self, zero_mul, hbase] at hh
+    have ha0 : a = 0 := hi (by simpa using hh.symm)
+    rw [ha0, map_zero] at ha
+    exact sub_eq_zero.mp ((mul_eq_zero.mp ha).resolve_right
+      (pow_ne_zero n (IsLocalization.Away.algebraMap_isUnit (S := A) d).ne_zero))
+  have hinv : j (IsLocalization.Away.invSelf (S := A) d) = (algebraMap R F d)⁻¹ := by
+    apply mul_left_cancel₀ hdF
+    rw [mul_inv_cancel₀ hdF]
+    have hh := congrArg j (IsLocalization.Away.mul_invSelf (S := A) d)
+    simpa only [map_mul, hbase, map_one] using hh
+  have hmem (x : F) (hx : x ∈ s) : x ∈ j.range := by
+    obtain ⟨a,ha⟩ := hc x hx
+    rw [Algebra.smul_def] at ha
+    refine ⟨algebraMap R A (a*q) * IsLocalization.Away.invSelf d, ?_⟩
+    change j (algebraMap R A (a*q) * IsLocalization.Away.invSelf d) = x
+    rw [map_mul, hbase, hinv, map_mul, ha]
+    apply (mul_right_cancel₀ hdF)
+    rw [mul_assoc, inv_mul_cancel₀ hdF, mul_one]
+    simp only [d, map_mul]
+    ring
+  have hp (p : F[X]) (hp' : ∀ n ∈ p.support, p.coeff n ∈ s) :
+      ∃ p' : A[X], p'.map j = p := by
+    apply (Polynomial.mem_map_range j).mpr
+    intro n
+    by_cases hn : n ∈ p.support
+    · exact hmem _ (hp' n hn)
+    · rw [Polynomial.notMem_support_iff.mp hn]
+      exact ⟨0, map_zero j⟩
+  have hf (i : I) : ∃ p' : A[X], p'.map j = f i := by
+    apply hp
+    intro n hn
+    apply Finset.mem_biUnion.mpr
+    exact ⟨i, Finset.mem_univ _, Finset.mem_union_left _
+      (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hn))⟩
+  have hu (i : I) : ∃ p' : A[X], p'.map j = u i := by
+    apply hp
+    intro n hn
+    apply Finset.mem_biUnion.mpr
+    exact ⟨i, Finset.mem_univ _, Finset.mem_union_left _
+      (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hn))⟩
+  have hv (i : I) : ∃ p' : A[X], p'.map j = v i := by
+    apply hp
+    intro n hn
+    apply Finset.mem_biUnion.mpr
+    exact ⟨i, Finset.mem_univ _, Finset.mem_union_right _
+      (Finset.mem_image_of_mem _ hn)⟩
+  choose g hg using hf
+  choose a ha using hu
+  choose b hb using hv
+  refine ⟨d,hd,⟨(c : R),by simp [d,mul_comm]⟩,j,hj,hbase,g,a,b,?_⟩
+  intro i
+  have hm' : (g i).Monic := (hj.monic_map_iff).mpr (by rw [hg]; exact hm i)
+  have hb' : (g i).derivative * a i + g i * b i = 1 := by
+    have hmap : ((g i).derivative*a i + g i*b i).map j = (1 : A[X]).map j := by
+      simpa only [Polynomial.map_add, Polynomial.map_mul, ← Polynomial.derivative_map,
+        hg,ha,hb,Polynomial.map_one] using hbz i
+    ext n
+    apply hj
+    simpa only [Polynomial.coeff_map] using congrArg (fun p : F[X] => p.coeff n) hmap
+  obtain ⟨hfree,hfinite,het⟩ := monic_bezout_finite_etale_model (g i) (a i) (b i) hm' hb'
+  exact ⟨hg i,ha i,hb i,hm',hb',hfree,hfinite,het⟩
+
+end
+end PaperIII.Cover66

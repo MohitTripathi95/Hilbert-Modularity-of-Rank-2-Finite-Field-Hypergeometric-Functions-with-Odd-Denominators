@@ -41,3 +41,5 @@ import PaperIII.Track01
 #print axioms PaperIII.Cover66.specialized_polynomial_fixed_root_descent
 
 #print axioms PaperIII.Cover66.finite_generic_polynomial_obstruction_criterion
+
+#print axioms PaperIII.Cover66.finite_polynomial_family_principal_etale_model
