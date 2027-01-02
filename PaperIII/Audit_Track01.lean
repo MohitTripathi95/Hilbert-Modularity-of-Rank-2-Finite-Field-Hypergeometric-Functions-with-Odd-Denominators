@@ -30,3 +30,5 @@ import PaperIII.Track01
 #print axioms PaperIII.Cover66.finite_etale_geometric_obstruction_components
 
 #print axioms PaperIII.Cover66.monic_bezout_finite_etale_model
+
+#print axioms PaperIII.Cover66.finite_separable_primitive_bezout_model

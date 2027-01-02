@@ -665,3 +665,33 @@ theorem monic_bezout_finite_etale_model
 
 end
 end PaperIII.Cover66
+
+
+namespace PaperIII.Cover66
+open Polynomial
+noncomputable section
+
+/-- A finite separable obstruction field admits an actual primitive-element
+polynomial presentation together with a Bezout identity for its derivative.
+This supplies the generic data for the finite free etale model. Descent of
+all three polynomials to a common localization of the parameter ring is
+still required. -/
+theorem finite_separable_primitive_bezout_model
+    (F K : Type*) [Field F] [Field K] [Algebra F K]
+    [FiniteDimensional F K] [Algebra.IsSeparable F K] :
+    ∃ f u v : F[X], f.Monic ∧ f.derivative*u + f*v = 1 ∧
+      Nonempty (AdjoinRoot f ≃ₐ[F] K) := by
+  obtain ⟨x, hx⟩ := Field.exists_primitive_element F K
+  have hs : IsSeparable F x := Algebra.IsSeparable.isSeparable F x
+  have hi : IsIntegral F x := hs.isIntegral
+  have hc : IsCoprime (minpoly F x) (minpoly F x).derivative := hs
+  obtain ⟨v,u,hvu⟩ := hc
+  refine ⟨minpoly F x,u,v,minpoly.monic hi,?_,?_⟩
+  · calc
+      (minpoly F x).derivative*u + minpoly F x*v =
+          v*minpoly F x + u*(minpoly F x).derivative := by ring
+      _ = 1 := hvu
+  · exact ⟨(IsAdjoinRoot.mkOfPrimitiveElement hi hx).adjoinRootAlgEquiv⟩
+
+end
+end PaperIII.Cover66
