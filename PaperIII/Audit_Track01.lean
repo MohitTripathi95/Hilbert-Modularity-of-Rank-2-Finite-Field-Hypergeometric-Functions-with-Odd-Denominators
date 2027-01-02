@@ -34,3 +34,4 @@ import PaperIII.Track01
 #print axioms PaperIII.Cover66.finite_separable_primitive_bezout_model
 
 #print axioms PaperIII.Cover66.finite_separable_principal_etale_model
+#print axioms PaperIII.Cover66.finite_separable_principal_etale_generic_fibre

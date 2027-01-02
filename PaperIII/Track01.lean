@@ -790,3 +790,51 @@ theorem finite_separable_principal_etale_model
 
 end
 end PaperIII.Cover66
+
+namespace PaperIII.Cover66
+open Polynomial
+noncomputable section
+
+/-- The principal etale model has the prescribed actual generic tensor fibre,
+not just an isomorphic polynomial presentation over the fraction field. -/
+theorem finite_separable_principal_etale_generic_fibre
+    (R F K : Type*) [CommRing R] [IsDomain R] [Field F]
+    [Algebra R F] [IsFractionRing R F] [Field K] [Algebra F K]
+    [FiniteDimensional F K] [Algebra.IsSeparable F K]
+    (q : R) (hq : q ≠ 0) :
+    ∃ d : R, d ≠ 0 ∧ q ∣ d ∧
+      ∃ j : Localization.Away d →+* F,
+        Function.Injective j ∧
+        (∀ r : R, j (algebraMap R (Localization.Away d) r) = algebraMap R F r) ∧
+        ∃ f : (Localization.Away d)[X],
+          f.Monic ∧ Module.Free (Localization.Away d) (AdjoinRoot f) ∧
+          Module.Finite (Localization.Away d) (AdjoinRoot f) ∧
+          Algebra.Etale (Localization.Away d) (AdjoinRoot f) ∧
+          (letI : Algebra (Localization.Away d) F := j.toAlgebra
+           Nonempty (Algebra.TensorProduct (Localization.Away d) F (AdjoinRoot f)
+             ≃ₐ[F] K)) := by
+  classical
+  obtain ⟨d,hd,hqd,j,hj,hbase,f,u,v,hm,hbez,hfree,hfinite,het,⟨eK⟩⟩ :=
+    finite_separable_principal_etale_model R F K q hq
+  refine ⟨d,hd,hqd,j,hj,hbase,f,hm,hfree,hfinite,het,?_⟩
+  let A := Localization.Away d
+  letI : Algebra A F := j.toAlgebra
+  let i : A →+* Algebra.TensorProduct A F A :=
+    Algebra.TensorProduct.includeRight.toRingHom
+  let e : Algebra.TensorProduct A F A ≃ₐ[F] F :=
+    Algebra.TensorProduct.rid A F F
+  have hi : e.toRingHom.comp i = j := by
+    apply RingHom.ext
+    intro x
+    change e (Algebra.TensorProduct.tmul A (1 : F) x) = j x
+    rw [Algebra.TensorProduct.rid_tmul]
+    change j x * 1 = j x
+    exact mul_one _
+  have hf : (f.map i).map e.toRingHom = f.map j := by
+    rw [Polynomial.map_map, hi]
+  let e₁ := AdjoinRoot.tensorAlgEquiv (R := A) (T := F) f (f.map i) rfl
+  let e₂ := AdjoinRoot.mapAlgEquiv e (f.map i) (f.map j) (by rw [hf])
+  exact ⟨e₁.trans (e₂.trans eK)⟩
+
+end
+end PaperIII.Cover66

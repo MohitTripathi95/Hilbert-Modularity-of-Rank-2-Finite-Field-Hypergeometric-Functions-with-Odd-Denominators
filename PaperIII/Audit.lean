@@ -2202,3 +2202,4 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual Track01 clean replays, run 53230474992 at 3c202a74.
 #print axioms PaperIII.Cover66.finite_separable_primitive_bezout_model
+#print axioms PaperIII.Cover66.finite_separable_principal_etale_model
