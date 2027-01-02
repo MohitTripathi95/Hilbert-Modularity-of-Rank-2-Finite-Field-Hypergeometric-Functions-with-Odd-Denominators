@@ -632,3 +632,36 @@ theorem finite_etale_geometric_obstruction_components
 
 end
 end PaperIII.Cover66
+
+
+namespace PaperIII.Cover66
+open Polynomial
+noncomputable section
+
+/-- The actual monic polynomial model used in spreading the finite
+obstruction fields: once the coefficients and a Bezout identity for the
+derivative descend to the parameter ring, the quotient itself (without
+a further localization in the fibre variable) is finite free and etale.
+The generic obstruction field's primitive-element presentation and the
+common base denominator must still be supplied. -/
+theorem monic_bezout_finite_etale_model
+    {R : Type*} [CommRing R] (f u v : R[X])
+    (hf : f.Monic) (hbez : f.derivative*u + f*v = 1) :
+    Module.Free R (AdjoinRoot f) ∧ Module.Finite R (AdjoinRoot f) ∧
+      Algebra.Etale R (AdjoinRoot f) := by
+  classical
+  let P : StandardEtalePair R :=
+    { f := f
+      monic_f := hf
+      g := 1
+      cond := ⟨u,v,0,by simpa using hbez⟩ }
+  let L := Localization.Away ((AdjoinRoot.mk f) (1 : R[X]))
+  have hu : IsUnit ((AdjoinRoot.mk f) (1 : R[X])) := by simp
+  let e : P.Ring ≃ₐ[R] L := P.equivAwayAdjoinRoot
+  let i : AdjoinRoot f ≃ₐ[AdjoinRoot f] L :=
+    IsLocalization.atUnit (AdjoinRoot f) L ((AdjoinRoot.mk f) (1 : R[X])) hu
+  let e' : P.Ring ≃ₐ[R] AdjoinRoot f := e.trans (i.restrictScalars R).symm
+  exact ⟨hf.free_adjoinRoot,hf.finite_adjoinRoot,Algebra.Etale.of_equiv e'⟩
+
+end
+end PaperIII.Cover66
