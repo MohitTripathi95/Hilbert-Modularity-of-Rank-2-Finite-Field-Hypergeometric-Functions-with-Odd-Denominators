@@ -4604,6 +4604,10 @@ theorem quarter_lower_exact_residue_cardinality
       dsimp [z]
       rw [← map_mul, ← pow_two, hy]
       exact map_ofNat (Ideal.Quotient.mk Q) 3
+    -- Quotient fields are reducible non-instances in Mathlib. Supply them
+    -- explicitly rather than asking typeclass search to unfold the radical field.
+    letI : Field (ℤ ⧸ R) := Ideal.Quotient.field R
+    letI : Field ((𝓞 L) ⧸ Q) := Ideal.Quotient.field Q
     obtain ⟨c,hc'⟩ := residue_scalar_of_finrank_one
       (ℤ ⧸ R) ((𝓞 L) ⧸ Q) hd z
     have hc2 : c*c = (3 : ℤ ⧸ R) := by
