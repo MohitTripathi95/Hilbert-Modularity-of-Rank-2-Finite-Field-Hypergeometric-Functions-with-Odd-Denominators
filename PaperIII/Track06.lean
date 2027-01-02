@@ -4468,3 +4468,66 @@ theorem quarter_upper_exact_prime_valuation
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
+noncomputable section
+
+/-- At the upper quarter point, construct the actual prime of the
+rational root field above the selected auxiliary prime p. Its residue
+field is ZMod p, so the exponent in MPVT (5) is p-1, not an abstract
+residue cardinal. This does not assert the motive-field local type. -/
+theorem quarter_upper_selected_prime_valuation
+    (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) :
+    ∃ (P : Ideal (𝓞 ℚ)) (hmax : P.IsMaximal) (hP : P ≠ ⊥),
+      (p : 𝓞 ℚ) ∈ P ∧ (3 : 𝓞 ℚ) ∉ P ∧
+      Nat.card ((𝓞 ℚ) ⧸ P) = p ∧
+      letI : P.IsMaximal := hmax
+      let v : HeightOneSpectrum (𝓞 ℚ) := ⟨P, hmax.isPrime, hP⟩
+      let R := ↥(v.valuationSubringAtPrime ℚ)
+      letI : IsLocalization P.primeCompl R :=
+        IsDedekindDomain.HeightOneSpectrum.instIsLocalizationPrimeComplAsIdealSubtypeMemValuationSubringValuationSubringAtPrime
+          (R := 𝓞 ℚ) (K := ℚ) v
+      letI : IsDiscreteValuationRing R :=
+        IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 ℚ) hP R
+      ∃ a b : R, a*b = 1 ∧
+        (((a : ℚ) = -3) ∨ ((a : ℚ) = -1/3)) ∧
+        IsDiscreteValuationRing.addVal R (a^(p-1)-1) ≠ 0 ∧
+        IsDiscreteValuationRing.addVal R (a^(p-1)-1) ≠ ⊤ := by
+  classical
+  let f : 𝓞 ℚ →+* ZMod p :=
+    (Int.castRingHom (ZMod p)).comp Rat.ringOfIntegersEquiv.toRingHom
+  have hf : Function.Surjective f :=
+    (ZMod.intCast_surjective (n := p)).comp Rat.ringOfIntegersEquiv.surjective
+  let P := RingHom.ker f
+  have hm : P.IsMaximal := RingHom.ker_isMaximal_of_surjective f hf
+  letI : P.IsMaximal := hm
+  have hpP : (p : 𝓞 ℚ) ∈ P := by
+    change f (p : 𝓞 ℚ) = 0
+    rw [map_natCast]
+    exact (ZMod.natCast_eq_zero_iff p p).2 (dvd_refl p)
+  have hP : P ≠ ⊥ := by
+    intro he
+    rw [he, Ideal.mem_bot] at hpP
+    exact (Nat.cast_ne_zero.mpr (by omega : p ≠ 0)) hpP
+  have h3 : (3 : 𝓞 ℚ) ∉ P := by
+    intro h
+    change f (3 : 𝓞 ℚ) = 0 at h
+    have h' : ((3 : ℕ) : ZMod p) = 0 := by
+      simpa only [Nat.cast_ofNat, map_ofNat] using h
+    have hd := (ZMod.natCast_eq_zero_iff 3 p).1 h'
+    have := Nat.le_of_dvd (by decide : 0 < 3) hd
+    omega
+  have hc : Nat.card ((𝓞 ℚ) ⧸ P) = p := by
+    let e := RingHom.quotientKerEquivOfSurjective hf
+    calc
+      Nat.card ((𝓞 ℚ) ⧸ P) = Nat.card (ZMod p) := Nat.card_congr e.toEquiv
+      _ = p := by rw [Nat.card_eq_fintype_card, ZMod.card]
+  refine ⟨P,hm,hP,hpP,h3,hc,?_⟩
+  obtain ⟨_,a,b,hab,ha,hv0,hvt⟩ := quarter_upper_exact_prime_valuation P hP h3
+  rw [hc] at hv0 hvt
+  exact ⟨a,b,hab,ha,hv0,hvt⟩
+
+end
+end PaperIII.RevisedModularity
