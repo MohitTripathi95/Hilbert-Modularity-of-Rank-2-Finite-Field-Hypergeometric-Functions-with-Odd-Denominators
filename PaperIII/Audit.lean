@@ -2199,3 +2199,6 @@ import PaperIII.RevisedArbitraryRankLattices
 -- Dual strict component replays 53223898734 and 53224024427.
 #print axioms PaperIII.RevisedModularity.quarter_upper_selected_prime_valuation
 #print axioms PaperIII.Cover66.monic_bezout_finite_etale_model
+
+-- Dual Track01 clean replays, run 53230474992 at 3c202a74.
+#print axioms PaperIII.Cover66.finite_separable_primitive_bezout_model

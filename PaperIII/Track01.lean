@@ -695,3 +695,98 @@ theorem finite_separable_primitive_bezout_model
 
 end
 end PaperIII.Cover66
+
+namespace PaperIII.Cover66
+open Polynomial
+noncomputable section
+
+/-- Spread the monic primitive-element presentation and its derivative
+Bezout identity to one actual principal localization of a domain.
+The specified nonzero base element q is also inverted. The generic
+polynomial quotient recovers the given field extension. The comparison
+with the specialized Galois representation is not asserted here. -/
+theorem finite_separable_principal_etale_model
+    (R F K : Type*) [CommRing R] [IsDomain R] [Field F]
+    [Algebra R F] [IsFractionRing R F] [Field K] [Algebra F K]
+    [FiniteDimensional F K] [Algebra.IsSeparable F K]
+    (q : R) (hq : q ≠ 0) :
+    ∃ d : R, d ≠ 0 ∧ q ∣ d ∧
+      ∃ j : Localization.Away d →+* F,
+        Function.Injective j ∧
+        (∀ r : R, j (algebraMap R (Localization.Away d) r) = algebraMap R F r) ∧
+        ∃ f u v : (Localization.Away d)[X],
+          f.Monic ∧ f.derivative*u + f*v = 1 ∧
+          Module.Free (Localization.Away d) (AdjoinRoot f) ∧
+          Module.Finite (Localization.Away d) (AdjoinRoot f) ∧
+          Algebra.Etale (Localization.Away d) (AdjoinRoot f) ∧
+          Nonempty (AdjoinRoot (f.map j) ≃ₐ[F] K) := by
+  classical
+  obtain ⟨f,u,v,hf,hbez,he⟩ := finite_separable_primitive_bezout_model F K
+  let s : Finset F := f.support.image f.coeff ∪
+    u.support.image u.coeff ∪ v.support.image v.coeff
+  obtain ⟨b,hb⟩ := IsLocalization.exist_integer_multiples_of_finset
+    (nonZeroDivisors R) s
+  have hb0 : (b : R) ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp b.property
+  let d : R := (b : R)*q
+  have hd : d ≠ 0 := mul_ne_zero hb0 hq
+  let A := Localization.Away d
+  letI : IsDomain A := Localization.Away.isDomain hd
+  have hi : Function.Injective (algebraMap R F) := IsFractionRing.injective R F
+  have hdF : algebraMap R F d ≠ 0 := fun h => hd (hi (by simpa using h))
+  let j : A →+* F := Localization.awayLift (algebraMap R F) d (isUnit_iff_ne_zero.mpr hdF)
+  have hbase (r : R) : j (algebraMap R A r) = algebraMap R F r :=
+    IsLocalization.Away.lift_eq d (isUnit_iff_ne_zero.mpr hdF) r
+  have hj : Function.Injective j := by
+    intro x y hxy
+    obtain ⟨n,a,ha⟩ := IsLocalization.Away.surj d (x-y)
+    have hh := congrArg j ha
+    rw [map_mul, map_sub, hxy, sub_self, zero_mul, hbase] at hh
+    have ha0 : a = 0 := hi (by simpa using hh.symm)
+    rw [ha0, map_zero] at ha
+    exact sub_eq_zero.mp ((mul_eq_zero.mp ha).resolve_right
+      (pow_ne_zero n (IsLocalization.Away.algebraMap_isUnit (S := A) d).ne_zero))
+  have hinv : j (IsLocalization.Away.invSelf (S := A) d) = (algebraMap R F d)⁻¹ := by
+    apply mul_left_cancel₀ hdF
+    rw [mul_inv_cancel₀ hdF]
+    have hh := congrArg j (IsLocalization.Away.mul_invSelf (S := A) d)
+    simpa only [map_mul, hbase, map_one] using hh
+  have hmem (x : F) (hx : x ∈ s) : x ∈ j.range := by
+    obtain ⟨a,ha⟩ := hb x hx
+    change algebraMap R F a = algebraMap R F (b : R) * x at ha
+    refine ⟨algebraMap R A (a*q) * IsLocalization.Away.invSelf d, ?_⟩
+    change j (algebraMap R A (a*q) * IsLocalization.Away.invSelf d) = x
+    rw [map_mul, hbase, hinv, map_mul, ha]
+    apply (mul_right_cancel₀ hdF)
+    rw [mul_assoc, inv_mul_cancel₀ hdF, mul_one]
+    simp only [d, map_mul]
+    ring
+  have hp (p : F[X]) (hp' : ∀ n ∈ p.support, p.coeff n ∈ s) :
+      ∃ p' : A[X], p'.map j = p := by
+    apply (Polynomial.mem_map_range j).mpr
+    intro n
+    by_cases hn : n ∈ p.support
+    · exact hmem _ (hp' n hn)
+    · rw [not_mem_support_iff.mp hn]
+      exact ⟨0, map_zero j⟩
+  obtain ⟨f',hf'⟩ := hp f (fun n hn =>
+    Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hn)))
+  obtain ⟨u',hu'⟩ := hp u (fun n hn =>
+    Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hn)))
+  obtain ⟨v',hv'⟩ := hp v (fun n hn =>
+    Finset.mem_union_right _ (Finset.mem_image_of_mem _ hn))
+  have hm : f'.Monic := (hj.monic_map_iff).mp (by rw [hf']; exact hf)
+  have hb' : f'.derivative*u' + f'*v' = 1 := by
+    have hmap : (f'.derivative*u' + f'*v').map j = (1 : A[X]).map j := by
+      simpa only [Polynomial.map_add, Polynomial.map_mul, ← Polynomial.derivative_map,
+        hf',hu',hv',Polynomial.map_one] using hbez
+    ext n
+    apply hj
+    simpa only [Polynomial.coeff_map] using congrArg (fun p : F[X] => p.coeff n) hmap
+  obtain ⟨hfree,hfinite,het⟩ := monic_bezout_finite_etale_model f' u' v' hm hb'
+  refine ⟨d,hd,⟨(b : R),by simp [d,mul_comm]⟩,j,hj,hbase,
+    f',u',v',hm,hb',hfree,hfinite,het,?_⟩
+  rw [hf']
+  exact he
+
+end
+end PaperIII.Cover66
