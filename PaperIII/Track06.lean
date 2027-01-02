@@ -4639,3 +4639,127 @@ theorem quarter_lower_exact_residue_cardinality
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField Polynomial
+noncomputable section
+
+/-- Construct the unique unramified prime of the actual lower-quarter
+radical field over a prime at which 3 is nonsquare. The local motive
+comparison is a separate obligation. -/
+set_option maxHeartbeats 6000000 in
+theorem quarter_lower_exact_inert_prime
+    (p : ℕ) [Fact p.Prime] (hn : ¬ IsSquare (3 : ZMod p)) :
+    let s := Real.sqrt (1-(1:ℝ)/4)
+    let L := IntermediateField.adjoin ℚ ({s} : Set ℝ)
+    letI : NumberField L := quarter_lower_exact_root_field.1
+    let R : Ideal ℤ := Ideal.span ({(p : ℤ)} : Set ℤ)
+    ∃ Q : Ideal (𝓞 L), Q.IsMaximal ∧ Q.LiesOver R ∧
+      R.ramificationIdx' Q = 1 ∧ R.inertiaDeg' Q = 2 ∧
+      Nat.card ((𝓞 L) ⧸ Q) = p^2 ∧
+      IsDedekindDomain.primesOverFinset R (𝓞 L) = {Q} := by
+  classical
+  dsimp only
+  let s := Real.sqrt (1-(1:ℝ)/4)
+  let L := IntermediateField.adjoin ℚ ({s} : Set ℝ)
+  letI : NumberField L := quarter_lower_exact_root_field.1
+  let R : Ideal ℤ := Ideal.span ({(p : ℤ)} : Set ℤ)
+  let e : (ℤ ⧸ R) ≃+* ZMod p := Int.quotientSpanNatEquivZMod p
+  let φ : ℤ →+* ZMod p := e.toRingHom.comp (Ideal.Quotient.mk R)
+  have hker : RingHom.ker φ = R := by
+    ext x
+    change e (Ideal.Quotient.mk R x) = 0 ↔ x ∈ R
+    rw [← map_zero e, e.injective.eq_iff, Ideal.Quotient.eq_zero_iff_mem]
+  have hsur : Function.Surjective φ :=
+    e.surjective.comp Ideal.Quotient.mk_surjective
+  have hmax : R.IsMaximal := by
+    rw [← hker]
+    exact RingHom.ker_isMaximal_of_surjective φ hsur
+  letI : R.IsMaximal := hmax
+  have hR0 : R ≠ ⊥ := by
+    intro he
+    have hpR : (p : ℤ) ∈ R := Ideal.subset_span (by simp)
+    rw [he, Ideal.mem_bot] at hpR
+    exact (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero) hpR
+  have hs : s^2 = (3:ℝ)/4 := by
+    change Real.sqrt (1-(1:ℝ)/4)^2 = (3:ℝ)/4
+    rw [Real.sq_sqrt (by norm_num : 0 ≤ 1-(1:ℝ)/4)]
+    norm_num
+  let f : ℚ[X] := X^2 - C ((3:ℚ)/4)
+  have hm : f.Monic := Polynomial.monic_X_pow_sub_C ((3:ℚ)/4)
+    (n := 2) (by decide)
+  have hf : Polynomial.aeval s f = 0 := by
+    simp [f,hs] <;> norm_num
+  have hi : IsIntegral ℚ s := ⟨f,hm,hf⟩
+  have hdeg : Module.finrank ℚ L ≤ 2 := by
+    change Module.finrank ℚ (IntermediateField.adjoin ℚ ({s} : Set ℝ)) ≤ 2
+    rw [IntermediateField.adjoin.finrank hi]
+    have h := Polynomial.natDegree_le_of_dvd (minpoly.dvd ℚ s hf) hm.ne_zero
+    rw [show f.natDegree = 2 from
+      Polynomial.natDegree_X_pow_sub_C (n := 2) ((3:ℚ)/4)] at h
+    exact h
+  have hc : Nat.card (ℤ ⧸ R) = p := by
+    calc
+      Nat.card (ℤ ⧸ R) = Nat.card (ZMod p) := Nat.card_congr e.toEquiv
+      _ = p := by rw [Nat.card_eq_fintype_card,ZMod.card]
+  let S := IsDedekindDomain.primesOverFinset R (𝓞 L)
+  have hsum : (∑ Q ∈ S, R.ramificationIdx' Q * R.inertiaDeg' Q) =
+      Module.finrank ℚ L := by
+    exact Ideal.sum_ramification_inertia (𝓞 L) ℚ L hR0
+  have hterm (Q : Ideal (𝓞 L)) (hQ : Q ∈ S) :
+      R.ramificationIdx' Q = 1 ∧ R.inertiaDeg' Q = 2 ∧
+      Nat.card ((𝓞 L) ⧸ Q) = p^2 := by
+    have h := (IsDedekindDomain.mem_primesOverFinset_iff hR0 (𝓞 L)).mp hQ
+    letI : Q.IsPrime := by
+      first | exact h.1 | exact h.1.isPrime
+    letI : Q.LiesOver R := h.2
+    letI : Q.IsMaximal := by
+      apply Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := ℤ) Q
+      rw [← (show Q.LiesOver R from inferInstance).over]
+      infer_instance
+    have hcard : Nat.card ((𝓞 L) ⧸ Q) = p^2 :=
+      quarter_lower_exact_residue_cardinality p hn Q
+    letI : Field (ℤ ⧸ R) := Ideal.Quotient.field R
+    letI : Field ((𝓞 L) ⧸ Q) := Ideal.Quotient.field Q
+    have hpow := Module.natCard_eq_pow_finrank (K := ℤ ⧸ R)
+      (V := ((𝓞 L) ⧸ Q))
+    rw [hcard, hc] at hpow
+    have hd : Module.finrank (ℤ ⧸ R) ((𝓞 L) ⧸ Q) = 2 :=
+      (Nat.pow_right_injective (Fact.out : p.Prime).two_le) hpow.symm
+    have hfd : R.inertiaDeg' Q = 2 := by
+      rw [Ideal.inertiaDeg'_eq_inertiaDeg R Q,
+        Ideal.inertiaDeg_eq_of_isMaximal R Q]
+      exact hd
+    have he : 0 < R.ramificationIdx' Q :=
+      Nat.pos_of_ne_zero (Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver Q hR0)
+    have hbound : R.ramificationIdx' Q * R.inertiaDeg' Q ≤ Module.finrank ℚ L := by
+      rw [← hsum, ← Finset.add_sum_erase _ _ hQ]
+      exact Nat.le_add_right _ _
+    rw [hfd] at hbound
+    exact ⟨by omega, hfd, hcard⟩
+  have hconst : (∑ Q ∈ S, R.ramificationIdx' Q * R.inertiaDeg' Q) =
+      ∑ _Q ∈ S, (2 : ℕ) := by
+    apply Finset.sum_congr rfl
+    intro Q hQ
+    obtain ⟨he,hf',_⟩ := hterm Q hQ
+    rw [he,hf',one_mul]
+  have hcount : (∑ _Q ∈ S, (2 : ℕ)) = S.card * 2 := by
+    simp only [Finset.sum_const, nsmul_eq_mul] <;> rfl
+  have hpos : 0 < Module.finrank ℚ L := Module.finrank_pos
+  have hsize : S.card = 1 := by omega
+  obtain ⟨Q,hQset⟩ := Finset.card_eq_one.mp hsize
+  have hQ : Q ∈ S := by rw [hQset]; simp
+  have h := (IsDedekindDomain.mem_primesOverFinset_iff hR0 (𝓞 L)).mp hQ
+  letI : Q.IsPrime := by
+    first | exact h.1 | exact h.1.isPrime
+  letI : Q.LiesOver R := h.2
+  letI : Q.IsMaximal := by
+    apply Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := ℤ) Q
+    rw [← (show Q.LiesOver R from inferInstance).over]
+    infer_instance
+  obtain ⟨he,hf',hcard⟩ := hterm Q hQ
+  exact ⟨Q,inferInstance,inferInstance,he,hf',hcard,hQset⟩
+
+end
+end PaperIII.RevisedModularity

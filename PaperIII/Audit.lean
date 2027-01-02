@@ -2209,3 +2209,6 @@ import PaperIII.RevisedArbitraryRankLattices
 -- Dual Track01 clean replays, run 53260993277 at 35f44b4a.
 #print axioms PaperIII.Cover66.etale_polynomial_specialization_fibre
 #print axioms PaperIII.Cover66.specialized_polynomial_fixed_root_descent
+
+-- Dual clean Track06 replays 53284838552 at 92735ddc.
+#print axioms PaperIII.RevisedModularity.quarter_lower_exact_residue_cardinality
