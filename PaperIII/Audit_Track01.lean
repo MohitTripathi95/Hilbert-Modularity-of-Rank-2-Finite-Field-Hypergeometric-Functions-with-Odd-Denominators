@@ -35,3 +35,5 @@ import PaperIII.Track01
 
 #print axioms PaperIII.Cover66.finite_separable_principal_etale_model
 #print axioms PaperIII.Cover66.finite_separable_principal_etale_generic_fibre
+
+#print axioms PaperIII.Cover66.etale_polynomial_specialization_fibre

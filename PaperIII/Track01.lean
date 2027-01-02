@@ -840,3 +840,60 @@ theorem finite_separable_principal_etale_generic_fibre
 
 end
 end PaperIII.Cover66
+
+
+namespace PaperIII.Cover66
+open Polynomial
+noncomputable section
+
+/-- At an arbitrary field-valued point of the localized base, the
+actual tensor fibre of the monic obstruction model is the specialized
+polynomial quotient. Its rational points are exactly the roots of the
+specialized polynomial, and the derivative is nonzero at each such
+root by the descended Bezout identity. This does not yet identify the
+specialization of the residual Galois representation. -/
+theorem etale_polynomial_specialization_fibre
+    (A k : Type*) [CommRing A] [Field k] [Algebra A k]
+    (f u v : A[X]) (hbez : f.derivative*u + f*v = 1) :
+    Nonempty (TensorProduct A k (AdjoinRoot f) ≃ₐ[k]
+      AdjoinRoot (f.map (algebraMap A k))) ∧
+    Nonempty ((AdjoinRoot f →ₐ[A] k) ≃
+      {x : k // Polynomial.aeval x f = 0}) ∧
+    (∀ x : k, Polynomial.aeval x f = 0 →
+      Polynomial.aeval x f.derivative ≠ 0) := by
+  classical
+  let i : A →+* TensorProduct A k A :=
+    Algebra.TensorProduct.includeRight.toRingHom
+  let e : TensorProduct A k A ≃ₐ[k] k :=
+    Algebra.TensorProduct.rid A k k
+  have hi : e.toRingHom.comp i = algebraMap A k := by
+    apply RingHom.ext
+    intro x
+    change e (TensorProduct.tmul A (1 : k) x) = algebraMap A k x
+    rw [Algebra.TensorProduct.rid_tmul, Algebra.smul_def, mul_one]
+  have hf : (f.map i).map e.toRingHom = f.map (algebraMap A k) := by
+    rw [Polynomial.map_map, hi]
+  let e₁ := AdjoinRoot.tensorAlgEquiv (R := A) (T := k) f (f.map i) rfl
+  let e₂ := AdjoinRoot.mapAlgEquiv e (f.map i) (f.map (algebraMap A k)) (by
+    change Associated ((f.map i).map e.toRingHom) (f.map (algebraMap A k))
+    rw [hf] <;> exact Associated.refl _)
+  refine ⟨⟨e₁.trans e₂⟩, ?_, ?_⟩
+  · refine ⟨{
+      toFun := fun φ => ⟨φ (AdjoinRoot.root f), AdjoinRoot.aeval_algHom_eq_zero f φ⟩
+      invFun := fun x => AdjoinRoot.liftAlgHom f (Algebra.ofId A k) x.1
+        (by exact x.2)
+      left_inv := ?_
+      right_inv := ?_ }⟩
+    · intro φ
+      apply AdjoinRoot.algHom_ext
+      exact AdjoinRoot.liftAlgHom_root f (Algebra.ofId A k) _ _
+    · intro x
+      apply Subtype.ext
+      exact AdjoinRoot.liftAlgHom_root f (Algebra.ofId A k) _ _
+  · intro x hx hz
+    have h := congrArg (Polynomial.aeval x : A[X] →ₐ[A] k) hbez
+    simp only [map_add, map_mul, map_one, hx, hz, zero_mul, add_zero] at h
+    exact zero_ne_one h
+
+end
+end PaperIII.Cover66
