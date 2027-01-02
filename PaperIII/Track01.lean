@@ -752,7 +752,7 @@ theorem finite_separable_principal_etale_model
     simpa only [map_mul, hbase, map_one] using hh
   have hmem (x : F) (hx : x ∈ s) : x ∈ j.range := by
     obtain ⟨a,ha⟩ := hb x hx
-    change algebraMap R F a = algebraMap R F (b : R) * x at ha
+    rw [Algebra.smul_def] at ha
     refine ⟨algebraMap R A (a*q) * IsLocalization.Away.invSelf d, ?_⟩
     change j (algebraMap R A (a*q) * IsLocalization.Away.invSelf d) = x
     rw [map_mul, hbase, hinv, map_mul, ha]
@@ -766,7 +766,7 @@ theorem finite_separable_principal_etale_model
     intro n
     by_cases hn : n ∈ p.support
     · exact hmem _ (hp' n hn)
-    · rw [not_mem_support_iff.mp hn]
+    · rw [Polynomial.notMem_support_iff.mp hn]
       exact ⟨0, map_zero j⟩
   obtain ⟨f',hf'⟩ := hp f (fun n hn =>
     Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hn)))
@@ -774,7 +774,7 @@ theorem finite_separable_principal_etale_model
     Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hn)))
   obtain ⟨v',hv'⟩ := hp v (fun n hn =>
     Finset.mem_union_right _ (Finset.mem_image_of_mem _ hn))
-  have hm : f'.Monic := (hj.monic_map_iff).mp (by rw [hf']; exact hf)
+  have hm : f'.Monic := (hj.monic_map_iff).mpr (by rw [hf']; exact hf)
   have hb' : f'.derivative*u' + f'*v' = 1 := by
     have hmap : (f'.derivative*u' + f'*v').map j = (1 : A[X]).map j := by
       simpa only [Polynomial.map_add, Polynomial.map_mul, ← Polynomial.derivative_map,
