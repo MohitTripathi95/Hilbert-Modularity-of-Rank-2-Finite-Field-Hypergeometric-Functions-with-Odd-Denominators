@@ -4632,6 +4632,9 @@ theorem quarter_lower_exact_residue_cardinality
     calc
       Nat.card (ℤ ⧸ R) = Nat.card (ZMod p) := Nat.card_congr e.toEquiv
       _ = p := by rw [Nat.card_eq_fintype_card,ZMod.card]
+  -- The field instances inside hnot are local to that subproof.
+  letI : Field (ℤ ⧸ R) := Ideal.Quotient.field R
+  letI : Field ((𝓞 L) ⧸ Q) := Ideal.Quotient.field Q
   rw [Module.natCard_eq_pow_finrank (K := ℤ ⧸ R), hc, hd]
 
 end
