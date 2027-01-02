@@ -897,3 +897,38 @@ theorem etale_polynomial_specialization_fibre
 
 end
 end PaperIII.Cover66
+
+
+namespace PaperIII.Cover66
+open Polynomial
+noncomputable section
+
+/-- Points of the specialized polynomial fibre over the actual fixed field
+are exactly the geometric roots fixed by the subgroup. This identifies
+the point-descent step, not the identification of the subgroup action
+with the residual representation of the manuscript. -/
+theorem specialized_polynomial_fixed_root_descent
+    {k E : Type*} [Field k] [Field E] [Algebra k E]
+    (f : k[X]) (H : Subgroup (E ≃ₐ[k] E)) :
+    Nonempty (AdjoinRoot f →ₐ[k] IntermediateField.fixedField H) ↔
+      ∃ x : E, Polynomial.aeval x f = 0 ∧
+        ∀ g ∈ H, g x = x := by
+  classical
+  let C := IntermediateField.fixedField H
+  constructor
+  · rintro ⟨φ⟩
+    let ψ : AdjoinRoot f →ₐ[k] E := C.val.comp φ
+    refine ⟨ψ (AdjoinRoot.root f), AdjoinRoot.aeval_algHom_eq_zero f ψ, ?_⟩
+    exact (IntermediateField.mem_fixedField_iff H _).mp
+      (φ (AdjoinRoot.root f)).property
+  · rintro ⟨x,hx,hfix⟩
+    let y : C := ⟨x,(IntermediateField.mem_fixedField_iff H x).mpr hfix⟩
+    have hy : Polynomial.aeval y f = 0 := by
+      apply Subtype.val_injective
+      change ((Polynomial.aeval y f : C) : E) = (0 : E)
+      rw [← IntermediateField.aeval_coe C y f]
+      exact hx
+    exact ⟨AdjoinRoot.liftAlgHom f (Algebra.ofId k C) y (by exact hy)⟩
+
+end
+end PaperIII.Cover66

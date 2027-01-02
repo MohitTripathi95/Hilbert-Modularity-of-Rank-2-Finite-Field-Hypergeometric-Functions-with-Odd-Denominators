@@ -4531,3 +4531,97 @@ theorem quarter_upper_selected_prime_valuation
 
 end
 end PaperIII.RevisedModularity
+
+
+namespace PaperIII.RevisedModularity
+open NumberField Polynomial
+noncomputable section
+
+/-- The residue cardinality of the exact lower-quarter-point root field
+at a prime above an auxiliary rational prime for which 3 is nonsquare
+is p^2. The bound is obtained from the actual quadratic polynomial of
+the generating radical, and residue degree one is excluded by reduction
+of its integral radical. The existence/uniqueness of the prime and the
+motive-field completion are separate obligations. -/
+theorem quarter_lower_exact_residue_cardinality
+    (p : ℕ) [Fact p.Prime] (hn : ¬ IsSquare (3 : ZMod p)) :
+    let s := Real.sqrt (1-(1:ℝ)/4)
+    let L := IntermediateField.adjoin ℚ ({s} : Set ℝ)
+    letI : NumberField L := quarter_lower_exact_root_field.1
+    ∀ (Q : Ideal (𝓞 L)) [Q.IsMaximal]
+      [Q.LiesOver (Ideal.span ({(p : ℤ)} : Set ℤ))]
+      [(Ideal.span ({(p : ℤ)} : Set ℤ)).IsMaximal],
+      Nat.card ((𝓞 L) ⧸ Q) = p^2 := by
+  classical
+  dsimp only
+  let s := Real.sqrt (1-(1:ℝ)/4)
+  let L := IntermediateField.adjoin ℚ ({s} : Set ℝ)
+  letI : NumberField L := quarter_lower_exact_root_field.1
+  intro Q hmax hover hRmax
+  let R : Ideal ℤ := Ideal.span ({(p : ℤ)} : Set ℤ)
+  letI : Q.IsMaximal := hmax
+  letI : Q.LiesOver R := hover
+  letI : R.IsMaximal := hRmax
+  have hs : s^2 = (3:ℝ)/4 := by
+    change Real.sqrt (1-(1:ℝ)/4)^2 = (3:ℝ)/4
+    rw [Real.sq_sqrt (by norm_num : 0 ≤ 1-(1:ℝ)/4)]
+    norm_num
+  let f : ℚ[X] := X^2 - C ((3:ℚ)/4)
+  have hm : f.Monic := Polynomial.monic_X_pow_sub_C ((3:ℚ)/4)
+    (n := 2) (by decide)
+  have hf : Polynomial.aeval s f = 0 := by
+    simp [f,hs] <;> norm_num
+  have hi : IsIntegral ℚ s := ⟨f,hm,hf⟩
+  have hdeg : Module.finrank ℚ L ≤ 2 := by
+    change Module.finrank ℚ (IntermediateField.adjoin ℚ ({s} : Set ℝ)) ≤ 2
+    rw [IntermediateField.adjoin.finrank hi]
+    have h := Polynomial.natDegree_le_of_dvd (minpoly.dvd ℚ s hf) hm.ne_zero
+    rw [show f.natDegree = 2 from
+      Polynomial.natDegree_X_pow_sub_C (n := 2) ((3:ℚ)/4)] at h
+    exact h
+  have hR0 : R ≠ ⊥ := by
+    intro he
+    have hpR : (p : ℤ) ∈ R := Ideal.subset_span (by simp)
+    rw [he, Ideal.mem_bot] at hpR
+    exact (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero) hpR
+  have hnot : Q.inertiaDeg ℤ ≠ 1 := by
+    intro h
+    have hd : Module.finrank (ℤ ⧸ R) ((𝓞 L) ⧸ Q) = 1 := by
+      rw [← Ideal.inertiaDeg_eq_of_isMaximal R Q]
+      exact h
+    obtain ⟨y,hy⟩ : ∃ y : 𝓞 L, y^2 = 3 := quarter_lower_exact_root_field.2
+    let z := Ideal.Quotient.mk Q y
+    have hz : z*z = (3 : (𝓞 L) ⧸ Q) := by
+      dsimp [z]
+      rw [← map_mul, ← pow_two, hy]
+      exact map_ofNat (Ideal.Quotient.mk Q) 3
+    obtain ⟨c,hc⟩ := (finrank_eq_one_iff_of_ne_zero'
+      (1 : (𝓞 L) ⧸ Q) one_ne_zero).mp hd z
+    have hc' : algebraMap (ℤ ⧸ R) ((𝓞 L) ⧸ Q) c = z := by
+      simpa only [Algebra.smul_def,mul_one] using hc
+    have hc2 : c*c = (3 : ℤ ⧸ R) := by
+      apply (algebraMap (ℤ ⧸ R) ((𝓞 L) ⧸ Q)).injective
+      rw [map_mul,hc',hz]
+      exact (map_ofNat (algebraMap (ℤ ⧸ R) ((𝓞 L) ⧸ Q)) 3).symm
+    let e : (ℤ ⧸ R) ≃+* ZMod p := Int.quotientSpanNatEquivZMod p
+    apply hn
+    refine ⟨e c,?_⟩
+    have h3 := congrArg e hc2
+    simpa only [map_mul,map_ofNat] using h3.symm
+  have hpos : 0 < Q.inertiaDeg ℤ := Ideal.inertiaDeg_pos Q ℤ
+  have hle : Q.inertiaDeg ℤ ≤ 2 := by
+    rw [← Ideal.inertiaDeg'_eq_inertiaDeg R Q]
+    exact (Ideal.inertiaDeg_le_finrank (𝓞 L) ℚ L Q hR0).trans hdeg
+  have htwo : Q.inertiaDeg ℤ = 2 := by omega
+  have hd : Module.finrank (ℤ ⧸ R) ((𝓞 L) ⧸ Q) = 2 := by
+    rw [← Ideal.inertiaDeg_eq_of_isMaximal R Q]
+    exact htwo
+  have hc : Nat.card (ℤ ⧸ R) = p := by
+    let e : (ℤ ⧸ R) ≃+* ZMod p := Int.quotientSpanNatEquivZMod p
+    calc
+      Nat.card (ℤ ⧸ R) = Nat.card (ZMod p) := Nat.card_congr e.toEquiv
+      _ = p := by rw [Nat.card_eq_fintype_card,ZMod.card]
+  rw [Module.natCard_eq_pow_finrank (K := ℤ ⧸ R), hc, hd]
+
+end
+end PaperIII.RevisedModularity

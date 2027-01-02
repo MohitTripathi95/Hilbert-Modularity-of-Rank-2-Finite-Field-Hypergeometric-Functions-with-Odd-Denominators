@@ -2205,3 +2205,6 @@ import PaperIII.RevisedArbitraryRankLattices
 #print axioms PaperIII.Cover66.finite_separable_principal_etale_model
 
 #print axioms PaperIII.Cover66.finite_separable_principal_etale_generic_fibre
+
+-- Dual Track01 clean replays, run 53260993277 at 35f44b4a.
+#print axioms PaperIII.Cover66.etale_polynomial_specialization_fibre
