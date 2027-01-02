@@ -2212,3 +2212,6 @@ import PaperIII.RevisedArbitraryRankLattices
 
 -- Dual clean Track06 replays 53284838552 at 92735ddc.
 #print axioms PaperIII.RevisedModularity.quarter_lower_exact_residue_cardinality
+
+-- Dual clean Track06 replays 53297716098 at 45cde90c.
+#print axioms PaperIII.RevisedModularity.quarter_lower_exact_inert_prime

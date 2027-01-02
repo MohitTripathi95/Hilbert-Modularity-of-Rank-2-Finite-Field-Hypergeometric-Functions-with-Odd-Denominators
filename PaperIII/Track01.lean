@@ -932,3 +932,58 @@ theorem specialized_polynomial_fixed_root_descent
 
 end
 end PaperIII.Cover66
+
+
+namespace PaperIII.Cover66
+open Polynomial
+noncomputable section
+
+/-- One fixed finite family of separable polynomial models detects
+reducibility on every subgroup of the actual finite Galois image.
+This is the generic obstruction criterion; identifying the Galois
+image of a specialized stalk remains a separate geometric obligation. -/
+theorem finite_generic_polynomial_obstruction_criterion
+    {F E k V : Type*} [Field F] [Field E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E] [Field k]
+    [AddCommGroup V] [Module k V]
+    (ρ : Representation k (E ≃ₐ[F] E) V)
+    (hirr : ∀ W : Submodule k V,
+      (∀ g : E ≃ₐ[F] E, ∀ w ∈ W, ρ g w ∈ W) → W = ⊥ ∨ W = ⊤) :
+    ∃ T : Set (IntermediateField F E), T.Finite ∧
+      ∃ f u v : T → F[X],
+        (∀ i : T, 1 < Module.finrank F (i.val : IntermediateField F E) ∧
+          (f i).Monic ∧ (f i).derivative * u i + f i * v i = 1 ∧
+          Nonempty (AdjoinRoot (f i) ≃ₐ[F] (i.val : IntermediateField F E))) ∧
+        ∀ H : Subgroup (E ≃ₐ[F] E),
+          (∃ W : Submodule k V, W ≠ ⊥ ∧ W ≠ ⊤ ∧
+            ∀ g ∈ H, ∀ w ∈ W, ρ g w ∈ W) ↔
+          ∃ i : T, ∃ x : E, Polynomial.aeval x (f i) = 0 ∧
+            ∀ g ∈ H, g x = x := by
+  classical
+  obtain ⟨T, hT, hdeg, hpoint⟩ := finite_obstruction_field_points ρ hirr
+  have hmodel (i : T) : ∃ f u v : F[X],
+      f.Monic ∧ f.derivative * u + f * v = 1 ∧
+      Nonempty (AdjoinRoot f ≃ₐ[F] (i.val : IntermediateField F E)) := by
+    letI : FiniteDimensional F (i.val : IntermediateField F E) := inferInstance
+    letI : Algebra.IsSeparable F (i.val : IntermediateField F E) := inferInstance
+    exact finite_separable_primitive_bezout_model F (i.val : IntermediateField F E)
+  choose f u v hm hb he using hmodel
+  refine ⟨T, hT, f, u, v, ?_, ?_⟩
+  · intro i
+    exact ⟨hdeg i.val i.property, hm i, hb i, he i⟩
+  · intro H
+    constructor
+    · intro h
+      obtain ⟨K, hK, ⟨ψ⟩⟩ := (hpoint H).mp h
+      let i : T := ⟨K, hK⟩
+      obtain ⟨e⟩ := he i
+      exact ⟨i, (specialized_polynomial_fixed_root_descent (f i) H).mp
+        ⟨ψ.comp e.toAlgHom⟩⟩
+    · rintro ⟨i, x, hx, hfix⟩
+      obtain ⟨φ⟩ := (specialized_polynomial_fixed_root_descent (f i) H).mpr
+        ⟨x, hx, hfix⟩
+      obtain ⟨e⟩ := he i
+      exact (hpoint H).mpr ⟨i.val, i.property, ⟨φ.comp e.symm.toAlgHom⟩⟩
+
+end
+end PaperIII.Cover66

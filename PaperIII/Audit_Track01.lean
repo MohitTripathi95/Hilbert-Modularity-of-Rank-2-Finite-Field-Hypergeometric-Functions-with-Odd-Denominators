@@ -39,3 +39,5 @@ import PaperIII.Track01
 #print axioms PaperIII.Cover66.etale_polynomial_specialization_fibre
 
 #print axioms PaperIII.Cover66.specialized_polynomial_fixed_root_descent
+
+#print axioms PaperIII.Cover66.finite_generic_polynomial_obstruction_criterion
